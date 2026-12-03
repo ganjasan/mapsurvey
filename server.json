@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.mapsurvey/mapsurvey",
+  "title": "Mapsurvey",
+  "description": "Build, edit and analyse map-based surveys from Claude, ChatGPT and other assistants.",
+  "repository": {
+    "url": "https://github.com/ganjasan/mapsurvey",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://mapsurvey.org",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mapsurvey.org/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. OAuth-capable clients sign in in the browser (discovery at /.well-known/oauth-protected-resource/mcp). For headless use, send a personal access token as Bearer msk_…",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
