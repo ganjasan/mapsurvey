@@ -77,7 +77,12 @@ def emit_registration_event(sender, user, request, **kwargs):
     own errors, but a receiver that raised would still abort the signal chain.
     """
     # The attribution row is written here, before the event, so the event can
-    # carry the first touch as `$set_once` person properties. The view also calls
+    # carry the first touch as `$set_once` person properties AND as ordinary event
+    # properties: `person.properties` on an event is a snapshot taken at ingestion,
+    # and the browser's `$initial_*` properties only join this person at the next
+    # page's `$identify`, so a breakdown of `creator_registered` by person property
+    # (or by `$initial_*`) misses most signups while the event itself knows the
+    # source. The view also calls
     # `persist_signup_attribution` afterwards; that call finds the row and is a
     # no-op, which is the intended belt-and-braces.
     props = None
@@ -87,7 +92,8 @@ def emit_registration_event(sender, user, request, **kwargs):
         row = persist_signup_attribution(user, request) if request is not None else None
         row = row or SignupAttribution.objects.filter(user=user).first()
         if row is not None:
-            props = {'$set_once': pe.first_touch_properties(row)}
+            first_touch = pe.first_touch_properties(row)
+            props = {'$set_once': first_touch, **first_touch}
     except Exception:  # analytics never breaks registration
         props = None
     pe.emit(pe.CREATOR_REGISTERED, user.pk, props)

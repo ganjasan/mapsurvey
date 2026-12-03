@@ -308,6 +308,32 @@ class RegistrationEventFirstTouchTest(TestCase):
         self.assertEqual(once['first_landing_path'], '/')
         self.assertNotIn('?q=', str(props))
 
+    def test_first_touch_is_also_an_event_property(self):
+        """
+        GIVEN a registration request carrying a ChatGPT first-touch cookie without a referrer
+        WHEN the user_registered signal fires
+        THEN creator_registered carries the same first-touch keys as event properties,
+             so a breakdown of the event itself does not depend on the person snapshot
+        """
+        rf = _AIRequestFactory()
+        req = rf.get('/accounts/register/')
+        req.session = {}
+        req.COOKIES[FIRST_TOUCH_COOKIE] = encode_first_touch(
+            {'r': '', 'h': '', 'b': 'ai', 's': 'chatgpt.com', 'm': '', 'c': '',
+             'p': '/for-educators/', 't': 1},
+        )
+        user = User.objects.create_user('ft_event_props', password='x')
+        with _ai_patch('survey.signals.pe.emit') as emit:
+            _user_registered.send(sender=self.__class__, user=user, request=req)
+        calls = [c for c in emit.call_args_list if c.args[0] == _pe.CREATOR_REGISTERED]
+        self.assertEqual(len(calls), 1)
+        props = calls[0].args[2]
+        self.assertEqual(props['first_source_bucket'], 'ai')
+        self.assertEqual(props['first_utm_source'], 'chatgpt.com')
+        self.assertEqual(props['first_landing_path'], '/for-educators/')
+        for key, value in props['$set_once'].items():
+            self.assertEqual(props[key], value)
+
 
 class ReclassifyAttributionCommandTest(TestCase):
     """sync_posthog_person_properties --reclassify repairs stored buckets."""

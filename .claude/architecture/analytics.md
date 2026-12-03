@@ -27,7 +27,10 @@ which is the site itself. `classify_source` in `survey/events.py` buckets referr
 Ecosia…), `google`, `bing`, `social`, `other`/`direct`; an AI `utm_source` promotes a direct visit to
 `ai` because ChatGPT tags links with `utm_source=chatgpt.com` and often sends no referrer. The row
 reaches PostHog as `$set_once` person properties (`first_source_bucket`, `first_referrer_host`,
-`first_utm_*`, `first_landing_path`) on `creator_registered`; `sync_posthog_person_properties
+`first_utm_*`, `first_landing_path`) on `creator_registered`, and the same keys ride on the event
+itself as ordinary event properties (`person.properties` on an event is an ingestion-time snapshot: the
+browser's `$initial_*` properties join the person only at the next page's `$identify`, so break down
+the signup by the event's `first_*` properties, not by `$initial_*`); `sync_posthog_person_properties
 --reclassify` repairs and backfills existing rows.
 
 **First response and distribution events**: `SurveySession.opened_by_kind` (`external | owner |
