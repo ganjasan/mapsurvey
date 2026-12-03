@@ -178,6 +178,23 @@ For teams that don't want to manage infrastructure, [mapsurvey.org](https://maps
 
 See [mapsurvey.org](https://mapsurvey.org) for plans and pricing.
 
+## Connect Claude, ChatGPT and other assistants
+
+The hosted cloud at [mapsurvey.org](https://mapsurvey.org) exposes a remote MCP server at:
+
+```
+https://mapsurvey.org/mcp
+```
+
+Transport is Streamable HTTP. Sign in with OAuth in the assistant, or send a personal access token as `Authorization: Bearer msk_…` for headless clients.
+
+**MCP is a Pro feature** on the cloud: you can connect on any plan, but tools answer `pro_required` until the workspace that owns the survey is on Pro.
+
+- **Claude** (web, desktop, mobile): open [Add the Mapsurvey connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mapsurvey&connectorUrl=https%3A%2F%2Fmapsurvey.org%2Fmcp), press **Add**, then **Connect** and **Allow**.
+- **ChatGPT** (paid plan, on a computer): **Plugins → Add → Add custom MCP server**, name it Mapsurvey, enter `https://mapsurvey.org/mcp`, choose **OAuth**, then **Create** and **Connect**. In a chat, mention **@Mapsurvey**.
+
+Step-by-step for Gemini, Le Chat, Perplexity, Cursor, VS Code, Claude Code, Codex and others: [Use the MCP server](https://help.mapsurvey.org/how-to/use-the-mcp-server/). Self-hosters can point the same clients at their own origin + `/mcp`.
+
 ## Contributing
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and guidelines.
