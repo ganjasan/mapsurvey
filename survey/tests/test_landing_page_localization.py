@@ -1064,6 +1064,21 @@ class MarketingCatalogTest(TestCase):
         self.assertEqual(sorted(missing), [],
                          'English left on a /de/ page:\n  ' + '\n  '.join(sorted(missing)))
 
+    def test_no_template_claims_eu_hosting(self):
+        """
+        GIVEN the hosted service runs in the United States
+        WHEN every template of the app is scanned
+        THEN none calls Mapsurvey "EU-hosted" or "hosted in the EU" in any language's source;
+             the only EU statement allowed is where PostHog, a sub-processor, stores its data
+        """
+        claim = re.compile(r'EU[- ]hosted|hosted in the EU|EU-hosted version', re.I)
+        hits = []
+        for path in sorted((_APP / 'templates').rglob('*.html')):
+            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                if claim.search(line) and 'PostHog' not in line:
+                    hits.append(f'{path.relative_to(_APP)}:{number}')
+        self.assertEqual(hits, [])
+
     def test_german_text_makes_no_eu_hosting_claim(self):
         """
         GIVEN the hosted service runs in the United States

@@ -46,3 +46,7 @@
 - [x] Translate the shipped article and the shipped story (Olney); catalog entries for the three page families
 - [x] Tests: `GermanContentTest`; catalog guard covers the new templates
 - [ ] Owner: add `story.de.json` + `body.de.html` for the stories kept outside the repo and re-run `seed_story` on production
+
+## Hosting wording
+
+- [x] Remove "EU-hosted" from the English audience pages (planners, government, researchers) and re-key their German entries; guard test over all templates

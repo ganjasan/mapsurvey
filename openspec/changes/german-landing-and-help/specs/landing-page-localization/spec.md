@@ -120,3 +120,10 @@ The blog index, the stories index, each blog article and each customer story SHA
 #### Scenario: German terms
 - **WHEN** `/de/terms/` is rendered
 - **THEN** the page is German, its section ids equal those of `/terms/`, and it shows the note with a link to `/terms/`
+
+### Requirement: No marketing page claims EU hosting
+No template SHALL describe the hosted service as EU-hosted or hosted in the EU, in English or in any translation. A page MAY say that self-hosting is the route to EU data residency and MAY state where a named sub-processor stores its data.
+
+#### Scenario: Audience pages
+- **WHEN** `/for-planners/`, `/for-government/` or `/for-researchers/` is rendered in English or German
+- **THEN** the page does not contain "EU-hosted" or „EU-gehostet“

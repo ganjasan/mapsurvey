@@ -16,7 +16,9 @@ every `Fact.text` and the rendered hub. Import-time `_validate()` and `VendorReg
 a fact without a source or with a bad date. The five category pages (#251/#252) still carry
 hand-written tables; moving them onto the registry is the follow-up after #253. Mapsurvey's own
 hosting fact is the United States (Render, Oregon) — the "EU-hosted / Frankfurt" wording that
-survived on the Maptionnaire page until this change must not come back.
+survived on the Maptionnaire page until this change must not come back. The same wording was removed from the
+planners / government / researchers pages (change `german-landing-and-help`);
+`test_no_template_claims_eu_hosting` scans every template.
 
 **Category landings (`/community-engagement-platform/`, `/civic-engagement/`,
 `/public-consultation-software/`, `/participatory-budgeting/`; change `seo-landings-rewrite`, #251)**:
