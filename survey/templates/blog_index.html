@@ -8,8 +8,8 @@ built on the same classes. ?kind= chips are plain links; the canonical never car
 
 {% block title %}Blog — features, ideas and customer stories | Mapsurvey{% endblock %}
 {% block meta_description %}What we build at Mapsurvey and why: new features for map-based surveys, the ideas behind them, and projects our customers ran with them.{% endblock %}
-{% block canonical_url %}https://mapsurvey.org/blog/{% endblock %}
-{% block og_url %}https://mapsurvey.org/blog/{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/blog/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/blog/{% endblock %}
 {% block og_title %}Mapsurvey blog{% endblock %}
 
 {% block extra_head %}<link rel="alternate" type="application/rss+xml" title="Mapsurvey blog" href="{% url 'blog_feed' %}">{% endblock %}

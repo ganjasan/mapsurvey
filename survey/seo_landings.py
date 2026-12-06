@@ -9,9 +9,12 @@ trail, and its FAQ. The FAQ drives *both* the visible FAQ section and the
 ``SEO_LANDINGS``, so a page can't have a route yet silently miss the sitemap,
 the robots allow-list, or its structured data.
 
-Landings are English-only today (the RU switcher is disabled until translations
-land — see ``base_landing.html``), so copy here is plain English rather than
-``gettext``-wrapped.
+Copy here is plain English, not ``gettext``-wrapped: a translated version of a
+landing (``/de/…``, see ``marketing_locales.py``) passes everything the registry and
+``vendors.py`` hand to the template through :func:`localized`, which looks each string
+up in the active catalog at render time. The German strings are appended to
+``locale/de`` by hand, like every other catalog entry; a string without a translation
+renders in English and ``MarketingCatalogTest`` names it.
 """
 from __future__ import annotations
 
@@ -19,6 +22,7 @@ import json
 from dataclasses import dataclass
 
 from django.shortcuts import render
+from django.utils.translation import gettext
 
 # Canonical production origin — matches the hardcoded canonical/og URLs in
 # base_landing.html so breadcrumb `item` URLs are the indexable absolute URLs
@@ -604,7 +608,7 @@ def build_vendor_itemlist_jsonld(vendors) -> str:
     data = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Participatory mapping tools compared",
+        "name": gettext("Participatory mapping tools compared"),
         "url": _abs("/participatory-mapping-tools/"),
         "numberOfItems": len(vendors),
         "itemListElement": [
@@ -619,6 +623,47 @@ def build_vendor_itemlist_jsonld(vendors) -> str:
         ],
     }
     return json.dumps(data, ensure_ascii=False)
+
+
+# Fields that are identifiers, URLs or dates -- never looked up in the catalog, so a key that
+# happens to equal an English word ("export", "public") cannot change under a translation.
+_NOT_TEXT = frozenset({
+    "key", "value", "param", "mode", "url", "source", "verified", "landing_key", "category",
+    "backing_kind", "country", "path", "template", "url_name", "changefreq", "priority", "lastmod", "slug",
+})
+
+
+def localized(value, prefix="", _field=None):
+    """`value` with every display string translated into the active language.
+
+    Walks dataclasses, dicts, lists and tuples; strings go through ``gettext`` (a string the
+    catalog does not know comes back unchanged). ``prefix`` (``"/de"``) is put in front of
+    breadcrumb paths that have a version in that language, so the BreadcrumbList JSON-LD
+    names the pages the visitor is actually on.
+    """
+    import dataclasses
+
+    from django.db.models import Model
+    from django.utils.translation import gettext
+
+    if isinstance(value, str):
+        return gettext(value) if value and _field not in _NOT_TEXT else value
+    if isinstance(value, Crumb):
+        from .marketing_locales import listed_paths
+        path = value.path
+        if prefix and (path == "/" or path in listed_paths(prefix.strip("/"))):
+            path = f"{prefix}{path}"
+        return Crumb(gettext(value.name), path)
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        return dataclasses.replace(value, **{
+            f.name: localized(getattr(value, f.name), prefix, f.name)
+            for f in dataclasses.fields(value) if f.init
+        })
+    if isinstance(value, dict):
+        return {k: localized(v, prefix, k if isinstance(k, str) else _field) for k, v in value.items()}
+    if isinstance(value, (list, tuple)) and not isinstance(value, Model):
+        return type(value)(localized(v, prefix, _field) for v in value)
+    return value
 
 
 def render_seo_landing(request, key: str):
@@ -636,16 +681,23 @@ def render_seo_landing(request, key: str):
     # /alternatives/ page gets its vendor and the two-column rows; the hub gets everything.
     from .vendors import compare_rows, hub_context, vendor_for_landing
     vendor = vendor_for_landing(key)
+    # A translated version (views.translated_page marks the request): every registry string
+    # goes through the catalog before it reaches the template or the JSON-LD.
+    code = getattr(request, "page_locale", None)
+    tr = (lambda v: localized(v, f"/{code}")) if code else (lambda v: v)
+    faq = tr(landing.faq)
+    crumbs = tr(landing.breadcrumbs)
     context = {
-        "vendor": vendor,
-        "vs_rows": compare_rows(vendor) if vendor else [],
-        "topic": topic,
+        "vendor": tr(vendor),
+        "vs_rows": tr(compare_rows(vendor)) if vendor else [],
+        "topic": tr(topic),
         "topic_stories": list(stories_for(topic)) if topic else [],
-        "faq_items": landing.faq,
-        "faqpage_jsonld": build_faqpage_jsonld(landing.faq) if landing.faq else "",
-        "breadcrumb_jsonld": build_breadcrumb_jsonld(landing.breadcrumbs) if landing.breadcrumbs else "",
+        "faq_items": faq,
+        "faqpage_jsonld": build_faqpage_jsonld(faq) if faq else "",
+        "breadcrumb_jsonld": build_breadcrumb_jsonld(crumbs) if crumbs else "",
     }
     if key == "participatory_mapping_tools":
-        context.update(hub_context())
-        context["itemlist_jsonld"] = build_vendor_itemlist_jsonld(context["vendors"])
+        hub = tr(hub_context())
+        context.update(hub)
+        context["itemlist_jsonld"] = build_vendor_itemlist_jsonld(hub["vendors"])
     return render(request, landing.template, context)

@@ -33,7 +33,12 @@ registry path has no page under `help/src/content/docs/`, so a renamed page need
 `help/astro.config.mjs` and a registry update in the same commit. The "?" menu's "Help centre" item
 and the "Learn more" links (reference layers, embed, export, Pro) are the only entry points; the
 help site's "Still stuck?" link is `mapsurvey.org/?support=1`, which opens the chat for a signed-in
-creator (`open_on_load` in the support_chat context). `npm run build` in `help/` fails on a broken
+creator (`open_on_load` in the support_chat context). **German (`de/`)**: Starlight `locales.de`, pages under
+`help/src/content/docs/de/` mirroring the English tree file for file (`HelpSiteLinksTest`), UI
+strings of our own components in `help/src/content/i18n/{en,de}.json`; the generated API / MCP
+references are not translated and fall back to English. `help_links.help_urls()` prefixes every
+link with the active UI language when it is in `HELP_LOCALES`. A German page names the label the
+German product catalog shows; a guide changed in English is changed in German in the same PR. `npm run build` in `help/` fails on a broken
 internal link (`starlight-links-validator`); the MCP pages are `draft: true` until mcp.mapsurvey.org
 is live.
 

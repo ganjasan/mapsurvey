@@ -374,6 +374,20 @@ a:hover { color: var(--color-accent-hover); }
 }
 
 /* Hamburger */
+/* Between the burger breakpoint (1100px) and a wide desktop the bar is at its tightest, and a
+   translated bar (German, Russian) is longer than the English one and carries the language
+   switcher: tighten it rather than let the links run under the brand. */
+@media (min-width: 1101px) and (max-width: 1399px) {
+    .landing-nav { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .landing-nav__brand { margin-right: 0.75rem; flex-shrink: 0; }
+    .landing-nav__links { gap: 0.875rem; }
+    .landing-nav__links a,
+    .landing-nav__links .logout-btn,
+    .landing-nav__dd-btn { font-size: 0.8125rem; white-space: nowrap; }
+    .landing-nav__github-label,
+    .nav-sep { display: none; }
+    .btn-nav-action { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
 .landing-nav__toggle {
     display: none;
     background: none;
@@ -1506,22 +1520,10 @@ html.js-reveal .reveal.is-visible {
 }
 
 /* Mobile */
-@media (max-width: 768px) {
-    :root {
-        --section-padding: 4.5rem 0;
-        --section-inline-pad: 1.25rem;
-    }
-
-    /* Stack the hero CTAs into equal full-width buttons */
-    .hero__cta-group {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .hero__cta-group > .btn-primary-landing,
-    .hero__cta-group > .btn-secondary-landing {
-        flex: 0 0 auto;
-    }
-
+/* The burger takes over below 1100px, not at the phone breakpoint: the full bar (eight
+   links, the language switcher, two account links) does not fit a tablet or a small
+   laptop -- least of all in German or Russian, whose labels are longer. */
+@media (max-width: 1100px) {
     /* Nav mobile */
     .landing-nav {
         padding: 0.875rem 1.25rem;
@@ -1563,6 +1565,23 @@ html.js-reveal .reveal.is-visible {
         box-shadow: none;
     }
     .landing-nav__dd-menu a { padding: 0.3rem 0; }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 4.5rem 0;
+        --section-inline-pad: 1.25rem;
+    }
+
+    /* Stack the hero CTAs into equal full-width buttons */
+    .hero__cta-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .hero__cta-group > .btn-primary-landing,
+    .hero__cta-group > .btn-secondary-landing {
+        flex: 0 0 auto;
+    }
 
     /* Hero */
     .hero {

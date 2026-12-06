@@ -185,7 +185,9 @@ through `survey/services/sites.py`; never name a context variable `block` in an 
   Pro price only in `partials/_landing_pricing.html`. No EU-hosting claims (hosted in the US).
 - Blog articles are files in `survey/blog/`; stories come from `survey/story_data/` via
   `seed_story` — an unapproved story is never committed. Topics from `survey/topics.py` only.
-- A new `{% trans %}` on the homepage needs its Russian in the same PR.
+- Translated pages: one registry `survey/marketing_locales.py` + one route `translated_page` — never
+  a second view or copied template. A new `{% trans %}` on a marketing page needs its German in the
+  same PR (homepage: Russian too); help guides change in `help/.../docs/de/` together with English.
 
 **Accounts and abuse** → [`.claude/architecture/accounts-abuse.md`](.claude/architecture/accounts-abuse.md)
 - `is_active=False` means only a ban; confirmation rule lives in `survey/email_verification.py`.

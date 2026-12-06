@@ -400,3 +400,47 @@ def email_verification(request):
         return {'email': user.email}
 
     return {'email_confirmation': SimpleLazyObject(build)}
+
+
+def marketing_page(request):
+    """Language version of the marketing page being rendered (survey/marketing_locales.py).
+
+    `page_lang` / `page_prefix` are set only on a translated version (`views.translated_page`
+    and the translated homepages mark the request); `page_alternates` (hreflang) and
+    `page_versions` (the navbar switcher) are lazy, so pages that never read them -- the
+    editor, respondent pages -- pay nothing.
+    """
+    from django.utils.functional import SimpleLazyObject
+
+    from . import marketing_locales as ml
+
+    code = getattr(request, 'page_locale', None)
+
+    def _page():
+        match = getattr(request, 'resolver_match', None)
+        url_name = getattr(request, 'page_url_name', None) or (match.url_name if match else None)
+        english = getattr(request, 'page_english_path', None) or request.path
+        return english, url_name
+
+    def _alternates():
+        english, url_name = _page()
+        return [(lang, f'https://mapsurvey.org{path}') for lang, path in ml.alternates(english, url_name)]
+
+    def _versions():
+        english, url_name = _page()
+        current = code or 'en'
+        versions = [(lang, path) for lang, path in ml.alternates(english, url_name) if lang != 'x-default']
+        if len(versions) < 2:
+            return []
+        return [{'code': lang, 'path': path, 'label': ml.label(lang), 'short': lang.upper(),
+                 'current': lang == current} for lang, path in versions]
+
+    context = {
+        'page_alternates': SimpleLazyObject(_alternates),
+        'page_versions': SimpleLazyObject(_versions),
+    }
+    if code:
+        context['page_lang'] = code
+        if getattr(request, 'page_english_path', '/') != '/':
+            context['page_prefix'] = f'/{code}'
+    return context

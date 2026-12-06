@@ -9,8 +9,8 @@ hero chips. `row.article` is the published blog article that expands the entry, 
 
 {% block title %}Changelog — what's new in Mapsurvey{% endblock %}
 {% block meta_description %}Every change to Mapsurvey, newest first: new question types, map and analysis features, integrations and fixes.{% endblock %}
-{% block canonical_url %}https://mapsurvey.org/changelog/{% endblock %}
-{% block og_url %}https://mapsurvey.org/changelog/{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/changelog/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/changelog/{% endblock %}
 {% block og_title %}Mapsurvey changelog{% endblock %}
 
 {% block extra_head %}<link rel="alternate" type="application/rss+xml" title="Mapsurvey changelog" href="{% url 'changelog_feed' %}">{% endblock %}

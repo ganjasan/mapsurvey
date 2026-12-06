@@ -50,13 +50,32 @@ HELP_LINKS = {
 }
 
 
+# Locales the help centre is translated into (help/astro.config.mjs `locales`, content in
+# help/src/content/docs/<code>/). English is the root locale and has no prefix. A page that
+# is not translated yet still answers under the prefix, with English text and Starlight's
+# "not translated" notice, so every registry path is safe to prefix.
+HELP_LOCALES = ('de',)
+
+
+def help_locale_prefix():
+    """`'de/'` when the active language has a help-centre locale, else `''`."""
+    from django.utils import translation
+    language = (translation.get_language() or '').split('-')[0]
+    return f'{language}/' if language in HELP_LOCALES else ''
+
+
 def help_site_url():
     return (getattr(settings, 'HELP_SITE_URL', '') or '').rstrip('/')
 
 
 def help_urls():
-    """{key: absolute URL} for every registry entry, or {} when the help site is off."""
+    """{key: absolute URL} for every registry entry, or {} when the help site is off.
+
+    The URLs follow the active language: a creator working in German lands on the German
+    page (`/de/how-to/…`), everyone else on the English one.
+    """
     base = help_site_url()
     if not base:
         return {}
-    return {key: f'{base}/{path}' for key, path in HELP_LINKS.items()}
+    prefix = help_locale_prefix()
+    return {key: f'{base}/{prefix}{path}' for key, path in HELP_LINKS.items()}

@@ -30,9 +30,13 @@ from . import blog_views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    # Russian homepage (change ru-landing-hreflang). One route, not i18n_patterns:
-    # the editor's language must never come from the URL.
+    # Translated homepages (survey.marketing_locales.py; changes ru-landing-hreflang,
+    # german-landing-and-help). One route each, not i18n_patterns: the editor's
+    # language must never come from the URL.
     path('ru/', views.index_ru, name='index_ru'),
+    path('de/', views.index_de, name='index_de'),
+    # Every other German marketing page: /de/<english path> (survey/marketing_locales.py).
+    path('de/<path:rest>', views.translated_page, {'code': 'de'}, name='translated_page_de'),
     path('editor/', views.editor, name='editor'),
     path('editor/export/<uuid:survey_uuid>/', views.export_survey, name='export_survey'),
     path('editor/import/', views.import_survey, name='import_survey'),

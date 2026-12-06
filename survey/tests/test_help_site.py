@@ -43,6 +43,60 @@ class HelpSiteLinksTest(TestCase):
             candidates = [stem + '.md', stem + '.mdx', os.path.join(stem, 'index.md'), os.path.join(stem, 'index.mdx')]
             self.assertTrue(any(os.path.isfile(c) for c in candidates), f'{key}: no page for {path!r}')
 
+    def test_help_links_follow_the_active_language(self):
+        """
+        GIVEN the help centre has a German locale
+        WHEN the registry URLs are built with German, English and an untranslated language active
+        THEN German gets the /de/ prefix and every other language the root (English) pages
+        """
+        from django.test import override_settings
+        from django.utils import translation
+
+        from survey.help_links import help_urls
+
+        with override_settings(HELP_SITE_URL='https://help.example.org'):
+            with translation.override('de'):
+                self.assertEqual(help_urls()['embedding'],
+                                 'https://help.example.org/de/how-to/embed-a-survey/')
+                self.assertEqual(help_urls()['help_home'], 'https://help.example.org/de/')
+            for language in ('en', 'fr'):
+                with translation.override(language):
+                    self.assertEqual(help_urls()['embedding'],
+                                     'https://help.example.org/how-to/embed-a-survey/')
+
+    def test_every_help_locale_mirrors_english_pages(self):
+        """
+        GIVEN a translated help-centre locale (HELP_LOCALES)
+        WHEN its folder under help/src/content/docs/ is walked
+        THEN it exists, every page in it has an English page at the same path (a renamed or
+             deleted English page must take its translation with it), and the registry's
+             pages that people reach from the product are translated
+        """
+        import os
+
+        from survey.help_links import HELP_LINKS, HELP_LOCALES
+
+        docs = os.path.join(settings.BASE_DIR, 'help', 'src', 'content', 'docs')
+        # Generated from code (scripts/build_api_reference.py, build_mcp_reference.py): they
+        # stay English and fall back under the locale's URL.
+        generated = {'reference/mcp-tools/'}
+        for code in HELP_LOCALES:
+            root = os.path.join(docs, code)
+            self.assertTrue(os.path.isdir(root), root)
+            for folder, _dirs, files in os.walk(root):
+                for name in files:
+                    rel = os.path.relpath(os.path.join(folder, name), root)
+                    self.assertTrue(os.path.isfile(os.path.join(docs, rel)),
+                                    f'{code}/{rel} translates a page that does not exist in English')
+            for key, path in HELP_LINKS.items():
+                if path in generated:
+                    continue
+                stem = os.path.join(root, path.rstrip('/')) if path else root
+                candidates = [stem + '.md', stem + '.mdx',
+                              os.path.join(stem, 'index.md'), os.path.join(stem, 'index.mdx')]
+                self.assertTrue(any(os.path.isfile(c) for c in candidates),
+                                f'{key}: no {code} translation of {path!r}')
+
     def test_help_pages_are_tracked_by_git(self):
         """
         GIVEN a git checkout (skipped elsewhere)

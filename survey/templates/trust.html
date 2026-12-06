@@ -1,21 +1,23 @@
 {% extends "base_landing.html" %}
 {% load static i18n %}
 
-{% block title %}Trust & Security — Mapsurvey{% endblock %}
-{% block meta_description %}Everything your IT security team needs to know about Mapsurvey: what we collect from survey respondents, where data is hosted, open-source transparency, and security measures.{% endblock %}
-{% block meta_keywords %}GDPR, data privacy, trust, security, data processing agreement, DPA, data residency, self-hosting, open source, SOC 2{% endblock %}
-{% block canonical_url %}https://mapsurvey.org/trust/{% endblock %}
-{% block og_url %}https://mapsurvey.org/trust/{% endblock %}
-{% block og_title %}Trust & Security — Mapsurvey{% endblock %}
+{% block title %}{% trans "Trust & Security — Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% blocktrans trimmed %}Everything your IT security team needs to know about Mapsurvey: what we collect from survey respondents, where data is hosted, open-source transparency, and security measures.{% endblocktrans %}{% endblock %}
+{% block meta_keywords %}{% trans "GDPR, data privacy, trust, security, data processing agreement, DPA, data residency, self-hosting, open source, SOC 2" %}{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/trust/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/trust/{% endblock %}
+{% block og_title %}{% trans "Trust & Security — Mapsurvey" %}{% endblock %}
 
 {% block content %}
 <section class="trust-hero">
     <div class="landing-inner">
-        <p class="section-eyebrow">Trust & Security</p>
-        <h1 class="trust-hero__headline">Built for institutional confidence</h1>
+        <p class="section-eyebrow">{% trans "Trust & Security" %}</p>
+        <h1 class="trust-hero__headline">{% trans "Built for institutional confidence" %}</h1>
         <p class="trust-hero__subtitle">
+            {% blocktrans trimmed %}
             Everything your IT security team needs to know before approving Mapsurvey
             for institutional use.
+            {% endblocktrans %}
         </p>
     </div>
 </section>
@@ -29,24 +31,24 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
-                Data Privacy (GDPR)
+                {% trans "Data Privacy (GDPR)" %}
             </h2>
-            <p class="trust-section__lead">Survey respondents stay anonymous: no account, no name, no email. Below is the full list of what is recorded when someone answers a survey — including the technical details most vendors leave out.</p>
+            <p class="trust-section__lead">{% blocktrans trimmed %}Survey respondents stay anonymous: no account, no name, no email. Below is the full list of what is recorded when someone answers a survey — including the technical details most vendors leave out.{% endblocktrans %}</p>
             <ul class="trust-checklist">
-                <li><strong>No login required</strong> for survey respondents — anyone with the link can participate</li>
-                <li><strong>No identity</strong> — responses carry no name, email, account or persistent identifier for the respondent</li>
-                <li><strong>No IP addresses</strong> stored with survey responses</li>
-                <li><strong>No tracking cookies</strong> on survey pages — respondents receive only a strictly necessary session cookie that remembers their progress through the survey</li>
-                <li><strong>Browser and referring page are recorded</strong> with each survey session — the user-agent string and the page the respondent arrived from. This powers the drop-off and traffic reports the survey creator sees, and it stays in our database</li>
-                <li><strong>No analytics scripts of any kind</strong> on survey pages, thanks pages and public results pages — no third-party analytics provider receives a request from them</li>
-                <li><strong>Map tiles and interface libraries</strong> on survey pages load from third-party CDNs (map tiles, Leaflet, icons, fonts). Those providers see the request. Self-hosting removes this — see below</li>
-                <li><strong>No advertising scripts</strong>, ad networks, or cross-site profiling anywhere on the platform — and none of it is ever sold or shared</li>
-                <li><strong>Event registration is the one exception, and it is opt-in</strong> — a creator's site may offer registration for an event (an open house, a walk). The resident who registers gives a name and an email address; we use them to send one confirmation with a calendar file and a cancel link, and the organising workspace sees them. They are <strong>deleted automatically 30 days after the event</strong>, and at once when the registrant cancels or the workspace removes them. Survey responses are never linked to a registration</li>
-                <li><strong>Survey creators</strong> need an account (email and password only) — no further personal data required</li>
-                <li><strong>Product analytics on creator-facing pages only</strong> — our marketing, account and editor pages use PostHog (EU-hosted) so we can see how the tool itself is used. It is enforced never to load where respondents answer surveys. Marketing pages also set one first-party cookie that remembers which page and referrer a visitor arrived from, so that a later registration can be attributed to its source; it holds no identifier and expires after 90 days</li>
-                <li><strong>Editor sessions of signed-in creators may be recorded</strong> — a replay of what happened on screen while someone builds a survey, so we can see where the tool confuses people. <strong>What creators type is masked in their browser</strong> and never transmitted: question wording, section names, organisation names and email addresses in forms. Recordings are kept for 30 days and then deleted. <strong>People answering surveys are never recorded</strong> — the analytics script does not load on survey or public-results pages at all</li>
-                <li><strong>Optional AI drafting sends the creator's brief to Google</strong> — a creator who asks the AI to draft a survey has the description they typed processed by Google's Gemini API in the United States. It is optional: the empty-survey path never calls it. <strong>Survey responses are never sent to an AI provider</strong>, and our account is on the paid tier, where Google does not use the content to train its models</li>
-                <li><strong>Photos of paper forms uploaded by a creator's team are read by the same AI</strong> — a creator on Pro may upload photographs or scans of filled paper forms to have the answers read for them; each page image is sent to Google's Gemini API for the duration of that reading, and the creator checks and stores the answers themselves. <strong>The photographs are deleted</strong> as soon as the response is stored or skipped, and in any case after 30 days; the stored answers are ordinary survey responses, marked as entered from paper</li>
+                <li>{% blocktrans trimmed %}<strong>No login required</strong> for survey respondents — anyone with the link can participate{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>No identity</strong> — responses carry no name, email, account or persistent identifier for the respondent{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>No IP addresses</strong> stored with survey responses{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>No tracking cookies</strong> on survey pages — respondents receive only a strictly necessary session cookie that remembers their progress through the survey{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Browser and referring page are recorded</strong> with each survey session — the user-agent string and the page the respondent arrived from. This powers the drop-off and traffic reports the survey creator sees, and it stays in our database{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>No analytics scripts of any kind</strong> on survey pages, thanks pages and public results pages — no third-party analytics provider receives a request from them{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Map tiles and interface libraries</strong> on survey pages load from third-party CDNs (map tiles, Leaflet, icons, fonts). Those providers see the request. Self-hosting removes this — see below{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>No advertising scripts</strong>, ad networks, or cross-site profiling anywhere on the platform — and none of it is ever sold or shared{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Event registration is the one exception, and it is opt-in</strong> — a creator's site may offer registration for an event (an open house, a walk). The resident who registers gives a name and an email address; we use them to send one confirmation with a calendar file and a cancel link, and the organising workspace sees them. They are <strong>deleted automatically 30 days after the event</strong>, and at once when the registrant cancels or the workspace removes them. Survey responses are never linked to a registration{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Survey creators</strong> need an account (email and password only) — no further personal data required{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Product analytics on creator-facing pages only</strong> — our marketing, account and editor pages use PostHog (EU-hosted) so we can see how the tool itself is used. It is enforced never to load where respondents answer surveys. Marketing pages also set one first-party cookie that remembers which page and referrer a visitor arrived from, so that a later registration can be attributed to its source; it holds no identifier and expires after 90 days{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Editor sessions of signed-in creators may be recorded</strong> — a replay of what happened on screen while someone builds a survey, so we can see where the tool confuses people. <strong>What creators type is masked in their browser</strong> and never transmitted: question wording, section names, organisation names and email addresses in forms. Recordings are kept for 30 days and then deleted. <strong>People answering surveys are never recorded</strong> — the analytics script does not load on survey or public-results pages at all{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Optional AI drafting sends the creator's brief to Google</strong> — a creator who asks the AI to draft a survey has the description they typed processed by Google's Gemini API in the United States. It is optional: the empty-survey path never calls it. <strong>Survey responses are never sent to an AI provider</strong>, and our account is on the paid tier, where Google does not use the content to train its models{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Photos of paper forms uploaded by a creator's team are read by the same AI</strong> — a creator on Pro may upload photographs or scans of filled paper forms to have the answers read for them; each page image is sent to Google's Gemini API for the duration of that reading, and the creator checks and stores the answers themselves. <strong>The photographs are deleted</strong> as soon as the response is stored or skipped, and in any case after 30 days; the stored answers are ordinary survey responses, marked as entered from paper{% endblocktrans %}</li>
             </ul>
         </section>
 
@@ -56,18 +58,18 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
                 </span>
-                Hosting & Data Residency
+                {% trans "Hosting & Data Residency" %}
             </h2>
-            <p class="trust-section__lead">Our hosted service runs in the United States. If your organisation requires EU data residency, self-hosting is the route today — the platform is AGPLv3 and deploys on your own infrastructure.</p>
+            <p class="trust-section__lead">{% blocktrans trimmed %}Our hosted service runs in the United States. If your organisation requires EU data residency, self-hosting is the route today — the platform is AGPLv3 and deploys on your own infrastructure.{% endblocktrans %}</p>
             <ul class="trust-checklist">
-                <li><strong>Hosted on Render.com — Oregon, United States.</strong> Application servers, background workers and the PostgreSQL database all run in Render's Oregon region</li>
-                <li><strong>Data is transferred outside the EEA</strong> when you use our hosted service. Institutions bound by EU-residency requirements should self-host rather than rely on the hosted offering</li>
-                <li><strong>Self-hosting gives full data sovereignty</strong> — run Mapsurvey in your own EU data centre, or any jurisdiction you choose. No feature is withheld from the self-hosted build</li>
-                <li><strong>An EU-region deployment of the hosted service is planned.</strong> This page will say so plainly the day it is live, and not before</li>
-                <li><strong>Render is SOC 2 Type II certified</strong> — independently audited security controls</li>
-                <li><strong>PostgreSQL database</strong> with encrypted connections (TLS)</li>
-                <li><strong>Cloudflare fronts the hosted service</strong> as CDN and reverse proxy — every request to mapsurvey.org, including product-analytics traffic, passes through Cloudflare's network before reaching our servers</li>
-                <li><strong>Product analytics</strong> for our own creator-facing pages is <em>stored</em> in the EU (PostHog Cloud EU) and never touches survey responses. Its traffic <em>transits</em> Cloudflare's network, which normally terminates EU requests at EU edges but is not contractually guaranteed to</li>
+                <li>{% blocktrans trimmed %}<strong>Hosted on Render.com — Oregon, United States.</strong> Application servers, background workers and the PostgreSQL database all run in Render's Oregon region{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Data is transferred outside the EEA</strong> when you use our hosted service. Institutions bound by EU-residency requirements should self-host rather than rely on the hosted offering{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Self-hosting gives full data sovereignty</strong> — run Mapsurvey in your own EU data centre, or any jurisdiction you choose. No feature is withheld from the self-hosted build{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>An EU-region deployment of the hosted service is planned.</strong> This page will say so plainly the day it is live, and not before{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Render is SOC 2 Type II certified</strong> — independently audited security controls{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>PostgreSQL database</strong> with encrypted connections (TLS){% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Cloudflare fronts the hosted service</strong> as CDN and reverse proxy — every request to mapsurvey.org, including product-analytics traffic, passes through Cloudflare's network before reaching our servers{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Product analytics</strong> for our own creator-facing pages is <em>stored</em> in the EU (PostHog Cloud EU) and never touches survey responses. Its traffic <em>transits</em> Cloudflare's network, which normally terminates EU requests at EU edges but is not contractually guaranteed to{% endblocktrans %}</li>
             </ul>
         </section>
 
@@ -77,16 +79,16 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 </span>
-                Open Source & Transparency
+                {% trans "Open Source & Transparency" %}
             </h2>
-            <p class="trust-section__lead">The entire codebase is publicly available for audit and review.</p>
+            <p class="trust-section__lead">{% blocktrans trimmed %}The entire codebase is publicly available for audit and review.{% endblocktrans %}</p>
             <ul class="trust-checklist">
                 {% if GITHUB_REPO_URL %}
-                <li><strong>Full source code</strong> available on <a href="{{ GITHUB_REPO_URL }}" target="_blank" rel="noopener">GitHub</a></li>
+                <li>{% blocktrans trimmed %}<strong>Full source code</strong> available on <a href="{{ GITHUB_REPO_URL }}" target="_blank" rel="noopener">GitHub</a>{% endblocktrans %}</li>
                 {% endif %}
-                <li><strong>Licensed under AGPLv3</strong> — guarantees source availability and user freedom</li>
-                <li><strong>Anyone can audit</strong> the code, verify claims, and inspect data handling</li>
-                <li><strong>No obfuscation</strong> — what you see in the repository is what runs in production</li>
+                <li>{% blocktrans trimmed %}<strong>Licensed under AGPLv3</strong> — guarantees source availability and user freedom{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Anyone can audit</strong> the code, verify claims, and inspect data handling{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>No obfuscation</strong> — what you see in the repository is what runs in production{% endblocktrans %}</li>
             </ul>
         </section>
 
@@ -96,16 +98,16 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </span>
-                Security
+                {% trans "Security" %}
             </h2>
-            <p class="trust-section__lead">Industry-standard security practices are enforced at every layer.</p>
+            <p class="trust-section__lead">{% blocktrans trimmed %}Industry-standard security practices are enforced at every layer.{% endblocktrans %}</p>
             <ul class="trust-checklist">
-                <li><strong>HTTPS everywhere</strong> — all traffic encrypted in transit via TLS</li>
-                <li><strong>Django security framework</strong> — built-in CSRF protection, XSS prevention, SQL injection safeguards, clickjacking protection</li>
-                <li><strong>Password hashing</strong> — user passwords stored using PBKDF2 with SHA-256 (Django default)</li>
-                <li><strong>Registration abuse defenses</strong> — honeypot field and per-IP rate limiting, with an audit log of what was blocked; a new account cannot publish a survey or invite anyone until it confirms its email address</li>
-                <li><strong>Third-party code in the survey flow is limited to map and interface assets</strong> — map tiles, Leaflet, icons and fonts. No analytics, advertising or profiling scripts. Self-hosting lets you serve these from your own infrastructure</li>
-                <li><strong>Regular dependency updates</strong> — security patches applied promptly</li>
+                <li>{% blocktrans trimmed %}<strong>HTTPS everywhere</strong> — all traffic encrypted in transit via TLS{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Django security framework</strong> — built-in CSRF protection, XSS prevention, SQL injection safeguards, clickjacking protection{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Password hashing</strong> — user passwords stored using PBKDF2 with SHA-256 (Django default){% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Registration abuse defenses</strong> — honeypot field and per-IP rate limiting, with an audit log of what was blocked; a new account cannot publish a survey or invite anyone until it confirms its email address{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Third-party code in the survey flow is limited to map and interface assets</strong> — map tiles, Leaflet, icons and fonts. No analytics, advertising or profiling scripts. Self-hosting lets you serve these from your own infrastructure{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Regular dependency updates</strong> — security patches applied promptly{% endblocktrans %}</li>
             </ul>
         </section>
 
@@ -115,15 +117,15 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </span>
-                Data Ownership
+                {% trans "Data Ownership" %}
             </h2>
-            <p class="trust-section__lead">Survey creators retain full ownership of all collected data.</p>
+            <p class="trust-section__lead">{% blocktrans trimmed %}Survey creators retain full ownership of all collected data.{% endblocktrans %}</p>
             <ul class="trust-checklist">
-                <li><strong>Your data is yours</strong> — Mapsurvey claims no rights over survey content or responses</li>
-                <li><strong>Export at any time</strong> — download responses as GeoJSON and CSV with a single click</li>
-                <li><strong>Delete at any time</strong> — deleting a survey removes it and its responses from your account; deleted items are permanently purged by a scheduled job</li>
-                <li><strong>Account deletion on request</strong> — there is no self-serve button yet; email{% if CONTACT_EMAIL %} <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% else %} us{% endif %} and we remove your account, surveys, responses and personal information</li>
-                <li><strong>No vendor lock-in</strong> — standard data formats ensure portability to other tools</li>
+                <li>{% blocktrans trimmed %}<strong>Your data is yours</strong> — Mapsurvey claims no rights over survey content or responses{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Export at any time</strong> — download responses as GeoJSON and CSV with a single click{% endblocktrans %}</li>
+                <li>{% blocktrans trimmed %}<strong>Delete at any time</strong> — deleting a survey removes it and its responses from your account; deleted items are permanently purged by a scheduled job{% endblocktrans %}</li>
+                <li>{% if CONTACT_EMAIL %}{% blocktrans trimmed %}<strong>Account deletion on request</strong> — there is no self-serve button yet; email <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a> and we remove your account, surveys, responses and personal information{% endblocktrans %}{% else %}{% blocktrans trimmed %}<strong>Account deletion on request</strong> — there is no self-serve button yet; email us and we remove your account, surveys, responses and personal information{% endblocktrans %}{% endif %}</li>
+                <li>{% blocktrans trimmed %}<strong>No vendor lock-in</strong> — standard data formats ensure portability to other tools{% endblocktrans %}</li>
             </ul>
         </section>
 
@@ -133,20 +135,35 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </span>
-                Ownership
+                {% trans "Ownership" %}
             </h2>
             <p class="trust-section__lead">
+                {% if GITHUB_REPO_URL %}
+                {% blocktrans trimmed %}
                 <strong>Who owns Mapsurvey.</strong> Mapsurvey — the source code and the hosted service
                 at mapsurvey.org — is owned and operated by Artem Koniukhov, a sole proprietor
                 registered in the Kyrgyz Republic. He holds the copyright in the code, which is
-                published under the GNU AGPLv3{% if GITHUB_REPO_URL %} on <a href="{{ GITHUB_REPO_URL }}" rel="noopener">GitHub</a>{% endif %}.
+                published under the GNU AGPLv3 on <a href="{{ GITHUB_REPO_URL }}" rel="noopener">GitHub</a>.
                 The project is independent: no government, investor or corporation owns or controls it.
+                {% endblocktrans %}
+                {% else %}
+                {% blocktrans trimmed %}
+                <strong>Who owns Mapsurvey.</strong> Mapsurvey — the source code and the hosted service
+                at mapsurvey.org — is owned and operated by Artem Koniukhov, a sole proprietor
+                registered in the Kyrgyz Republic. He holds the copyright in the code, which is
+                published under the GNU AGPLv3.
+                The project is independent: no government, investor or corporation owns or controls it.
+                {% endblocktrans %}
+                {% endif %}
             </p>
+            {% url 'terms_page' as terms_url %}
             <p class="trust-section__lead">
+                {% blocktrans trimmed %}
                 <strong>Who owns the data.</strong> Surveys and responses belong to the creator who
                 collected them. Mapsurvey processes them on the creator's behalf and claims no rights
                 over them. What may and may not be done with Mapsurvey is set out in the
-                <a href="{% url 'terms_page' %}">Terms of use &amp; acceptable use</a>.
+                <a href="{{ terms_url }}">Terms of use &amp; acceptable use</a>.
+                {% endblocktrans %}
             </p>
         </section>
 
@@ -156,36 +173,42 @@
                 <span class="trust-section__icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </span>
-                Who is behind Mapsurvey
+                {% trans "Who is behind Mapsurvey" %}
             </h2>
             <p class="trust-section__lead">
+                {% blocktrans trimmed %}
                 Mapsurvey is an independent open-source project created and maintained by Artem Koniukhov.
                 It is not affiliated with any government, corporation, or commercial entity.
                 The project is driven by the need for accessible, privacy-respecting participatory mapping tools.
+                {% endblocktrans %}
             </p>
         </section>
 
         {# === DPA on request === #}
         <section class="trust-section trust-section--cta" id="dpa">
-            <h2 class="trust-section__title">Data Processing Agreement</h2>
+            <h2 class="trust-section__title">{% trans "Data Processing Agreement" %}</h2>
             <p class="trust-section__lead">
+                {% blocktrans trimmed %}
                 If your institution requires a Data Processing Agreement under Article 28 GDPR,
                 get in touch and we will work one through with you — covering the data categories,
                 security measures and sub-processors described above.
+                {% endblocktrans %}
             </p>
             <p class="trust-section__lead">
+                {% blocktrans trimmed %}
                 We previously offered a ready-to-sign template here. It has been withdrawn while it
                 is revised and reviewed: a signable agreement should be accurate about where data is
                 hosted and who processes it, and it should not commit either side to terms neither
                 has taken advice on. We would rather agree one with you than hand you a document we
                 cannot stand behind.
+                {% endblocktrans %}
             </p>
             {% if CONTACT_EMAIL %}
             <a href="mailto:{{ CONTACT_EMAIL }}?subject=Data%20Processing%20Agreement" class="trust-dpa-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
                 </svg>
-                Request a DPA
+                {% trans "Request a DPA" %}
             </a>
             {% endif %}
         </section>

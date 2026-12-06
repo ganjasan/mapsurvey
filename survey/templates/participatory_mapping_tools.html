@@ -17,8 +17,8 @@ assistants run no JavaScript), and its state lives in the #tools?… hash, never
 {% block title %}{% blocktrans %}Participatory Mapping Tools Compared: {{ vendor_count }} Map-Based Survey and Engagement Platforms (2026){% endblocktrans %}{% endblock %}
 {% block meta_description %}{% blocktrans %}Which participatory mapping tool fits your project: a verdict per scenario, then {{ vendor_count }} tools in {{ category_count }} categories on geometry, export, hosting, pricing model and free plan. Every fact sourced and dated.{% endblocktrans %}{% endblock %}
 {% block meta_keywords %}{% trans "participatory mapping tools, PPGIS software, map-based survey tool, public engagement platform comparison, community mapping software, Maptionnaire alternatives, geolocated survey platforms" %}{% endblock %}
-{% block canonical_url %}https://mapsurvey.org/participatory-mapping-tools/{% endblock %}
-{% block og_url %}https://mapsurvey.org/participatory-mapping-tools/{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/participatory-mapping-tools/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/participatory-mapping-tools/{% endblock %}
 {% block og_title %}{% trans "Participatory mapping tools: a buyer's guide to map-based survey and engagement software" %}{% endblock %}
 {% block structured_data %}{% include "partials/_landing_structured_data.html" %}{% endblock %}
 
@@ -77,7 +77,7 @@ assistants run no JavaScript), and its state lives in the #tools?… hash, never
       </div>
       <div class="guide-cat" id="verdict-public">
         <h3>{% trans "A tool from a public body, a non-profit or a university" %}</h3>
-        <p>{% for group in non_commercial %}<strong>{{ group.label }}:</strong> {% for t in group.vendors %}<a href="#row-{{ t.key }}">{{ t.name }}</a> ({{ t.country }}){% if not forloop.last %}, {% endif %}{% endfor %}.{% if not forloop.last %} {% endif %}{% endfor %}</p>
+        <p>{% for group in non_commercial %}<strong>{{ group.label }}:</strong> {% for t in group.vendors %}<a href="#row-{{ t.key }}">{{ t.name }}</a> ({% trans t.country %}){% if not forloop.last %}, {% endif %}{% endfor %}.{% if not forloop.last %} {% endif %}{% endfor %}</p>
         <p>{% blocktrans with dp=v.dipas.name pc=v.pocitove_mapy.name %}All but {{ pc }}, a paid service, are free software or have a free plan, and several are built around one country's language and procurement: {{ dp }}, for one, has no built-in translation. Check the languages and hosting columns before you use one outside its home country.{% endblocktrans %} {% trans "Mapsurvey is not one of them: it is an independent open-source project, with a hosted free plan and AGPLv3 code a public body can run on its own servers." %} <a href="#table" data-guide-filter="backing={% for group in non_commercial %}{{ group.key }}{% if not forloop.last %},{% endif %}{% endfor %}" class="guide-filter-link">{% trans "Show them in the table" %}</a></p>
       </div>
       <div class="guide-cat" id="verdict-selfhost">
@@ -117,7 +117,7 @@ assistants run no JavaScript), and its state lives in the #tools?… hash, never
           {% for v in row.vendors %}
           <li>
             <strong><a href="{{ v.url }}" rel="noopener" target="_blank">{{ v.name }}</a></strong>
-            <span class="guide-cat__maker">{{ v.maker }} · {{ v.country }}</span>
+            <span class="guide-cat__maker">{{ v.maker }} · {% trans v.country %}</span>
             <span>{{ v.summary }}</span>
             {% if v.landing_key %}<a class="guide-cat__vs" href="{% url v.landing_key %}">{% trans "vs Mapsurvey in detail" %}</a>{% endif %}
           </li>
@@ -185,7 +185,7 @@ assistants run no JavaScript), and its state lives in the #tools?… hash, never
           <tr role="row"{% if v.key == "mapsurvey" %} class="guide-table__ours"{% endif %} id="row-{{ v.key }}" data-category="{{ v.category }}" data-region="{{ v.region }}" data-backing="{{ v.backing_kind }}" data-has="{{ v.flag_keys }}">
             <th role="rowheader">
               <a class="guide-table__name" href="{{ v.url }}" rel="noopener" target="_blank">{{ v.name }}</a>
-              <span class="guide-table__maker">{{ v.maker }} · {{ v.country }}</span>
+              <span class="guide-table__maker">{{ v.maker }} · {% trans v.country %}</span>
               {% if v.landing_key %}<a class="guide-table__vs" href="{% url v.landing_key %}">{% trans "vs Mapsurvey in detail" %}</a>{% endif %}
             </th>
             {% with f=v.backing %}<td role="cell" data-label="{% trans 'Who is behind it' %}" class="{% if v.key == "mapsurvey" %}ms{% else %}mt{% endif %}" title="{% trans 'Source' %}: {{ f.host }}, {% trans 'read' %} {{ f.verified }}">{{ f.text }}<span class="guide-cell__src">{{ f.host }} · {{ f.verified }}</span></td>{% endwith %}

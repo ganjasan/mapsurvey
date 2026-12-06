@@ -1,0 +1,28 @@
+## Context
+
+`ru-landing-hreflang` gave the homepage a Russian twin with a view and a route of its own. Doing the same for ~20 pages would mean ~20 views and routes per language. The marketing templates already mark their text with `{% trans %}`; the registries behind them (`seo_landings.py`, `vendors.py`) are plain English Python; `trust.html` was hard-coded. `de` is in `LANGUAGES` (the creator UI is German), so — unlike `ru` — a German browser activates the German catalog on every request.
+
+## Goals / Non-Goals
+
+**Goals:** every marketing page in German under `/de/`, one mechanism for all pages, no English left on a German page, correct `hreflang`/canonical/sitemap, German help centre, product links by language.
+
+**Non-Goals:** translating terms, blog, changelog, stories; Russian beyond the homepage; language negotiation by browser; rewriting English copy.
+
+## Decisions
+
+1. **One route, one registry.** `/de/<path:rest>` → `views.translated_page`: resolve the English URL, 404 unless its URL name is in `TRANSLATED_PAGES['de']`, run the view under `override('de')`, set `Content-Language`. A page becomes German by adding its name to the registry and translating its strings. *Alternative:* `i18n_patterns` — rejected as before: it would put the editor under language prefixes and tie the page language to cookies.
+2. **A missing version is a 404**, never English under a German URL (duplicate content, and a lie in `lang`).
+3. **Links are localised after rendering.** Templates link with `{% url %}`; `_localize_links` rewrites `<a href>`/`<form action>` whose path is in the registry (and redirects between translated pages), skipping the `hreflang`-carrying switcher links. *Alternative:* a `{% lurl %}` tag in ~400 places across 26 templates — rejected: every new link would have to remember it.
+4. **`marketing_page` context processor** supplies `page_lang`, `page_prefix` (canonical/og URL), `page_alternates` (hreflang) and `page_versions` (switcher), lazily. The canonical blocks of the child templates take `{{ page_prefix }}`.
+5. **`base_landing.html` pins the language** with `{% language page_lang|default:'en' %}` around the whole document. Without it, adding the German navbar strings would have put German chrome around every English page for German browsers.
+6. **Registry strings are translated at render time** by `seo_landings.localized()` — a recursive walk that sends display strings through `gettext` and leaves identifier fields (`key`, `url`, `source`, `country`, …) alone. The German strings are appended to the catalog by hand, as the project does for every catalog entry. Vendor facts are sourced claims and are translated faithfully; quoted vendor wording stays quoted.
+7. **No EU-hosting claim in German.** A few English strings on the audience pages still say "EU-hosted"; the German text says "hosted" / "self-hostable" instead. Fixing the English copy is left to the owner (flagged).
+8. **Help centre:** Starlight's native i18n (`locales.de`, `docs/de/`), fallback for untranslated pages, `errorOnFallbackPages: false` so German pages may link to the English-only generated references. UI labels in the German text are taken from the product's German catalog; a label the catalog lacks is named in English, because that is what the German UI shows.
+9. **Product → help links** get the `de/` prefix when the active language is in `HELP_LOCALES`. Safe for every registry path because of the fallback.
+
+## Risks / Trade-offs
+
+- **Stale translations** when English copy changes: a changed `{% trans %}` msgid falls back to English on the German page and `MarketingCatalogTest` fails until it is translated. Help pages have no such gate → the rule is in `help/CONTRIBUTING.md` (change the translation in the same PR).
+- **Link rewriting is textual**: a link built in JavaScript is not localised. None exists on the marketing pages today.
+- **Machine-assisted translation**, reviewed for terminology but not by a native-speaking editor → the owner should have the main pages proof-read before promoting them.
+- **Catalog quirks surface in help text**: where the German UI label is odd (`Duplicate` → „Dublette“, status `Open` → „Öffnen“), the help page names what the UI shows. Fixing the catalog is a separate change.

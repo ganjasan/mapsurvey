@@ -52,13 +52,18 @@ export default defineConfig({
   redirects: {},
   integrations: [
     starlight({
-      title: 'Mapsurvey Help',
+      title: { en: 'Mapsurvey Help', de: 'Mapsurvey Hilfe' },
       description: 'How to build, run and read participatory mapping surveys with Mapsurvey — and how to do citizen engagement well.',
       logo: { src: './src/assets/mapsurvey-icon.png', alt: 'Mapsurvey' },
       favicon: '/favicon-32x32.png',
       defaultLocale: 'root',
+      // A translated locale = an entry here + src/content/docs/<code>/ + src/content/i18n/<code>.json
+      // + a `translations` entry on every sidebar label below. A page with no translation falls
+      // back to English under the locale's URL with Starlight's notice (the generated
+      // reference/api and reference/mcp-tools pages do, on purpose). See CONTRIBUTING.md.
       locales: {
         root: { label: 'English', lang: 'en' },
+        de: { label: 'Deutsch', lang: 'de' },
       },
       head,
       customCss: ['./src/styles/custom.css'],
@@ -71,18 +76,21 @@ export default defineConfig({
       // Sidebar groups are the Diátaxis sections; each is a directory, so a new page
       // shows up without touching this file.
       sidebar: [
-        { label: 'Start here', items: [{ autogenerate: { directory: 'start-here' } }] },
-        { label: 'How-to guides', items: [{ autogenerate: { directory: 'how-to' } }] },
-        { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
-        { label: 'Troubleshooting', items: [{ autogenerate: { directory: 'troubleshooting' } }] },
-        { label: 'Learn', items: [{ autogenerate: { directory: 'learn' } }] },
-        { label: 'Use cases', items: [{ autogenerate: { directory: 'use-cases' } }] },
+        { label: 'Start here', translations: { de: 'Erste Schritte' }, items: [{ autogenerate: { directory: 'start-here' } }] },
+        { label: 'How-to guides', translations: { de: 'Anleitungen' }, items: [{ autogenerate: { directory: 'how-to' } }] },
+        { label: 'Reference', translations: { de: 'Referenz' }, items: [{ autogenerate: { directory: 'reference' } }] },
+        { label: 'Troubleshooting', translations: { de: 'Fehlerbehebung' }, items: [{ autogenerate: { directory: 'troubleshooting' } }] },
+        { label: 'Learn', translations: { de: 'Wissen' }, items: [{ autogenerate: { directory: 'learn' } }] },
+        { label: 'Use cases', translations: { de: 'Anwendungsfälle' }, items: [{ autogenerate: { directory: 'use-cases' } }] },
         { label: 'FAQ', link: '/faq/' },
       ],
       plugins: [
         starlightLinksValidator({
           // External links are not checked (no network at build time).
           errorOnRelativeLinks: true,
+          // A German page may link to a page that exists only in English (the generated
+          // API and MCP references): the reader stays under /de/ and gets the fallback notice.
+          errorOnFallbackPages: false,
         }),
       ],
     }),
