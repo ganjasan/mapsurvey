@@ -140,11 +140,11 @@ class RussianLandingHreflangTest(TestCase):
     def test_english_only_page_declares_itself_as_english_and_default(self):
         """
         GIVEN a marketing page that exists only in English
-        WHEN /stories/ is rendered
+        WHEN /changelog/ is rendered
         THEN it declares en and x-default pointing at itself and no other alternate
         """
-        url = 'https://mapsurvey.org/stories/'
-        self.assertEqual(self._alternates(Client().get('/stories/')),
+        url = 'https://mapsurvey.org/changelog/'
+        self.assertEqual(self._alternates(Client().get('/changelog/')),
                          {('en', url), ('x-default', url)})
 
     def test_translated_page_declares_both_versions(self):
@@ -212,10 +212,10 @@ class RussianLandingHreflangTest(TestCase):
     def test_no_switcher_on_english_only_pages(self):
         """
         GIVEN a marketing page that exists only in English
-        WHEN /stories/ is rendered
+        WHEN /changelog/ is rendered
         THEN the navbar shows no language switcher, but the footer links to /ru/ as "Русский"
         """
-        body = Client().get('/stories/').content.decode()
+        body = Client().get('/changelog/').content.decode()
         self.assertNotIn('lang-switch__current', body)
         self.assertRegex(body, r'<a href="/ru/" hreflang="ru" lang="ru">Русский</a>')
 
@@ -382,17 +382,16 @@ class GermanLandingTest(TestCase):
         """
         GIVEN a German browser
         WHEN an English URL is requested -- a page with a German version (/for-planners/) and
-             one without (/stories/)
+             one without (/changelog/)
         THEN the whole page is English, navbar and footer included: the language comes from
              the URL, not from the browser
         """
         client = Client(HTTP_ACCEPT_LANGUAGE='de-DE,de;q=0.9')
-        for path in ('/for-planners/', '/stories/'):
+        for path in ('/for-planners/', '/changelog/'):
             with self.subTest(path=path):
                 body = client.get(path).content.decode()
                 self.assertIn('<html lang="en">', body)
                 self.assertIn('Sign Up Free', body)
-                self.assertIn('Explore all features', body)
                 self.assertNotIn('Kostenlos registrieren', body)
                 self.assertNotIn('Alle Funktionen entdecken', body)
 
@@ -419,10 +418,10 @@ class GermanLandingTest(TestCase):
     def test_footer_links_to_the_german_homepage_from_an_english_only_page(self):
         """
         GIVEN a marketing page that exists only in English
-        WHEN /stories/ is rendered
+        WHEN /changelog/ is rendered
         THEN the footer links to /de/ as "Deutsch" and the navbar shows no switcher
         """
-        body = Client().get('/stories/').content.decode()
+        body = Client().get('/changelog/').content.decode()
         self.assertNotIn('lang-switch__current', body)
         self.assertRegex(body, r'<a href="/de/" hreflang="de" lang="de">Deutsch</a>')
 
@@ -441,10 +440,10 @@ class GermanLandingTest(TestCase):
     def test_english_only_page_declares_no_german_alternate(self):
         """
         GIVEN an English-only marketing page
-        WHEN /stories/ is rendered
+        WHEN /changelog/ is rendered
         THEN it carries no hreflang="de" link
         """
-        self.assertNotContains(Client().get('/stories/'), 'hreflang="de" href')
+        self.assertNotContains(Client().get('/changelog/'), 'hreflang="de" href')
 
 
 class GermanMarketingSiteTest(TestCase):
@@ -514,15 +513,15 @@ class GermanMarketingSiteTest(TestCase):
         GIVEN the German pricing page
         WHEN it is rendered
         THEN links to pages that have a German version carry /de, the brand goes to /de/,
-             and links to English-only pages (blog, stories, sign-up) are left alone
+             and links to English-only pages (changelog, sign-up) are left alone
         """
         body = Client().get('/de/pricing/').content.decode()
         self.assertIn('<a href="/de/" class="landing-nav__brand">', body)
         self.assertIn('href="/de/for-planners/"', body)
         self.assertIn('href="/de/#features"', body)
         self.assertNotIn('href="/for-planners/"', body)
-        self.assertIn('href="/blog/"', body)
-        self.assertNotIn('href="/de/blog/"', body)
+        self.assertIn('href="/de/blog/"', body)
+        self.assertNotIn('href="/de/accounts/', body)
         self.assertIn('href="/accounts/register/"', body)
         # The footer's language links name the three homepages as they are.
         self.assertRegex(body, r'<a href="/" hreflang="en" lang="en">English</a>')
@@ -539,12 +538,14 @@ class GermanMarketingSiteTest(TestCase):
 
     def test_pages_without_a_german_version_are_404(self):
         """
-        GIVEN pages that are not translated (terms, blog, stories) and the editor
+        GIVEN a page that is not translated (the changelog), an article and a story that do
+              not exist, and the editor
         WHEN they are requested under /de/
         THEN the answer is 404 -- never English under a German URL
         """
         client = Client()
-        for path in ('/de/terms/', '/de/blog/', '/de/stories/', '/de/editor/',
+        for path in ('/de/changelog/', '/de/blog/no-such-article/',
+                     '/de/stories/no-such-story/', '/de/editor/',
                      '/de/accounts/login/', '/de/no-such-page/', '/de/de/', '/de/ru/'):
             with self.subTest(path=path):
                 self.assertEqual(client.get(path).status_code, 404)
@@ -645,9 +646,309 @@ class GermanMarketingSiteTest(TestCase):
                     self.assertEqual(links, expected)
         self.assertIsNotNone(entries['http://testserver/de/for-planners/'].find(sm + 'lastmod'))
         # English-only pages carry no alternates and have no German entry.
-        self.assertEqual(entries['http://testserver/terms/'].findall(xhtml + 'link'), [])
-        self.assertNotIn('http://testserver/de/terms/', entries)
-        self.assertNotIn('http://testserver/de/stories/', entries)
+        self.assertEqual(entries['http://testserver/changelog/'].findall(xhtml + 'link'), [])
+        self.assertNotIn('http://testserver/de/changelog/', entries)
+        for path in ('/terms/', '/blog/', '/stories/'):
+            self.assertIn(f'http://testserver/de{path}', entries)
+
+
+_ARTICLE = """---
+title: Budget questions
+kind: feature
+summary: English summary.
+---
+<p>English body. <a href="/pricing/">Pricing</a> <a href="/blog/english-only/">Other</a></p>
+"""
+_ARTICLE_DE = """---
+title: Budgetfragen
+summary: Deutsche Zusammenfassung.
+---
+<p>Deutscher Text. <a href="/pricing/">Preise</a> <a href="/blog/english-only/">Anderer</a></p>
+"""
+_ARTICLE_EN_ONLY = """---
+title: Only in English
+kind: idea
+summary: No translation yet.
+---
+<p>English only.</p>
+"""
+
+
+class GermanContentTest(TestCase):
+    """Blog articles, customer stories and the terms in German (change german-landing-and-help).
+
+    Content is translated one object at a time: an article by a file in `survey/blog/de/`, a
+    story by `Story.translations`. What has no translation has no German URL.
+    """
+
+    HREFLANG = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">')
+
+    def setUp(self):
+        import os
+        import tempfile
+        from unittest import mock
+
+        from survey import blog, changelog
+        from survey.models import Story
+
+        directory = tempfile.mkdtemp()
+        os.mkdir(os.path.join(directory, 'de'))
+        files = {'2026-11-10-budget-questions.html': _ARTICLE,
+                 '2026-11-01-english-only.html': _ARTICLE_EN_ONLY,
+                 'de/2026-11-10-budget-questions.html': _ARTICLE_DE}
+        for name, text in files.items():
+            with open(os.path.join(directory, name), 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        self.articles_dir = directory
+        for target, attr, value in ((blog, 'ARTICLES_DIR', directory),
+                                    (changelog, 'ENTRIES_DIR', tempfile.mkdtemp())):
+            patcher = mock.patch.object(target, attr, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        for module in (blog, changelog):
+            module.clear_cache()
+            self.addCleanup(module.clear_cache)
+
+        self.story = Story.objects.create(
+            title='The squirrel count', slug='squirrels', summary='English lead.',
+            body='<p>English story.</p>', place='Olney, Illinois', sector='Municipality',
+            is_published=True, facts=[{'value': '35', 'label': 'count areas'}],
+            translations={'de': {'title': 'Die Eichhörnchenzählung', 'summary': 'Deutscher Vorspann.',
+                                 'body': '<p>Deutsche Geschichte.</p>', 'sector': 'Kommune',
+                                 'facts': [{'value': '35', 'label': 'Zählgebiete'}]}})
+        self.english_story = Story.objects.create(
+            title='Only in English', slug='english-story', body='<p>English.</p>', is_published=True)
+
+    def _alternates(self, response):
+        return set(self.HREFLANG.findall(response.content.decode()))
+
+    def test_translated_article_is_served_in_german(self):
+        """
+        GIVEN an article with a file in the `de` folder
+        WHEN /de/blog/<slug>/ is requested
+        THEN the German title and body are shown, the canonical is the German URL, and the
+             page declares en / de / x-default alternates -- as its English twin does
+        """
+        client = Client()
+        response = client.get('/de/blog/budget-questions/')
+        body = response.content.decode()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<html lang="de">', body)
+        self.assertIn('Budgetfragen', body)
+        self.assertIn('Deutscher Text.', body)
+        self.assertNotIn('English body.', body)
+        self.assertIn('<link rel="canonical" href="https://mapsurvey.org/de/blog/budget-questions/">', body)
+        expected = {('en', 'https://mapsurvey.org/blog/budget-questions/'),
+                    ('de', 'https://mapsurvey.org/de/blog/budget-questions/'),
+                    ('x-default', 'https://mapsurvey.org/blog/budget-questions/')}
+        self.assertEqual(self._alternates(response), expected)
+        english = client.get('/blog/budget-questions/')
+        self.assertContains(english, 'English body.')
+        self.assertNotContains(english, 'Deutscher Text.')
+        self.assertEqual(self._alternates(english), expected)
+
+    def test_links_in_a_german_article_follow_the_versions_that_exist(self):
+        """
+        GIVEN a German article linking to a translated page and to an article without a translation
+        WHEN it is rendered
+        THEN the first link is German and the second stays on the English article
+        """
+        body = Client().get('/de/blog/budget-questions/').content.decode()
+        self.assertIn('href="/de/pricing/"', body)
+        self.assertIn('href="/blog/english-only/"', body)
+        self.assertIn('href="/de/blog/"', body)
+
+    def test_article_without_a_translation_has_no_german_page(self):
+        """
+        GIVEN an article that exists only in English
+        WHEN its German URL is requested, and its English page is rendered
+        THEN the German URL is 404 and the English page offers no German alternate
+        """
+        client = Client()
+        self.assertEqual(client.get('/de/blog/english-only/').status_code, 404)
+        english = client.get('/blog/english-only/')
+        self.assertNotIn('de', {lang for lang, _ in self._alternates(english)})
+        self.assertNotContains(english, 'lang-switch__current')
+
+    def test_german_blog_lists_everything_and_marks_what_is_english(self):
+        """
+        GIVEN a translated and an untranslated article, a translated and an untranslated story
+        WHEN /de/blog/ is rendered
+        THEN translated items are in German and link to their German pages; the others are
+             listed in English, marked lang="en", and link to their English pages
+        """
+        body = Client().get('/de/blog/').content.decode()
+        self.assertIn('Budgetfragen', body)
+        self.assertIn('href="/de/blog/budget-questions/"', body)
+        self.assertIn('Die Eichhörnchenzählung', body)
+        self.assertIn('href="/de/stories/squirrels/"', body)
+        self.assertRegex(body, r'href="/blog/english-only/" lang="en" hreflang="en"')
+        self.assertRegex(body, r'href="/stories/english-story/" lang="en" hreflang="en"')
+        self.assertNotIn('href="/de/blog/english-only/"', body)
+        self.assertNotIn('href="/de/stories/english-story/"', body)
+
+    def test_translated_story_is_served_in_german(self):
+        """
+        GIVEN a published story carrying a `de` translation
+        WHEN /de/stories/<slug>/ is requested
+        THEN translated fields are German, untranslated ones (the place) stay as they are,
+             the canonical is the German URL and both versions declare each other
+        """
+        client = Client()
+        response = client.get('/de/stories/squirrels/')
+        body = response.content.decode()
+        self.assertEqual(response.status_code, 200)
+        for text in ('Die Eichhörnchenzählung', 'Deutscher Vorspann.', 'Deutsche Geschichte.',
+                     'Kommune', 'Zählgebiete', 'Olney, Illinois'):
+            self.assertIn(text, body)
+        self.assertNotIn('English story.', body)
+        self.assertIn('<link rel="canonical" href="https://mapsurvey.org/de/stories/squirrels/">', body)
+        expected = {('en', 'https://mapsurvey.org/stories/squirrels/'),
+                    ('de', 'https://mapsurvey.org/de/stories/squirrels/'),
+                    ('x-default', 'https://mapsurvey.org/stories/squirrels/')}
+        self.assertEqual(self._alternates(response), expected)
+        english = client.get('/stories/squirrels/')
+        self.assertContains(english, 'English story.')
+        self.assertNotContains(english, 'Deutsche Geschichte.')
+        self.assertEqual(self._alternates(english), expected)
+
+    def test_story_without_a_translation_has_no_german_page(self):
+        """
+        GIVEN a published story without a translation, and a translated story that is a draft
+        WHEN their German URLs are requested
+        THEN both are 404
+        """
+        client = Client()
+        self.assertEqual(client.get('/de/stories/english-story/').status_code, 404)
+        type(self.story).objects.filter(pk=self.story.pk).update(is_published=False)
+        self.assertEqual(client.get('/de/stories/squirrels/').status_code, 404)
+
+    def test_english_story_pages_ignore_a_german_interface(self):
+        """
+        GIVEN a visitor whose browser asks for German
+        WHEN the English story page and index are requested
+        THEN the story is English: the translation belongs to the German URL only
+        """
+        client = Client(HTTP_ACCEPT_LANGUAGE='de-DE,de;q=0.9')
+        for path in ('/stories/squirrels/', '/stories/', '/'):
+            with self.subTest(path=path):
+                body = client.get(path).content.decode()
+                self.assertIn('The squirrel count', body)
+                self.assertNotIn('Die Eichhörnchenzählung', body)
+
+    def test_german_homepage_and_story_index_show_translated_cards(self):
+        """
+        GIVEN a translated story
+        WHEN the German homepage and /de/stories/ are rendered
+        THEN its card is German and links to the German story
+        """
+        client = Client()
+        for path in ('/de/', '/de/stories/'):
+            with self.subTest(path=path):
+                body = client.get(path).content.decode()
+                self.assertIn('Die Eichhörnchenzählung', body)
+                self.assertIn('href="/de/stories/squirrels/"', body)
+
+    def test_a_story_read_in_translation_cannot_be_saved(self):
+        """
+        GIVEN a story loaded inside a translated route
+        WHEN something tries to save it
+        THEN it is refused -- the German text must never overwrite the English row
+        """
+        from survey import stories
+        from survey.models import Story
+        with stories.reading_in('de'):
+            story = Story.objects.get(pk=self.story.pk)
+        self.assertEqual(story.title, 'Die Eichhörnchenzählung')
+        with self.assertRaises(RuntimeError):
+            story.save()
+        self.assertEqual(Story.objects.get(pk=self.story.pk).title, 'The squirrel count')
+
+    def test_sitemap_lists_german_content_only_where_it_exists(self):
+        """
+        GIVEN translated and untranslated articles and stories
+        WHEN the sitemap is rendered
+        THEN the German URL of each translated one is listed with alternates and the
+             untranslated ones have an English entry only
+        """
+        body = Client().get('/sitemap.xml').content.decode()
+        for path in ('/de/blog/budget-questions/', '/de/stories/squirrels/', '/de/blog/',
+                     '/de/stories/', '/de/terms/', '/blog/english-only/', '/stories/english-story/'):
+            self.assertIn(f'<loc>http://testserver{path}</loc>', body)
+        self.assertNotIn('/de/blog/english-only/', body)
+        self.assertNotIn('/de/stories/english-story/', body)
+        self.assertIn('hreflang="de" href="http://testserver/de/stories/squirrels/"', body)
+
+    def test_translation_file_must_match_an_article(self):
+        """
+        GIVEN a file in the `de` folder whose name matches no article, or which drops a picture
+        WHEN the translations are loaded
+        THEN the loader refuses it and names the file
+        """
+        import os
+        from survey import blog
+        path = os.path.join(self.articles_dir, 'de', '2026-01-01-nothing.html')
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(_ARTICLE_DE)
+        blog.clear_cache()
+        with self.assertRaisesMessage(blog.BlogError, '2026-01-01-nothing.html'):
+            blog.translations('de')
+
+    def test_shipped_translations_load(self):
+        """
+        GIVEN the translated articles shipped in survey/blog/de/
+        WHEN they are loaded against the shipped articles
+        THEN every file parses, matches an article and keeps its pictures and help links
+        """
+        from unittest import mock
+        from survey import blog
+        shipped = str(_APP / 'blog')
+        with mock.patch.object(blog, 'ARTICLES_DIR', shipped):
+            blog.clear_cache()
+            self.assertTrue(blog.translations('de'))
+        blog.clear_cache()
+
+    def test_seed_story_installs_translations(self):
+        """
+        GIVEN the story shipped in survey/story_data/ with `story.de.json` and `body.de.html`
+        WHEN its translations are loaded the way seed_story does
+        THEN the German fields are complete and the fact strip has the English number of items
+        """
+        from survey.management.commands.seed_story import load_story_data, load_translations
+        slug = 'olney-white-squirrel-count'
+        meta, _body = load_story_data(slug)
+        german = load_translations(slug)['de']
+        self.assertTrue(german['title'] and german['body'] and german['summary'])
+        self.assertEqual(len(german['facts']), len(meta['facts']))
+        self.assertEqual(sorted(re.findall(r'\{img:[^}]+\}', german['body'])),
+                         sorted(re.findall(r'\{img:[^}]+\}', _body)))
+
+    def test_seed_story_refuses_a_broken_translation(self):
+        """
+        GIVEN a translation with an unknown field and no body
+        WHEN it is checked
+        THEN the problems are named
+        """
+        from survey.stories import translation_problems
+        problems = translation_problems({'facts': [1, 2]}, {'title': 'T', 'credit': 'X', 'facts': [1]})
+        self.assertEqual(len(problems), 3)
+
+    def test_german_terms_say_which_version_applies(self):
+        """
+        GIVEN the terms of use
+        WHEN /de/terms/ and /terms/ are rendered
+        THEN the German page is German, keeps the section anchors, and says the English text
+             applies; the English page carries no such note
+        """
+        client = Client()
+        german = client.get('/de/terms/').content.decode()
+        english = client.get('/terms/').content.decode()
+        self.assertIn('<html lang="de">', german)
+        self.assertIn('terms-translation-note', german)
+        self.assertIn('href="/terms/" hreflang="en"', german)
+        self.assertNotIn('terms-translation-note', english)
+        self.assertEqual(re.findall(r'<(?:section|h2|h3|div|li)[^>]* id="([^"]+)"', german),
+                         re.findall(r'<(?:section|h2|h3|div|li)[^>]* id="([^"]+)"', english))
 
 
 class MarketingCatalogTest(TestCase):
@@ -678,6 +979,9 @@ class MarketingCatalogTest(TestCase):
         # The later steps of the demo-request flow are not reachable by a plain GET.
         templates |= {p.relative_to(_APP / 'templates').as_posix()
                       for p in (_APP / 'templates' / 'demo_request').glob('*.html')}
+        # An article and a story are pages of their own, served per object.
+        templates |= {'blog_post.html', 'story_detail.html', 'partials/_post_card.html',
+                      'partials/_story_card.html', 'partials/_topic_stories.html'}
         self.assertIn('base_landing.html', templates)
         catalog = _compiled_catalog('de')
         missing = set()

@@ -49,3 +49,14 @@ storage adds content hashes to file names.
 A malformed file fails `BlogArticlesTest.test_shipped_articles_load`. The text itself has no
 tests; it is reviewed in the PR. The site rules for marketing text apply: no competitor prices,
 no EU-hosting claims, facts you can point to.
+
+## German version
+
+An article is offered in German at `/de/blog/<slug>/` when `survey/blog/de/` holds a file with
+the SAME name. Its header carries only `title`, `summary` and (optionally) `cover_alt`; kind,
+cover, topics, dates and `draft` are the English article's. The body is the full translation with
+the same `{static:}` and `{help:}` tokens — the loader refuses a file that matches no article or
+drops one. Internal links stay as written (`/pricing/`); the German route points them at the
+German page when there is one. Without a file the article simply has no German page and the
+German blog lists it in English. A substantive edit to the English article is made in the German
+file in the same PR.

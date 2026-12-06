@@ -6,13 +6,13 @@ first. Stories keep their own card and URL (/stories/<slug>/); articles use _pos
 built on the same classes. ?kind= chips are plain links; the canonical never carries them.
 {% endcomment %}
 
-{% block title %}Blog — features, ideas and customer stories | Mapsurvey{% endblock %}
-{% block meta_description %}What we build at Mapsurvey and why: new features for map-based surveys, the ideas behind them, and projects our customers ran with them.{% endblock %}
+{% block title %}{% trans "Blog — features, ideas and customer stories | Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% trans "What we build at Mapsurvey and why: new features for map-based surveys, the ideas behind them, and projects our customers ran with them." %}{% endblock %}
 {% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/blog/{% endblock %}
 {% block og_url %}https://mapsurvey.org{{ page_prefix }}/blog/{% endblock %}
-{% block og_title %}Mapsurvey blog{% endblock %}
+{% block og_title %}{% trans "Mapsurvey blog" %}{% endblock %}
 
-{% block extra_head %}<link rel="alternate" type="application/rss+xml" title="Mapsurvey blog" href="{% url 'blog_feed' %}">{% endblock %}
+{% block extra_head %}<link rel="alternate" type="application/rss+xml" title="{% trans "Mapsurvey blog" %}" href="{% url 'blog_feed' %}">{% endblock %}
 {% block structured_data %}
 {% if breadcrumb_jsonld %}<script type="application/ld+json">{{ breadcrumb_jsonld|safe }}</script>{% endif %}
 {% endblock %}
@@ -20,10 +20,11 @@ built on the same classes. ?kind= chips are plain links; the canonical never car
 {% block content %}
 <section class="hero hero--compact hero--page" id="hero">
   <div class="hero__content">
-    <h1 class="hero__headline">Blog</h1>
+    <h1 class="hero__headline">{% trans "Blog" %}</h1>
     <p class="hero__description">
-      New features and the reasons behind them, ideas we are working on, and projects our customers ran with Mapsurvey.
-      Short updates go to the <a href="{% url 'changelog_public' %}">changelog</a>.
+      {% url 'changelog_public' as changelog_url %}
+      {% blocktrans trimmed %}New features and the reasons behind them, ideas we are working on, and projects our customers ran with Mapsurvey.
+      Short updates go to the <a href="{{ changelog_url }}">changelog</a>.{% endblocktrans %}
     </p>
   </div>
 </section>
@@ -31,9 +32,9 @@ built on the same classes. ?kind= chips are plain links; the canonical never car
 <section class="showcase" id="posts">
   <div class="landing-inner">
     {% if kind_chips %}
-    <nav class="topic-chips topic-filter" aria-label="Filter by kind">
-      <a href="{% url 'blog_index' %}"{% if not active_kind %} class="is-active" aria-current="true"{% endif %}>All</a>
-      {% for value, label in kind_chips %}<a href="{% url 'blog_index' %}?kind={{ value }}"{% if active_kind == value %} class="is-active" aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+    <nav class="topic-chips topic-filter" aria-label="{% trans "Filter by kind" %}">
+      <a href="{% url 'blog_index' %}"{% if not active_kind %} class="is-active" aria-current="true"{% endif %}>{% trans "All" %}</a>
+      {% for value, label in kind_chips %}<a href="{% url 'blog_index' %}?kind={{ value }}"{% if active_kind == value %} class="is-active" aria-current="true"{% endif %}>{% trans label %}</a>{% endfor %}
     </nav>
     {% endif %}
     {% if items %}
@@ -45,10 +46,10 @@ built on the same classes. ?kind= chips are plain links; the canonical never car
     </div>
     {% else %}
     <div class="story-empty">
-      <p>Nothing published yet — check back soon.</p>
+      <p>{% trans "Nothing published yet — check back soon." %}</p>
     </div>
     {% endif %}
-    <p class="blog-feed-link"><a href="{% url 'blog_feed' %}">RSS</a> · <a href="{% url 'changelog_public' %}">Changelog</a></p>
+    <p class="blog-feed-link"><a href="{% url 'blog_feed' %}">RSS</a> · <a href="{% url 'changelog_public' %}">{% trans "Changelog" %}</a></p>
   </div>
 </section>
 {% endblock %}

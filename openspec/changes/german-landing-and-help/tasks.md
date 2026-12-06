@@ -36,3 +36,13 @@
 
 - [x] The translated nav bar (longer labels + a three-language switcher) fits: burger below 1100px,
       a compact bar up to 1400px (`landing.css`); checked at 768–1440px for `/`, `/de/`, `/ru/`.
+
+## Blog, stories, terms
+
+- [x] `CONTENT_PAGES` / `has_version` / `content_slugs` in the registry; route, hreflang, switcher, link rewriter and sitemap use them
+- [x] Blog: translation loader (`survey/blog/de/`), `localized()`, German index and article pages, templates translatable
+- [x] Stories: `Story.translations` (migration 0138), `stories.reading_in`, `seed_story` reads `story.de.json` + `body.de.html`
+- [x] Terms: template translatable, German text, "English version applies" note
+- [x] Translate the shipped article and the shipped story (Olney); catalog entries for the three page families
+- [x] Tests: `GermanContentTest`; catalog guard covers the new templates
+- [ ] Owner: add `story.de.json` + `body.de.html` for the stories kept outside the repo and re-run `seed_story` on production

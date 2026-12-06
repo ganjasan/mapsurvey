@@ -571,24 +571,35 @@ def build_breadcrumb_jsonld(crumbs) -> str:
     return json.dumps(data, ensure_ascii=False)
 
 
+def page_crumbs(request, crumbs):
+    """`crumbs` for the language version being served: names through gettext, paths of pages
+    that have that version prefixed. English requests get them back unchanged."""
+    code = getattr(request, "page_locale", None)
+    return localized(tuple(crumbs), f"/{code}") if code else crumbs
+
+
 def build_story_collection_jsonld(request, stories) -> str:
     """Return a ``CollectionPage`` JSON-LD for the stories index.
 
     ``stories`` is an iterable of Story instances; each becomes an ``ItemList``
     entry with an absolute detail URL. Built with ``json.dumps`` for safe escaping.
     """
+    from django.utils.translation import gettext
+    code = getattr(request, "page_locale", None)
+    prefix = f"/{code}" if code else ""
     data = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Mapsurvey Stories",
-        "url": _abs("/stories/"),
+        "name": gettext("Mapsurvey Stories"),
+        "url": _abs(f"{prefix}/stories/"),
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": i + 1,
-                    "url": _abs(f"/stories/{story.slug}/"),
+                    # A story without a translation is listed with its English page.
+                    "url": _abs(f"{prefix if getattr(story, 'translated_into', None) else ''}/stories/{story.slug}/"),
                     "name": story.title,
                 }
                 for i, story in enumerate(stories)

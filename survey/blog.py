@@ -28,7 +28,7 @@ directory, so a bad article fails CI and never a page in production.
 import datetime
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 ARTICLES_DIR = os.path.join(os.path.dirname(__file__), 'blog')
@@ -72,6 +72,7 @@ class Article:
     changelog: tuple = ()   # changelog entry ids this article expands
     updated: datetime.date = None
     draft: bool = False
+    lang: str = 'en'   # the language of title/summary/body: a translation replaces them
 
     @property
     def url(self):
@@ -162,6 +163,74 @@ def _load(directory):
     return tuple(sorted(found, key=lambda a: a.id, reverse=True))
 
 
+# --- translations (change german-landing-and-help) -------------------------------------------
+
+#: Header keys a translation file may carry; the body is the rest of the file. Everything else
+#: (kind, cover, topics, dates, draft) is the English article's.
+TRANSLATION_KEYS = ('title', 'summary', 'cover_alt')
+
+
+def _parse_translation(path, by_id):
+    name = os.path.join(os.path.basename(os.path.dirname(path)), os.path.basename(path))
+    stem = os.path.splitext(os.path.basename(path))[0]
+    if stem not in by_id:
+        raise BlogError(f'{name}: translates no article (the file name must match the English one)')
+    with open(path, encoding='utf-8') as fh:
+        lines = fh.read().split('\n')
+    if not lines or lines[0].strip() != FENCE or FENCE not in lines[1:]:
+        raise BlogError(f'{name}: must start with a --- header block closed with ---')
+    end = lines.index(FENCE, 1)
+    header = {}
+    for raw in lines[1:end]:
+        if not raw.strip():
+            continue
+        key, sep, value = raw.partition(':')
+        if not sep:
+            raise BlogError(f'{name}: header line without a colon: {raw!r}')
+        header[key.strip()] = value.strip()
+    unknown = set(header) - set(TRANSLATION_KEYS)
+    if unknown:
+        raise BlogError(f'{name}: a translation carries only {list(TRANSLATION_KEYS)}, got {sorted(unknown)}')
+    body = '\n'.join(lines[end + 1:]).strip()
+    for key, value in (('title', header.get('title')), ('summary', header.get('summary')), ('body', body)):
+        if not value:
+            raise BlogError(f'{name}: {key} is required')
+    english = by_id[stem]
+    for pattern, what in ((STATIC_TOKEN, 'pictures'), (HELP_TOKEN, 'help links')):
+        if sorted(pattern.findall(body)) != sorted(pattern.findall(english.body)):
+            raise BlogError(f'{name}: the {what} differ from the English article')
+    return stem, {'title': header['title'], 'summary': header['summary'], 'body': body,
+                  'cover_alt': header.get('cover_alt') or english.cover_alt}
+
+
+@lru_cache(maxsize=None)
+def _load_translations(directory, code):
+    folder = os.path.join(directory, code)
+    if not os.path.isdir(folder):
+        return {}
+    by_id = {a.id: a for a in _load(directory)}
+    return dict(_parse_translation(os.path.join(folder, name), by_id)
+                for name in sorted(os.listdir(folder)) if name.endswith('.html'))
+
+
+def translations(code):
+    """{article id: translated fields} from `survey/blog/<code>/` -- one file per article, named
+    as the English one. An article without a file has no page in that language."""
+    return _load_translations(ARTICLES_DIR, code)
+
+
+def localized(article, code):
+    """The article in `code`, or the article itself (still `lang='en'`) when it has no
+    translation or `code` is empty."""
+    fields = translations(code).get(article.id) if code and code != 'en' else None
+    return replace(article, lang=code, **fields) if fields else article
+
+
+def translated_slugs(code):
+    done = translations(code)
+    return frozenset(a.slug for a in published() if a.id in done)
+
+
 def articles():
     """Every article, drafts included, newest first. Read once per process."""
     return _load(ARTICLES_DIR)
@@ -228,6 +297,7 @@ def asset_problems():
 def clear_cache():
     """For tests that point the loader at a temporary directory."""
     _load.cache_clear()
+    _load_translations.cache_clear()
 
 
 # --- the feed -------------------------------------------------------------------------------
@@ -249,8 +319,10 @@ def filters():
     return [(STORY_FILTER[1], STORY_FILTER[0])] + [(f, label + 's') for label, f in KINDS.values()]
 
 
-def feed_items(kind_filter=''):
-    """Published stories and articles, newest first; `kind_filter` is a value of `filters()`."""
+def feed_items(kind_filter='', code=None):
+    """Published stories and articles, newest first; `kind_filter` is a value of `filters()`.
+    With `code`, an article that has a translation is listed in it (stories follow
+    `stories.reading_in`, set by the translated route)."""
     from django.urls import reverse
     from .models import Story
     items = []
@@ -261,6 +333,7 @@ def feed_items(kind_filter=''):
                                   summary=story.summary, url=reverse('story_detail', args=[story.slug]),
                                   story=story))
     for article in published():
+        article = localized(article, code)
         value = KINDS[article.kind][1]
         if kind_filter in ('', value):
             items.append(FeedItem(kind=article.kind, filter=value, date=article.date,

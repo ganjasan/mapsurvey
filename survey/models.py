@@ -1798,10 +1798,31 @@ class Story(models.Model):
     # Topic slugs from survey/topics.py (change story-topics): the chips on the story page and
     # the "From the field" block on the matching landing page. Validated by seed_story and the admin.
     topics = models.JSONField(default=list, blank=True)
+    # {"de": {"title": ..., "summary": ..., "body": ..., "facts": [...]}} -- the fields of
+    # `stories.TRANSLATABLE` in another language (change german-landing-and-help). Written by
+    # `seed_story` from `story.<code>.json` + `body.<code>.html`; a story without an entry has
+    # no page in that language.
+    translations = models.JSONField(default=dict, blank=True)
 
     class Meta:
         app_label = 'survey'
         verbose_name_plural = 'stories'
+
+    @classmethod
+    def from_db(cls, db, field_names, values):
+        # Inside `stories.reading_in(code)` -- the translated marketing routes -- a story is
+        # read in that language. Everywhere else (admin, English pages, commands) this is a no-op.
+        story = super().from_db(db, field_names, values)
+        from .stories import apply_translation, reading_language
+        code = reading_language()
+        if code and 'translations' in field_names:
+            apply_translation(story, code)
+        return story
+
+    def save(self, *args, **kwargs):
+        if getattr(self, 'translated_into', None):
+            raise RuntimeError('A story read in translation is a view of the row; it is never saved.')
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title

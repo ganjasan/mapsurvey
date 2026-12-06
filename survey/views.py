@@ -15,9 +15,10 @@ from .models import SurveyHeader, SurveySession, SurveySection, Answer, Question
 from .tasks import run_survey_import
 from .models import FILE_INPUT_TYPES
 from .marketing_locales import (
-	DEFAULT_HOME, HOME_LOCALES, TRANSLATED_PAGES, alternates as page_alternates, home_locale,
-	listed_paths,
+	CONTENT_PAGES, DEFAULT_HOME, HOME_LOCALES, TRANSLATED_PAGES, alternates as page_alternates,
+	content_slugs, has_version, home_locale, listed_paths,
 )
+from . import stories
 from .uploads import attach_upload, detach_unreferenced
 from .layers import build_map_layers_metadata, layer_owner, layers_for, section_layer_ids, GEOMETRY_TEXT_FIELDS
 from .permissions import (
@@ -40,6 +41,7 @@ from .topics import TOPICS
 from .seo_landings import (
     SEO_LANDINGS, render_seo_landing, Crumb, HOME,
     build_breadcrumb_jsonld, build_story_collection_jsonld,
+	page_crumbs,
 )
 from django.http import HttpResponseRedirect, HttpResponsePermanentRedirect, Http404
 from django.utils import timezone
@@ -695,6 +697,7 @@ def index(request):
 
 
 _LINK_TAG = re.compile(r'<(?:a|form)\b[^>]*>')
+_CONTENT_PREFIXES = ('/blog/', '/stories/')
 _LINK_ATTR = re.compile(r'\b(href|action)="(/[^"?#]*)([^"]*)"')
 
 
@@ -709,6 +712,19 @@ def _localize_links(response, code):
 	A redirect to a translated page (the demo-request steps) is localised too.
 	"""
 	paths = set(listed_paths(code)) | {DEFAULT_HOME.path}
+	content = {}	# url name -> slugs with a version, read once per response and only if needed
+
+	def has_content_version(path):
+		# /blog/<slug>/ and /stories/<slug>/ are German one object at a time.
+		try:
+			match = resolve(path)
+		except Resolver404:
+			return False
+		if match.url_name not in CONTENT_PAGES:
+			return False
+		if match.url_name not in content:
+			content[match.url_name] = content_slugs(code, match.url_name)
+		return match.kwargs.get('slug') in content[match.url_name]
 	if response.has_header('Location'):
 		location = response['Location']
 		if location.startswith('/') and not location.startswith(f'/{code}/'):
@@ -716,16 +732,17 @@ def _localize_links(response, code):
 				name = resolve(location.split('?')[0]).url_name
 			except Resolver404:
 				name = None
-			if name in TRANSLATED_PAGES.get(code, ()):
+			if name in TRANSLATED_PAGES.get(code, ()) or has_content_version(location.split('?')[0]):
 				response['Location'] = f'/{code}{location}'
 		return response
 	if response.status_code != 200 or 'text/html' not in response.get('Content-Type', ''):
 		return response
 
 	def attr(m):
-		if m.group(2) not in paths:
+		path = m.group(2)
+		if path not in paths and not (path.startswith(_CONTENT_PREFIXES) and has_content_version(path)):
 			return m.group(0)
-		return f'{m.group(1)}="/{code}{m.group(2)}{m.group(3)}"'
+		return f'{m.group(1)}="/{code}{path}{m.group(3)}"'
 
 	def tag(m):
 		return m.group(0) if 'hreflang=' in m.group(0) else _LINK_ATTR.sub(attr, m.group(0))
@@ -746,7 +763,7 @@ def _translated_home(request, code):
 	"""
 	request.page_locale = code
 	request.page_english_path = DEFAULT_HOME.path
-	with lang_override(code):
+	with lang_override(code), stories.reading_in(code):
 		response = _render_home(request, home_locale(code).path)
 	response['Content-Language'] = code
 	return _localize_links(response, code)
@@ -767,12 +784,13 @@ def translated_page(request, code, rest):
 		match = resolve(english)
 	except Resolver404:
 		raise Http404
-	if match.url_name not in TRANSLATED_PAGES.get(code, ()):
+	if not has_version(code, match.url_name, match.kwargs):
 		raise Http404
 	request.page_locale = code
 	request.page_url_name = match.url_name
 	request.page_english_path = english
-	with lang_override(code):
+	request.page_kwargs = match.kwargs
+	with lang_override(code), stories.reading_in(code):
 		response = match.func(request, *match.args, **match.kwargs)
 		if hasattr(response, 'render') and not response.is_rendered:
 			response.render()
@@ -2155,7 +2173,7 @@ def stories_index(request):
 	if active:
 		published = published.filter(topics__contains=[active.slug])
 	stories = list(Story.in_showcase_order(published))
-	breadcrumbs = (HOME, STORIES_CRUMB)
+	breadcrumbs = page_crumbs(request, (HOME, STORIES_CRUMB))
 	context = {
 		'stories': stories,
 		'topic_chips': topic_chips,
@@ -2179,12 +2197,14 @@ def story_detail(request, slug):
 		raise Http404
 	excerpt = " ".join(strip_tags(story.summary or story.body or "").split())
 	meta_description = (excerpt[:155].rstrip() + "…") if len(excerpt) > 155 else (excerpt or story.title)
-	breadcrumbs = (HOME, STORIES_CRUMB, Crumb(story.title, f"/stories/{story.slug}/"))
+	prefix = f"/{request.page_locale}" if getattr(request, 'page_locale', None) else ""
+	breadcrumbs = page_crumbs(request, (HOME, STORIES_CRUMB)) + (
+		Crumb(story.title, f"{prefix}/stories/{story.slug}/"),)
 	context = {
 		'story': story,
 		'is_draft_preview': not story.is_published,
 		'body_html': render_body(story),
-		'canonical': f"https://mapsurvey.org/stories/{story.slug}/",
+		'canonical': f"https://mapsurvey.org{prefix}/stories/{story.slug}/",
 		'topic_chips': chips_for(story),
 		'meta_description': meta_description,
 		'breadcrumb_jsonld': build_breadcrumb_jsonld(breadcrumbs),
@@ -2887,8 +2907,8 @@ def sitemap_xml(request):
 	# Every language version of a page is an entry of its own and carries the
 	# same hreflang set as the pages' <head> (survey/marketing_locales.py);
 	# Google wants it reciprocal on every entry.
-	def versions(english_path, url_name, hints=''):
-		alts = page_alternates(english_path, url_name)
+	def versions(english_path, url_name, hints='', kwargs=None):
+		alts = page_alternates(english_path, url_name, kwargs)
 		links = ''.join(
 			f'<xhtml:link rel="alternate" hreflang="{lang}" href="{base}{path}"/>'
 			for lang, path in alts
@@ -2909,25 +2929,25 @@ def sitemap_xml(request):
 			f"<priority>{landing.priority}</priority>",
 		)
 	urls += versions('/trust/', 'trust_page')
-	urls.append(f"  <url><loc>{base}/terms/</loc></url>")
+	urls += versions('/terms/', 'terms_page')
 	# `/surveys/` itself is not listed: it now redirects to `/`, and a sitemap
 	# should not advertise a redirect. Individual `/surveys/<uuid>/` entries below
 	# are still listed.
 	# Stories hub + published stories
-	urls.append(f"  <url><loc>{base}/stories/</loc></url>")
+	urls += versions('/stories/', 'stories_index')
 	for story in Story.objects.filter(is_published=True).order_by('-published_date'):
 		lastmod = f"<lastmod>{story.published_date.date().isoformat()}</lastmod>" if story.published_date else ""
-		urls.append(f"  <url><loc>{base}/stories/{story.slug}/</loc>{lastmod}</url>")
+		urls += versions(f"/stories/{story.slug}/", 'story_detail', lastmod, {'slug': story.slug})
 	# Blog + published articles, and the public changelog (change public-blog-and-changelog).
 	from . import blog, changelog
 	# The index lists stories too, so its lastmod is the newest of both.
 	newest = max([a.updated or a.date for a in blog.published()]
 				 + [i.date for i in blog.feed_items('stories') if i.date], default=None)
-	urls.append(f"  <url><loc>{base}/blog/</loc>"
-				+ (f"<lastmod>{newest.isoformat()}</lastmod>" if newest else "") + "</url>")
+	urls += versions('/blog/', 'blog_index', f"<lastmod>{newest.isoformat()}</lastmod>" if newest else "")
 	for article in blog.published():
-		urls.append(f"  <url><loc>{base}{article.url}</loc>"
-					f"<lastmod>{(article.updated or article.date).isoformat()}</lastmod></url>")
+		urls += versions(article.url, 'blog_post',
+						 f"<lastmod>{(article.updated or article.date).isoformat()}</lastmod>",
+						 {'slug': article.slug})
 	latest_entry = changelog.latest()
 	urls.append(f"  <url><loc>{base}/changelog/</loc>"
 				+ (f"<lastmod>{latest_entry.date}</lastmod>" if latest_entry else "") + "</url>")

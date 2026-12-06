@@ -188,6 +188,8 @@ through `survey/services/sites.py`; never name a context variable `block` in an 
 - Translated pages: one registry `survey/marketing_locales.py` + one route `translated_page` — never
   a second view or copied template. A new `{% trans %}` on a marketing page needs its German in the
   same PR (homepage: Russian too); help guides change in `help/.../docs/de/` together with English.
+  Articles/stories are German per object (`survey/blog/de/<file>`, `Story.translations` via
+  `seed_story`); a story is localised only by `stories.reading_in`, never at a query site.
 
 **Accounts and abuse** → [`.claude/architecture/accounts-abuse.md`](.claude/architecture/accounts-abuse.md)
 - `is_active=False` means only a ban; confirmation rule lives in `survey/email_verification.py`.

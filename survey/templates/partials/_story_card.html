@@ -4,7 +4,7 @@ One story card, shared by the landing carousel and /stories/. Expects `story` in
 (change customer-stories-showcase). The picture is `card_image`, falling back to `cover_image`;
 a fact renders as its `chip` when it has one, else as its `value`.
 {% endcomment %}
-<a class="story-card" href="{% url 'story_detail' story.slug %}">
+<a class="story-card" href="{% url 'story_detail' story.slug %}"{% if page_lang and story.lang_fallback %} lang="en" hreflang="en"{% endif %}>
   {% with picture=story.card_picture %}
   <div class="story-card__cover{% if not picture %} story-card__cover--empty{% endif %}">
     {% if picture %}<img src="{{ picture.url }}" alt="{% if story.card_image %}{{ story.title }}{% else %}{{ story.cover_alt }}{% endif %}" loading="lazy">{% endif %}

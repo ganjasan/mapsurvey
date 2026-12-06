@@ -15,8 +15,13 @@ send no language header and keep no cookie, and the editor's language must never
 the URL. A page without a version in a language stays English and renders in English whatever
 the browser asks for (`base_landing.html` pins the language to `page_lang`).
 
-Not translated on purpose: `/terms/` (the English text is the binding one), the blog, the
-changelog and customer stories (content, not pages).
+Content has versions per OBJECT, not per route (`CONTENT_PAGES`): a blog article is German
+when `survey/blog/de/<file>` exists, a customer story when its row carries a `de` translation
+(`Story.translations`, installed by `seed_story` from `story.de.json` + `body.de.html`). One
+without a translation has no German URL -- the German index lists it in English and links to
+its English page. `/de/terms/` is a convenience translation that says the English text applies.
+
+Not translated on purpose: the changelog and the RSS feeds.
 """
 from collections import namedtuple
 from functools import lru_cache
@@ -44,8 +49,12 @@ TRANSLATED_PAGES = {
         'social_pinpoint_alternative', 'metroquest_alternative',
         'pricing', 'pro_early_access', 'services', 'trust_page',
         'demo_request', 'demo_request_details', 'demo_request_done',
+        'terms_page', 'blog_index', 'stories_index',
     ),
 }
+
+# URL names whose pages are translated one object at a time; the route takes a `slug`.
+CONTENT_PAGES = frozenset({'blog_post', 'story_detail'})
 
 # Pages of a translated flow that take URL arguments or are a step after a form: served in the
 # language, but not advertised (no hreflang, not in the sitemap) -- same as their English twins.
@@ -60,9 +69,30 @@ def label(code):
     return home_locale(code).label
 
 
-def page_codes(url_name):
+def content_slugs(code, url_name):
+    """Slugs of the published articles / stories that have a version in `code`."""
+    if url_name == 'blog_post':
+        from . import blog
+        return blog.translated_slugs(code)
+    if url_name == 'story_detail':
+        from .models import Story
+        return frozenset(Story.objects.filter(is_published=True, translations__has_key=code)
+                         .values_list('slug', flat=True))
+    return frozenset()
+
+
+def has_version(code, url_name, kwargs=None):
+    """Whether the page `url_name` (with its route arguments) exists in `code`."""
+    if url_name in CONTENT_PAGES:
+        if code not in TRANSLATED_PAGES:
+            return False
+        return (kwargs or {}).get('slug') in content_slugs(code, url_name)
+    return url_name in TRANSLATED_PAGES.get(code, ())
+
+
+def page_codes(url_name, kwargs=None):
     """Languages a page exists in besides English, in switcher order."""
-    return [code for code, names in TRANSLATED_PAGES.items() if url_name in names]
+    return [code for code in TRANSLATED_PAGES if has_version(code, url_name, kwargs)]
 
 
 @lru_cache(maxsize=None)
@@ -73,7 +103,7 @@ def listed_paths(code):
                  if name not in UNLISTED_PAGES)
 
 
-def alternates(english_path, url_name):
+def alternates(english_path, url_name, kwargs=None):
     """[(hreflang, path)] for a page, or [] when it has no version to advertise.
 
     `english_path` is the page's English URL. The homepage lists every HOME_LOCALES entry;
@@ -86,5 +116,5 @@ def alternates(english_path, url_name):
         versions = [(loc.code, loc.path) for loc in HOME_LOCALES]
     else:
         versions = [('en', english_path)]
-        versions += [(code, f'/{code}{english_path}') for code in page_codes(url_name)]
+        versions += [(code, f'/{code}{english_path}') for code in page_codes(url_name, kwargs)]
     return versions + [('x-default', english_path)]

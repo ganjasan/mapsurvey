@@ -6,7 +6,8 @@ German-speaking planners and municipalities are a core audience (DIPAS, E-Mitwir
 
 - **German marketing site at `/de/…`**: the homepage (`/de/`) and every marketing page — the five audience pages, the five category landings, the market guide, the three `/alternatives/` pages, pricing, Pro, services, trust and the demo-request flow — at `/de/<english path>/`, fully translated, each with its own canonical, `<html lang="de">` and `Content-Language: de`.
 - One registry (`survey/marketing_locales.py`) says which page exists in which language; one route (`/de/<path>`) serves every translated page by running the English view under the language. No per-page view, route or template.
-- Internal links on a German page lead to the German version of their target; pages that stay English (blog, changelog, stories, terms, sign-up, editor) keep their English URLs.
+- Internal links on a German page lead to the German version of their target; pages that stay English (changelog, sign-up, editor, an article or story without a translation) keep their English URLs.
+- **Blog, customer stories and terms in German**: `/de/blog/`, `/de/stories/`, `/de/terms/`; an article is German when `survey/blog/de/<file>` exists, a story when its row carries a `de` translation (`Story.translations`, new field, installed by `seed_story`). Untranslated items are listed in English on the German index and have no German URL. The German terms say that the English version applies.
 - `hreflang` alternates on every marketing page list the versions that page really has; the navbar switcher shows those versions; the footer links to the three homepages (English · Deutsch · Русский).
 - The landing FAQ, breadcrumbs and JSON-LD (`seo_landings.py`) and the sourced vendor facts of the comparison tables (`vendors.py`) are translated at render time through the same catalog.
 - `trust.html` becomes translatable (it was hard-coded English).
@@ -15,7 +16,7 @@ German-speaking planners and municipalities are a core audience (DIPAS, E-Mitwir
 - **German help centre at `help.mapsurvey.org/de/`**: a Starlight `de` locale with all 60 hand-written pages translated; UI labels in the text are the German product's labels; the generated API and MCP references stay English and fall back with Starlight's notice. Our own components (feedback block, "Open Mapsurvey") read their strings from `src/content/i18n/`.
 - Product → help links follow the creator's language: a creator working in German lands on `/de/…` pages.
 
-Not changing: `/terms/` stays English (the English text is the binding one); the blog, changelog and customer stories stay English (content, not pages); `/ru/` stays the homepage only; no redirect by `Accept-Language`; English copy is untouched.
+Not changing: the English terms remain the binding text; the changelog and the RSS feeds stay English; `/ru/` stays the homepage only; no redirect by `Accept-Language`; English copy is untouched.
 
 ## Capabilities
 

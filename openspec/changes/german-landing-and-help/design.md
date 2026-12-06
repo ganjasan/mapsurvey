@@ -6,7 +6,7 @@
 
 **Goals:** every marketing page in German under `/de/`, one mechanism for all pages, no English left on a German page, correct `hreflang`/canonical/sitemap, German help centre, product links by language.
 
-**Non-Goals:** translating terms, blog, changelog, stories; Russian beyond the homepage; language negotiation by browser; rewriting English copy.
+**Non-Goals:** translating the changelog and RSS feeds; Russian beyond the homepage; language negotiation by browser; rewriting English copy.
 
 ## Decisions
 
@@ -26,3 +26,11 @@
 - **Link rewriting is textual**: a link built in JavaScript is not localised. None exists on the marketing pages today.
 - **Machine-assisted translation**, reviewed for terminology but not by a native-speaking editor → the owner should have the main pages proof-read before promoting them.
 - **Catalog quirks surface in help text**: where the German UI label is odd (`Duplicate` → „Dublette“, status `Open` → „Öffnen“), the help page names what the UI shows. Fixing the catalog is a separate change.
+
+## Content: articles, stories, terms
+
+- **Per-object versions.** A route name in `CONTENT_PAGES` (`blog_post`, `story_detail`) has a version when its object does: `marketing_locales.has_version(code, url_name, kwargs)` is the one question the route, the hreflang set, the switcher, the link rewriter and the sitemap ask. Alternative rejected: serve untranslated content in English under `/de/` — a duplicate for search engines and a broken promise to the reader.
+- **Articles are files** (`survey/blog/de/<same name>.html`, header `title` / `summary` / `cover_alt` + body), like the English ones: reviewed in the PR, validated by the loader (must match an article and keep its `{static:}` / `{help:}` tokens).
+- **Stories are rows**, so their translation is a JSON field on the row (`Story.translations`), installed by `seed_story` from `story.<code>.json` + `body.<code>.html` next to the English files — the same path unapproved or ops-only stories already use (`--from DIR`). Reading: `stories.reading_in(code)` (a context variable set by the translated routes around view and render) makes `Story.from_db` overlay the translation in memory. Chosen over localising at each of the five query sites (homepage carousel, indexes, topic blocks, feed, detail) because a missed site would silently show English; `save()` refuses such an instance. The context is NOT the UI language: an English URL shows English to a German browser.
+- **Terms**: translated, with a fixed note that the English version applies; section ids untouched (they are permalinks).
+- **Risk**: a story's German text has not been seen by the customer who approved the English one. Translations are faithful (no added claims), and publishing a translation for stories kept outside the repo is an explicit `seed_story` run by the owner.

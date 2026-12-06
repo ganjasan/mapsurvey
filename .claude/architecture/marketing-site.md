@@ -95,7 +95,7 @@ guide, pricing, Pro, services, trust, demo request); Russian has the homepage on
 goes through ONE route `de/<path:rest>` → `views.translated_page`, which resolves the ENGLISH URL,
 answers 404 unless its name is in the registry, runs the English view under
 `translation.override`, and passes the HTML through `_localize_links` (internal `href` / `action`
-of registry pages get the prefix; links to pages without a version — blog, stories, terms, editor,
+of registry pages get the prefix; links to pages without a version — changelog, editor,
 login — stay English). So a page becomes German by: its name in `TRANSLATED_PAGES['de']` + its
 strings in `survey/locale/de/` — never a second view or a copied template. `ru` stays out of
 `LANGUAGES` (creator catalog incomplete); `de` is a full UI language as well. The
@@ -112,7 +112,17 @@ translated in the template. Guards in `test_landing_page_localization.py`: `Russ
 template nodes, incl. `context` — every registry string and every `_()` in `pro_interest.py`,
 `demo_request.py`, `billing/features.py` has `de`; no German string claims EU hosting), so a new
 `{% trans %}` on a marketing page needs its German (and, on the homepage, Russian) in the same
-PR; catalogs are appended by hand, compiled with `msgfmt --check-format`. The nav collapses to
+PR; catalogs are appended by hand, compiled with `msgfmt --check-format`. **Content is translated per object** (`CONTENT_PAGES`, `has_version`):
+an article is German when `survey/blog/de/<same file name>` exists (header `title`, `summary`,
+`cover_alt` + body; the loader refuses a file that matches no article or changes its
+`{static:}` / `{help:}` tokens), a story when its row has `translations['de']` — written by
+`seed_story` from `story.de.json` + `body.de.html` (fields of `stories.TRANSLATABLE`). A story is
+read in German only inside `stories.reading_in(code)`, which the translated routes set around
+view + render; `Story.from_db` overlays the translation in memory and `save()` refuses such an
+instance — never localise a story by hand at a query site, never key it off the UI language.
+Untranslated items have NO German URL: the German indexes list them in English (`lang="en"`)
+with their English link. `/de/terms/` carries the "English version applies" note. The changelog
+and RSS feeds stay English. The nav collapses to
 the burger below 1100px because the translated bar does not fit narrower.
 PR. Sitemap/robots URLs come from `_public_base_url` (`X-Forwarded-Proto`, else `SITE_URL`'s scheme
 on its host), because `request.scheme` is `http` behind the proxy.

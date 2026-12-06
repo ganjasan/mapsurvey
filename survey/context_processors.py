@@ -420,16 +420,17 @@ def marketing_page(request):
         match = getattr(request, 'resolver_match', None)
         url_name = getattr(request, 'page_url_name', None) or (match.url_name if match else None)
         english = getattr(request, 'page_english_path', None) or request.path
-        return english, url_name
+        kwargs = getattr(request, 'page_kwargs', None)
+        if kwargs is None:
+            kwargs = match.kwargs if match else {}
+        return english, url_name, kwargs
 
     def _alternates():
-        english, url_name = _page()
-        return [(lang, f'https://mapsurvey.org{path}') for lang, path in ml.alternates(english, url_name)]
+        return [(lang, f'https://mapsurvey.org{path}') for lang, path in ml.alternates(*_page())]
 
     def _versions():
-        english, url_name = _page()
         current = code or 'en'
-        versions = [(lang, path) for lang, path in ml.alternates(english, url_name) if lang != 'x-default']
+        versions = [(lang, path) for lang, path in ml.alternates(*_page()) if lang != 'x-default']
         if len(versions) < 2:
             return []
         return [{'code': lang, 'path': path, 'label': ml.label(lang), 'short': lang.upper(),

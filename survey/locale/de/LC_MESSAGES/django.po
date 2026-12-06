@@ -1038,7 +1038,7 @@ msgstr "Produkt"
 #: survey/templates/base_landing.html:166
 #: survey/templates/stories_index.html:18
 msgid "Stories"
-msgstr ""
+msgstr "Praxisgeschichten"
 
 #: survey/templates/base_landing.html:172
 #: survey/templates/civic_engagement.html:89
@@ -7409,32 +7409,32 @@ msgstr "Sie kommen von MetroQuest?"
 
 #: survey/templates/stories_index.html:4
 msgid "Stories — participatory-mapping projects & results | Mapsurvey"
-msgstr ""
+msgstr "Kundengeschichten – Projekte und Ergebnisse partizipativer Kartierung | Mapsurvey"
 
 #: survey/templates/stories_index.html:5
 msgid ""
 "Real participatory-mapping projects built with Mapsurvey: community "
 "engagement, public consultation, and open-data stories with maps and "
 "results."
-msgstr ""
+msgstr "Echte Projekte der partizipativen Kartierung mit Mapsurvey: Bürgerbeteiligung, Öffentlichkeitsbeteiligung und Open-Data-Geschichten mit Karten und Ergebnissen."
 
 #: survey/templates/stories_index.html:8
 msgid "Mapsurvey Stories"
-msgstr ""
+msgstr "Mapsurvey-Kundengeschichten"
 
 #: survey/templates/stories_index.html:20
 msgid ""
 "Participatory-mapping projects built with Mapsurvey — community engagement, "
 "public consultation, and the open data behind them."
-msgstr ""
+msgstr "Projekte der partizipativen Kartierung, umgesetzt mit Mapsurvey – Bürgerbeteiligung, Öffentlichkeitsbeteiligung und die offenen Daten dahinter."
 
 #: survey/templates/stories_index.html:35
 msgid "No stories published yet — check back soon."
-msgstr ""
+msgstr "Noch keine Geschichten veröffentlicht – schauen Sie bald wieder vorbei."
 
 #: survey/templates/stories_index.html:36
 msgid "Start your own map survey"
-msgstr ""
+msgstr "Eigene Kartenumfrage starten"
 
 #: survey/templates/survey_closed.html:4
 msgid "Survey Closed"
@@ -19399,3 +19399,249 @@ msgstr "Community-Beteiligung"
 msgctxt "footer: use case"
 msgid "Public consultation"
 msgstr "Öffentlichkeitsbeteiligung"
+
+# German blog, stories and terms pages
+msgid "All posts"
+msgstr "Alle Beiträge"
+
+msgid "Blog — features, ideas and customer stories | Mapsurvey"
+msgstr "Blog – Funktionen, Ideen und Kundengeschichten | Mapsurvey"
+
+msgid "Case study"
+msgstr "Fallstudie"
+
+msgid "Create your map survey"
+msgstr "Kartenumfrage erstellen"
+
+msgid "Draw your area, write your questions and share one link. Free to start."
+msgstr "Gebiet einzeichnen, Fragen formulieren, einen Link teilen. Der Einstieg ist kostenlos."
+
+msgid "Draw your zones, write your questions and share one link. Free to start."
+msgstr "Zonen einzeichnen, Fragen formulieren, einen Link teilen. Der Einstieg ist kostenlos."
+
+msgid "Feature"
+msgstr "Neue Funktion"
+
+msgid "Filter by kind"
+msgstr "Nach Art filtern"
+
+msgid "Filter by topic"
+msgstr "Nach Thema filtern"
+
+msgid "Idea"
+msgstr "Idee"
+
+msgid "Ideas"
+msgstr "Ideen"
+
+msgid "In the changelog"
+msgstr "Im Änderungsprotokoll"
+
+msgid "Mapsurvey blog"
+msgstr "Mapsurvey-Blog"
+
+#, python-format
+msgid "New features and the reasons behind them, ideas we are working on, and projects our customers ran with Mapsurvey. Short updates go to the <a href=\"%(changelog_url)s\">changelog</a>."
+msgstr "Neue Funktionen und die Gründe dahinter, Ideen, an denen wir arbeiten, und Projekte, die unsere Kunden mit Mapsurvey umgesetzt haben. Kurze Neuigkeiten stehen im <a href=\"%(changelog_url)s\">Änderungsprotokoll</a> (englisch)."
+
+msgid "Next picture"
+msgstr "Nächstes Bild"
+
+msgid "Nothing published yet — check back soon."
+msgstr "Noch nichts veröffentlicht – schauen Sie bald wieder vorbei."
+
+msgid "Planning a count, a consultation or a survey like this one?"
+msgstr "Planen Sie eine Zählung, eine Beteiligung oder eine Umfrage wie diese?"
+
+msgid "Previous picture"
+msgstr "Vorheriges Bild"
+
+msgid "Related survey"
+msgstr "Zugehörige Umfrage"
+
+msgid "Try it on your next consultation"
+msgstr "Probieren Sie es bei Ihrer nächsten Beteiligung aus"
+
+msgid "What we build at Mapsurvey and why: new features for map-based surveys, the ideas behind them, and projects our customers ran with them."
+msgstr "Was wir bei Mapsurvey entwickeln und warum: neue Funktionen für kartenbasierte Umfragen, die Ideen dahinter und Projekte, die unsere Kunden damit umgesetzt haben."
+
+msgid "j F Y"
+msgstr "j. F Y"
+
+# German terms of use (convenience translation; the English text applies)
+msgid "Terms of use & acceptable use — Mapsurvey"
+msgstr "Nutzungsbedingungen & zulässige Nutzung – Mapsurvey"
+
+msgid "The terms for using Mapsurvey and mapsurvey.org: what may not be done with it, how surveys are screened, reported and moderated, how people are protected from harassment, and the rules for children."
+msgstr "Die Bedingungen für die Nutzung von Mapsurvey und mapsurvey.org: was damit nicht getan werden darf, wie Umfragen geprüft, gemeldet und moderiert werden, wie Menschen vor Belästigung geschützt werden und welche Regeln für Kinder gelten."
+
+msgid "terms of use, acceptable use, content policy, moderation, report abuse, code of conduct, child safety"
+msgstr "Nutzungsbedingungen, zulässige Nutzung, Inhaltsrichtlinie, Moderation, Missbrauch melden, Verhaltenskodex, Kinderschutz"
+
+msgid "Terms"
+msgstr "Bedingungen"
+
+msgid "Terms of use & acceptable use"
+msgstr "Nutzungsbedingungen & zulässige Nutzung"
+
+#, python-format
+msgid "What you agree to when you use Mapsurvey, what may not be done with it, and how we find and remove it. Last updated %(updated)s."
+msgstr "Womit Sie sich einverstanden erklären, wenn Sie Mapsurvey nutzen, was damit nicht getan werden darf und wie wir es finden und entfernen. Zuletzt aktualisiert am %(updated)s."
+
+msgid "This translation is provided for convenience. If it differs from the English version, the English version applies."
+msgstr "Diese Übersetzung dient nur der besseren Verständlichkeit. Weicht sie von der englischen Fassung ab, gilt die englische Fassung."
+
+msgid "Mapsurvey — the open-source software and the hosted service at mapsurvey.org — is owned and operated by Artem Koniukhov, a sole proprietor in the Kyrgyz Republic. These terms apply to the hosted service. The source code is licensed separately under the <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" rel=\"noopener\">GNU AGPLv3</a>; people who run their own installation set their own terms."
+msgstr "Mapsurvey – die Open-Source-Software und der gehostete Dienst unter mapsurvey.org – gehört Artem Koniukhov, einem Einzelunternehmer in der Kirgisischen Republik, und wird von ihm betrieben. Diese Bedingungen gelten für den gehosteten Dienst. Der Quellcode ist gesondert unter der <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" rel=\"noopener\">GNU AGPLv3</a> lizenziert; wer eine eigene Installation betreibt, legt dafür eigene Bedingungen fest."
+
+msgid "<strong>Accounts</strong> for building surveys are for people aged 16 and over. You are responsible for what happens under your account and for keeping its password safe."
+msgstr "<strong>Konten</strong> zum Erstellen von Umfragen sind für Personen ab 16 Jahren bestimmt. Sie sind verantwortlich für alles, was unter Ihrem Konto geschieht, und für die sichere Aufbewahrung des zugehörigen Passworts."
+
+msgid "<strong>Your surveys and data are yours.</strong> You own the surveys you create and the responses you collect, and you are responsible for having a lawful basis to collect them. We process them on your behalf and claim no rights over them."
+msgstr "<strong>Ihre Umfragen und Daten gehören Ihnen.</strong> Die Umfragen, die Sie erstellen, und die Antworten, die Sie erheben, gehören Ihnen, und Sie sind dafür verantwortlich, über eine Rechtsgrundlage für deren Erhebung zu verfügen. Wir verarbeiten sie in Ihrem Auftrag und beanspruchen keine Rechte daran."
+
+msgid "<strong>Acceptable use.</strong> You agree to the Acceptable use &amp; safety policy below. We may take surveys offline and deactivate accounts that break it."
+msgstr "<strong>Zulässige Nutzung.</strong> Sie stimmen der nachstehenden Richtlinie „Zulässige Nutzung &amp; Sicherheit“ zu. Wir können Umfragen offline nehmen und Konten deaktivieren, die gegen sie verstoßen."
+
+msgid "<strong>The service is provided as is.</strong> We work to keep it available and your data safe, but we do not guarantee uninterrupted service. Export your data regularly if you depend on it."
+msgstr "<strong>Der Dienst wird im jeweiligen Ist-Zustand („as is“) bereitgestellt.</strong> Wir arbeiten daran, ihn verfügbar und Ihre Daten sicher zu halten, garantieren jedoch keinen unterbrechungsfreien Betrieb. Exportieren Sie Ihre Daten regelmäßig, wenn Sie auf sie angewiesen sind."
+
+msgid "<strong>Paid plans</strong> are sold through PayPro Global, our reseller, under the terms shown at checkout. Everything in the free plan stays free."
+msgstr "<strong>Kostenpflichtige Tarife</strong> werden über PayPro Global, unseren Wiederverkäufer, zu den beim Bezahlvorgang angezeigten Bedingungen verkauft. Alles, was im kostenlosen Tarif enthalten ist, bleibt kostenlos."
+
+msgid "<strong>Leaving.</strong> You can export your data at any time and ask us to delete your account. We may end an account that breaks these terms."
+msgstr "<strong>Beendigung.</strong> Sie können Ihre Daten jederzeit exportieren und uns auffordern, Ihr Konto zu löschen. Wir können ein Konto beenden, das gegen diese Bedingungen verstößt."
+
+msgid "<strong>Changes.</strong> When these terms change, the date at the top of this page changes."
+msgstr "<strong>Änderungen.</strong> Wenn sich diese Bedingungen ändern, ändert sich das Datum oben auf dieser Seite."
+
+#, python-format
+msgid "How we handle personal data is described on the <a href=\"%(trust_url)s\">Privacy &amp; Trust</a> page."
+msgstr "Wie wir mit personenbezogenen Daten umgehen, ist auf der Seite <a href=\"%(trust_url)s\">Datenschutz &amp; Vertrauen</a> beschrieben."
+
+msgid "Acceptable use & safety"
+msgstr "Zulässige Nutzung & Sicherheit"
+
+msgid "Mapsurvey exists to help people tell the organisations that plan their places — councils, agencies, researchers, community groups — where things are and what should change. This policy says what may not be done with it, how we find and remove it, and how people who answer or build surveys are protected."
+msgstr "Mapsurvey ist dazu da, Menschen dabei zu helfen, den Organisationen, die ihre Orte planen – Kommunen, Behörden, Forschenden, Bürgerinitiativen –, mitzuteilen, wo sich etwas befindet und was sich ändern sollte. Diese Richtlinie legt fest, was damit nicht getan werden darf, wie wir es finden und entfernen und wie Personen geschützt werden, die Umfragen beantworten oder erstellen."
+
+msgid "1. Prohibited content and use"
+msgstr "1. Verbotene Inhalte und verbotene Nutzung"
+
+msgid "You may not use Mapsurvey, or a survey created on it, to create, collect, store or distribute:"
+msgstr "Sie dürfen Mapsurvey oder eine damit erstellte Umfrage nicht dazu nutzen, Folgendes zu erstellen, zu erheben, zu speichern oder zu verbreiten:"
+
+msgid "<strong>Child sexual abuse material</strong> of any kind. We take it offline immediately, preserve evidence as the law requires, and report it to the competent authorities, including the NCMEC CyberTipline and the national hotline of the country concerned."
+msgstr "<strong>Darstellungen sexuellen Kindesmissbrauchs</strong> jeglicher Art. Wir nehmen sie sofort offline, sichern Beweise, wie es das Gesetz verlangt, und melden sie den zuständigen Behörden, einschließlich der NCMEC CyberTipline und der nationalen Meldestelle des betroffenen Landes."
+
+msgid "<strong>Phishing and fraud:</strong> surveys that imitate another organisation, ask for passwords, card numbers or bank details, or lure people to another site to do so."
+msgstr "<strong>Phishing und Betrug:</strong> Umfragen, die eine andere Organisation nachahmen, nach Passwörtern, Kartennummern oder Bankdaten fragen oder Menschen zu diesem Zweck auf eine andere Website locken."
+
+msgid "<strong>Illegal content</strong> in the creator's or the respondents' jurisdiction, including terrorist content and incitement to violence."
+msgstr "<strong>Rechtswidrige Inhalte</strong> nach der Rechtsordnung der erstellenden Person oder der Teilnehmenden, einschließlich terroristischer Inhalte und der Aufstachelung zu Gewalt."
+
+msgid "<strong>Harassment and hate:</strong> content that targets a person or group for abuse, threats or discrimination on the basis of a protected characteristic."
+msgstr "<strong>Belästigung und Hass:</strong> Inhalte, die eine Person oder Gruppe aufgrund eines geschützten Merkmals zum Ziel von Beschimpfungen, Drohungen oder Diskriminierung machen."
+
+msgid "<strong>Exposure of private data (doxxing):</strong> publishing or mapping the home, location or personal data of an identifiable private person without their consent, or designing a survey to collect it for that purpose."
+msgstr "<strong>Offenlegung privater Daten (Doxxing):</strong> das Veröffentlichen oder Kartieren des Wohnorts, des Aufenthaltsorts oder personenbezogener Daten einer identifizierbaren Privatperson ohne deren Einwilligung oder das Gestalten einer Umfrage, um solche Daten zu diesem Zweck zu erheben."
+
+msgid "<strong>Deliberately misleading civic content:</strong> surveys that impersonate a public authority or present a fake public consultation."
+msgstr "<strong>Vorsätzlich irreführende Inhalte mit öffentlichem Bezug:</strong> Umfragen, die sich als öffentliche Stelle ausgeben oder eine gefälschte Öffentlichkeitsbeteiligung darstellen."
+
+msgid "<strong>Spam and abuse of the platform:</strong> mass account creation, using Mapsurvey to send email to people who did not ask for it, malware, or attempts to break the service."
+msgstr "<strong>Spam und Missbrauch der Plattform:</strong> massenhaftes Anlegen von Konten, die Nutzung von Mapsurvey zum Versand von E-Mails an Personen, die nicht darum gebeten haben, Schadsoftware oder Versuche, den Dienst zu stören oder zu kompromittieren."
+
+msgid "Surveys that collect sensitive data — health, ethnicity, political opinion, data about children — are allowed only when the creator has a lawful basis and tells respondents why the data is collected."
+msgstr "Umfragen, die sensible Daten erheben – Gesundheit, ethnische Herkunft, politische Meinung, Daten über Kinder –, sind nur zulässig, wenn die erstellende Person über eine Rechtsgrundlage verfügt und den Teilnehmenden mitteilt, warum die Daten erhoben werden."
+
+msgid "2. How we detect it"
+msgstr "2. Wie wir Verstöße erkennen"
+
+msgid "<strong>Screening at publication.</strong> When a survey goes live, or a live survey is edited, its creator-written text — titles, questions, thank-you page in every language, redirect link — is scored for phishing signals: link shorteners, click trackers, impersonated brands, lure phrases, padding, one-question surveys, brand-new and disposable-email accounts. Scoring runs on our own servers; no text is sent to a third party."
+msgstr "<strong>Prüfung bei der Veröffentlichung.</strong> Wenn eine Umfrage live geht oder eine laufende Umfrage bearbeitet wird, wird der von der erstellenden Person verfasste Text – Titel, Fragen, Dankesseite in jeder Sprache, Weiterleitungslink – auf Phishing-Signale hin bewertet: Link-Verkürzer, Klick-Tracker, nachgeahmte Marken, Lockformulierungen, Fülltext, Umfragen mit nur einer Frage, ganz neue Konten und Konten mit Wegwerf-E-Mail-Adressen. Die Bewertung läuft auf unseren eigenen Servern; es wird kein Text an Dritte übermittelt."
+
+msgid "<strong>High scores are held before anyone sees them.</strong> A held survey shows respondents the same \"not available\" page as a survey that does not exist, and the creator sees an \"under review\" notice."
+msgstr "<strong>Umfragen mit hoher Bewertung werden zurückgehalten, bevor jemand sie sieht.</strong> Eine zurückgehaltene Umfrage zeigt Teilnehmenden dieselbe Seite „nicht verfügbar“ wie eine Umfrage, die nicht existiert, und die erstellende Person sieht den Hinweis „in Prüfung“."
+
+msgid "<strong>Reports from anyone.</strong> Every survey page and thank-you page carries a fixed notice — never enter passwords or card numbers in a Mapsurvey survey — and a <em>Report this survey</em> link that the creator cannot remove. No account is needed to report."
+msgstr "<strong>Meldungen von allen.</strong> Jede Umfrageseite und jede Dankesseite trägt einen festen Hinweis – geben Sie in einer Mapsurvey-Umfrage niemals Passwörter oder Kartennummern ein – und einen Link <em>Diese Umfrage melden</em>, den die erstellende Person nicht entfernen kann. Für eine Meldung ist kein Konto erforderlich."
+
+msgid "<strong>Registration defences.</strong> A honeypot field and per-connection rate limits on sign-up, with an audit log of blocked attempts. A new account cannot publish a survey or invite anyone to its workspace until it confirms its email address, and it cannot sign in at all after 24 hours without confirming."
+msgstr "<strong>Schutzmaßnahmen bei der Registrierung.</strong> Ein Honeypot-Feld und Ratenbegrenzungen je Verbindung bei der Registrierung, mit einem Prüfprotokoll der blockierten Versuche. Ein neues Konto kann keine Umfrage veröffentlichen und niemanden in seinen Arbeitsbereich einladen, bis es seine E-Mail-Adresse bestätigt hat, und nach 24 Stunden ohne Bestätigung ist überhaupt keine Anmeldung mehr möglich."
+
+msgid "<strong>Uploaded files</strong> — photo, audio and document answers — are checked by file signature, capped in size, stored privately and never published: only the survey's own team can open them."
+msgstr "<strong>Hochgeladene Dateien</strong> – Antworten in Form von Fotos, Audioaufnahmen und Dokumenten – werden anhand der Dateisignatur geprüft, in der Größe begrenzt, nicht öffentlich gespeichert und niemals veröffentlicht: Nur das eigene Team der Umfrage kann sie öffnen."
+
+msgid "3. How we moderate and remove it"
+msgstr "3. Wie wir moderieren und Inhalte entfernen"
+
+msgid "<strong>A person decides.</strong> Every hold and every report creates a review and notifies a moderator with the evidence. The moderator releases the survey or confirms the violation."
+msgstr "<strong>Ein Mensch entscheidet.</strong> Jedes Zurückhalten und jede Meldung erzeugt eine Prüfung und benachrichtigt eine Moderatorin oder einen Moderator unter Beifügung der Belege. Die Moderatorin oder der Moderator gibt die Umfrage frei oder bestätigt den Verstoß."
+
+msgid "<strong>Confirmed violations</strong> take the survey and the creator's other surveys offline and deactivate the account. Child sexual abuse material and credible threats are reported to the authorities."
+msgstr "<strong>Bestätigte Verstöße</strong> führen dazu, dass die Umfrage und die weiteren Umfragen der erstellenden Person offline genommen werden und das Konto deaktiviert wird. Darstellungen sexuellen Kindesmissbrauchs und glaubhafte Drohungen werden den Behörden gemeldet."
+
+msgid "<strong>Response time.</strong> Held surveys are usually reviewed within one day. Reports receive a first assessment within 2 business days. Reports of child sexual abuse material or of imminent harm are handled the same day."
+msgstr "<strong>Reaktionszeit.</strong> Zurückgehaltene Umfragen werden in der Regel innerhalb eines Tages geprüft. Meldungen erhalten innerhalb von 2 Werktagen eine erste Einschätzung. Meldungen über Darstellungen sexuellen Kindesmissbrauchs oder über unmittelbar drohenden Schaden werden am selben Tag bearbeitet."
+
+msgid "<strong>Appeals.</strong> A creator can appeal a decision by replying to our notice or writing to <a href=\"mailto:konuchovartem@mapsurvey.org\">konuchovartem@mapsurvey.org</a>."
+msgstr "<strong>Widerspruch.</strong> Eine erstellende Person kann einer Entscheidung widersprechen, indem sie auf unsere Mitteilung antwortet oder an <a href=\"mailto:konuchovartem@mapsurvey.org\">konuchovartem@mapsurvey.org</a> schreibt."
+
+msgid "<strong>Self-hosted installations</strong> are moderated by their operators. The same screening, holds, report link and review tools ship in the open-source code."
+msgstr "<strong>Selbst gehostete Installationen</strong> werden von ihren Betreibern moderiert. Dieselbe Prüfung, dasselbe Zurückhalten, derselbe Meldelink und dieselben Prüfwerkzeuge sind im Open-Source-Code enthalten."
+
+msgid "4. Protection from harassment"
+msgstr "4. Schutz vor Belästigung"
+
+msgid "Mapsurvey is not a social network. Respondents have no accounts, no profiles, and no way to contact each other or the creator through the platform. Interaction exists in two places, and both are controlled by the people responsible for the survey:"
+msgstr "Mapsurvey ist kein soziales Netzwerk. Teilnehmende haben keine Konten, keine Profile und keine Möglichkeit, über die Plattform miteinander oder mit der erstellenden Person Kontakt aufzunehmen. Interaktion gibt es an zwei Stellen, und beide werden von den für die Umfrage verantwortlichen Personen kontrolliert:"
+
+msgid "<strong>Shared maps (respondents).</strong> A creator may let respondents see other people's marks and react to them. Other people's comments are hidden by default. The creator can require approval before any mark appears, and can hide any individual comment at any time. Respondent names are never shown."
+msgstr "<strong>Gemeinsame Karten (Teilnehmende).</strong> Eine erstellende Person kann Teilnehmenden erlauben, die Markierungen anderer zu sehen und darauf zu reagieren. Kommentare anderer sind standardmäßig ausgeblendet. Die erstellende Person kann eine Freigabe verlangen, bevor eine Markierung erscheint, und kann jeden einzelnen Kommentar jederzeit ausblenden. Namen von Teilnehmenden werden niemals angezeigt."
+
+msgid "<strong>Comment threads (survey team).</strong> Members of a workspace can discuss a survey in threads. Only people invited to that workspace can see or post, and a workspace owner can remove members."
+msgstr "<strong>Kommentar-Threads (Umfrageteam).</strong> Mitglieder eines Arbeitsbereichs können eine Umfrage in Threads besprechen. Nur Personen, die in diesen Arbeitsbereich eingeladen wurden, können Beiträge sehen oder verfassen, und eine Inhaberin oder ein Inhaber des Arbeitsbereichs kann Mitglieder entfernen."
+
+msgid "Anyone who feels harassed through a survey — including by the survey itself — can use the <em>Report this survey</em> link or write to <a href=\"mailto:konuchovartem@mapsurvey.org\">konuchovartem@mapsurvey.org</a>. We do not tell the creator who reported."
+msgstr "Wer sich durch eine Umfrage belästigt fühlt – auch durch die Umfrage selbst –, kann den Link <em>Diese Umfrage melden</em> nutzen oder an <a href=\"mailto:konuchovartem@mapsurvey.org\">konuchovartem@mapsurvey.org</a> schreiben. Wir teilen der erstellenden Person nicht mit, wer die Meldung gemacht hat."
+
+msgid "5. Children and young people"
+msgstr "5. Kinder und Jugendliche"
+
+msgid "<strong>Accounts</strong> for building surveys are for people aged 16 and over; everyone confirms this when signing up. Schools and youth programmes use Mapsurvey through an adult's account."
+msgstr "<strong>Konten</strong> zum Erstellen von Umfragen sind für Personen ab 16 Jahren bestimmt; alle bestätigen dies bei der Registrierung. Schulen und Jugendprogramme nutzen Mapsurvey über das Konto einer erwachsenen Person."
+
+msgid "<strong>Respondents</strong> never create accounts and are not asked their age by the platform. A creator who surveys children is responsible for obtaining the consent their law requires — for example from parents or the school — and should not ask children for names, contact details, photos of people, or the location of their home."
+msgstr "<strong>Teilnehmende</strong> legen niemals Konten an und werden von der Plattform nicht nach ihrem Alter gefragt. Eine erstellende Person, die Kinder befragt, ist dafür verantwortlich, die nach dem für sie geltenden Recht erforderliche Einwilligung einzuholen – zum Beispiel von den Eltern oder der Schule –, und sollte Kinder nicht nach Namen, Kontaktdaten, Fotos von Personen oder der Lage ihres Zuhauses fragen."
+
+msgid "<strong>Reports</strong> that involve a child's safety are handled the same day."
+msgstr "<strong>Meldungen</strong>, die die Sicherheit eines Kindes betreffen, werden am selben Tag bearbeitet."
+
+msgid "6. Personal data"
+msgstr "6. Personenbezogene Daten"
+
+msgid "<strong>Respondents:</strong> no account, no name, no email, no IP address stored with responses, no tracking cookies, no analytics or advertising scripts on survey and public-results pages."
+msgstr "<strong>Teilnehmende:</strong> kein Konto, kein Name, keine E-Mail-Adresse, keine mit den Antworten gespeicherte IP-Adresse, keine Tracking-Cookies, keine Analyse- oder Werbeskripte auf Umfrageseiten und öffentlichen Ergebnisseiten."
+
+msgid "<strong>Creators:</strong> email and password only; product analytics on creator pages, with typed text masked."
+msgstr "<strong>Erstellende:</strong> nur E-Mail-Adresse und Passwort; Produktanalyse auf den Seiten für Erstellende, wobei eingegebener Text maskiert wird."
+
+msgid "<strong>Event registration on sites:</strong> a workspace may invite residents to an event on its site. Registering asks for a name and an email address, which are used to send the confirmation and are shown only to that workspace; they are deleted automatically 30 days after the event, earlier when the person cancels through the link in the confirmation or the workspace removes them."
+msgstr "<strong>Veranstaltungsanmeldung auf Websites:</strong> Ein Arbeitsbereich kann Anwohnende auf seiner Website zu einer Veranstaltung einladen. Bei der Anmeldung werden ein Name und eine E-Mail-Adresse abgefragt, die zum Versand der Bestätigung verwendet und nur diesem Arbeitsbereich angezeigt werden; sie werden 30 Tage nach der Veranstaltung automatisch gelöscht, früher, wenn die Person über den Link in der Bestätigung absagt oder der Arbeitsbereich sie entfernt."
+
+msgid "<strong>Data a creator chooses to collect.</strong> A creator can still design questions that collect personal data — a free-text answer, a photo, the location of someone's home. That data belongs to the creator, is visible only to their workspace, and is exported only by them."
+msgstr "<strong>Daten, deren Erhebung eine erstellende Person selbst wählt.</strong> Eine erstellende Person kann dennoch Fragen gestalten, mit denen personenbezogene Daten erhoben werden – eine Freitextantwort, ein Foto, die Lage des Zuhauses einer Person. Diese Daten gehören der erstellenden Person, sind nur für ihren Arbeitsbereich sichtbar und werden nur von ihr exportiert."
+
+msgid "<strong>Public results pages</strong> never show individual text answers, strip record-level identifiers, and show map features without who drew them. By default they mask any group smaller than 3 respondents as \"&lt;3\"; the creator can change this threshold."
+msgstr "<strong>Öffentliche Ergebnisseiten</strong> zeigen niemals einzelne Textantworten, entfernen Kennungen auf Ebene einzelner Datensätze und zeigen Kartenobjekte ohne Angabe, wer sie gezeichnet hat. Standardmäßig maskieren sie jede Gruppe mit weniger als 3 Teilnehmenden als „&lt;3“; die erstellende Person kann diesen Schwellenwert ändern."
+
+msgid "<strong>Deletion.</strong> Deleting a survey deletes its responses; account deletion is available on request."
+msgstr "<strong>Löschung.</strong> Das Löschen einer Umfrage löscht deren Antworten; die Löschung des Kontos ist auf Anfrage möglich."
+
+#, python-format
+msgid "The full list of what is recorded, where it is hosted and who processes it is on the <a href=\"%(trust_url)s\">Privacy &amp; Trust</a> page."
+msgstr "Die vollständige Liste dessen, was aufgezeichnet wird, wo es gehostet wird und wer es verarbeitet, finden Sie auf der Seite <a href=\"%(trust_url)s\">Datenschutz &amp; Vertrauen</a>."
+
+msgid "Reports, appeals and questions about these terms: <a href=\"mailto:konuchovartem@mapsurvey.org\">konuchovartem@mapsurvey.org</a>. Security vulnerabilities: see <a href=\"https://github.com/ganjasan/mapsurvey/blob/master/SECURITY.md\" rel=\"noopener\">SECURITY.md</a>. Contributors to the open-source project follow the <a href=\"https://github.com/ganjasan/mapsurvey/blob/master/CODE_OF_CONDUCT.md\" rel=\"noopener\">Code of Conduct</a>."
+msgstr "Meldungen, Widersprüche und Fragen zu diesen Bedingungen: <a href=\"mailto:konuchovartem@mapsurvey.org\">konuchovartem@mapsurvey.org</a>. Sicherheitslücken: siehe <a href=\"https://github.com/ganjasan/mapsurvey/blob/master/SECURITY.md\" rel=\"noopener\">SECURITY.md</a>. Wer zum Open-Source-Projekt beiträgt, hält sich an den <a href=\"https://github.com/ganjasan/mapsurvey/blob/master/CODE_OF_CONDUCT.md\" rel=\"noopener\">Verhaltenskodex (Code of Conduct)</a>."
