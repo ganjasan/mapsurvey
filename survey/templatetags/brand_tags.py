@@ -9,6 +9,7 @@ from django import template
 from django.utils.safestring import mark_safe
 
 from .. import brand
+from ..marketing_locales import DEFAULT_HOME, HOME_LOCALES
 
 register = template.Library()
 
@@ -34,3 +35,15 @@ def brand_jsonld():
 def website_jsonld():
     """WebSite (the site name Google shows), on the homepage pair only."""
     return _script(brand.website())
+
+
+@register.simple_tag
+def home_locales():
+    """The homepage's language versions, for hreflang, the switcher and the footer links."""
+    return HOME_LOCALES
+
+
+@register.simple_tag
+def default_home_path():
+    """Path of the hreflang x-default homepage."""
+    return DEFAULT_HOME.path

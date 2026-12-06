@@ -12,12 +12,18 @@ from django.utils.feedgenerator import Rss201rev2Feed
 
 from . import blog, changelog
 from .embedding import public_base_url
-from .seo_landings import HOME, SITE_ORIGIN, Crumb, build_breadcrumb_jsonld
+from .seo_landings import HOME, SITE_ORIGIN, Crumb, build_breadcrumb_jsonld, page_crumbs
 
 BLOG_CRUMB = Crumb("Blog", "/blog/")
 CHANGELOG_CRUMB = Crumb("Changelog", "/changelog/")
 BLOG_FEED_SIZE = 20
 CHANGELOG_FEED_SIZE = 30
+
+
+def _locale(request):
+    """(language code or None, URL prefix) of the translated route serving this request."""
+    code = getattr(request, 'page_locale', None)
+    return code, (f'/{code}' if code else '')
 
 
 def _is_staff(request):
@@ -27,7 +33,7 @@ def _is_staff(request):
 def blog_index(request):
     """/blog/ -- stories and articles in one grid. `?kind=` narrows to one kind; the chips are
     plain links and the canonical stays /blog/, so a filter mints no indexable duplicate."""
-    every = blog.feed_items()
+    every = blog.feed_items(code=_locale(request)[0])
     present = {item.filter for item in every}
     chips = [(value, label) for value, label in blog.filters() if value in present]
     active = request.GET.get('kind', '')
@@ -38,18 +44,19 @@ def blog_index(request):
         'items': items,
         'kind_chips': chips if len(chips) > 1 else [],
         'active_kind': active,
-        'breadcrumb_jsonld': build_breadcrumb_jsonld((HOME, BLOG_CRUMB)),
+        'breadcrumb_jsonld': build_breadcrumb_jsonld(page_crumbs(request, (HOME, BLOG_CRUMB))),
     })
 
 
-def _article_jsonld(article):
+def _article_jsonld(article, prefix=''):
     data = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": article.title,
         "description": article.summary,
-        "url": f"{SITE_ORIGIN}{article.url}",
-        "mainEntityOfPage": f"{SITE_ORIGIN}{article.url}",
+        "url": f"{SITE_ORIGIN}{prefix}{article.url}",
+        "mainEntityOfPage": f"{SITE_ORIGIN}{prefix}{article.url}",
+        "inLanguage": article.lang,
         "datePublished": article.date.isoformat(),
         "dateModified": (article.updated or article.date).isoformat(),
         "author": ({"@type": "Organization", "name": "Mapsurvey", "url": SITE_ORIGIN}
@@ -67,6 +74,8 @@ def blog_post(request, slug):
     article = blog.by_slug(slug)
     if article is None or (article.draft and not _is_staff(request)):
         raise Http404
+    code, prefix = _locale(request)
+    article = blog.localized(article, code)
     from .topics import chips_for   # reads `.topics`, which an article has too
     topic_chips = chips_for(article)
     entries = {entry.id: entry for entry in changelog.entries()}
@@ -74,14 +83,14 @@ def blog_post(request, slug):
         'article': article,
         'body_html': blog.render_body(article),
         'is_draft_preview': article.draft,
-        'canonical': f"{SITE_ORIGIN}{article.url}",
+        'canonical': f"{SITE_ORIGIN}{prefix}{article.url}",
         # Absolute: link-preview scrapers do not resolve a relative og:image.
         'og_image': f"{public_base_url(request)}{static(article.cover)}" if article.cover else '',
         'topic_chips': topic_chips,
         'changelog_entries': [entries[i] for i in article.changelog if i in entries],
-        'article_jsonld': _article_jsonld(article),
+        'article_jsonld': _article_jsonld(article, prefix),
         'breadcrumb_jsonld': build_breadcrumb_jsonld(
-            (HOME, BLOG_CRUMB, Crumb(article.title, article.url))),
+            page_crumbs(request, (HOME, BLOG_CRUMB)) + (Crumb(article.title, f'{prefix}{article.url}'),)),
     })
 
 

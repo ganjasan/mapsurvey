@@ -1,10 +1,13 @@
-{% load static i18n brand_tags %}
-<!DOCTYPE html>
-{% comment %}
+{% load static i18n brand_tags %}{% home_locales as home_locales %}{% comment %}
 page_lang, not LANGUAGE_CODE: no i18n context processor is installed, so LANGUAGE_CODE was always
 empty here, and the request language would label untranslated English pages as German. Only the
-homepage views set it (change ru-landing-hreflang).
-{% endcomment %}<html lang="{{ page_lang|default:'en' }}">
+homepage views set it (changes ru-landing-hreflang, german-landing-and-help).
+
+The whole document renders in that language, not the browser's: only the homepage is translated,
+and the German and Russian catalogs carry this template's navbar and footer for /de/ and /ru/. Without
+the pin a German browser would get German chrome around an English page that says lang="en".
+{% endcomment %}{% language page_lang|default:'en' %}<!DOCTYPE html>
+<html lang="{{ page_lang|default:'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,14 +25,13 @@ homepage views set it (change ru-landing-hreflang).
     <meta name="keywords" content="{% block meta_keywords %}PPGIS, participatory mapping, open source GIS, map survey, spatial data collection, urban planning tool, community engagement, Maptionnaire alternative{% endblock %}">
     <link rel="canonical" href="{% block canonical_url %}https://mapsurvey.org/{% endblock %}">
     {% comment %}
-    Language alternates (change ru-landing-hreflang). Every marketing page is the English and
-    the default version of itself; the homepage pair overrides this with the en/ru/x-default
-    triple. Built like the canonicals are: production host + path.
+    Language alternates (survey/marketing_locales.py, via the marketing_page context processor):
+    every version of this page plus x-default (the English one); an English-only page declares
+    itself as en and x-default. Built like the canonicals are: production host + path.
     {% endcomment %}
     {% block hreflang %}
-    <link rel="alternate" hreflang="en" href="https://mapsurvey.org{{ request.path }}">
-    <link rel="alternate" hreflang="x-default" href="https://mapsurvey.org{{ request.path }}">
-    {% endblock %}
+    {% for lang, url in page_alternates %}<link rel="alternate" hreflang="{{ lang }}" href="{{ url }}">
+    {% endfor %}{% endblock %}
 
     {# Open Graph #}
     <meta property="og:type" content="website">
@@ -105,24 +107,23 @@ homepage views set it (change ru-landing-hreflang).
             {% if GITHUB_REPO_URL %}
             <li><a href="{{ GITHUB_REPO_URL }}" target="_blank" rel="noopener" class="landing-nav__github">
                 <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                GitHub
+                <span class="landing-nav__github-label">GitHub</span>
             </a></li>
             {% endif %}
             {% comment %}
-            EN / RU switcher (change ru-landing-hreflang): plain links, because a crawler can follow a
-            link but not a language cookie. Only the homepage has a Russian twin, so only the homepage
-            pair (the views that set home_path) shows it; other pages link to /ru/ from the footer.
+            Language switcher (survey.marketing_locales.py): plain links, because a crawler can follow a
+            link but not a language cookie. It lists the versions of THIS page (context processor
+            marketing_page); a page that exists only in English shows none and links to the
+            translated homepages from the footer.
             {% endcomment %}
-            {% if home_path %}
+            {% if page_versions %}
             <li class="landing-nav__lang">
                 <span class="lang-switch">
-                    {% if home_path == '/ru/' %}
-                    <a href="/" class="lang-switch__btn" hreflang="en" lang="en" title="English">EN</a>
-                    <span class="lang-switch__current" aria-current="page">RU</span>
+                    {% for v in page_versions %}{% if v.current %}
+                    <span class="lang-switch__current" aria-current="page">{{ v.short }}</span>
                     {% else %}
-                    <span class="lang-switch__current" aria-current="page">EN</span>
-                    <a href="/ru/" class="lang-switch__btn" hreflang="ru" lang="ru" title="Русский">RU</a>
-                    {% endif %}
+                    <a href="{{ v.path }}" class="lang-switch__btn" hreflang="{{ v.code }}" lang="{{ v.code }}" title="{{ v.label }}">{{ v.short }}</a>
+                    {% endif %}{% endfor %}
                 </span>
             </li>
             {% endif %}
@@ -222,9 +223,9 @@ homepage views set it (change ru-landing-hreflang).
             <div class="landing-footer__bottom">
                 {% comment %}Each language is labelled in itself, untranslated: a Russian reader on an English page must recognise "Русский".{% endcomment %}
                 <div class="landing-footer__lang">
-                    <a href="/" hreflang="en" lang="en">English</a>
-                    <span aria-hidden="true">·</span>
-                    <a href="{% url 'index_ru' %}" hreflang="ru" lang="ru">Русский</a>
+                    {% for loc in home_locales %}{% if not forloop.first %}<span aria-hidden="true">·</span>
+                    {% endif %}<a href="{{ loc.path }}" hreflang="{{ loc.code }}" lang="{{ loc.code }}">{{ loc.label }}</a>
+                    {% endfor %}
                 </div>
                 <div class="landing-footer__license">{% blocktrans %}Mapsurvey is open-source software licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPLv3</a>{% endblocktrans %}</div>
                 <div class="landing-footer__copy">&copy; 2021&ndash;{% now "Y" %} Artem Koniukhov</div>
@@ -236,3 +237,4 @@ homepage views set it (change ru-landing-hreflang).
     {% include "partials/_support_chat.html" with hide_bubble=False %}
 </body>
 </html>
+{% endlanguage %}

@@ -1,0 +1,15 @@
+{
+  "title": "Olneys Zählung der weißen Eichhörnchen: von Papierkarten zu Mobilgeräten",
+  "place": "Olney, Illinois",
+  "sector": "Kommune",
+  "summary": "Olney, Illinois, nennt sich die Heimat der weißen Eichhörnchen. Die Stadt zählt sie seit 1977 jedes Jahr. In diesem Jahr wurde die Zählung online durchgeführt und erweitert.",
+  "credit_note": "Zählung der weißen Eichhörnchen, betreut von City Clerk Kelsie Sterchi",
+  "cover_alt": "Eine Familie aus Olney in einer Wohnstraße zeigt hinauf zu einem Eichhörnchen in den Bäumen, eine Person schreibt auf einem Klemmbrett",
+  "cover_credit": "Zählung in einer Wohnstraße. Foto: City of Olney.",
+  "facts": [
+    {"value": "1977", "label": "erste Zählung", "chip": "Seit 1977"},
+    {"value": "35", "label": "Zählgebiete", "chip": "35 Zählgebiete"},
+    {"value": "~100", "label": "Freiwillige jeden Oktober", "chip": "~100 Freiwillige"},
+    {"value": "Ganzjährig", "label": "Meldungen seit 2026", "chip": "Ganzjährige Meldungen"}
+  ]
+}

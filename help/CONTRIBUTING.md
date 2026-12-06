@@ -103,6 +103,35 @@ draft: true                           # keeps the page out of the build
 The sidebar is generated from the folders, so nothing in `astro.config.mjs` changes when
 you add a page.
 
+## Translations
+
+English is the root locale (`/how-to/…`); a translation lives in a folder named after the
+locale with the same file names: `src/content/docs/de/how-to/embed-a-survey.md` is the German
+`/de/how-to/embed-a-survey/`. German (`de`) is the only translated locale today.
+
+- **File and folder names stay English.** They are the slug; only the content is translated.
+- **A page without a translation still works**: Starlight serves the English text under
+  `/de/…` with a "not translated yet" notice. The generated references (`reference/api.md`,
+  `reference/mcp-tools.md`) stay English on purpose. So a new English page may ship first and
+  its German twin later — but when you **change** an English page, change its translation in
+  the same PR, because a stale translation carries no notice.
+- **Internal links carry the locale**: `/de/how-to/…` in a German page. A link to an anchor
+  uses the slug of the *German* heading (`#bevor-sie-beginnen`). The build checks both.
+- **UI labels are the German product's labels**, not your own translation: look the English
+  label up in `survey/locale/de/LC_MESSAGES/django.po`. If the catalog has no German for it,
+  the German UI shows it in English, so the page names the English label (with a gloss in
+  parentheses on first mention).
+- Formal address (**Sie**), „…“ quotes, and the standard headings: *Bevor Sie beginnen*,
+  *Schritte*, *Ergebnis*, *Verwandte Themen*.
+- **Strings of our own components** (the feedback block, "Open Mapsurvey") are in
+  `src/content/i18n/<code>.json`; a new key goes into every file there and into the schema in
+  `src/content.config.ts`. Sidebar group names are translated in `astro.config.mjs`
+  (`translations`).
+- **A new locale** = `locales.<code>` in `astro.config.mjs`, a `translations.<code>` on every
+  sidebar group, `src/content/docs/<code>/`, `src/content/i18n/<code>.json`, and the code in
+  `HELP_LOCALES` (`survey/help_links.py`) so the product links creators who work in that
+  language to it.
+
 ## Moving or renaming a page
 
 Slugs are identifiers: the product links to them (`survey/help_links.py`, with a test that

@@ -3,6 +3,10 @@
     python manage.py seed_story olney-white-squirrel-count
     python manage.py seed_story olney-white-squirrel-count [--publish | --draft]
 
+Translations sit next to it: `story.de.json` (the text fields of `stories.TRANSLATABLE`)
+and `body.de.html`; the row keeps them in `Story.translations` and the story then has a page
+at /de/stories/<slug>/.
+
 The story lives in survey/story_data/<slug>/: `story.json` (every scalar field, the
 cover/card/logo file names and `images: {key: file}`), `body.html` (the body, with
 pictures as `{img:key}` tokens) and `images/`. The repo is the source of truth; a
@@ -50,6 +54,27 @@ def load_story_data(slug, source=None):
     return meta, body
 
 
+def load_translations(slug, source=None):
+    """{code: fields} from `story.<code>.json` + `body.<code>.html` next to the story (change
+    german-landing-and-help). A translation is installed whole or refused: a half-German page
+    is worse than an English one."""
+    from survey.stories import translation_problems
+    base = story_dir(slug, source)
+    meta = json.loads((base / 'story.json').read_text(encoding='utf-8'))
+    found = {}
+    for path in sorted(base.glob('story.*.json')):
+        code = path.name.split('.')[1]
+        data = json.loads(path.read_text(encoding='utf-8'))
+        body = base / f'body.{code}.html'
+        if body.is_file():
+            data['body'] = body.read_text(encoding='utf-8')
+        problems = translation_problems(meta, data)
+        if problems:
+            raise CommandError(f"{slug}: {path.name}: {'; '.join(problems)}")
+        found[code] = data
+    return found
+
+
 def _attach(field_file, base, filename, slug):
     """Store `images/<filename>` under stories/<slug>/ and point the field at it."""
     path = base / 'images' / filename
@@ -78,6 +103,7 @@ class Command(BaseCommand):
         slug = opts['slug']
         meta, body = load_story_data(slug, opts.get('source'))
         base = story_dir(slug, opts.get('source'))
+        translations = load_translations(slug, opts.get('source'))
 
         if 'topics' in meta:
             # Change story-topics: a tag only earns a link when it names a registry topic.
@@ -93,6 +119,7 @@ class Command(BaseCommand):
                 if name in meta:
                     setattr(story, name, meta[name])
             story.body = body
+            story.translations = translations
             if opts['publish']:
                 story.is_published = True
             elif opts['draft'] or created:

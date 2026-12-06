@@ -7,24 +7,28 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 
 const MAIN_SITE = __MAIN_SITE__;
-const isHomepage = Astro.locals.starlightRoute.id === '';
+// The splash page of every locale ('' and 'de') gets only the default footer.
+const { id, locale } = Astro.locals.starlightRoute;
+const isHomepage = id === '' || id === locale;
+// Strings live in src/content/i18n/<code>.json.
+const t = Astro.locals.t;
 const supportUrl = `${MAIN_SITE}/?support=1`;
 ---
 
 {!isHomepage && (
   <div class="ms-feedback" data-ms-feedback>
     <div class="ms-feedback__row" data-ms-feedback-ask>
-      <p><strong>Was this page helpful?</strong></p>
-      <button type="button" data-ms-helpful="yes">Yes</button>
-      <button type="button" data-ms-helpful="no">No</button>
+      <p><strong>{t('ms.feedback.question')}</strong></p>
+      <button type="button" data-ms-helpful="yes">{t('ms.feedback.yes')}</button>
+      <button type="button" data-ms-helpful="no">{t('ms.feedback.no')}</button>
     </div>
     <form class="ms-feedback__note" data-ms-feedback-note hidden>
-      <input type="text" name="note" maxlength="300" placeholder="What were you looking for? (optional)" aria-label="What were you looking for?" />
-      <button type="submit">Send</button>
+      <input type="text" name="note" maxlength="300" placeholder={t('ms.feedback.notePlaceholder')} aria-label={t('ms.feedback.noteLabel')} />
+      <button type="submit">{t('ms.feedback.send')}</button>
     </form>
-    <p class="ms-feedback__row" data-ms-feedback-thanks hidden>Thanks — this helps us fix the page.</p>
+    <p class="ms-feedback__row" data-ms-feedback-thanks hidden>{t('ms.feedback.thanks')}</p>
     <p class="ms-feedback__stuck">
-      Still stuck? <a href={supportUrl} rel="noopener">Contact support</a> — we reply within a day, by email if you have left the page.
+      {t('ms.stuck.question')} <a href={supportUrl} rel="noopener">{t('ms.stuck.link')}</a> {t('ms.stuck.rest')}
     </p>
   </div>
 )}

@@ -1,4 +1,4 @@
-# Marketing site: vendor facts, category landings, blog, stories, topics, Russian homepage
+# Marketing site: vendor facts, category landings, blog, stories, topics, translated pages (de, ru)
 
 Moved verbatim from `CLAUDE.md` (change `claude-md-diet`). `CLAUDE.md` keeps the one-line rules; this file keeps the detail. Update it in the PR that changes the behaviour.
 
@@ -16,7 +16,9 @@ every `Fact.text` and the rendered hub. Import-time `_validate()` and `VendorReg
 a fact without a source or with a bad date. The five category pages (#251/#252) still carry
 hand-written tables; moving them onto the registry is the follow-up after #253. Mapsurvey's own
 hosting fact is the United States (Render, Oregon) — the "EU-hosted / Frankfurt" wording that
-survived on the Maptionnaire page until this change must not come back.
+survived on the Maptionnaire page until this change must not come back. The same wording was removed from the
+planners / government / researchers pages (change `german-landing-and-help`);
+`test_no_template_claims_eu_hosting` scans every template.
 
 **Category landings (`/community-engagement-platform/`, `/civic-engagement/`,
 `/public-consultation-software/`, `/participatory-budgeting/`; change `seo-landings-rewrite`, #251)**:
@@ -86,14 +88,43 @@ landing is a plain chip and a candidate page for epic #257. `/stories/?topic=<sl
 index; its canonical stays `/stories/`. Production stories seeded from the ops repo are tagged in
 the admin. A new landing page gets its topic by setting `landing_key`, never by a second list.
 
-**Russian homepage and hreflang (change `ru-landing-hreflang`, issue #248)**: `/ru/` is the
-homepage rendered by `views.index_ru` under `lang_override('ru')` — one route, NOT `i18n_patterns`,
-and `ru` stays out of `LANGUAGES` (the creator catalog is incomplete). `home_path` and `page_lang`
-in the context tell `base_landing.html` which twin it is rendering: brand/anchors stay on `/ru/`, the
-EN/RU switcher shows only on the pair, `<html lang>` comes from `page_lang` (there is no i18n context
-processor, so `LANGUAGE_CODE` is empty in templates). Every `base_landing` page emits `hreflang`
-`en` + `x-default` for itself; `landing.html` overrides that with the `en`/`ru`/`x-default` triple,
-which the sitemap repeats as `xhtml:link`. `RussianLandingHreflangTest` fails when a homepage msgid
-has no compiled `ru` translation — a new `{% trans %}` on the homepage needs its Russian in the same
+**Translated marketing pages and hreflang (changes `ru-landing-hreflang` #248,
+`german-landing-and-help`)**: `survey/marketing_locales.py` is the ONE registry: `HOME_LOCALES`
+(`/`, `/de/`, `/ru/`) and `TRANSLATED_PAGES[code]` — the URL names of the inner pages a language
+has. German has the whole marketing site (audience pages, category landings, alternatives, the tool
+guide, pricing, Pro, services, trust, demo request); Russian has the homepage only. No
+`i18n_patterns`: `/ru/` and `/de/` are `views.index_ru` / `index_de`, and every other German page
+goes through ONE route `de/<path:rest>` → `views.translated_page`, which resolves the ENGLISH URL,
+answers 404 unless its name is in the registry, runs the English view under
+`translation.override`, and passes the HTML through `_localize_links` (internal `href` / `action`
+of registry pages get the prefix; links to pages without a version — changelog, editor,
+login — stay English). So a page becomes German by: its name in `TRANSLATED_PAGES['de']` + its
+strings in `survey/locale/de/` — never a second view or a copied template. `ru` stays out of
+`LANGUAGES` (creator catalog incomplete); `de` is a full UI language as well. The
+`marketing_page` context processor gives `base_landing.html` `page_lang` (drives `<html lang>` and
+the `{% language %}` wrapper), `page_prefix` (canonical / `og:url` are
+`https://mapsurvey.org{{ page_prefix }}/…`), `page_alternates` (hreflang set of THIS page, each
+version self-referencing, `x-default` = English) and `page_versions` (the nav switcher: only
+languages this page has); the footer always links every translated homepage. The sitemap lists
+each version with the same `xhtml:link` set. Registry text (`seo_landings.py`, `vendors.py`) is
+translated at render time by `seo_landings.localized()` — strings stay English in the source and
+are looked up through gettext; a vendor's `country` stays an English KEY (region filter) and is
+translated in the template. Guards in `test_landing_page_localization.py`: `RussianLandingHreflangTest`
+(homepage msgids have `ru`), `MarketingCatalogTest` (every template msgid — read from compiled
+template nodes, incl. `context` — every registry string and every `_()` in `pro_interest.py`,
+`demo_request.py`, `billing/features.py` has `de`; no German string claims EU hosting), so a new
+`{% trans %}` on a marketing page needs its German (and, on the homepage, Russian) in the same
+PR; catalogs are appended by hand, compiled with `msgfmt --check-format`. **Content is translated per object** (`CONTENT_PAGES`, `has_version`):
+an article is German when `survey/blog/de/<same file name>` exists (header `title`, `summary`,
+`cover_alt` + body; the loader refuses a file that matches no article or changes its
+`{static:}` / `{help:}` tokens), a story when its row has `translations['de']` — written by
+`seed_story` from `story.de.json` + `body.de.html` (fields of `stories.TRANSLATABLE`). A story is
+read in German only inside `stories.reading_in(code)`, which the translated routes set around
+view + render; `Story.from_db` overlays the translation in memory and `save()` refuses such an
+instance — never localise a story by hand at a query site, never key it off the UI language.
+Untranslated items have NO German URL: the German indexes list them in English (`lang="en"`)
+with their English link. `/de/terms/` carries the "English version applies" note. The changelog
+and RSS feeds stay English. The nav collapses to
+the burger below 1100px because the translated bar does not fit narrower.
 PR. Sitemap/robots URLs come from `_public_base_url` (`X-Forwarded-Proto`, else `SITE_URL`'s scheme
 on its host), because `request.scheme` is `http` behind the proxy.

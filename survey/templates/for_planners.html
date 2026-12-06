@@ -4,8 +4,8 @@
 {% block title %}{% trans "Mapsurvey for Urban Planners — Free Map-Based Community Engagement" %}{% endblock %}
 {% block meta_description %}{% trans "Gather public input on a map: residents pin problems, draw the routes they walk, and outline areas for change. A free, open-source community-engagement and public-consultation tool for planners — export to QGIS." %}{% endblock %}
 {% block meta_keywords %}{% trans "community engagement mapping, public consultation map survey, participatory planning tool, map-based public input, PPGIS planning, urban planning survey, Maptionnaire alternative" %}{% endblock %}
-{% block canonical_url %}https://mapsurvey.org/for-planners/{% endblock %}
-{% block og_url %}https://mapsurvey.org/for-planners/{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/for-planners/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/for-planners/{% endblock %}
 {% block og_title %}{% trans "Mapsurvey for Urban Planners — map-based public input, free" %}{% endblock %}
 {% block structured_data %}{% include "partials/_landing_structured_data.html" %}{% endblock %}
 
@@ -31,7 +31,7 @@
   <div class="hero__content aud-lead">
     <h1 class="hero__headline">{% trans "Mapsurvey for urban planners" %}</h1>
     <p class="hero__description">
-      {% trans "Collect public input where it actually lives — on the map. Residents pin the problem intersections, draw the routes they walk, and outline the areas they want changed, alongside normal survey questions. It's map-based community engagement without the enterprise price tag: free, open-source, EU-hosted, and it exports straight to QGIS." %}
+      {% trans "Collect public input where it actually lives — on the map. Residents pin the problem intersections, draw the routes they walk, and outline the areas they want changed, alongside normal survey questions. It's map-based community engagement without the enterprise price tag: free, open-source, self-hostable, and it exports straight to QGIS." %}
     </p>
     <div class="hero__cta-group">
       <a href="{% url 'django_registration_register' %}?utm_source=planners&amp;utm_medium=for_planners" class="btn-primary-landing">{% trans "Start free — build a consultation" %}</a>
@@ -41,7 +41,7 @@
     </div>
     <div class="hero__badges">
       <span class="hero__badge">{% trans "Free & open source" %}</span>
-      <span class="hero__badge">{% trans "EU-hosted / GDPR" %}</span>
+      <span class="hero__badge">{% trans "Self-hostable / GDPR" %}</span>
       <span class="hero__badge">{% trans "Exports to QGIS" %}</span>
       <span class="hero__badge">{% trans "No per-survey fees" %}</span>
     </div>

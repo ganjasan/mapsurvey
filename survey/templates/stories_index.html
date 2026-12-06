@@ -3,8 +3,8 @@
 
 {% block title %}{% trans "Stories — participatory-mapping projects & results | Mapsurvey" %}{% endblock %}
 {% block meta_description %}{% trans "Real participatory-mapping projects built with Mapsurvey: community engagement, public consultation, and open-data stories with maps and results." %}{% endblock %}
-{% block canonical_url %}https://mapsurvey.org/stories/{% endblock %}
-{% block og_url %}https://mapsurvey.org/stories/{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/stories/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/stories/{% endblock %}
 {% block og_title %}{% trans "Mapsurvey Stories" %}{% endblock %}
 
 {% block structured_data %}
@@ -28,7 +28,7 @@
     {% comment %}Change story-topics: ?topic= filters the grid; canonical stays /stories/.{% endcomment %}
     <nav class="topic-chips topic-filter" aria-label="{% trans 'Filter by topic' %}">
       <a href="{% url 'stories_index' %}"{% if not active_topic %} class="is-active" aria-current="true"{% endif %}>{% trans "All" %}</a>
-      {% for topic in topic_chips %}<a href="{% url 'stories_index' %}?topic={{ topic.slug }}"{% if active_topic and active_topic.slug == topic.slug %} class="is-active" aria-current="true"{% endif %}>{{ topic.label }}</a>{% endfor %}
+      {% for topic in topic_chips %}<a href="{% url 'stories_index' %}?topic={{ topic.slug }}"{% if active_topic and active_topic.slug == topic.slug %} class="is-active" aria-current="true"{% endif %}>{% trans topic.label %}</a>{% endfor %}
     </nav>
     {% endif %}
     {% if stories %}
