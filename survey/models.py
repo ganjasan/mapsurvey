@@ -2081,6 +2081,12 @@ class SignupAttribution(models.Model):
     # Path of the first marketing page seen (from the first-touch cookie); empty
     # for rows captured before the cookie existed.
     landing_path = models.CharField(max_length=200, blank=True)
+    # What the creator SAID on the registration form (change signup-heard-from,
+    # #810), next to what we observed above. A slug from
+    # `events.HEARD_FROM_CHOICES`; empty = not answered (or invited, or before
+    # the question existed). The detail is kept only for `other`.
+    heard_from = models.CharField(max_length=20, blank=True, default='')
+    heard_from_detail = models.CharField(max_length=200, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:

@@ -274,6 +274,24 @@ class RegistrationAbuseForm(RegistrationForm):
         for name in ("password1", "password2"):
             if name in self.fields:
                 self.fields[name].help_text = ""
+        # "How did you hear about Mapsurvey?" (change signup-heard-from, #810):
+        # optional, so a blank answer never costs a sign-up. The detail is in
+        # the HTML for no-JS visitors; the template shows it only for `other`
+        # and clean() keeps it only then. The view removes both for invited
+        # sign-ups (`drop_heard_from`).
+        from .events import HEARD_FROM_CHOICES, HEARD_FROM_DETAIL_MAX
+        self.fields["heard_from"] = forms.ChoiceField(
+            required=False,
+            label=_("How did you hear about Mapsurvey?"),
+            choices=[("", _("Choose one (optional)"))] + list(HEARD_FROM_CHOICES),
+        )
+        self.fields["heard_from_detail"] = forms.CharField(
+            required=False,
+            label=_("Where did you hear about it?"),
+            # No server max_length: a longer paste is cut in clean(), never
+            # an error on a field nobody had to fill.
+            widget=forms.TextInput(attrs={"maxlength": HEARD_FROM_DETAIL_MAX}),
+        )
         # Age and terms confirmation (change dpga-readiness): self-declared,
         # nothing stored beyond the account itself. Label is rendered with a
         # link to /terms/ by the template.
@@ -298,6 +316,29 @@ class RegistrationAbuseForm(RegistrationForm):
             raise forms.ValidationError(
                 _("An account with this email already exists."), code="email_taken")
         return email
+
+    def clean(self):
+        cleaned = super().clean() or self.cleaned_data
+        if "heard_from" in self.fields:
+            from .events import HEARD_FROM_DETAIL_MAX
+            if cleaned.get("heard_from") == "other":
+                cleaned["heard_from_detail"] = (
+                    cleaned.get("heard_from_detail") or "")[:HEARD_FROM_DETAIL_MAX]
+            else:
+                cleaned["heard_from_detail"] = ""
+        return cleaned
+
+    def heard_from_answer(self):
+        """(choice, detail) for `persist_signup_attribution`; blanks when not asked."""
+        if "heard_from" not in self.fields:
+            return ("", "")
+        data = getattr(self, "cleaned_data", {})
+        return (data.get("heard_from") or "", data.get("heard_from_detail") or "")
+
+    def drop_heard_from(self):
+        """An invited sign-up is not asked: the invitation is the answer."""
+        self.fields.pop("heard_from", None)
+        self.fields.pop("heard_from_detail", None)
 
 
 class ResendActivationForm(forms.Form):

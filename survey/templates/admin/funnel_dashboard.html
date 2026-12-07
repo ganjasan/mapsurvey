@@ -140,6 +140,11 @@
         {% for r in sources.rows %}<tr><td>{{ r.source }}</td><td>{{ r.regs }}</td></tr>{% endfor %}
       </table>
       {% if not sources.available %}<div class="subtle" style="margin-top:6px">No attributed signups yet — capture runs from deploy onward (no backfill), so pre-deploy signups show as “unknown”.</div>{% endif %}
+      <h3 style="margin-top:12px">Heard from <span class="subtle">(self-reported, 7d)</span></h3>
+      <table class="funnel" id="heard-from-breakdown">
+        <tr><th>Answer</th><th>Regs</th></tr>
+        {% for r in sources.heard_from %}<tr><td>{{ r.source }}</td><td>{{ r.regs }}</td></tr>{% endfor %}
+      </table>
     </div>
     <div class="panel">
       <h3>Cluster radar</h3>

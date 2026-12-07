@@ -197,6 +197,12 @@ class AbuseProtectedRegistrationView(AsyncEmailRegistrationView):
             initial["email"] = invitation.email
         return initial
 
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        if self._invitation() is not None:
+            form.drop_heard_from()
+        return form
+
     def _invitation(self):
         """The parked workspace invitation this registration will accept, if any.
 
@@ -312,6 +318,9 @@ class AbuseProtectedRegistrationView(AsyncEmailRegistrationView):
         # editor now, not a wall in front of it.
         from django.contrib.auth import login as auth_login
 
+        # The `user_registered` receiver writes the attribution row and only
+        # gets the request, so the self-reported answer rides on it (#810).
+        self.request.signup_heard_from = form.heard_from_answer()
         user = super().register(form)
         persist_signup_attribution(user, self.request)
         auth_login(self.request, user, backend=DirectActivationView.AUTH_BACKEND)

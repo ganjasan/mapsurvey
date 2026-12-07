@@ -6820,3 +6820,47 @@ msgstr ""
 #. rename-landings-to-sites
 msgid "Site address"
 msgstr ""
+
+#: survey/abuse.py
+msgid "How did you hear about Mapsurvey?"
+msgstr ""
+
+#: survey/abuse.py
+msgid "Choose one (optional)"
+msgstr ""
+
+#: survey/abuse.py
+msgid "Where did you hear about it?"
+msgstr ""
+
+#: survey/events.py
+msgid "Search engine (Google, Bing…)"
+msgstr ""
+
+#: survey/events.py
+msgid "AI assistant (ChatGPT, Gemini…)"
+msgstr ""
+
+#: survey/events.py
+msgid "Colleague or friend"
+msgstr ""
+
+#: survey/events.py
+msgid "Teacher or course"
+msgstr ""
+
+#: survey/events.py
+msgid "Conference or event"
+msgstr ""
+
+#: survey/events.py
+msgid "LinkedIn or social media"
+msgstr ""
+
+#: survey/events.py
+msgid "Article, blog or tool directory"
+msgstr ""
+
+#: survey/events.py
+msgid "Other"
+msgstr ""

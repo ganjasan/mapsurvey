@@ -15543,3 +15543,43 @@ msgstr "Meer resultaten"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Positie wijzigen"
+
+#: survey/abuse.py
+msgid "How did you hear about Mapsurvey?"
+msgstr "Hoe heeft u over Mapsurvey gehoord?"
+
+#: survey/abuse.py
+msgid "Choose one (optional)"
+msgstr "Kies er een (optioneel)"
+
+#: survey/abuse.py
+msgid "Where did you hear about it?"
+msgstr "Waar heeft u erover gehoord?"
+
+#: survey/events.py
+msgid "Search engine (Google, Bing…)"
+msgstr "Zoekmachine (Google, Bing…)"
+
+#: survey/events.py
+msgid "AI assistant (ChatGPT, Gemini…)"
+msgstr "AI-assistent (ChatGPT, Gemini…)"
+
+#: survey/events.py
+msgid "Colleague or friend"
+msgstr "Collega of vriend"
+
+#: survey/events.py
+msgid "Teacher or course"
+msgstr "Docent of cursus"
+
+#: survey/events.py
+msgid "Conference or event"
+msgstr "Congres of evenement"
+
+#: survey/events.py
+msgid "LinkedIn or social media"
+msgstr "LinkedIn of sociale media"
+
+#: survey/events.py
+msgid "Article, blog or tool directory"
+msgstr "Artikel, blog of tooloverzicht"

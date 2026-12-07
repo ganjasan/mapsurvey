@@ -15486,3 +15486,43 @@ msgstr "Hasil lainnya"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Ubah posisi"
+
+#: survey/abuse.py
+msgid "How did you hear about Mapsurvey?"
+msgstr "Dari mana Anda mengetahui Mapsurvey?"
+
+#: survey/abuse.py
+msgid "Choose one (optional)"
+msgstr "Pilih salah satu (opsional)"
+
+#: survey/abuse.py
+msgid "Where did you hear about it?"
+msgstr "Di mana Anda mendengarnya?"
+
+#: survey/events.py
+msgid "Search engine (Google, Bing…)"
+msgstr "Mesin pencari (Google, Bing…)"
+
+#: survey/events.py
+msgid "AI assistant (ChatGPT, Gemini…)"
+msgstr "Asisten AI (ChatGPT, Gemini…)"
+
+#: survey/events.py
+msgid "Colleague or friend"
+msgstr "Rekan kerja atau teman"
+
+#: survey/events.py
+msgid "Teacher or course"
+msgstr "Dosen, guru, atau kursus"
+
+#: survey/events.py
+msgid "Conference or event"
+msgstr "Konferensi atau acara"
+
+#: survey/events.py
+msgid "LinkedIn or social media"
+msgstr "LinkedIn atau media sosial"
+
+#: survey/events.py
+msgid "Article, blog or tool directory"
+msgstr "Artikel, blog, atau direktori alat"

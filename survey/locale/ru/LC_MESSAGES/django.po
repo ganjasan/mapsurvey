@@ -10738,3 +10738,47 @@ msgstr "Ещё результаты"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Изменить положение"
+
+#: survey/abuse.py
+msgid "How did you hear about Mapsurvey?"
+msgstr "Откуда вы узнали о Mapsurvey?"
+
+#: survey/abuse.py
+msgid "Choose one (optional)"
+msgstr "Выберите вариант (необязательно)"
+
+#: survey/abuse.py
+msgid "Where did you hear about it?"
+msgstr "Где именно вы о нас узнали?"
+
+#: survey/events.py
+msgid "Search engine (Google, Bing…)"
+msgstr "Поисковик (Google, Bing…)"
+
+#: survey/events.py
+msgid "AI assistant (ChatGPT, Gemini…)"
+msgstr "ИИ-ассистент (ChatGPT, Gemini…)"
+
+#: survey/events.py
+msgid "Colleague or friend"
+msgstr "Коллега или знакомый"
+
+#: survey/events.py
+msgid "Teacher or course"
+msgstr "Преподаватель или курс"
+
+#: survey/events.py
+msgid "Conference or event"
+msgstr "Конференция или мероприятие"
+
+#: survey/events.py
+msgid "LinkedIn or social media"
+msgstr "LinkedIn или соцсети"
+
+#: survey/events.py
+msgid "Article, blog or tool directory"
+msgstr "Статья, блог или каталог сервисов"
+
+#: survey/events.py
+msgid "Other"
+msgstr "Другой вариант"

@@ -9,6 +9,8 @@ import re
 import time
 from urllib.parse import urlparse
 
+from django.utils.translation import gettext_lazy as _lazy
+
 logger = logging.getLogger(__name__)
 
 # Order matters: the first bucket whose pattern matches wins, and several hosts
@@ -275,18 +277,44 @@ def first_touch_for_signup(request):
     }
 
 
+#: Answers to "How did you hear about Mapsurvey?" on the registration form
+#: (change signup-heard-from, #810). ONE registry: the form, the funnel
+#: dashboard and the admin read it. Slugs are stored and sent to PostHog, so
+#: never rename one; add a row instead. Colleague and teacher sit near the top
+#: on purpose: they are the channels no referrer can show.
+HEARD_FROM_CHOICES = (
+    ('search', _lazy('Search engine (Google, Bing…)')),
+    ('ai', _lazy('AI assistant (ChatGPT, Gemini…)')),
+    ('colleague', _lazy('Colleague or friend')),
+    ('teacher', _lazy('Teacher or course')),
+    ('event', _lazy('Conference or event')),
+    ('social', _lazy('LinkedIn or social media')),
+    ('article', _lazy('Article, blog or tool directory')),
+    ('other', _lazy('Other')),
+)
+HEARD_FROM_VALUES = frozenset(value for value, _label in HEARD_FROM_CHOICES)
+HEARD_FROM_DETAIL_MAX = 200
+
+
 def persist_signup_attribution(user, request):
     """Create the SignupAttribution row for a newly registered creator.
 
     Fail-open: any error is swallowed so registration always completes (mirrors
     emit_event). Reads the first-touch cookie, then the legacy session values.
+    The self-reported answer comes from `request.signup_heard_from`, set by the
+    registration view from the validated form before the account is created.
     """
     try:
         from .models import SignupAttribution
         if SignupAttribution.objects.filter(user=user).exists():
             return None
         ft = first_touch_for_signup(request)
+        heard_from, heard_detail = getattr(request, 'signup_heard_from', None) or ('', '')
+        if heard_from not in HEARD_FROM_VALUES:
+            heard_from, heard_detail = '', ''
         row = SignupAttribution.objects.create(
+            heard_from=heard_from,
+            heard_from_detail=(heard_detail or '')[:HEARD_FROM_DETAIL_MAX] if heard_from == 'other' else '',
             user=user,
             raw_referrer=ft['raw_referrer'][:512],
             source_bucket=ft['bucket'] or 'direct',

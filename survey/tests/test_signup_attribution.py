@@ -357,3 +357,151 @@ class ReclassifyAttributionCommandTest(TestCase):
         self.assertEqual(_SA.objects.get(user=u1).source_bucket, 'direct')
         self.assertEqual(_SA.objects.get(user=u2).source_bucket, 'ai')
         self.assertIn('reclassified: 2', out.getvalue())
+
+
+class SelfReportedSourceTest(TestCase):
+    """"How did you hear about Mapsurvey?" on the registration form (change signup-heard-from, #810)."""
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()   # registration rate-limit counters
+
+    def _post(self, **overrides):
+        data = {
+            "username": "heard_user",
+            "email": "heard@example.com",
+            "password1": "Xx12345!secure",
+            "password2": "Xx12345!secure",
+            "website": "",
+            "accept_terms": "on",
+        }
+        data.update(overrides)
+        return self.client.post("/accounts/register/", data)
+
+    def _row(self):
+        return SignupAttribution.objects.get(user__username="heard_user")
+
+    def test_blank_answer_registers_normally(self):
+        """
+        GIVEN a visitor who leaves the question blank
+        WHEN they register
+        THEN the account exists and the attribution row has no self-reported source
+        """
+        response = self._post()
+        self.assertEqual(response.status_code, 302)
+        row = self._row()
+        self.assertEqual(row.heard_from, "")
+        self.assertEqual(row.heard_from_detail, "")
+
+    def test_fixed_choice_is_stored(self):
+        """
+        GIVEN a visitor choosing "Teacher or course"
+        WHEN they register
+        THEN the row stores heard_from = teacher and no detail
+        """
+        self._post(heard_from="teacher")
+        row = self._row()
+        self.assertEqual(row.heard_from, "teacher")
+        self.assertEqual(row.heard_from_detail, "")
+
+    def test_other_keeps_trimmed_text(self):
+        """
+        GIVEN a visitor choosing "Other" and typing text with surrounding spaces
+        WHEN they register
+        THEN the row stores the trimmed text
+        """
+        self._post(heard_from="other", heard_from_detail="  a podcast about planning  ")
+        row = self._row()
+        self.assertEqual(row.heard_from, "other")
+        self.assertEqual(row.heard_from_detail, "a podcast about planning")
+
+    def test_other_text_is_cut_not_refused(self):
+        """
+        GIVEN a visitor choosing "Other" and pasting 500 characters
+        WHEN they register
+        THEN the sign-up succeeds and the stored text is cut to 200 characters
+        """
+        response = self._post(heard_from="other", heard_from_detail="x" * 500)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(self._row().heard_from_detail), 200)
+
+    def test_detail_without_other_is_dropped(self):
+        """
+        GIVEN a visitor choosing "Colleague or friend" with text left in the detail field
+        WHEN they register
+        THEN only the choice is stored
+        """
+        self._post(heard_from="colleague", heard_from_detail="Some Name")
+        row = self._row()
+        self.assertEqual(row.heard_from, "colleague")
+        self.assertEqual(row.heard_from_detail, "")
+
+    def test_unknown_value_is_refused(self):
+        """
+        GIVEN a request posting a heard_from value outside the choices
+        WHEN it is submitted
+        THEN the form re-renders with an error on that field and no account is created
+        """
+        response = self._post(heard_from="billboard")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("heard_from", response.context["form"].errors)
+        self.assertFalse(User.objects.filter(username="heard_user").exists())
+
+    def test_form_renders_the_question(self):
+        """
+        GIVEN a visitor opening the registration page
+        WHEN it renders
+        THEN the select and the detail group are on the page
+        """
+        response = self.client.get("/accounts/register/")
+        self.assertContains(response, 'name="heard_from"')
+        self.assertContains(response, 'id="heard-from-detail-group"')
+
+    def test_invited_signup_is_not_asked(self):
+        """
+        GIVEN a registration page opened from a workspace invitation
+        WHEN it renders
+        THEN the question is not on the page
+        """
+        from types import SimpleNamespace
+        from survey.views import AbuseProtectedRegistrationView
+        invitation = SimpleNamespace(email="invited@example.com",
+                                     organization=SimpleNamespace(name="Team"))
+        with _ai_patch.object(AbuseProtectedRegistrationView, "_invitation",
+                              return_value=invitation):
+            response = self.client.get("/accounts/register/")
+        self.assertNotContains(response, 'name="heard_from"')
+        self.assertNotContains(response, 'id="heard-from-detail-group"')
+
+    def test_event_carries_slug_but_not_text(self):
+        """
+        GIVEN a visitor choosing "Other" with a detail text
+        WHEN they register
+        THEN creator_registered carries heard_from = other as an event property and in
+             $set_once, and the detail text appears nowhere in the properties
+        """
+        with _ai_patch("survey.signals.pe.emit") as emit:
+            self._post(heard_from="other", heard_from_detail="Jane at the city office")
+        calls = [c for c in emit.call_args_list if c.args[0] == _pe.CREATOR_REGISTERED]
+        self.assertEqual(len(calls), 1)
+        props = calls[0].args[2]
+        self.assertEqual(props["heard_from"], "other")
+        self.assertEqual(props["$set_once"]["heard_from"], "other")
+        self.assertNotIn("Jane", str(props))
+
+    def test_dashboard_breakdown(self):
+        """
+        GIVEN recent sign-ups: two answered "AI assistant", one did not answer
+        WHEN the funnel dashboard's source breakdown runs
+        THEN the self-reported rows count two under the AI label and one as not answered
+        """
+        for i in range(2):
+            u = User.objects.create_user(f"said_ai_{i}", password="x")
+            SignupAttribution.objects.create(user=u, source_bucket="direct", heard_from="ai")
+        u = User.objects.create_user("said_nothing", password="x")
+        SignupAttribution.objects.create(user=u, source_bucket="google")
+
+        rows = CreatorFunnelService().signups_by_source()["heard_from"]
+        by = {r["source"]: r["regs"] for r in rows}
+        self.assertEqual(by.get("AI assistant (ChatGPT, Gemini…)"), 2)
+        self.assertEqual(by.get("not answered"), 1)

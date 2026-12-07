@@ -163,9 +163,11 @@ admin.site.register(Story, StoryAdmin)
 
 @admin.register(SignupAttribution)
 class SignupAttributionAdmin(admin.ModelAdmin):
-    list_display = ('user', 'utm_source', 'source_bucket', 'utm_campaign', 'created_at')
-    list_filter = ('source_bucket', 'utm_source')
-    search_fields = ('user__username', 'utm_source', 'utm_campaign', 'raw_referrer')
+    list_display = ('user', 'utm_source', 'source_bucket', 'heard_from', 'heard_from_detail',
+                    'utm_campaign', 'created_at')
+    list_filter = ('source_bucket', 'heard_from', 'utm_source')
+    search_fields = ('user__username', 'utm_source', 'utm_campaign', 'raw_referrer',
+                     'heard_from_detail')
     readonly_fields = ('created_at',)
 
 
