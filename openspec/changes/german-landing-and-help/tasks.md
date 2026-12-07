@@ -45,7 +45,9 @@
 - [x] Terms: template translatable, German text, "English version applies" note
 - [x] Translate the shipped article and the shipped story (Olney); catalog entries for the three page families
 - [x] Tests: `GermanContentTest`; catalog guard covers the new templates
-- [ ] Owner: add `story.de.json` + `body.de.html` for the stories kept outside the repo and re-run `seed_story` on production
+- [x] `install_story_translation <slug> <code> --from DIR` for stories whose files are not in the repo (re-tokenises picture URLs; `seed_story` keeps such translations)
+- [x] German text for the three stories kept outside the repo, made from their published pages and handed to the owner as files
+- [ ] Owner: run `install_story_translation` for those three stories on production
 
 ## Hosting wording
 

@@ -110,6 +110,10 @@ The blog index, the stories index, each blog article and each customer story SHA
 - **WHEN** a visitor whose `Accept-Language` is `de` requests `/stories/<slug>/`
 - **THEN** the story is in English
 
+#### Scenario: Translating a story that is only in the database
+- **WHEN** `install_story_translation <slug> de --from DIR` runs for a published story, with a body that carries the published URL of one of the story's pictures
+- **THEN** the story has a German page, the picture is stored as an `{img:key}` token, and the English text and publication state are unchanged
+
 #### Scenario: A broken translation
 - **WHEN** a translation file matches no article, drops a picture or help link, or a story translation lacks a title or body
 - **THEN** the loader or `seed_story` refuses it and names the file

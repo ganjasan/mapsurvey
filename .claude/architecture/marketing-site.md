@@ -118,7 +118,10 @@ PR; catalogs are appended by hand, compiled with `msgfmt --check-format`. **Cont
 an article is German when `survey/blog/de/<same file name>` exists (header `title`, `summary`,
 `cover_alt` + body; the loader refuses a file that matches no article or changes its
 `{static:}` / `{help:}` tokens), a story when its row has `translations['de']` — written by
-`seed_story` from `story.de.json` + `body.de.html` (fields of `stories.TRANSLATABLE`). A story is
+`seed_story` from `story.de.json` + `body.de.html` (fields of `stories.TRANSLATABLE`). A story whose
+files are not in the repo gets its translation with `install_story_translation <slug> de --from
+DIR` (touches only `translations[code]`, turns published picture URLs back into `{img:key}`);
+`seed_story` keeps translations it has no files for. A story is
 read in German only inside `stories.reading_in(code)`, which the translated routes set around
 view + render; `Story.from_db` overlays the translation in memory and `save()` refuses such an
 instance — never localise a story by hand at a query site, never key it off the UI language.

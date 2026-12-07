@@ -933,6 +933,44 @@ class GermanContentTest(TestCase):
         problems = translation_problems({'facts': [1, 2]}, {'title': 'T', 'credit': 'X', 'facts': [1]})
         self.assertEqual(len(problems), 3)
 
+    def test_translation_is_installed_on_an_existing_story(self):
+        """
+        GIVEN a published story without a translation and a directory holding story.de.json and a
+              body.de.html that carries the published URL of one of the story's pictures
+        WHEN install_story_translation runs, and later runs with --remove
+        THEN the story gets a German page whose picture is a token again, the English text is
+             untouched, and after --remove the German page is gone
+        """
+        import os
+        import tempfile
+        from django.core.files.base import ContentFile
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+        from survey.models import Story, StoryImage
+
+        story = self.english_story
+        picture = StoryImage(story=story, key='heat-map')
+        picture.image.save('english-story/heat.png', ContentFile(b'png'), save=True)
+        directory = tempfile.mkdtemp()
+        with open(os.path.join(directory, 'story.de.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'title': 'Nur auf Deutsch', 'summary': 'Vorspann.'}, fh)
+        with open(os.path.join(directory, 'body.de.html'), 'w', encoding='utf-8') as fh:
+            fh.write(f'<p>Text.</p><img src="https://cdn.example/media/{picture.image.name}?sig=1" alt="Karte">'
+                     '<img src="https://other.example/x.png" alt="">')
+        call_command('install_story_translation', story.slug, 'de', '--from', directory, verbosity=0)
+        story = Story.objects.get(pk=story.pk)
+        self.assertEqual(story.title, 'Only in English')
+        self.assertIn('src="{img:heat-map}"', story.translations['de']['body'])
+        self.assertIn('https://other.example/x.png', story.translations['de']['body'])
+        response = Client().get('/de/stories/english-story/')
+        self.assertContains(response, 'Nur auf Deutsch')
+        self.assertContains(response, picture.image.url)
+
+        with self.assertRaises(CommandError):
+            call_command('install_story_translation', 'no-such-story', 'de', '--from', directory, verbosity=0)
+        call_command('install_story_translation', story.slug, 'de', '--remove', verbosity=0)
+        self.assertEqual(Client().get('/de/stories/english-story/').status_code, 404)
+
     def test_german_terms_say_which_version_applies(self):
         """
         GIVEN the terms of use

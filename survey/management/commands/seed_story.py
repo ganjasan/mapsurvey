@@ -119,7 +119,9 @@ class Command(BaseCommand):
                 if name in meta:
                     setattr(story, name, meta[name])
             story.body = body
-            story.translations = translations
+            # Files next to the story win; a translation installed on the row alone
+            # (install_story_translation) survives a refresh of the English text.
+            story.translations = {**(story.translations or {}), **translations}
             if opts['publish']:
                 story.is_published = True
             elif opts['draft'] or created:

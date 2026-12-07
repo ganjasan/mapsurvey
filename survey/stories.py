@@ -81,3 +81,25 @@ def translation_problems(meta, translation):
         if not translation.get(name):
             bad.append(f'{name} is required')
     return bad
+
+
+_SRC = re.compile(r'(\bsrc=")([^"]+)(")')
+
+
+def tokenise_images(story, body):
+    """`body` with the URLs of the story's own pictures turned back into `{img:key}` tokens.
+
+    A translation made from the PUBLISHED page (the stories whose files are not in the repo)
+    carries storage URLs where the source has tokens. Matching is by stored file name, so it
+    holds for a signed URL and for any media prefix; a URL that is not one of the story's
+    pictures is left alone."""
+    names = {img.image.name: img.key for img in story.images.all() if img.image}
+
+    def swap(match):
+        path = match.group(2).split('?')[0]
+        for name, key in names.items():
+            if path.endswith('/' + name) or path == name:
+                return f'{match.group(1)}{{img:{key}}}{match.group(3)}'
+        return match.group(0)
+
+    return _SRC.sub(swap, body)
