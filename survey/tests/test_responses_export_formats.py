@@ -704,6 +704,106 @@ class ExportOgrFormatsTest(TestCase):
         self.assertIn('ogr_survey.kml', zipfile.ZipFile(BytesIO(body)).namelist())
 
 
+class ExportLongNamesTest(TestCase):
+    """#806: names derived from creator text fit every file system."""
+
+    # 350 Arabic characters: about 700 bytes of UTF-8, far over the 255-byte file name limit.
+    LONG = ('حدد على الخريطة بضغطة على مكان تراه يحتاج للاهتمام ' * 7)[:350]
+
+    def setUp(self):
+        self.org = _make_org('LongNamesOrg')
+        self.user = User.objects.create_user('longowner', password='pass')
+        Membership.objects.create(user=self.user, organization=self.org, role='owner')
+        self.survey = SurveyHeader.objects.create(
+            name='long_names', organization=self.org, created_by=self.user, status='published',
+        )
+        self.section = SurveySection.objects.create(
+            survey_header=self.survey, name='s1', code='S1', is_head=True,
+        )
+        self.q_one = Question.objects.create(
+            survey_section=self.section, name=self.LONG + ' أولا', code='P1', input_type='point', order_number=1,
+        )
+        self.q_two = Question.objects.create(
+            survey_section=self.section, name=self.LONG + ' ثانيا', code='P2', input_type='point', order_number=2,
+        )
+        session = SurveySession.objects.create(survey=self.survey)
+        Answer.objects.create(survey_session=session, question=self.q_one, point=Point(31.0, 30.79))
+        Answer.objects.create(survey_session=session, question=self.q_two, point=Point(31.001, 30.79))
+        self.client.login(username='longowner', password='pass')
+
+    def _get(self, **params):
+        return self.client.get(f'/surveys/{self.survey.uuid}/download?' + urlencode(params))
+
+    def _assert_names_fit(self, names, extensions):
+        for name in names:
+            stem = os.path.basename(name)
+            for ext in extensions:
+                if stem.endswith(ext):
+                    stem = stem[:-len(ext)]
+                    break
+            if stem.endswith('_2'):
+                stem = stem[:-2]
+            self.assertLessEqual(len(stem.encode('utf-8')), _export.FILENAME_MAX_BYTES, name)
+
+    def test_sanitize_cuts_on_a_character_boundary(self):
+        """
+        GIVEN a 350-character Arabic name
+        WHEN it is sanitised for a file name
+        THEN the result is at most 120 bytes, decodes cleanly and is a prefix of the name
+        """
+        cut = _export._sanitize_filename(self.LONG)
+        self.assertLessEqual(len(cut.encode('utf-8')), _export.FILENAME_MAX_BYTES)
+        self.assertTrue(self.LONG.startswith(cut))
+        self.assertEqual(_export._sanitize_filename('Sightings'), 'Sightings')
+
+    def test_zip_entries_are_bounded_and_distinct(self):
+        """
+        GIVEN two geo questions whose 350-character names agree except at the end
+        WHEN the survey is exported as the ZIP archive
+        THEN the response is 200, there are two distinct GeoJSON entries within the byte budget,
+             and the GeoJSON keeps the full question name
+        """
+        response = self._get()
+        self.assertEqual(response.status_code, 200)
+        archive = zipfile.ZipFile(BytesIO(response.content))
+        geojson = [n for n in archive.namelist() if n.endswith('.geojson')]
+        self.assertEqual(len(geojson), 2)
+        self.assertEqual(len(set(geojson)), 2)
+        self._assert_names_fit(geojson, ['.geojson'])
+        names = {json.loads(archive.read(n))['name'] for n in geojson}
+        self.assertEqual(names, {self.q_one.name, self.q_two.name})
+
+    @unittest.skipUnless(_export.OGR_AVAILABLE, 'ogr2ogr not installed on this host')
+    def test_gis_formats_export_long_names(self):
+        """
+        GIVEN the same survey
+        WHEN it is exported as gpkg, kml and shp
+        THEN every response is 200, and the shapefile ZIP holds two distinct sets within the byte budget
+        """
+        for fmt in ('gpkg', 'kml', 'shp'):
+            with self.subTest(fmt=fmt):
+                response = self._get(format=fmt)
+                self.assertEqual(response.status_code, 200)
+                body = b''.join(response.streaming_content)
+                if fmt == 'shp':
+                    names = zipfile.ZipFile(BytesIO(body)).namelist()
+                    shp = [n for n in names if n.endswith('.shp')]
+                    self.assertEqual(len(shp), 2)
+                    self._assert_names_fit(names, ['.shp', '.shx', '.dbf', '.prj', '.cpg'])
+
+    def test_failed_export_emits_no_event(self):
+        """
+        GIVEN an export whose build fails
+        WHEN the download is requested
+        THEN the request errors and no data_exported event is emitted
+        """
+        with patch('survey.export.build_export', side_effect=_export.ExportFailed('boom')), \
+                patch('survey.views.pe.emit') as emit:
+            with self.assertRaises(_export.ExportFailed):
+                self._get(format='xlsx')
+        self.assertEqual([c for c in emit.call_args_list if c.args[0] == 'data_exported'], [])
+
+
 class SpraycanReadSurfacesTest(TestCase):
     """Specs spraycan-density-views / responses-export-formats / survey-serialization."""
 
