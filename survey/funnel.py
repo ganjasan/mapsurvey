@@ -566,7 +566,24 @@ class CreatorFunnelService:
         counts = Counter(attr.get(uid, "unknown")
                          for uid in recent.values_list("id", flat=True))
         rows = [{"source": s, "regs": c} for s, c in counts.most_common()]
-        return {"available": available, "rows": rows}
+        return {"available": available, "rows": rows,
+                "heard_from": self._heard_from_rows(recent)}
+
+    @staticmethod
+    def _heard_from_rows(recent):
+        """What the same registrations SAID (change signup-heard-from, #810).
+
+        Labels come from the one registry; a slug that left it still counts
+        under its own name rather than vanishing.
+        """
+        from .events import HEARD_FROM_CHOICES
+        from .models import SignupAttribution
+        labels = {value: str(label) for value, label in HEARD_FROM_CHOICES}
+        said = dict(SignupAttribution.objects.filter(user__in=recent)
+                    .values_list("user_id", "heard_from"))
+        counts = Counter(said.get(uid) or "" for uid in recent.values_list("id", flat=True))
+        return [{"source": labels.get(s, s) if s else "not answered", "regs": c}
+                for s, c in counts.most_common()]
 
     @staticmethod
     def _min_map(qs, key_field, value_field):

@@ -34,6 +34,13 @@
                     </label>
                     {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
                 </div>
+            {% elif field.name == "heard_from_detail" %}
+                {# Shown only when "Other" is chosen; without JS it simply stays visible. #}
+                <div class="form-group" id="heard-from-detail-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                </div>
             {% elif field.name == "website" %}
                 {# Honeypot — hidden from humans, present in DOM for naive bots. #}
                 <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
@@ -96,6 +103,16 @@
         btn.disabled = true;
         btn.innerHTML = '<span style="display:inline-block;width:1rem;height:1rem;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:.5rem;"></span>Creating account\u2026';
     });
+    </script>
+    <script>
+    (function () {
+        var select = document.getElementById('id_heard_from');
+        var group = document.getElementById('heard-from-detail-group');
+        if (!select || !group) return;
+        function sync() { group.hidden = select.value !== 'other'; }
+        select.addEventListener('change', sync);
+        sync();
+    })();
     </script>
     <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
     <script src="{% static 'js/password-checklist.js' %}" defer></script>

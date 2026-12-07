@@ -326,6 +326,9 @@ def first_touch_properties(attribution):
         'first_utm_medium': attribution.utm_medium or '',
         'first_utm_campaign': attribution.utm_campaign or '',
         'first_landing_path': getattr(attribution, 'landing_path', '') or '',
+        # Self-reported (change signup-heard-from, #810): the slug only. The
+        # `other` detail is free text that can name a person; it stays home.
+        'heard_from': getattr(attribution, 'heard_from', '') or '',
     }
 
 

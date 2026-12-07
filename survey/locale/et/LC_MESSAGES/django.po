@@ -15484,3 +15484,43 @@ msgstr "Rohkem tulemusi"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Muuda asukohta"
+
+#: survey/abuse.py
+msgid "How did you hear about Mapsurvey?"
+msgstr "Kust kuulsid Mapsurveyst?"
+
+#: survey/abuse.py
+msgid "Choose one (optional)"
+msgstr "Vali üks (valikuline)"
+
+#: survey/abuse.py
+msgid "Where did you hear about it?"
+msgstr "Kus sa sellest kuulsid?"
+
+#: survey/events.py
+msgid "Search engine (Google, Bing…)"
+msgstr "Otsingumootor (Google, Bing…)"
+
+#: survey/events.py
+msgid "AI assistant (ChatGPT, Gemini…)"
+msgstr "Tehisintellekti assistent (ChatGPT, Gemini…)"
+
+#: survey/events.py
+msgid "Colleague or friend"
+msgstr "Kolleeg või sõber"
+
+#: survey/events.py
+msgid "Teacher or course"
+msgstr "Õpetaja või kursus"
+
+#: survey/events.py
+msgid "Conference or event"
+msgstr "Konverents või üritus"
+
+#: survey/events.py
+msgid "LinkedIn or social media"
+msgstr "LinkedIn või sotsiaalmeedia"
+
+#: survey/events.py
+msgid "Article, blog or tool directory"
+msgstr "Artikkel, blogi või tööriistade kataloog"
