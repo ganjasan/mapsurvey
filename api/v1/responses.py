@@ -269,10 +269,11 @@ def export_link_download(request, token: str):
     survey = rights.survey_for(principal, data.get('s'), min_role='viewer')
     gates.require_pro_api(principal, survey.organization)
     limits.hit(principal, 'export')
+    response = data_export.export_response(survey, data['f'], version=data.get('v'), include_all=bool(data.get('a')),
+                                           completed_only=bool(data.get('c')), include_files=bool(data.get('x')))
     pe.emit(pe.DATA_EXPORTED, access.user_id, {'survey_id': str(survey.id), 'format': data['f'],
                                                'surface': 'api_link'})
-    return data_export.export_response(survey, data['f'], version=data.get('v'), include_all=bool(data.get('a')),
-                                       completed_only=bool(data.get('c')), include_files=bool(data.get('x')))
+    return response
 
 
 @router.patch('/surveys/{uuid}/responses/{response_id}', auth=MODERATE, openapi_extra=errors())

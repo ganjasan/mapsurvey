@@ -2019,19 +2019,20 @@ def download_data(request, survey_slug):
 	if refusal:
 		return HttpResponseBadRequest(refusal)
 
-	pe.emit(pe.DATA_EXPORTED, request.user.pk, {'survey_id': str(survey.id), 'format': fmt})
-
 	# Checked once, on the survey the URL names, before the family is expanded:
 	# a SurveyCollaborator holds a row on the canonical survey, not on each
 	# archived version header, so re-checking per version would deny them their
 	# own history. The work is export.export_response, shared with the API.
-	return data_export.export_response(
+	response = data_export.export_response(
 		survey, fmt,
 		version=request.GET.get('version'),
 		include_all=request.GET.get('include_all') == '1',
 		completed_only=request.GET.get('completed_only') == '1',
 		include_files=request.GET.get('files') == '1',
 	)
+	# After the build: a failed export is not an export (#806).
+	pe.emit(pe.DATA_EXPORTED, request.user.pk, {'survey_id': str(survey.id), 'format': fmt})
+	return response
 
 
 # The export machinery lives in survey/export.py; these names stay importable

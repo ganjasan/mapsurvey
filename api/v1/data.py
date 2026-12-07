@@ -150,7 +150,8 @@ def export(request, uuid: UUID, format: str = 'zip', version: Optional[str] = No
     if refusal:
         raise ApiError(400, VALIDATION, refusal, fields={'format': [refusal]})
     limits.hit(request.principal, 'export')
+    response = data_export.export_response(survey, format, version=version, include_all=include_all,
+                                           completed_only=completed_only, include_files=files)
     pe.emit(pe.DATA_EXPORTED, request.principal.user.pk,
             {'survey_id': str(survey.id), 'format': format, 'surface': 'api'})
-    return data_export.export_response(survey, format, version=version, include_all=include_all,
-                                       completed_only=completed_only, include_files=files)
+    return response

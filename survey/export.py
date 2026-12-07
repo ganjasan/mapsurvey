@@ -56,9 +56,40 @@ class ExportFailed(Exception):
     """A writer could not produce its file; the message carries the tool's stderr."""
 
 
-def _sanitize_filename(name):
-    """Remove characters that are invalid in Windows filenames."""
-    return re.sub(r'[<>:"/\\|?*]', '_', name)
+# A file name is at most 255 BYTES on ext4 and most other file systems, and
+# creators write question names of 300+ characters -- in Arabic, two bytes each
+# (#806: a 615-byte name made every GIS export a 500). Names derived from
+# creator text are cut to this budget, which leaves room for the export's own
+# prefixes and suffixes (`v6_`, `layers_..._results`, `.results.geojson`, `_2`).
+FILENAME_MAX_BYTES = 120
+
+
+def _sanitize_filename(name, max_bytes=FILENAME_MAX_BYTES):
+    """Replace characters invalid in Windows filenames and cut the result to
+    ``max_bytes`` of UTF-8 on a character boundary."""
+    name = re.sub(r'[<>:"/\\|?*]', '_', name)
+    encoded = name.encode('utf-8')
+    if len(encoded) <= max_bytes:
+        return name
+    return encoded[:max_bytes].decode('utf-8', 'ignore').rstrip(' .')
+
+
+def _name_claimer():
+    """A ``claim(base)`` that returns ``base``, or ``base_2``, ``base_3``... when
+    it was already claimed. Cutting names to a byte budget makes long names
+    that share a beginning collide, so every writer that turns names into
+    files or layers claims them through one of these."""
+    taken = set()
+
+    def claim(base):
+        name, n = base, 2
+        while name in taken:
+            name = f'{base}_{n}'
+            n += 1
+        taken.add(name)
+        return name
+
+    return claim
 
 
 # Every input type is classified for export. A type in none of these sets is a
@@ -555,10 +586,11 @@ def _geojson_bytes(collection):
 def write_legacy_zip(bundle, zip):
     """Today's archive, entry for entry. Objects sheets and results layers sit
     between the geo layers and the per-session CSV, as they always did."""
+    claim = _name_claimer()
     for part in bundle.parts:
         prefix = part.prefix
         for layer in part.geo_layers:
-            zip.writestr(prefix + layer.name + '.geojson', _geojson_bytes(layer.collection))
+            zip.writestr(claim(prefix + layer.name) + '.geojson', _geojson_bytes(layer.collection))
         results = {r.layer_pk: r for r in part.results_layers}
         written = set()
         for sheet in part.object_sheets:
@@ -858,17 +890,8 @@ def _unique_layer_names(bundle):
     """(name, collection, ogr geometry type) for every geo layer and results
     layer, names deduplicated with a numeric suffix. Two questions may share a
     name across sections; two versions always do."""
-    taken = set()
+    claim = _name_claimer()
     out = []
-
-    def claim(base):
-        name, n = base, 2
-        while name in taken:
-            name = f'{base}_{n}'
-            n += 1
-        taken.add(name)
-        return name
-
     for part in bundle.parts:
         for layer in part.geo_layers:
             name = claim(part.prefix + layer.name)
@@ -886,9 +909,11 @@ def _write_vrt(bundle, workdir):
     """One OGR VRT naming every layer, so a single ogr2ogr call converts them
     all into one multi-layer target (GeoPackage, KML) or one directory (Shapefile)."""
     layers = []
-    for name, collection, ogr_type in _unique_layer_names(bundle):
+    for n, (name, collection, ogr_type) in enumerate(_unique_layer_names(bundle)):
         collection = dict(collection, name=name)   # the GeoJSON driver reads the layer name from here
-        src = os.path.join(workdir, name + '.geojson')
+        # A neutral source name: the layer name lives in the collection, and
+        # the file name never has to be valid on the host (#806).
+        src = os.path.join(workdir, f'layer_{n}.geojson')
         with open(src, 'wb') as fh:
             fh.write(_geojson_bytes(collection))
         layers.append(
