@@ -1,0 +1,201 @@
+{% extends "base_landing.html" %}
+{% load static i18n %}
+{% comment %}
+Programme landing for the UK Pride in Place programme (change pride-in-place-landing, #812).
+Readers: Neighbourhood Boards, the councils that support them, and the organisations running their
+engagement. Organised around the engagement questions of MHCLG's Pride in Place plan form, not the
+category contract (no comparison table, no sibling block): see the change's design.md.
+Rules: Pro-only features carry the Pro chip (read from partials/_plan_cards.html); no currency
+figure (programme money is written in words); no competitor or customer named; hosting worded as
+on /trust/. Dates in the timeline are as of December 2026: bump lastmod when they change.
+{% endcomment %}
+
+{% block title %}{% trans "Pride in Place Engagement on a Map — for Neighbourhood Boards | Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% trans "Map surveys for Pride in Place Neighbourhood Boards: residents mark the places they want changed, online or on paper. Export the evidence your plan needs. Free to start." %}{% endblock %}
+{% block meta_keywords %}{% trans "pride in place engagement, pride in place community engagement, neighbourhood board consultation, pride in place plan engagement evidence, community mapping, pride in place survey, participatory budgeting" %}{% endblock %}
+{% block canonical_url %}https://mapsurvey.org/pride-in-place/{% endblock %}
+{% block og_url %}https://mapsurvey.org/pride-in-place/{% endblock %}
+{% block og_title %}{% trans "Pride in Place engagement on a map of your neighbourhood" %}{% endblock %}
+{% block structured_data %}{% include "partials/_landing_structured_data.html" %}{% endblock %}
+
+{% block content %}
+<section class="hero" id="hero">
+  <div class="hero__content aud-lead">
+    <p class="section-eyebrow">{% trans "Pride in Place" %}</p>
+    <h1 class="hero__headline">{% trans "Pride in Place engagement on a map of your neighbourhood" %}</h1>
+    <p class="hero__description">
+      {% trans "Residents mark the streets, buildings and spaces they want changed, on your Board's own boundary map, from a phone or a paper form. You get what the Pride in Place Plan asks for: how many people took part, from which parts of the area, what they said, and what the Board did with it." %}
+    </p>
+    <div class="hero__cta-group">
+      <a href="{% url 'django_registration_register' %}?utm_source=pride_in_place&amp;utm_medium=hero" class="btn-primary-landing">{% trans "Start free" %}</a>
+      {% if DEMO_SURVEY_URL %}
+      <a href="{{ DEMO_SURVEY_URL }}" class="btn-secondary-landing" target="_blank" rel="noopener">{% trans "Try a live demo" %}</a>
+      {% endif %}
+    </div>
+    <div class="hero__badges">
+      <span class="hero__badge">{% trans "Free plan, not a trial" %}</span>
+      <span class="hero__badge">{% trans "Paper forms with the map" %}</span>
+      <span class="hero__badge">{% trans "Results by village, street or age group" %}</span>
+      <span class="hero__badge">{% trans "Export to CSV, Excel and GeoJSON" %}</span>
+    </div>
+    <p class="pip-for">{% trans "For Neighbourhood Boards, the councils that support them, and the local organisations that run their engagement." %}</p>
+  </div>
+</section>
+
+<section class="showcase showcase--center" id="plan-form">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "What MHCLG asks for" %}</p>
+    <h2 class="section-heading">{% trans "Every box in the engagement section, covered by one tool" %}</h2>
+    <p class="aud-lead pip-lead">{% trans "MHCLG will not agree a Pride in Place Plan without evidence of engagement. The Phase 2 plan form asks how many people you consulted and which methods you used. The 10-year vision asks who you reached, in which parts of the neighbourhood, and who you have not heard from yet. This is how each part maps to Mapsurvey." %}</p>
+    <div class="cmp-table-wrap">
+      <table class="cmp pip-table">
+        <thead>
+          <tr><th>{% trans "The plan asks for" %}</th><th>{% trans "In Mapsurvey" %}</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>{% trans "Number of people consulted" %}</th><td class="ms">{% trans "A live count of real responses, with your own test runs kept out of it" %}</td></tr>
+          <tr><th>{% trans "Community mapping, asset-based mapping" %}</th><td class="ms">{% trans "People mark places, draw routes and outline areas on your boundary and on your own layers" %}</td></tr>
+          <tr><th>{% trans "Online survey, paper survey" %}</th><td class="ms">{% trans "One survey, two channels: a link that opens on any phone, and a printed form with the same map" %} <span class="pip-pro">Pro</span></td></tr>
+          <tr><th>{% trans "Resident interviews, street engagement" %}</th><td class="ms">{% trans "Enter conversations and drop-in answers straight into the survey from a tablet" %} <span class="pip-pro">Pro</span></td></tr>
+          <tr><th>{% trans "Priority buckets, token voting, participatory budgeting" %}</th><td class="ms">{% trans "Residents split a fixed sum between priorities, or fund projects until the money runs out" %}</td></tr>
+          <tr><th>{% trans "Who was engaged, across which geographies" %}</th><td class="ms">{% trans "Every answer sits on the map; split results by village, ward or age group" %}</td></tr>
+          <tr><th>{% trans "“You said, we did”" %}</th><td class="ms">{% trans "A public results page residents open from the same link" %}</td></tr>
+          <tr><th>{% trans "Supporting files: CSV, XLSX, JSON, images" %}</th><td class="ms">{% trans "Export to CSV, Excel and GeoJSON, and download the results map as an image" %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">{% trans "Based on the Pride in Place Programme" %} <a href="https://www.gov.uk/government/publications/pride-in-place-programme-prospectus/pride-in-place-programme-delivery-guidance" target="_blank" rel="noopener">{% trans "delivery guidance" %}</a>, {% trans "the" %} <a href="https://www.gov.uk/government/publications/pride-in-place-programme-pride-in-place-plans-for-phase-2-places/pride-in-place-programme-10-year-vision-content-checklist" target="_blank" rel="noopener">{% trans "10-year vision content checklist" %}</a> {% trans "and the" %} <a href="https://www.gov.uk/government/publications/pride-in-place-programme-pride-in-place-plans-for-phase-2-places/pride-in-place-programme-phase-2-plan-form-questions" target="_blank" rel="noopener">{% trans "Phase 2 plan form questions" %}</a> {% trans "published by MHCLG, as of December 2026. Features marked Pro are part of the Pro plan." %}</p>
+  </div>
+</section>
+
+<section class="showcase showcase--center" id="broad">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Broad" %}</p>
+    <h2 class="section-heading">{% trans "Hear from the villages, the 18 to 24s and everyone who never opens a council survey" %}</h2>
+    <div class="cat-shots">
+      <div class="cat-shot">
+        <div class="showcase-step">{% trans "PAPER" %}</div>
+        <h3>{% trans "Paper forms that carry the map" %} <span class="pip-pro">Pro</span></h3>
+        <p>{% trans "Print numbered forms with the section map and its layers. At the drop-in, people mark the map with a pen. Take a photo of each form and the marks come back into the survey, checked beside the picture." %}</p>
+      </div>
+      <div class="cat-shot">
+        <div class="showcase-step">{% trans "CHANNELS" %}</div>
+        <h3>{% trans "A separate link for every channel" %}</h3>
+        <p>{% trans "One for the postcard through every door, one for each school, one for the community centre poster, each with its own QR code. You see which channel reached whom, and where to push next." %}</p>
+      </div>
+      <div class="cat-shot">
+        <div class="showcase-step">{% trans "GAPS" %}</div>
+        <h3>{% trans "Gaps you can see before the Board meets" %}</h3>
+        <p>{% trans "The responses map shows which streets answered and which stayed quiet. Split any question by village or age group and the under-heard groups show up before the Board meeting, not after it." %}</p>
+        <a class="shot" href="{% static 'img/landing/analyze-full.webp' %}" target="_blank" rel="noopener"><span class="shot__chrome"><i></i><i></i><i></i></span><img src="{% static 'img/landing/analyze.webp' %}" alt="{% trans 'Mapsurvey Responses map with every answer on one map' %}" loading="lazy"></a>
+      </div>
+      <div class="cat-shot">
+        <div class="showcase-step">{% trans "ANY PHONE" %}</div>
+        <h3>{% trans "No account, any phone" %}</h3>
+        <p>{% trans "Residents open the link and answer on the map. Survey text can be translated into the languages spoken in your area, and nobody has to sign up." %}</p>
+        <a class="shot" href="{% static 'img/landing/collect-full.webp' %}" target="_blank" rel="noopener"><span class="shot__chrome"><i></i><i></i><i></i></span><img src="{% static 'img/landing/collect.webp' %}" alt="{% trans 'A respondent answering on the map from a phone' %}" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center" id="priorities">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Priorities" %}</p>
+    <h2 class="section-heading">{% trans "Twenty million pounds over ten years. Ask residents how they would spend it." %}</h2>
+    <div class="cat-def">
+      <p>{% trans "A vote on a list tells you what is popular. A budget question tells you what people would give up. Residents split a fixed sum between the Board's priorities, or tick projects until the money runs out. On the map, a bench, a metre of path or a square metre of green space can carry a price, and a bar shows everyone what is left. Budgets on the map are part of Pro." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center" id="evidence">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Used and sustained" %}</p>
+    <h2 class="section-heading">{% trans "From responses to the plan, and round again" %}</h2>
+    <div class="aud-grid">
+      <div class="aud-card">
+        <h3>{% trans "A report the Board can read" %} <span class="pip-pro">Pro</span></h3>
+        <p>{% trans "Key numbers, the map, a breakdown by village or age group, and quotes picked from what residents wrote, in one report you build from the survey." %}</p>
+      </div>
+      <div class="aud-card">
+        <h3>{% trans "Files the plan form accepts" %}</h3>
+        <p>{% trans "The submission takes CSV, Excel, JSON and images. Mapsurvey exports all of them, so the evidence you attach is the data itself, not a summary of it." %}</p>
+      </div>
+      <div class="aud-card">
+        <h3>{% trans "Close the loop" %}</h3>
+        <p>{% trans "The guidance says Boards must go back to the people they heard from. Publish a results page from the same survey, then reopen it on the same map for the next round as the plan moves into delivery." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center" id="partners">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "For engagement partners" %}</p>
+    <h2 class="section-heading">{% trans "Running Pride in Place engagement for a Board?" %}</h2>
+    <div class="cmp-maker">
+      <h3>{% trans "Agencies, community organisations and consultancies" %}</h3>
+      <p>{% trans "Bidding for a Pride in Place engagement contract? Send us the area map from the tender and we will build a demo survey on it for your bid, free. If you win, one workspace covers every consultation you run that year, for any number of Boards, and at the end of the programme you hand the surveys and the data over to the Board or the council." %}</p>
+      <p>{% trans "The guidance asks Boards to work through local organisations and keep spending on outside suppliers proportionate. A tool your own team runs, at one flat price, keeps that line small." %}</p>
+      <a href="{% url 'demo_request' %}?src=pride_in_place" class="btn-primary-landing">{% trans "Send us the tender map" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center" id="timeline">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Timeline" %}</p>
+    <h2 class="section-heading">{% trans "Dates that matter" %}</h2>
+    <div class="aud-grid pip-two">
+      <div class="aud-card">
+        <h3>{% trans "26 February 2027" %}</h3>
+        <p>{% trans "Pride in Place Plans are due from the 40 places named in March 2026 and the nine Phase 2 places in Wales. Late plans from other Phase 2 Boards are accepted until then." %}</p>
+      </div>
+      <div class="aud-card">
+        <h3>{% trans "After approval" %}</h3>
+        <p>{% trans "Boards keep engaging residents through delivery and test their priorities again. The same survey and the same map carry on into the next round." %}</p>
+      </div>
+    </div>
+    <p class="cmp-note">{% trans "Dates from MHCLG guidance as of December 2026. Check gov.uk for changes." %}</p>
+  </div>
+</section>
+
+{% include "partials/_landing_pricing.html" %}
+
+<section class="showcase showcase--center" id="data">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Data and access" %}</p>
+    <h2 class="section-heading">{% trans "The questions your data protection officer will ask" %}</h2>
+    <div class="aud-grid">
+      <div class="aud-card">
+        <h3>{% trans "Who owns the data" %}</h3>
+        <p>{% trans "The Board or council that runs the survey. Export everything at any time, and delete a survey and its responses whenever you decide." %}</p>
+      </div>
+      <div class="aud-card">
+        <h3>{% trans "Where it is stored" %}</h3>
+        <p>{% trans "The hosted service runs on servers in the United States (Render, Oregon). A data processing agreement is available. A council that needs the data in the UK can run the same open-source software on its own servers, at no licence cost. A choice of hosting region is on the Pro roadmap." %} <a href="{% url 'trust_page' %}">{% trans "Trust and security" %}</a></p>
+      </div>
+      <div class="aud-card">
+        <h3>{% trans "Accessibility and certification" %}</h3>
+        <p>{% trans "Mapsurvey is not certified against WCAG, ISO 27001 or Cyber Essentials. If your procurement requires any of these, tell us before you start." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/_topic_stories.html" %}
+{% include "partials/_faq_section.html" %}
+
+<section class="showcase showcase--center" id="start">
+  <div class="landing-inner">
+    <h2 class="section-heading">{% trans "Start your Pride in Place survey today" %}</h2>
+    <p class="aud-lead pip-lead">{% trans "Most teams build their first survey in an afternoon. If a Board meeting is coming and you have no time, we can build it with you." %}</p>
+    <div class="hero__cta-group pip-cta">
+      <a href="{% url 'django_registration_register' %}?utm_source=pride_in_place&amp;utm_medium=closing" class="btn-primary-landing">{% trans "Start free" %}</a>
+      <a href="{% url 'demo_request' %}?src=pride_in_place" class="btn-secondary-landing">{% trans "Book a call" %}</a>
+    </div>
+    <p class="pip-send">{% trans "Not on the Neighbourhood Board?" %} <a href="mailto:?subject=Map%20survey%20for%20our%20Pride%20in%20Place%20engagement&amp;body=https%3A%2F%2Fmapsurvey.org%2Fpride-in-place%2F">{% trans "Send this page to your Board" %}</a></p>
+  </div>
+</section>
+{% endblock %}

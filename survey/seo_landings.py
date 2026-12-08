@@ -261,6 +261,47 @@ SEO_LANDINGS = (
         ),
     ),
     SeoLanding(
+        key="pride_in_place",
+        path="/pride-in-place/",
+        url_name="pride_in_place",
+        template="pride_in_place.html",
+        breadcrumbs=(HOME, Crumb("Pride in Place engagement", "/pride-in-place/")),
+        lastmod="2026-12-08",
+        # Change pride-in-place-landing (#812): the questions a Neighbourhood Board, its council
+        # or its engagement partner asks. Programme money in words, never as a currency figure.
+        faq=(
+            QA("Can a Neighbourhood Board use Mapsurvey for its Pride in Place engagement?",
+               "Yes. The Board, its council or the organisation running its engagement creates "
+               "the survey, puts the Board's boundary on the map and shares one link. Residents "
+               "answer on a phone, a computer or a paper form. Results come out as a map, a "
+               "report and files you can attach to the Pride in Place Plan."),
+            QA("Does it cover the engagement evidence MHCLG asks for?",
+               "It gives you the numbers and the material: how many people responded, from which "
+               "parts of the area, through which channel, and what they said, as a report and as "
+               "CSV, Excel and GeoJSON files. The plan itself is written by the Board, and MHCLG "
+               "assesses the engagement, not the software."),
+            QA("Can we pay for it from Pride in Place funding?",
+               "The guidance lists engagement among the uses of early revenue funding and asks "
+               "Boards to keep outside support proportionate. The free plan runs a full "
+               "consultation. Pro is one flat price per workspace, invoiced, and the yearly plan "
+               "can be paid by bank transfer or purchase order. Check spending decisions with your "
+               "accountable body."),
+            QA("How do we reach residents who will not fill in an online survey?",
+               "Print paper forms with the map, take them to drop-ins, schools and door-to-door "
+               "rounds, and bring the answers back by photo. Interviews and conversations can be "
+               "entered directly. Each channel gets its own link and QR code, so you can see who "
+               "you have reached. Paper forms and entering responses for others are part of Pro."),
+            QA("Can we see results separately for each village or age group?",
+               "Yes. Ask where people live or their age band, then split any question by it. The "
+               "responses map shows which streets and settlements answered."),
+            QA("Can residents vote on how the money is spent?",
+               "Yes. Budget questions let residents split a fixed sum between priorities or fund a "
+               "list of projects within a budget. Map questions can share a budget with a price per "
+               "item, such as a bench or a metre of path, on the Pro plan."),
+            QA("Do residents need an account to take part?", _A_ACCOUNT),
+        ),
+    ),
+    SeoLanding(
         key="public_consultation_software",
         path="/public-consultation-software/",
         url_name="public_consultation_software",

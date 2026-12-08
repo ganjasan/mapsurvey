@@ -34,6 +34,7 @@ TOPICS = (
     Topic("education", "Education", "for_educators"),
     Topic("consultants", "Consultants", "for_consultants"),
     Topic("citizen-engagement", "Citizen engagement", "citizen_engagement_platform"),
+    Topic("pride-in-place", "Pride in Place", "pride_in_place"),
     # No page yet -- each is a candidate landing in epic #257.
     Topic("neighbourhood-plan", "Neighbourhood plans"),
     Topic("parks-public-space", "Parks and public space"),

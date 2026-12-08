@@ -2767,6 +2767,15 @@ def citizen_engagement_platform(request):
 	return render_seo_landing(request, 'citizen_engagement_platform')
 
 
+def pride_in_place(request):
+	"""Programme page for UK Pride in Place Neighbourhood Boards (#812).
+
+	Organised around the engagement questions of MHCLG's plan form, for Boards, their councils
+	and the organisations running their engagement. CTAs carry utm_source=pride_in_place and
+	call requests src=pride_in_place."""
+	return render_seo_landing(request, 'pride_in_place')
+
+
 def participatory_budgeting(request):
 	"""Public use-case page for map-based participatory budgeting.
 
