@@ -15,4 +15,4 @@
 - [x] 3.1 `test_pride_in_place_landing.py` for the spec scenarios; list the module in `UNMAPPED_MODULES` until archive
 - [x] 3.2 Run the landing, SEO, topics, demo-request and lineage test modules, then the full suite once
 - [x] 3.3 Open the page on the dev server at desktop and 390px; no console errors
-- [ ] 3.4 PR without a Render preview
+- [x] 3.4 PR without a Render preview (#815)
