@@ -1,46 +1,23 @@
 {% extends "base_landing.html" %}
 {% load static i18n %}
 
-{% block title %}{% trans "Social Pinpoint Alternative — Free, Draws Routes and Areas, Not Just Pins | Mapsurvey" %}{% endblock %}
-{% block meta_description %}{% trans "Open-source Social Pinpoint alternative: respondents draw routes and outline areas, not just drop pins. Free plan, published flat price, no quote-only pricing." %}{% endblock %}
-{% block meta_keywords %}{% trans "Social Pinpoint alternative, Social Point alternative, Open Point alternative, open source engagement platform, map-based engagement, Social Pinpoint vs Mapsurvey, participatory mapping software" %}{% endblock %}
+{% comment %}Change uk-alternatives (#809): the vendor trades as Open Point; searches for "openpoint.com alternatives" found a page that only said Social Pinpoint. The URL stays.{% endcomment %}
+{% block title %}{% trans "Open Point Alternative (formerly Social Pinpoint) — Free, Draws Routes and Areas | Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% trans "Open Point (formerly Social Pinpoint) alternative: residents draw routes and areas, not just drop pins. Free plan, published price, no quote-only pricing." %}{% endblock %}
+{% block meta_keywords %}{% trans "Open Point alternative, openpoint.com alternatives, Social Pinpoint alternative, Social Point alternative, Open Point vs Mapsurvey, open source engagement platform, participatory mapping software" %}{% endblock %}
 {% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/alternatives/social-pinpoint/{% endblock %}
 {% block og_url %}https://mapsurvey.org{{ page_prefix }}/alternatives/social-pinpoint/{% endblock %}
-{% block og_title %}{% trans "A free, open-source Social Pinpoint alternative — Mapsurvey" %}{% endblock %}
+{% block og_title %}{% trans "A free, open-source Open Point (Social Pinpoint) alternative — Mapsurvey" %}{% endblock %}
 {% block structured_data %}{% include "partials/_landing_structured_data.html" %}{% endblock %}
 
-{% block extra_head %}
-<style>
-  .cmp-lead { max-width: 720px; margin: 0 auto; }
-  .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 26px; }
-  .cmp-card { background: #fff; border: 1px solid #e6eaef; border-radius: 12px; padding: 20px 22px; text-align: left; }
-  .cmp-card h3 { font-size: 17px; margin: 0 0 6px; }
-  .cmp-card p { font-size: 14px; color: #556; margin: 0; line-height: 1.5; }
-  .cmp-table-wrap { max-width: 820px; margin: 26px auto 0; overflow-x: auto; }
-  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; background: #fff; border: 1px solid #e6eaef; border-radius: 12px; overflow: hidden; }
-  table.cmp th, table.cmp td { padding: 11px 16px; text-align: left; border-bottom: 1px solid #eef1f4; vertical-align: top; }
-  table.cmp thead th { background: #f4f8fb; font-size: 13px; }
-  table.cmp th:first-child { color: #667; font-weight: 500; }
-  table.cmp .ms { color: #1f7a4d; font-weight: 600; }
-  table.cmp .mt { color: #667; }
-  table.cmp tr:last-child td { border-bottom: 0; }
-  .cmp-note { max-width: 820px; margin: 14px auto 0; font-size: 13px; color: #889; text-align: left; }
-  .cmp-fair { background: #f7f8fa; border: 1px solid #e6eaef; border-radius: 14px; padding: 24px 28px; max-width: 820px; margin: 26px auto 0; text-align: left; }
-  .cmp-fair h3 { margin: 0 0 10px; font-size: 17px; }
-  .cmp-fair ul { margin: 0; padding-left: 20px; color: #556; line-height: 1.6; font-size: 14.5px; }
-  .cmp-maker { max-width: 820px; margin: 26px auto 0; padding: 24px 28px; text-align: center;
-               background: linear-gradient(180deg,#f2f8f5,#eef4fb); border: 1px solid #d8e6df; border-radius: 14px; }
-  .cmp-maker h3 { margin: 0 0 8px; font-size: 18px; }
-  .cmp-maker p { margin: 0 auto 16px; max-width: 560px; color: #556; font-size: 14.5px; line-height: 1.55; }
-</style>
-{% endblock %}
+{% block extra_head %}{% include "partials/_comparison_styles.html" %}{% endblock %}
 
 {% block content %}
 <section class="hero" id="hero">
   <div class="hero__content cmp-lead">
-    <h1 class="hero__headline">{% trans "A free, open-source Social Pinpoint alternative" %}</h1>
+    <h1 class="hero__headline">{% trans "A free, open-source alternative to Open Point (formerly Social Pinpoint)" %}</h1>
     <p class="hero__description">
-      {% trans "Social Pinpoint (now Social Point, under the Open Point umbrella) is a full engagement hub. If what you actually need is the map — residents marking places, drawing routes, outlining areas, and your team exporting GIS-ready data — Mapsurvey does that job with different economics: free, open source (AGPLv3), and self-hostable, with no quote-gated pricing." %}
+      {% trans "Open Point, formerly Social Pinpoint, is a full engagement hub that also sells Social Point and MetroQuest. If what you actually need is the map — residents marking places, drawing routes, outlining areas, and your team exporting GIS-ready data — Mapsurvey does that job with different economics: free, open source (AGPLv3), and self-hostable, with no quote-gated pricing." %}
     </p>
     <div class="hero__cta-group">
       <a href="{% url 'django_registration_register' %}?utm_source=comparison&amp;utm_medium=social_pinpoint_alt" class="btn-primary-landing">{% trans "Create your Mapsurvey — free" %}</a>
@@ -85,7 +62,7 @@
 <section class="showcase showcase--center">
   <div class="landing-inner">
     <p class="section-eyebrow">{% trans "Side by side" %}</p>
-    <h2 class="section-heading">{% trans "Mapsurvey vs Social Pinpoint (Open Point)" %}</h2>
+    <h2 class="section-heading">{% trans "Mapsurvey vs Open Point (formerly Social Pinpoint)" %}</h2>
     <p class="cmp-note" style="text-align:center;margin-top:8px;">{% url 'participatory_mapping_tools' as guide_url %}{% blocktrans %}This page is one entry in our <a href="{{ guide_url }}">guide to participatory mapping tools</a>; the cells below and the guide's table come from the same sourced facts. "Social Pinpoint" became "Social Point" under the Open Point umbrella in 2026.{% endblocktrans %}</p>
     {% include "partials/_vendor_vs_table.html" %}
   </div>
@@ -94,7 +71,7 @@
 <section class="showcase showcase--center">
   <div class="landing-inner">
     <p class="section-eyebrow">{% trans "Being fair" %}</p>
-    <h2 class="section-heading">{% trans "When Social Pinpoint may be the better fit" %}</h2>
+    <h2 class="section-heading">{% trans "When Open Point may be the better fit" %}</h2>
     <div class="cmp-fair">
       <ul>
         <li>{% trans "You need a full engagement hub — forums, Q&A, idea walls, newsletters — not just map surveys." %}</li>
@@ -114,6 +91,7 @@
     <div class="hero__cta-group" style="margin-top:26px;justify-content:center;">
       <a href="{% url 'django_registration_register' %}?utm_source=comparison&amp;utm_medium=social_pinpoint_alt" class="btn-primary-landing">{% trans "Create your Mapsurvey — free" %}</a>
       <a href="{% url 'metroquest_alternative' %}" class="btn-secondary-landing">{% trans "Coming from MetroQuest?" %}</a>
+      <a href="{% url 'engagementhq_alternative' %}" class="btn-secondary-landing">{% trans "Mapsurvey vs EngagementHQ" %}</a>
       <a href="{% url 'participatory_mapping_tools' %}" class="btn-secondary-landing">{% trans "All participatory mapping tools compared" %}</a>
     </div>
   </div>

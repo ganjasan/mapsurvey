@@ -15,9 +15,10 @@ Rules, enforced at import by `_validate()` and in `VendorRegistryTest`:
   software), whether a free tier or trial exists and its conditions, and whether a rate is listed
   (the vendor's site, UK G-Cloud) or available from sales only. `test_no_competitor_price_figure…`
   scans every fact text.
-- Facts come from the vendor's own pages, documentation or a public procurement listing — never
-  from a dossier, a review site or an AI answer. Dossiers in the ops repo are leads to a page,
-  not sources.
+- Facts come from the vendor's own pages, documentation, a public procurement listing, or a
+  public recording of the vendor's own product demo (a video URL with a timecode, e.g. IAP2 Demo
+  Days; owner decision 2026-12-07) — never from a dossier, a review site or an AI answer.
+  Dossiers in the ops repo are leads to a page, not sources.
 
 To correct a cell: change the text, the source if it moved, and the date you re-read it.
 """
@@ -231,6 +232,9 @@ _BACKING_KEYS = {k for k, _ in BACKING_KINDS}
 
 D = "2026-10-06"  # the day every page below was read
 D3 = "2026-11-11"  # change market-guide-filters (#651): who is behind each tool
+# Change uk-alternatives (#809): EngagementHQ, Commonplace and Citizen Space re-read for their own
+# /alternatives/ pages; their G-Cloud listings had moved to new URLs (G-Cloud 15).
+D4 = "2026-12-07"
 
 # --- Mapsurvey -------------------------------------------------------------------------------
 _MS_TRUST = "https://mapsurvey.org/trust/"
@@ -288,6 +292,8 @@ _WM_ABOUT = "https://wikimapping.com/about-wikimapping"
 _SF_HOME = "https://www.senf.app/"
 _SF_PRICING = "https://www.senf.app/pricing"
 _SF_MAP = "https://www.senf.app/product/map-based-engagement"
+_SF_SECURITY = "https://www.senf.app/security"
+_SF_PRIVACY = "https://www.senf.app/privacy"
 _EM_HOME = "https://e-mitwirkung.ch/"
 _EM_FEATURES = "https://e-mitwirkung.ch/funktionen"
 _EM_PLANNING = "https://e-mitwirkung.ch/raumplanung"
@@ -324,12 +330,13 @@ _OP_A11Y = "https://learn.socialpinpoint.com/accessibility"
 _OP_SMAP = "https://learn.socialpinpoint.com/social-map"
 _OP_MQ_ACQ = "https://www.socialpinpoint.com/social-pinpoint-acquires-metroquest/"
 _CS_GEO = "https://www.delib.net/citizen_space/geospatial"
-_CS_GCLOUD = "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/439053715790386"
-_CP_GCLOUD = "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/309165893513448"
+_CS_GCLOUD = "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/services/283285191525796"
+_CP_GCLOUD = "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/491722704353664"
 _CP_HOME = "https://zencity.io/uk"
+_CP_A11Y = "https://zencity.io/uk/legal/accessibility-statement"
 _EHQ_PLACES = "https://go.engagementhq.com/places-tool"
 _EHQ_PROD = "https://granicus.com/product/engagementhq/"
-_EHQ_GCLOUD = "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/394920096965516"
+_EHQ_GCLOUD = "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/945137783415203"
 _MQ_PROD = "https://metroquest.com/product/"
 _MQ_PRICING = "https://metroquest.com/pricing/"
 _MQ_TXDOT = "https://ftp.dot.state.tx.us/pub/txdot/get-involved/misc/Metroquest%20Factsheet%202022-0104.pdf"
@@ -523,28 +530,36 @@ VENDORS = (
     Vendor(
         key="senf", name="Senf", maker="Senf.app, Cologne", url=_SF_HOME, category="engagement",
         price_listed=True, self_serve=True, draws_shapes=True,
+        # Change uk-alternatives (#809, #598): its own /alternatives/ page; re-read on D4. The
+        # account-free commenting was not restated on the pages read then, so it keeps D2.
+        landing_key="senf_alternative",
         country="Germany", backing_kind="commercial",
-        backing=Fact("Company: Senf", _SF_HOME, D3),
+        backing=Fact("Company: Senf, a partnership (GbR) in Cologne", _SF_PRIVACY, D4),
         summary="Engagement platform sold to planning, design and engineering consultancies: "
                 "project websites, surveys and dialogue maps, with AI comment tagging and ArcGIS "
                 "Online sync.",
         facts={
             "geometry": Fact("Points, lines and areas, each with a comment; surveys add point, line "
-                             "and area questions", _SF_MAP, D2),
-            "export": Fact("GeoJSON and Shapefile; live sync to ArcGIS Online", _SF_MAP, D2),
-            "licence": Fact(NP, _SF_HOME, D2),
-            "hosting": Fact("Servers in the US; screen-reader and keyboard support stated; "
-                            "ISO 27001 not published", _SF_HOME, D2),
+                             "and area questions", _SF_MAP, D4),
+            "export": Fact("Excel, GeoJSON and Shapefile", _SF_SECURITY, D4),
+            "licence": Fact(NP, _SF_HOME, D4),
+            "hosting": Fact("US projects in the United States, EU projects in Germany (Hetzner); "
+                            "GDPR as the baseline; ISO 27001 in progress", _SF_SECURITY, D4),
             "pricing": Fact("Per-project licence or annual licence for unlimited projects; rates "
-                            "listed on the vendor's site", _SF_PRICING, D2),
+                            "listed on the vendor's site", _SF_PRICING, D4),
             "free": Fact("Free tier for unlimited drafts to share and put in proposals; going live "
-                         "needs a paid licence", _SF_PRICING, D2),
+                         "needs a paid licence", _SF_PRICING, D4),
             "public_results": Fact("Participants comment on and like what others posted on the "
                                    "map, without an account", _SF_MAP, D2),
             "onboarding": Fact("Self-serve free sign-up; demos on request; paid licences include "
-                               "an onboarding session", _SF_PRICING, D2),
-            "languages": Fact("Automatic translation into 17 languages, built in", _SF_MAP, D2),
+                               "an onboarding session", _SF_PRICING, D4),
+            "languages": Fact("Automatic translation into 17 languages, built in", _SF_MAP, D4),
         },
+        extras=(
+            ExtraRow("Live sync to ArcGIS Online", "No; GeoJSON, GeoPackage or Shapefile to import",
+                     Fact("Spatial responses sync live into ArcGIS Online as they arrive",
+                          _SF_HOME, D4)),
+        ),
     ),
     Vendor(
         key="emitwirkung", name="E-Mitwirkung", maker="Konova AG, Zug", url=_EM_HOME,
@@ -573,7 +588,7 @@ VENDORS = (
         },
     ),
     Vendor(
-        key="openpoint", name="Open Point (Social Pinpoint)", maker="Open Point, Melbourne",
+        key="openpoint", name="Open Point (formerly Social Pinpoint)", maker="Open Point, Melbourne",
         url="https://www.openpoint.com/", category="engagement",
         landing_key="social_pinpoint_alternative",
         country="Australia", backing_kind="commercial",
@@ -605,69 +620,96 @@ VENDORS = (
     Vendor(
         key="citizen_space", name="Citizen Space", maker="Delib, Bristol",
         price_listed=True, draws_shapes=True,
-        url=_CSP_HOME, category="engagement",
+        url=_CSP_HOME, category="engagement", landing_key="citizen_space_alternative",
         country="United Kingdom", backing_kind="commercial",
         backing=Fact("Company: Delib Limited", _CSP_HOME, D3),
         summary="The default statutory-consultation platform of UK public bodies, with a Geospatial "
                 "add-on: pins, routes and areas, validation boundaries, GeoJSON and Shapefile both ways.",
         facts={
             "geometry": Fact("Pins, lines and routes, shapes and polygons; validation areas",
-                             _CS_GEO, D),
-            "export": Fact("XLSX, DOCX, PDF, JSON, GeoJSON, Shapefile", _CS_GCLOUD, D),
-            "licence": Fact("No; proprietary SaaS", _CS_GCLOUD, D),
-            "hosting": Fact("UK and EEA, storage location chosen by the customer; ISO 27001; WCAG "
-                            "2.1 AA, moving to 2.2", _CS_GCLOUD, D),
+                             _CS_GEO, D4),
+            "export": Fact("XLSX, DOCX, PDF, JSON, GeoJSON, Shapefile", _CS_GCLOUD, D4),
+            "licence": Fact("No; proprietary SaaS", _CS_GCLOUD, D4),
+            "hosting": Fact("UK and EEA, storage location chosen by the customer; ISO 27001, Cyber "
+                            "Essentials", _CS_GCLOUD, D4),
             "pricing": Fact("Per instance per year; a rate is listed on UK G-Cloud, otherwise quote",
-                            _CS_GCLOUD, D),
-            "free": Fact("Time-limited branded sandbox for internal testing", _CS_GCLOUD, D),
+                            _CS_GCLOUD, D4),
+            "free": Fact("Branded sandbox for internal testing, usually a few weeks", _CS_GCLOUD, D4),
             "public_results": Fact("Yes: published respondent data on interactive maps, with "
-                                   "moderation and redaction", _CS_GEO, D),
-            "onboarding": Fact("Book a demo", _CS_GEO, D),
-            "languages": Fact(NP, _CS_GEO, D),
+                                   "moderation and redaction", _CS_GEO, D4),
+            "onboarding": Fact("Book a demo", _CS_GEO, D4),
+            "languages": Fact("Translation listed among core features; number of languages not "
+                              "published", _CSP_HOME, D4),
         },
+        extras=(
+            ExtraRow("Accessibility", "No formal WCAG audit yet",
+                     Fact("WCAG 2.2 AA", _CSP_HOME, D4)),
+            ExtraRow("Statutory consultation templates", "No; you build each survey",
+                     Fact("Activity templates for statutory consultation, permits and licensing, "
+                          "by subscription tier", _CSP_HOME, D4)),
+        ),
     ),
     Vendor(
-        key="commonplace", name="Commonplace", maker="Zencity (acquired Commonplace in 2025)",
-        price_listed=True,
-        url=_CP_HOME, category="engagement",
+        key="commonplace", name="Commonplace (now Zencity)", maker="Zencity, formerly Commonplace",
+        price_listed=True, draws_shapes=True,
+        url=_CP_HOME, category="engagement", landing_key="commonplace_alternative",
         country="United Kingdom", backing_kind="commercial",
-        backing=Fact("Company: Zencity", _CP_HOME, D3),
-        summary="UK planning-engagement platform built around a Community Heatmap: residents drop a "
-                "pin and answer a short survey about it; now part of Zencity.",
+        backing=Fact("Company: Zencity, formerly Commonplace; commonplace.is now redirects to "
+                     "zencity.io", _CP_HOME, D4),
+        summary="UK planning-engagement platform, now sold as Zencity: pin-drop surveys and a "
+                "Community Heatmap, beside representative surveys and social listening.",
         facts={
-            "geometry": Fact("Pin-drop on the Community Heatmap; line or area drawing not "
-                             "published", _CP_GCLOUD, D),
-            "export": Fact("CSV", _CP_GCLOUD, D),
-            "licence": Fact("No; proprietary SaaS", _CP_GCLOUD, D),
-            "hosting": Fact("United Kingdom; WCAG 2.1 AA", _CP_GCLOUD, D),
-            "pricing": Fact("Per licence; a rate is listed on UK G-Cloud, otherwise quote", _CP_GCLOUD, D),
-            "free": Fact("Four-week trial of the basic features; mapping excluded", _CP_GCLOUD, D),
-            "public_results": Fact(NP, _CP_HOME, D),
-            "onboarding": Fact("Schedule a demo", _CP_HOME, D),
-            "languages": Fact(NP, _CP_GCLOUD, D),
+            "geometry": Fact("Pin-drop and polygon drawing on collaborative maps, as named in its "
+                             "accessibility statement", _CP_A11Y, D4),
+            "export": Fact("CSV, PDF", _CP_GCLOUD, D4),
+            "licence": Fact("No; proprietary SaaS", _CP_GCLOUD, D4),
+            "hosting": Fact("EEA on the G-Cloud listing (AWS); ISO 27001, Cyber Essentials",
+                            _CP_GCLOUD, D4),
+            "pricing": Fact("Per licence; a rate is listed on UK G-Cloud, otherwise quote",
+                            _CP_GCLOUD, D4),
+            "free": Fact("No free trial on the G-Cloud listing", _CP_GCLOUD, D4),
+            "public_results": Fact(NP, _CP_HOME, D4),
+            "onboarding": Fact("Book a demo", _CP_HOME, D4),
+            "languages": Fact("Language setup listed; number of languages not published",
+                              _CP_GCLOUD, D4),
         },
+        extras=(
+            ExtraRow("Accessibility", "No formal WCAG audit yet",
+                     Fact("WCAG 2.2 AA, except collaborative maps and drawing, which need an "
+                          "alternative page", _CP_A11Y, D4)),
+            ExtraRow("Beyond engagement", "No; map surveys and their results",
+                     Fact("Representative resident surveys, social and news listening, resident "
+                          "updates", _CP_HOME, D4)),
+        ),
     ),
     Vendor(
         key="engagementhq", name="EngagementHQ", maker="Granicus", url=_EHQ_PROD,
         price_listed=True,
-        category="engagement",
+        category="engagement", landing_key="engagementhq_alternative",
         country="United States", backing_kind="commercial",
         backing=Fact("Company: Granicus", _EHQ_PROD, D3),
-        summary="Granicus's engagement suite (formerly Bang the Table) with a Places tool: a pin "
-                "drop with a photo and a short survey on one of eight map types.",
+        summary="Granicus's engagement suite, sold as Sentiment & Feedback (EngagementHQ): surveys, "
+                "polls, forums, ideas and a Places map tool where participants drop a pin with a photo.",
         facts={
-            "geometry": Fact("A pin drop with a photo and a short survey; drawing by participants "
-                             "not published", _EHQ_PLACES, D),
-            "export": Fact("CSV, Excel, PDF", _EHQ_GCLOUD, D),
-            "licence": Fact("No; proprietary SaaS", _EHQ_GCLOUD, D),
-            "hosting": Fact("'Regional hosting to meet data governance needs worldwide'; United "
-                            "Kingdom on the G-Cloud listing; WCAG 2.2 AA", _EHQ_GCLOUD, D),
-            "pricing": Fact("A rate is listed on UK G-Cloud, otherwise quote", _EHQ_GCLOUD, D),
-            "free": Fact("'Limited trial subject to scoping'", _EHQ_GCLOUD, D),
-            "public_results": Fact(NP, _EHQ_PROD, D),
-            "onboarding": Fact("Book a demo", _EHQ_PROD, D),
-            "languages": Fact(NP, _EHQ_GCLOUD, D),
+            "geometry": Fact("A pin drop with a photo, on one of eight map types; drawing by "
+                             "participants not published", _EHQ_PLACES, D4),
+            "export": Fact("CSV, Excel, PDF", _EHQ_GCLOUD, D4),
+            "licence": Fact("No; proprietary SaaS", _EHQ_GCLOUD, D4),
+            "hosting": Fact("United Kingdom on the G-Cloud listing; ISO 27001, Cyber Essentials; "
+                            "WCAG 2.2 AA", _EHQ_GCLOUD, D4),
+            "pricing": Fact("Per licence; a rate is listed on UK G-Cloud, otherwise quote",
+                            _EHQ_GCLOUD, D4),
+            "free": Fact("'Limited trial subject to scoping'", _EHQ_GCLOUD, D4),
+            "public_results": Fact(NP, _EHQ_PROD, D4),
+            "onboarding": Fact("Book a demo", _EHQ_PROD, D4),
+            "languages": Fact("Not published; moderation in English, Spanish, Welsh and French",
+                              _EHQ_PROD, D4),
         },
+        extras=(
+            ExtraRow("Engagement-suite extras", "No; focused on map surveys",
+                     Fact("Surveys, quick polls, discussion forums, ideation; 24/7 moderation",
+                          _EHQ_GCLOUD, D4)),
+        ),
     ),
     Vendor(
         key="metroquest", name="MetroQuest", maker="MetroQuest, Vancouver (Social Pinpoint since 2023)",

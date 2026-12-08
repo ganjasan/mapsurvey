@@ -1,0 +1,108 @@
+{% extends "base_landing.html" %}
+{% load static i18n %}
+{% comment %}
+Change uk-alternatives (#809). Commonplace now trades as Zencity (commonplace.is redirects there).
+Every claim below must be one the registry row (survey/vendors.py, key "commonplace") or a page
+it cites supports; the table itself comes from the registry. A German version exists: every new
+string needs its `de` entry.
+{% endcomment %}
+
+{% block title %}{% trans "Commonplace Alternative (now Zencity) — Free Map Surveys with GIS Export | Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% trans "A free, open-source alternative to Commonplace, now Zencity: residents mark places, routes and areas, and you export GeoJSON or Shapefile. Published price." %}{% endblock %}
+{% block meta_keywords %}{% trans "Commonplace alternative, Zencity alternative, Commonplace vs Mapsurvey, community heatmap alternative, planning consultation software, map-based consultation" %}{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/alternatives/commonplace/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/alternatives/commonplace/{% endblock %}
+{% block og_title %}{% trans "A free, open-source Commonplace alternative — Mapsurvey" %}{% endblock %}
+{% block structured_data %}{% include "partials/_landing_structured_data.html" %}{% endblock %}
+
+{% block extra_head %}{% include "partials/_comparison_styles.html" %}{% endblock %}
+
+{% block content %}
+<section class="hero" id="hero">
+  <div class="hero__content cmp-lead">
+    <h1 class="hero__headline">{% trans "A free Commonplace alternative for map-based consultation" %}</h1>
+    <p class="hero__description">
+      {% trans "Commonplace, the UK planning-engagement platform behind the Community Heatmap, is now sold as Zencity, beside representative surveys and social listening. If what you need is the map itself — residents marking places, drawing routes and outlining areas, and a dataset your planners can open in a GIS — Mapsurvey does that job: free to start, open source (AGPLv3), with one published price." %}
+    </p>
+    <div class="hero__cta-group">
+      <a href="{% url 'django_registration_register' %}?utm_source=comparison&amp;utm_medium=commonplace_alt" class="btn-primary-landing">{% trans "Create your Mapsurvey — free" %}</a>
+      {% if DEMO_SURVEY_URL %}
+      <a href="{{ DEMO_SURVEY_URL }}" class="btn-secondary-landing" target="_blank" rel="noopener">{% trans "Try a live demo survey" %}</a>
+      {% endif %}
+    </div>
+    <div class="hero__badges">
+      <span class="hero__badge">{% trans "Free" %}</span>
+      <span class="hero__badge">{% trans "Open source (AGPLv3)" %}</span>
+      <span class="hero__badge">{% trans "Places, routes & areas" %}</span>
+      <span class="hero__badge">{% trans "GeoJSON & Shapefile export" %}</span>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "What changes for you" %}</p>
+    <h2 class="section-heading">{% trans "The map survey, without the rest of the suite" %}</h2>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <h3>{% trans "GIS files from every response" %}</h3>
+        <p>{% trans "The G-Cloud listing names CSV and PDF exports. Mapsurvey exports GeoJSON, GeoPackage, Shapefile and KML beside CSV and Excel, so planners open the layer in QGIS or ArcGIS as it is." %}</p>
+      </div>
+      <div class="cmp-card">
+        <h3>{% trans "A free plan instead of a demo" %}</h3>
+        <p>{% trans "The G-Cloud listing offers no free trial, and Zencity starts with a demo. Mapsurvey's free plan publishes live surveys with unlimited responses and no time limit." %}</p>
+      </div>
+      <div class="cmp-card">
+        <h3>{% trans "One tool, one job" %}</h3>
+        <p>{% trans "Zencity sells engagement together with resident surveys, social listening and analytics. Mapsurvey is the map survey and its results only, so a parish council or a project team pays for nothing else." %}</p>
+      </div>
+      <div class="cmp-card">
+        <h3>{% trans "Open source, if IT asks" %}</h3>
+        <p>{% trans "The code is published under AGPLv3. A council that wants respondents' data on its own servers runs the same Docker stack in-house, at no licence cost." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Side by side" %}</p>
+    <h2 class="section-heading">{% trans "Mapsurvey vs Commonplace (now Zencity)" %}</h2>
+    <p class="cmp-note" style="text-align:center;margin-top:8px;">{% url 'participatory_mapping_tools' as guide_url %}{% blocktrans %}This page is one entry in our <a href="{{ guide_url }}">guide to participatory mapping tools</a>; the cells below and the guide's table come from the same sourced facts.{% endblocktrans %}</p>
+    {% include "partials/_vendor_vs_table.html" %}
+  </div>
+</section>
+
+<section class="showcase showcase--center">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Being fair" %}</p>
+    <h2 class="section-heading">{% trans "When Commonplace may be the better fit" %}</h2>
+    <div class="cmp-fair">
+      <ul>
+        <li>{% trans "You want one supplier for engagement and resident insight: representative surveys, social and news listening and resident updates, which Zencity sells as one UK product line." %}</li>
+        <li>{% trans "Your planners already run consultations on the Community Heatmap and residents in your area know it." %}</li>
+        <li>{% trans "Procurement asks the supplier for ISO 27001, Cyber Essentials and WCAG 2.2 AA. Zencity states WCAG 2.2 AA, with an alternative page for its collaborative maps; Mapsurvey has no formal audit yet." %}</li>
+        <li>{% trans "The hosted service must keep data in Europe under contract: the G-Cloud listing names the EEA. Mapsurvey's hosted service runs in the United States; self-hosting is the alternative." %}</li>
+      </ul>
+    </div>
+    <p class="cmp-note">{% trans "We keep this honest on purpose. If you need the whole insight suite, buy the suite — if you need the map, try the map." %}</p>
+
+    <div class="cmp-maker">
+      <h3>{% trans "Comparing tools? Talk to the person who builds it" %}</h3>
+      <p>{% trans "Mapsurvey is independent and founder-led — no sales team, no funnel. Email me directly with a migration, self-hosting, DPA, or \"does it do X?\" question, and I'll answer personally." %}</p>
+      <a href="mailto:konuchovartem@mapsurvey.org?subject=Mapsurvey%20question%20(from%20the%20Commonplace%20comparison)" class="btn-primary-landing">{% trans "Email me — I answer personally" %}</a>
+    </div>
+
+    <div class="hero__cta-group" style="margin-top:26px;justify-content:center;">
+      <a href="{% url 'django_registration_register' %}?utm_source=comparison&amp;utm_medium=commonplace_alt" class="btn-primary-landing">{% trans "Create your Mapsurvey — free" %}</a>
+      <a href="{% url 'citizen_space_alternative' %}" class="btn-secondary-landing">{% trans "Mapsurvey vs Citizen Space" %}</a>
+      <a href="{% url 'engagementhq_alternative' %}" class="btn-secondary-landing">{% trans "Mapsurvey vs EngagementHQ" %}</a>
+      <a href="{% url 'participatory_mapping_tools' %}" class="btn-secondary-landing">{% trans "All participatory mapping tools compared" %}</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/_topic_stories.html" %}
+{% include "partials/_faq_section.html" %}
+
+{% endblock %}

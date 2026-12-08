@@ -93,6 +93,26 @@
   </div>
 </section>
 
+{% comment %}
+Change uk-alternatives (#809): our UK customers are parish, town and community councils, and none
+of their words were on the site. The story link is a production row seeded from the ops repo
+(there is no story_data directory for it); if that story is ever unpublished, drop the sentence.
+{% endcomment %}
+<section class="showcase showcase--center" id="parish-councils">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Parish and town councils" %}</p>
+    <h2 class="section-heading">{% trans "One map survey for a parish or town council" %}</h2>
+    <p class="aud-lead" style="color:#556;text-align:center;">{% trans "A parish or town council rarely needs an engagement platform. It needs one map survey: where new dog bins should go, which roads need attention, what the neighbourhood plan should protect. Mapsurvey is built for that size of job." %}</p>
+    <ul class="aud-ideas">
+      <li>{% trans "Start on the free plan: unlimited surveys and responses, no time limit, no procurement round." %}</li>
+      <li>{% url 'pricing' as pricing_url %}{% blocktrans %}When you need more, Pro is one flat workspace price, published on our <a href="{{ pricing_url }}">pricing page</a>, with no licence per project.{% endblocktrans %}</li>
+      <li>{% trans "Share one link, or a QR code on the noticeboard; residents answer on their phones without an account." %}</li>
+      <li>{% trans "The clerk gets the answers as a spreadsheet for the minutes and as GIS files for the district or county council." %}</li>
+    </ul>
+    <p class="aud-lead" style="color:#556;text-align:center;margin-top:22px;">{% url 'story_detail' 'whitehouse-dog-bins' as story_url %}{% blocktrans %}Whitehouse Community Council in Milton Keynes asked its residents on a map where dog bins are needed. <a href="{{ story_url }}">Read their story</a>.{% endblocktrans %}</p>
+  </div>
+</section>
+
 {% include "partials/_topic_stories.html" %}
 {% include "partials/_faq_section.html" %}
 

@@ -83,8 +83,9 @@
     </ul>
     <div class="aud-fair">
       {% trans "Comparing platforms for a client proposal? See how Mapsurvey stacks up against the enterprise engagement suites — and where they genuinely fit better." %}
+      <a href="{% url 'senf_alternative' %}">{% trans "vs Senf" %}</a> ·
       <a href="{% url 'maptionnaire_alternative' %}">{% trans "vs Maptionnaire" %}</a> ·
-      <a href="{% url 'social_pinpoint_alternative' %}">{% trans "vs Social Pinpoint" %}</a> ·
+      <a href="{% url 'social_pinpoint_alternative' %}">{% trans "vs Open Point (Social Pinpoint)" %}</a> ·
       <a href="{% url 'metroquest_alternative' %}">{% trans "vs MetroQuest" %}</a>
     </div>
     <div class="hero__cta-group" style="margin-top:28px;justify-content:center;">

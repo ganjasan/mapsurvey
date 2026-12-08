@@ -52,7 +52,9 @@ class VendorRegistryTest(TestCase):
         from survey.seo_landings import SEO_LANDINGS, get_landing
         from survey.vendors import VENDORS, vendor_for_landing
         alternatives = [l for l in SEO_LANDINGS if l.path.startswith("/alternatives/")]
-        self.assertEqual(len(alternatives), 3)
+        # Maptionnaire, Open Point, MetroQuest; Senf (#598); EngagementHQ, Commonplace,
+        # Citizen Space (#809).
+        self.assertEqual(len(alternatives), 7)
         for landing in alternatives:
             self.assertIsNotNone(vendor_for_landing(landing.key), landing.key)
         for vendor in VENDORS:

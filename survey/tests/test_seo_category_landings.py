@@ -58,7 +58,9 @@ class SeoCategoryLandingContractTest(TestCase):
             for name in incumbents:
                 self._in(name, html, f"{path}: comparison table must name {name}")
             self._in('class="cmp"', html, path)
-            self._in("as of October 2026", html, f"{path}: comparison note must be dated")
+            self.assertRegex(html, r"as of (?:January|February|March|April|May|June|July|August|"
+                                   r"September|October|November|December) 20\d\d",
+                             f"{path}: comparison note must be dated")
             for shot in ("build", "collect", "analyze", "share"):
                 self.assertRegex(html, rf"img/landing/{shot}\.(?:[0-9a-f]+\.)?webp", f"{path}: screenshot {shot}")
             self._in('id="pricing"', html, path)
@@ -138,7 +140,8 @@ class SeoCategoryLandingContractTest(TestCase):
         GIVEN the five pages whose titles were rewritten for CTR
         WHEN each is rendered
         THEN the title starts with the head term, the description is at most 160 characters,
-             and the Social Pinpoint page names drawing, pins and quote-only pricing
+             and the Open Point (formerly Social Pinpoint) page names both vendor names,
+             drawing, pins and quote-only pricing
         """
         import html as html_mod
         c = Client()
@@ -147,7 +150,7 @@ class SeoCategoryLandingContractTest(TestCase):
             "/public-consultation-software/": "Public Consultation Software",
             "/civic-engagement/": "Civic Engagement",
             "/participatory-budgeting/": "Participatory Budgeting",
-            "/alternatives/social-pinpoint/": "Social Pinpoint Alternative",
+            "/alternatives/social-pinpoint/": "Open Point Alternative",
             "/citizen-engagement-platform/": "Citizen Engagement Platform",
         }
         for path, start in starts.items():
@@ -159,21 +162,25 @@ class SeoCategoryLandingContractTest(TestCase):
         sp = c.get("/alternatives/social-pinpoint/").content.decode()
         title = self._re.search(r"<title>(.*?)</title>", sp, self._re.S).group(1)
         self.assertRegex(title, r"[Ll]ines|[Aa]reas|[Dd]raw")
+        self.assertIn("Social Pinpoint", title)
         desc = self._re.search(r'<meta name="description" content="(.*?)"', sp, self._re.S).group(1)
         self.assertIn("pins", desc)
         self.assertIn("quote", desc)
 
     def test_sitemap_lastmod_bumped_for_rewritten_pages(self):
         """
-        GIVEN the five rewritten entries carry the ship date
+        GIVEN the rewritten entries carry the date of their latest rewrite
         WHEN sitemap.xml is fetched
-        THEN each of them is listed with lastmod 2026-10-06
+        THEN each of them is listed with its registry lastmod, none earlier than 2026-10-06
         """
+        from survey.seo_landings import SEO_LANDINGS
+        lastmod = {l.path: l.lastmod for l in SEO_LANDINGS}
         body = Client().get("/sitemap.xml").content.decode()
         for path in ("/community-engagement-platform/", "/public-consultation-software/",
                      "/civic-engagement/", "/participatory-budgeting/", "/alternatives/social-pinpoint/",
                      "/citizen-engagement-platform/"):
-            self._in(f"<loc>http://testserver{path}</loc><lastmod>2026-10-06</lastmod>", body, path)
+            self.assertGreaterEqual(lastmod[path], "2026-10-06", path)
+            self._in(f"<loc>http://testserver{path}</loc><lastmod>{lastmod[path]}</lastmod>", body, path)
 
     def test_faq_answers_variant_queries(self):
         """

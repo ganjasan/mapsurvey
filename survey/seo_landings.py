@@ -132,12 +132,19 @@ SEO_LANDINGS = (
         url_name="for_government",
         template="for_government.html",
         breadcrumbs=(HOME, Crumb("For Local Government", "/for-government/")),
+        lastmod="2026-12-07",
         faq=(
             QA("Is this a free community-engagement platform for local government?", _A_FREE),
             QA("Can we host it on our own infrastructure?", _A_SELFHOST),
             QA("Do residents need to register to respond?", _A_ACCOUNT),
             QA("What map input can residents give?", _A_GEO),
             QA("Can we export results for our GIS team?", _A_EXPORT),
+            # Change uk-alternatives (#809): the parish and town council block.
+            QA("Does Mapsurvey suit a parish or town council?",
+               "Yes. A parish or town council can run a map survey on the free plan, with unlimited "
+               "surveys and responses and no time limit, and without a procurement round. Residents "
+               "answer from a link or a QR code with no account, and the clerk exports the answers "
+               "as a spreadsheet or as GIS files."),
         ),
     ),
     SeoLanding(
@@ -266,7 +273,7 @@ SEO_LANDINGS = (
         url_name="public_consultation_software",
         template="public_consultation_software.html",
         breadcrumbs=(HOME, Crumb("Public Consultation Software", "/public-consultation-software/")),
-        lastmod="2026-10-06",
+        lastmod="2026-12-07",  # uk-alternatives (#809): council section, table re-read
         faq=(
             QA("What is public consultation software?",
                "Software for running a consultation online: publishing a proposal, "
@@ -386,13 +393,17 @@ SEO_LANDINGS = (
         path="/alternatives/social-pinpoint/",
         url_name="social_pinpoint_alternative",
         template="social_pinpoint_alternative.html",
-        breadcrumbs=(HOME, ALTERNATIVES, Crumb("Social Pinpoint Alternative", "/alternatives/social-pinpoint/")),
-        lastmod="2026-10-06",
+        # Change uk-alternatives (#809): the vendor trades as Open Point; the URL keeps its backlinks.
+        breadcrumbs=(HOME, ALTERNATIVES, Crumb("Open Point (Social Pinpoint) Alternative", "/alternatives/social-pinpoint/")),
+        lastmod="2026-12-07",
         faq=(
-            QA("Is Mapsurvey an open-source alternative to Social Pinpoint?",
+            QA("Is Mapsurvey an open-source alternative to Open Point (formerly Social Pinpoint)?",
                "Yes — it is an open-source, self-hostable alternative for "
                "map-based engagement, with no per-project licence on the "
                "open-source path."),
+            QA("Is Open Point the same as Social Pinpoint?",
+               "Yes. Social Pinpoint now trades as Open Point, which also sells Social Point and "
+               "MetroQuest; the Social Map tool compared on this page is part of it."),
             QA("Can respondents draw, not just drop pins?",
                "Yes — respondents drop pins and also draw routes and outline "
                "areas, then you export the geometry."),
@@ -417,6 +428,100 @@ SEO_LANDINGS = (
                "alongside standard survey questions."),
             QA("Can I export the results?", _A_EXPORT),
             QA("Is it free and self-hostable?", _A_SELFHOST),
+        ),
+    ),
+    # Change uk-alternatives (#598): the consultancy segment's closest direct competitor, from
+    # Cologne; German version too. Vendor facts come from survey/vendors.py.
+    SeoLanding(
+        key="senf_alternative",
+        path="/alternatives/senf/",
+        url_name="senf_alternative",
+        template="senf_alternative.html",
+        breadcrumbs=(HOME, ALTERNATIVES, Crumb("Senf Alternative", "/alternatives/senf/")),
+        lastmod="2026-12-07",
+        faq=(
+            QA("Is there a free alternative to Senf?",
+               "Yes. Mapsurvey's free plan publishes live map surveys with unlimited responses and "
+               "no time limit. Senf's free tier is for drafts and preview links; going live needs a "
+               "licence."),
+            QA("Can respondents draw lines and areas in Mapsurvey, as in Senf?", _A_GEO),
+            QA("How is Mapsurvey priced compared with Senf?",
+               "Senf sells a licence per project or an annual licence and lists its rates on its "
+               "site; we do not repeat other vendors' prices. Mapsurvey is free, or one flat "
+               "workspace price for Pro that covers every project."),
+            QA("Can a consultancy run client projects on Mapsurvey?",
+               "Yes. Build the survey in your workspace, invite the client's team as collaborators, "
+               "and hand over GIS files and a public results page at the end."),
+            QA("Can we host it ourselves?", _A_SELFHOST),
+        ),
+    ),
+    # Change uk-alternatives (#809): the three incumbents UK councils search for by name, in
+    # English and German. Vendor facts come from survey/vendors.py.
+    SeoLanding(
+        key="engagementhq_alternative",
+        path="/alternatives/engagementhq/",
+        url_name="engagementhq_alternative",
+        template="engagementhq_alternative.html",
+        breadcrumbs=(HOME, ALTERNATIVES, Crumb("EngagementHQ Alternative", "/alternatives/engagementhq/")),
+        lastmod="2026-12-07",
+        faq=(
+            QA("Is there a free alternative to EngagementHQ?",
+               "Yes. Mapsurvey has a free plan with unlimited surveys and responses and no time "
+               "limit, and its code is open source (AGPLv3). It replaces EngagementHQ's map tool, "
+               "not the whole engagement suite: there are no forums, idea boards or polls."),
+            QA("Can residents draw on the map, not just drop a pin?", _A_GEO),
+            QA("Can we export map responses to our GIS?", _A_EXPORT),
+            QA("How much does EngagementHQ cost compared with Mapsurvey?",
+               "Granicus does not publish a price on its own site; it lists a licence on the UK "
+               "G-Cloud marketplace and quotes otherwise. We do not repeat other vendors' prices. "
+               "Mapsurvey publishes its own: a free plan, or one flat workspace price for Pro."),
+            QA("Do residents need an account to respond?", _A_ACCOUNT),
+        ),
+    ),
+    SeoLanding(
+        key="commonplace_alternative",
+        path="/alternatives/commonplace/",
+        url_name="commonplace_alternative",
+        template="commonplace_alternative.html",
+        breadcrumbs=(HOME, ALTERNATIVES, Crumb("Commonplace Alternative", "/alternatives/commonplace/")),
+        lastmod="2026-12-07",
+        faq=(
+            QA("Is Commonplace now Zencity?",
+               "Yes. commonplace.is now redirects to Zencity, which sells the platform in the UK "
+               "beside representative surveys and social listening; its G-Cloud listings name the "
+               "supplier 'Commonplace (powered by Zencity)'."),
+            QA("Is there a free alternative to Commonplace?",
+               "Yes. Mapsurvey has a free plan with unlimited surveys and responses and no time "
+               "limit, self-serve sign-up the same day, and open-source code (AGPLv3). It is a map "
+               "survey, not a resident-insights suite."),
+            QA("Can residents mark routes and areas, not only drop a pin?", _A_GEO),
+            QA("Can we get the responses as GIS files?", _A_EXPORT),
+            QA("Can we host it ourselves?", _A_SELFHOST),
+        ),
+    ),
+    SeoLanding(
+        key="citizen_space_alternative",
+        path="/alternatives/citizen-space/",
+        url_name="citizen_space_alternative",
+        template="citizen_space_alternative.html",
+        breadcrumbs=(HOME, ALTERNATIVES, Crumb("Citizen Space Alternative", "/alternatives/citizen-space/")),
+        lastmod="2026-12-07",
+        faq=(
+            QA("Is there a free alternative to Citizen Space?",
+               "Yes. Mapsurvey has a free plan with unlimited surveys and responses and no time "
+               "limit, and its code is open source (AGPLv3). It is a map survey, not a full "
+               "consultation hub."),
+            QA("Citizen Space has Geospatial too. Why look elsewhere?",
+               "Both take pins, lines and areas and export GeoJSON and Shapefile. The difference is "
+               "how you start and pay: Mapsurvey is self-serve with a free plan and one published "
+               "flat price, and open source; Citizen Space is licensed per instance through "
+               "G-Cloud or a quote, with a demo first."),
+            QA("Can we run one map consultation in Mapsurvey next to Citizen Space?",
+               "Yes. Run the map question of one scheme in Mapsurvey and link or embed it from the "
+               "consultation page; the responses export to GeoJSON, Shapefile, CSV or Excel for the "
+               "consultation report."),
+            QA("Do respondents need an account?", _A_ACCOUNT),
+            QA("Can we host it ourselves?", _A_SELFHOST),
         ),
     ),
     SeoLanding(
@@ -489,11 +594,12 @@ SEO_LANDINGS = (
             QA("Which tools let respondents draw routes and areas, not only drop a pin?",
                "On the pages we read: Mapsurvey, Maptionnaire, PARTIMAP, WikiMapping, Pocitové "
                "mapy, Go Vocal, Senf, Citizen Space and DIPAS state line and area drawing for "
-               "respondents; ArcGIS Survey123, KoboToolbox and Mergin Maps do too, for trained "
-               "collectors. Open Point, Commonplace, EngagementHQ, MetroQuest, CrowdSpot, Decidim, "
-               "Consul and Jotform publish a pin or an address and do not state drawing, and "
-               "E-Mitwirkung does not say which shapes. The table on this page links the page each "
-               "statement comes from."),
+               "respondents, and Commonplace (now Zencity) names polygon drawing on its "
+               "collaborative maps in its accessibility statement; ArcGIS Survey123, KoboToolbox "
+               "and Mergin Maps do too, for trained collectors. Open Point, EngagementHQ, "
+               "MetroQuest, CrowdSpot, Decidim, Consul and Jotform publish a pin or an address and "
+               "do not state drawing, and E-Mitwirkung does not say which shapes. The table on this "
+               "page links the page each statement comes from."),
             QA("Which of these tools are open source?",
                "Mapsurvey (AGPLv3), PARTIMAP (GPLv3), KoboToolbox (AGPL-3.0), Mergin Maps "
                "(Community Edition), Decidim (AGPL-3.0), Consul Democracy (AGPL v3) and DIPAS (GPL) "

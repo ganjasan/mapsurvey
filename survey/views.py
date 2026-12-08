@@ -2791,6 +2791,28 @@ def metroquest_alternative(request):
 	return render_seo_landing(request, 'metroquest_alternative')
 
 
+# Change uk-alternatives (#809, #598): Senf and the UK incumbents, in English and German; table cells
+# from survey/vendors.py; CTAs carry utm_source=comparison and a utm_medium per page.
+def senf_alternative(request):
+	"""Public "Senf alternative" comparison page (utm_medium=senf_alt)."""
+	return render_seo_landing(request, 'senf_alternative')
+
+
+def engagementhq_alternative(request):
+	"""Public "EngagementHQ alternative" comparison page (utm_medium=engagementhq_alt)."""
+	return render_seo_landing(request, 'engagementhq_alternative')
+
+
+def commonplace_alternative(request):
+	"""Public "Commonplace (now Zencity) alternative" comparison page (utm_medium=commonplace_alt)."""
+	return render_seo_landing(request, 'commonplace_alternative')
+
+
+def citizen_space_alternative(request):
+	"""Public "Citizen Space alternative" comparison page (utm_medium=citizen_space_alt)."""
+	return render_seo_landing(request, 'citizen_space_alternative')
+
+
 def participatory_mapping_tools(request):
 	"""The market guide (change market-guide-landscape-hub, #259): a buyer's guide to map-based
 	survey and engagement tools, the hub above every /alternatives/ page. Vendor facts, categories

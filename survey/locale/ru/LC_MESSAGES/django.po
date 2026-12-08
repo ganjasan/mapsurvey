@@ -4219,6 +4219,26 @@ msgstr "vs Social Pinpoint"
 msgid "vs MetroQuest"
 msgstr "vs MetroQuest"
 
+#: survey/templates/base_landing.html
+msgid "vs Open Point (Social Pinpoint)"
+msgstr "vs Open Point (Social Pinpoint)"
+
+#: survey/templates/base_landing.html
+msgid "vs Senf"
+msgstr "vs Senf"
+
+#: survey/templates/base_landing.html
+msgid "vs EngagementHQ"
+msgstr "vs EngagementHQ"
+
+#: survey/templates/base_landing.html
+msgid "vs Commonplace"
+msgstr "vs Commonplace"
+
+#: survey/templates/base_landing.html
+msgid "vs Citizen Space"
+msgstr "vs Citizen Space"
+
 #: survey/templates/for_consultants.html:91
 msgid "Set up your first client project — free"
 msgstr ""

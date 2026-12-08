@@ -1,0 +1,109 @@
+{% extends "base_landing.html" %}
+{% load static i18n %}
+{% comment %}
+Change uk-alternatives (#598, #809). Senf is the closest direct competitor for consultancies:
+points, lines and areas, GIS export, ArcGIS Online sync. The page competes on the free plan that
+goes live and one flat price, never on drawing. Every claim about Senf below must be one the
+registry row (survey/vendors.py, key "senf") or a page it cites supports; the table comes from the
+registry. A German version exists: every new string needs its `de` entry.
+{% endcomment %}
+
+{% block title %}{% trans "Senf Alternative — A Free Plan That Goes Live, One Flat Price | Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% trans "A Senf alternative for consultancies and councils: residents draw points, routes and areas, the free plan runs live surveys, one flat workspace price." %}{% endblock %}
+{% block meta_keywords %}{% trans "Senf alternative, Senf.app alternative, Senf vs Mapsurvey, map-based engagement, participation software for consultancies, citizen participation map" %}{% endblock %}
+{% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/alternatives/senf/{% endblock %}
+{% block og_url %}https://mapsurvey.org{{ page_prefix }}/alternatives/senf/{% endblock %}
+{% block og_title %}{% trans "A Senf alternative whose free plan goes live — Mapsurvey" %}{% endblock %}
+{% block structured_data %}{% include "partials/_landing_structured_data.html" %}{% endblock %}
+
+{% block extra_head %}{% include "partials/_comparison_styles.html" %}{% endblock %}
+
+{% block content %}
+<section class="hero" id="hero">
+  <div class="hero__content cmp-lead">
+    <h1 class="hero__headline">{% trans "A Senf alternative whose free plan goes live" %}</h1>
+    <p class="hero__description">
+      {% trans "Senf, from Cologne, is a strong engagement platform for planning and engineering consultancies: project websites, surveys and comment maps with points, lines and areas, and a live sync to ArcGIS Online. Its free tier builds drafts for proposals; going live needs a licence per project or per year. Mapsurvey takes another route for the map survey itself: the free plan runs a live survey with real respondents, and when you need more, one flat workspace price covers every project." %}
+    </p>
+    <div class="hero__cta-group">
+      <a href="{% url 'django_registration_register' %}?utm_source=comparison&amp;utm_medium=senf_alt" class="btn-primary-landing">{% trans "Create your Mapsurvey — free" %}</a>
+      {% if DEMO_SURVEY_URL %}
+      <a href="{{ DEMO_SURVEY_URL }}" class="btn-secondary-landing" target="_blank" rel="noopener">{% trans "Try a live demo survey" %}</a>
+      {% endif %}
+    </div>
+    <div class="hero__badges">
+      <span class="hero__badge">{% trans "Free plan that goes live" %}</span>
+      <span class="hero__badge">{% trans "One flat price" %}</span>
+      <span class="hero__badge">{% trans "Places, routes & areas" %}</span>
+      <span class="hero__badge">{% trans "Open source (AGPLv3)" %}</span>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "What changes for you" %}</p>
+    <h2 class="section-heading">{% trans "Same map, different economics" %}</h2>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <h3>{% trans "Put a working survey in the bid" %}</h3>
+        <p>{% trans "Senf's free tier gives drafts and preview links; publishing to residents needs a licence. On Mapsurvey's free plan the survey in your proposal is already live, and it keeps running after you win." %}</p>
+      </div>
+      <div class="cmp-card">
+        <h3>{% trans "One price for every project" %}</h3>
+        <p>{% trans "Senf sells a licence per project or an annual licence. Mapsurvey Pro is one flat workspace price, published, for as many surveys as you run." %}</p>
+      </div>
+      <div class="cmp-card">
+        <h3>{% trans "More GIS formats, public results" %}</h3>
+        <p>{% trans "Senf exports Excel, GeoJSON and Shapefile. Mapsurvey adds GeoPackage, KML and CSV, and every survey can have a public results page." %}</p>
+      </div>
+      <div class="cmp-card">
+        <h3>{% trans "75 languages, open code" %}</h3>
+        <p>{% trans "Senf translates automatically into 17 languages. Mapsurvey translates survey content into 75, and its code is open under AGPLv3 when a client's IT department asks where the data lives." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase--center">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Side by side" %}</p>
+    <h2 class="section-heading">{% trans "Mapsurvey vs Senf" %}</h2>
+    <p class="cmp-note" style="text-align:center;margin-top:8px;">{% url 'participatory_mapping_tools' as guide_url %}{% blocktrans %}This page is one entry in our <a href="{{ guide_url }}">guide to participatory mapping tools</a>; the cells below and the guide's table come from the same sourced facts.{% endblocktrans %}</p>
+    {% include "partials/_vendor_vs_table.html" %}
+  </div>
+</section>
+
+<section class="showcase showcase--center">
+  <div class="landing-inner">
+    <p class="section-eyebrow">{% trans "Being fair" %}</p>
+    <h2 class="section-heading">{% trans "When Senf may be the better fit" %}</h2>
+    <div class="cmp-fair">
+      <ul>
+        <li>{% trans "You want a project website in the client's branding, with story maps and an event calendar, under the same licence as the survey." %}</li>
+        <li>{% trans "Your client's GIS team works in ArcGIS Online and wants responses to arrive there live." %}</li>
+        <li>{% trans "You want AI to suggest categories and sentiment for open-text answers, for your team to review." %}</li>
+        <li>{% trans "On-site and paper participation matter: Senf takes responses on a shared tablet and scans paper surveys back into the results." %}</li>
+        <li>{% trans "The hosted service must keep an EU project's data in Germany. Senf hosts EU projects in Germany; Mapsurvey's hosted service runs in the United States, and self-hosting is the alternative." %}</li>
+      </ul>
+    </div>
+    <p class="cmp-note">{% trans "We keep this honest on purpose. If you need the whole project platform, buy the platform — if you need the map survey, try the map survey." %}</p>
+
+    <div class="cmp-maker">
+      <h3>{% trans "Comparing tools? Talk to the person who builds it" %}</h3>
+      <p>{% trans "Mapsurvey is independent and founder-led — no sales team, no funnel. Email me directly with a migration, self-hosting, DPA, or \"does it do X?\" question, and I'll answer personally." %}</p>
+      <a href="mailto:konuchovartem@mapsurvey.org?subject=Mapsurvey%20question%20(from%20the%20Senf%20comparison)" class="btn-primary-landing">{% trans "Email me — I answer personally" %}</a>
+    </div>
+
+    <div class="hero__cta-group" style="margin-top:26px;justify-content:center;">
+      <a href="{% url 'django_registration_register' %}?utm_source=comparison&amp;utm_medium=senf_alt" class="btn-primary-landing">{% trans "Create your Mapsurvey — free" %}</a>
+      <a href="{% url 'for_consultants' %}" class="btn-secondary-landing">{% trans "Mapsurvey for consultancies" %}</a>
+      <a href="{% url 'participatory_mapping_tools' %}" class="btn-secondary-landing">{% trans "All participatory mapping tools compared" %}</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/_topic_stories.html" %}
+{% include "partials/_faq_section.html" %}
+
+{% endblock %}

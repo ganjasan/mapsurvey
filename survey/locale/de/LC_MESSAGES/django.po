@@ -6390,7 +6390,7 @@ msgstr ""
 
 #: survey/templates/metroquest_alternative.html:96
 msgid "Self-serve, same day"
-msgstr ""
+msgstr "In Eigenregie, am selben Tag"
 
 #: survey/templates/metroquest_alternative.html:96
 msgid "Vendor-built; multi-week lead time reported (TxDOT factsheet)"
@@ -7233,30 +7233,6 @@ msgid ""
 "hostable, GDPR-friendly."
 msgstr ""
 
-#: survey/templates/social_pinpoint_alternative.html:6
-msgid ""
-"Social Pinpoint alternative, Social Point alternative, Open Point "
-"alternative, open source engagement platform, map-based engagement, Social "
-"Pinpoint vs Mapsurvey, participatory mapping software"
-msgstr "Social Pinpoint Alternative, Social Point Alternative, Open Point Alternative, Open-Source-Beteiligungsplattform, kartenbasierte Beteiligung, Social Pinpoint vs Mapsurvey, Software partizipative Kartierung"
-
-#: survey/templates/social_pinpoint_alternative.html:9
-msgid "A free, open-source Social Pinpoint alternative — Mapsurvey"
-msgstr "Eine kostenlose Open-Source-Alternative zu Social Pinpoint – Mapsurvey"
-
-#: survey/templates/social_pinpoint_alternative.html:41
-msgid "A free, open-source Social Pinpoint alternative"
-msgstr "Eine kostenlose Open-Source-Alternative zu Social Pinpoint"
-
-#: survey/templates/social_pinpoint_alternative.html:43
-msgid ""
-"Social Pinpoint (now Social Point, under the Open Point umbrella) is a full "
-"engagement hub. If what you actually need is the map — residents marking "
-"places, drawing routes, outlining areas, and your team exporting GIS-ready "
-"data — Mapsurvey does that job with different economics: free, open source "
-"(AGPLv3), and self-hostable, with no quote-gated pricing."
-msgstr "Social Pinpoint (inzwischen Social Point, unter dem Dach von Open Point) ist ein umfassender Beteiligungs-Hub. Wenn Sie eigentlich die Karte brauchen – Anwohnende markieren Orte, zeichnen Wege und umreißen Gebiete, und Ihr Team exportiert GIS-fertige Daten –, erledigt Mapsurvey genau das zu anderen Konditionen: kostenlos, Open Source (AGPLv3) und selbst hostbar, ohne Preise nur auf Anfrage."
-
 #: survey/templates/social_pinpoint_alternative.html:54
 msgid "Lines & polygons, not just pins"
 msgstr ""
@@ -7368,10 +7344,6 @@ msgid ""
 "live-platform behaviour as of July 2026 and may change; verify current "
 "specifics with the vendor. \\"
 msgstr ""
-
-#: survey/templates/social_pinpoint_alternative.html:112
-msgid "When Social Pinpoint may be the better fit"
-msgstr "Wann Social Pinpoint besser passen kann"
 
 #: survey/templates/social_pinpoint_alternative.html:115
 msgid ""
@@ -16377,35 +16349,11 @@ msgstr "Die beiden Plattformen, für die einer britischen Kommune am ehesten sch
 msgid "Yes, unlimited consultations and responses"
 msgstr "Ja, unbegrenzt viele Beteiligungen und Antworten"
 
-msgid "No; four-week trial of basic features"
-msgstr "Nein; vierwöchige Testphase mit Basisfunktionen"
-
-msgid "Quote only; per-licence terms of 12 to 36 months listed on UK G-Cloud"
-msgstr "Nur auf Anfrage; Lizenzlaufzeiten von 12 bis 36 Monaten im britischen G-Cloud gelistet"
-
-msgid "Pin drop on the Community Heatmap; drawing routes or areas not published"
-msgstr "Markierung setzen auf der Community Heatmap; Zeichnen von Wegen oder Flächen nicht veröffentlicht"
-
 msgid "CSV and PDF; GIS formats not published"
 msgstr "CSV und PDF; GIS-Formate nicht veröffentlicht"
 
-msgid "Email verification before a contribution is published"
-msgstr "E-Mail-Bestätigung, bevor ein Beitrag veröffentlicht wird"
-
-msgid "Unlimited question translations; count not published"
-msgstr "Unbegrenzt viele Übersetzungen der Fragen; Anzahl nicht veröffentlicht"
-
-msgid "United Kingdom (AWS London)"
-msgstr "Vereinigtes Königreich (AWS London)"
-
-msgid "WCAG 2.1 AA, ISO 27001, Cyber Essentials"
-msgstr "WCAG 2.1 AA, ISO 27001, Cyber Essentials"
-
 msgid "When Citizen Space or Commonplace may fit better"
 msgstr "Wann Citizen Space oder Commonplace besser passen können"
-
-msgid "You need a statutory consultation suite with document publishing, response management and a compliance stack your procurement already accepts, and UK data residency on the hosted service is non-negotiable."
-msgstr "Sie brauchen eine Suite für förmliche Beteiligungsverfahren mit Dokumentenveröffentlichung, Verwaltung der Stellungnahmen und Compliance-Nachweisen, die Ihre Beschaffung bereits akzeptiert, und die Datenhaltung im Vereinigten Königreich ist beim gehosteten Dienst nicht verhandelbar."
 
 msgid "You run dozens of non-spatial policy consultations a year and the map is the exception, not the rule."
 msgstr "Sie führen jedes Jahr Dutzende nicht räumlicher Beteiligungen zu Grundsatzthemen durch, und die Karte ist die Ausnahme, nicht die Regel."
@@ -17005,9 +16953,6 @@ msgstr "Ein Tool und Mapsurvey im direkten Vergleich"
 msgid "The reference PPGIS product: same geometry, different economics."
 msgstr "Das Referenzprodukt für PPGIS: gleiche Geometrie, anderes Preismodell."
 
-msgid "Mapsurvey vs Social Pinpoint (Open Point)"
-msgstr "Mapsurvey vs. Social Pinpoint (Open Point)"
-
 msgid "An engagement hub with a map tool, against a map tool."
 msgstr "Ein Beteiligungsportal mit Kartentool gegen ein Kartentool."
 
@@ -17060,12 +17005,6 @@ msgstr "Diese Seite ist ein Eintrag in unserem <a href=\"%(guide_url)s\">Leitfad
 
 msgid "All participatory mapping tools compared"
 msgstr "Alle Werkzeuge für partizipative Kartierung im Vergleich"
-
-msgid "Social Pinpoint Alternative — Free, Draws Routes and Areas, Not Just Pins | Mapsurvey"
-msgstr "Social Pinpoint Alternative – kostenlos, mit Wegen und Flächen statt nur Markierungen | Mapsurvey"
-
-msgid "Open-source Social Pinpoint alternative: respondents draw routes and outline areas, not just drop pins. Free plan, published flat price, no quote-only pricing."
-msgstr "Open-Source-Alternative zu Social Pinpoint: Teilnehmende zeichnen Wege und umreißen Gebiete, statt nur Markierungen zu setzen. Kostenloser Tarif, veröffentlichter Festpreis, keine Preise nur auf Anfrage."
 
 msgid "Routes & areas, not just pins"
 msgstr "Wege und Flächen, nicht nur Markierungen"
@@ -18006,9 +17945,6 @@ msgstr "Kann ich selbst hosten oder die Daten in der EU halten?"
 msgid "Social Pinpoint Alternative"
 msgstr "Social-Pinpoint-Alternative"
 
-msgid "Is Mapsurvey an open-source alternative to Social Pinpoint?"
-msgstr "Ist Mapsurvey eine Open-Source-Alternative zu Social Pinpoint?"
-
 msgid "Yes — it is an open-source, self-hostable alternative for map-based engagement, with no per-project licence on the open-source path."
 msgstr "Ja – Mapsurvey ist eine selbst hostbare Open-Source-Alternative für kartenbasierte Beteiligung, im Open-Source-Betrieb ohne Lizenz pro Projekt."
 
@@ -18089,9 +18025,6 @@ msgstr "Ein Kartenumfrage-Werkzeug ist um die Kartenfrage und die daraus entsteh
 
 msgid "Which tools let respondents draw routes and areas, not only drop a pin?"
 msgstr "Mit welchen Werkzeugen können Teilnehmende Wege und Flächen zeichnen, statt nur eine Markierung zu setzen?"
-
-msgid "On the pages we read: Mapsurvey, Maptionnaire, PARTIMAP, WikiMapping, Pocitové mapy, Go Vocal, Senf, Citizen Space and DIPAS state line and area drawing for respondents; ArcGIS Survey123, KoboToolbox and Mergin Maps do too, for trained collectors. Open Point, Commonplace, EngagementHQ, MetroQuest, CrowdSpot, Decidim, Consul and Jotform publish a pin or an address and do not state drawing, and E-Mitwirkung does not say which shapes. The table on this page links the page each statement comes from."
-msgstr "Auf den Seiten, die wir gelesen haben, geben Mapsurvey, Maptionnaire, PARTIMAP, WikiMapping, Pocitové mapy, Go Vocal, Senf, Citizen Space und DIPAS das Zeichnen von Linien und Flächen für Teilnehmende an; ArcGIS Survey123, KoboToolbox und Mergin Maps ebenfalls, für geschulte Erhebungsteams. Open Point, Commonplace, EngagementHQ, MetroQuest, CrowdSpot, Decidim, Consul und Jotform nennen eine Markierung oder eine Adresse und machen keine Angabe zum Zeichnen, und E-Mitwirkung sagt nicht, welche Formen möglich sind. Die Tabelle auf dieser Seite verlinkt zu jeder Angabe die Seite, von der sie stammt."
 
 msgid "Which of these tools are open source?"
 msgstr "Welche dieser Werkzeuge sind Open Source?"
@@ -18585,14 +18518,8 @@ msgstr "Die Standardplattform öffentlicher Stellen im Vereinigten Königreich f
 msgid "Pins, lines and routes, shapes and polygons; validation areas"
 msgstr "Markierungen, Linien und Routen, Formen und Polygone; Validierungsgebiete"
 
-msgid "UK and EEA, storage location chosen by the customer; ISO 27001; WCAG 2.1 AA, moving to 2.2"
-msgstr "Vereinigtes Königreich und EWR, Speicherort vom Kunden gewählt; ISO 27001; WCAG 2.1 AA, Umstellung auf 2.2"
-
 msgid "Per instance per year; a rate is listed on UK G-Cloud, otherwise quote"
 msgstr "Pro Instanz und Jahr; ein Preis ist auf UK G-Cloud gelistet, sonst Angebot"
-
-msgid "Time-limited branded sandbox for internal testing"
-msgstr "Zeitlich begrenzte Sandbox im eigenen Branding für interne Tests"
 
 msgid "Yes: published respondent data on interactive maps, with moderation and redaction"
 msgstr "Ja: veröffentlichte Daten der Teilnehmenden auf interaktiven Karten, mit Moderation und Schwärzung"
@@ -18603,38 +18530,14 @@ msgstr "Unternehmen: Delib Limited"
 msgid "Zencity (acquired Commonplace in 2025)"
 msgstr "Zencity (hat Commonplace 2025 übernommen)"
 
-msgid "UK planning-engagement platform built around a Community Heatmap: residents drop a pin and answer a short survey about it; now part of Zencity."
-msgstr "Britische Plattform für Beteiligung in der Planung rund um eine Community Heatmap: Anwohnende setzen eine Markierung und beantworten dazu eine kurze Umfrage; inzwischen Teil von Zencity."
-
-msgid "Pin-drop on the Community Heatmap; line or area drawing not published"
-msgstr "Markierung auf der Community Heatmap setzen; Zeichnen von Linien oder Flächen nicht veröffentlicht"
-
-msgid "United Kingdom; WCAG 2.1 AA"
-msgstr "Vereinigtes Königreich; WCAG 2.1 AA"
-
 msgid "Per licence; a rate is listed on UK G-Cloud, otherwise quote"
 msgstr "Pro Lizenz; ein Preis ist auf UK G-Cloud gelistet, sonst Angebot"
-
-msgid "Four-week trial of the basic features; mapping excluded"
-msgstr "Vierwöchige Testphase der Basisfunktionen; Kartenfunktionen ausgenommen"
 
 msgid "Schedule a demo"
 msgstr "Demo vereinbaren"
 
 msgid "Company: Zencity"
 msgstr "Unternehmen: Zencity"
-
-msgid "Granicus's engagement suite (formerly Bang the Table) with a Places tool: a pin drop with a photo and a short survey on one of eight map types."
-msgstr "Die Beteiligungs-Suite von Granicus (vormals Bang the Table) mit einem Places-Werkzeug: eine Markierung mit Foto und kurzer Umfrage auf einem von acht Kartentypen."
-
-msgid "A pin drop with a photo and a short survey; drawing by participants not published"
-msgstr "Eine Markierung mit Foto und kurzer Umfrage; Zeichnen durch Teilnehmende nicht veröffentlicht"
-
-msgid "'Regional hosting to meet data governance needs worldwide'; United Kingdom on the G-Cloud listing; WCAG 2.2 AA"
-msgstr "„Regionales Hosting, um Anforderungen an die Data Governance weltweit zu erfüllen“; Vereinigtes Königreich laut G-Cloud-Eintrag; WCAG 2.2 AA"
-
-msgid "A rate is listed on UK G-Cloud, otherwise quote"
-msgstr "Ein Preis ist auf UK G-Cloud gelistet, sonst Angebot"
 
 msgid "'Limited trial subject to scoping'"
 msgstr "„Begrenzte Testphase, abhängig vom Scoping“"
@@ -19027,9 +18930,6 @@ msgstr "Mapsurvey ist Open Source (AGPLv3). Der gehostete Dienst läuft in den V
 
 msgid "Consultees respond on the feature in question: this crossing, this stretch of road, this site boundary. No more guessing which 'the junction' a comment meant."
 msgstr "Die Beteiligten antworten direkt am betreffenden Objekt: diese Querung, dieser Straßenabschnitt, diese Grundstücksgrenze. Kein Rätselraten mehr, welche „die Kreuzung“ in einem Kommentar gemeint war."
-
-msgid "Competitor details reflect the vendors' published pages and UK G-Cloud listings as of October 2026 (Citizen Space read in July 2026); verify current specifics with the vendor. 'Not published' means the vendor's public material does not say."
-msgstr "Die Angaben zu anderen Anbietern geben deren veröffentlichte Seiten und Einträge im britischen G-Cloud mit Stand Oktober 2026 wieder (Citizen Space gelesen im Juli 2026); prüfen Sie aktuelle Details beim Anbieter. „Nicht veröffentlicht“ heißt, dass die öffentlichen Unterlagen des Anbieters dazu nichts sagen."
 
 msgid "Civic engagement is residents taking part in the decisions that shape where they live: a consultation on a road scheme, a participatory budget, a neighbourhood plan, a safety audit, a vote on what the park should become. Community engagement is the same relationship seen from the organisation's side, and a civic engagement platform is the software that runs it. Whatever the label, most of the input a city asks for has a location. The crossing. The dark path. The route to school. The corner where the market should be."
 msgstr "Bürgerbeteiligung heißt: Menschen wirken an den Entscheidungen mit, die ihr Wohnumfeld prägen – eine Beteiligung zu einem Straßenbauvorhaben, ein Bürgerhaushalt, ein Quartiersplan, eine Sicherheitsbegehung, eine Abstimmung darüber, was aus dem Park werden soll. Aus Sicht der Organisation ist es dieselbe Beziehung, nur von der anderen Seite betrachtet, und eine Beteiligungsplattform ist die Software, über die sie läuft. Wie auch immer man es nennt: Die meisten Beiträge, um die eine Stadt bittet, haben einen Ort. Die Querung. Der dunkle Weg. Der Schulweg. Die Ecke, an der der Markt stehen sollte."
@@ -19661,3 +19561,613 @@ msgstr "Gehostet / selbst hosten"
 
 msgid "Host it yourself with Docker, or use the hosted version — self-hosting keeps sensitive fieldwork data where your IRB/DPA requires."
 msgstr "Hosten Sie selbst mit Docker oder nutzen Sie die gehostete Version – beim Selbsthosten bleiben sensible Felddaten dort, wo Ethikkommission und Datenschutzvereinbarung es verlangen."
+
+
+msgid "vs Open Point (Social Pinpoint)"
+msgstr "vs. Open Point (Social Pinpoint)"
+
+msgid "vs EngagementHQ"
+msgstr "vs. EngagementHQ"
+
+msgid "vs Commonplace"
+msgstr "vs. Commonplace"
+
+msgid "vs Citizen Space"
+msgstr "vs. Citizen Space"
+
+msgid "Mapsurvey vs Open Point (formerly Social Pinpoint)"
+msgstr "Mapsurvey vs. Open Point (ehemals Social Pinpoint)"
+
+msgid "Mapsurvey vs EngagementHQ"
+msgstr "Mapsurvey vs. EngagementHQ"
+
+msgid "Mapsurvey vs Commonplace"
+msgstr "Mapsurvey vs. Commonplace"
+
+msgid "Mapsurvey vs Citizen Space"
+msgstr "Mapsurvey vs. Citizen Space"
+
+msgid "Granicus's engagement suite and its pin-drop Places tool, against a full map survey."
+msgstr "Die Beteiligungssuite von Granicus mit ihrem Places-Werkzeug zum Setzen von Markierungen, verglichen mit einer vollständigen Kartenumfrage."
+
+msgid "The UK Community Heatmap, now sold as Zencity, against a map survey with GIS export."
+msgstr "Die britische Community Heatmap, heute als Zencity verkauft, verglichen mit einer Kartenumfrage mit GIS-Export."
+
+msgid "Close on the map; different on how a council starts and pays."
+msgstr "Auf der Karte nah beieinander; verschieden darin, wie eine Kommune startet und bezahlt."
+
+msgid "Open Point Alternative (formerly Social Pinpoint) — Free, Draws Routes and Areas | Mapsurvey"
+msgstr "Open-Point-Alternative (ehemals Social Pinpoint) – kostenlos, mit Wegen und Flächen | Mapsurvey"
+
+msgid "Open Point (formerly Social Pinpoint) alternative: residents draw routes and areas, not just drop pins. Free plan, published price, no quote-only pricing."
+msgstr "Alternative zu Open Point (ehemals Social Pinpoint): Anwohnende zeichnen Wege und Flächen, statt nur Markierungen zu setzen. Kostenloser Tarif, veröffentlichter Preis, keine Preise nur auf Anfrage."
+
+msgid "Open Point alternative, openpoint.com alternatives, Social Pinpoint alternative, Social Point alternative, Open Point vs Mapsurvey, open source engagement platform, participatory mapping software"
+msgstr "Open-Point-Alternative, openpoint.com Alternativen, Social-Pinpoint-Alternative, Social-Point-Alternative, Open Point vs. Mapsurvey, Open-Source-Beteiligungsplattform, Software für partizipative Kartierung"
+
+msgid "A free, open-source Open Point (Social Pinpoint) alternative — Mapsurvey"
+msgstr "Eine kostenlose Open-Source-Alternative zu Open Point (Social Pinpoint) – Mapsurvey"
+
+msgid "A free, open-source alternative to Open Point (formerly Social Pinpoint)"
+msgstr "Eine kostenlose Open-Source-Alternative zu Open Point (ehemals Social Pinpoint)"
+
+msgid "Open Point, formerly Social Pinpoint, is a full engagement hub that also sells Social Point and MetroQuest. If what you actually need is the map — residents marking places, drawing routes, outlining areas, and your team exporting GIS-ready data — Mapsurvey does that job with different economics: free, open source (AGPLv3), and self-hostable, with no quote-gated pricing."
+msgstr "Open Point, ehemals Social Pinpoint, ist ein umfassender Beteiligungs-Hub, der auch Social Point und MetroQuest verkauft. Wenn Sie eigentlich die Karte brauchen – Anwohnende markieren Orte, zeichnen Wege und umreißen Gebiete, und Ihr Team exportiert GIS-fertige Daten –, erledigt Mapsurvey genau das zu anderen Konditionen: kostenlos, Open Source (AGPLv3) und selbst hostbar, ohne Preise, die erst ein Angebot verrät."
+
+msgid "When Open Point may be the better fit"
+msgstr "Wann Open Point besser passen kann"
+
+msgid "Parish and town councils"
+msgstr "Gemeinde- und Stadträte"
+
+msgid "One map survey for a parish or town council"
+msgstr "Eine Kartenumfrage für einen Gemeinde- oder Stadtrat"
+
+msgid "A parish or town council rarely needs an engagement platform. It needs one map survey: where new dog bins should go, which roads need attention, what the neighbourhood plan should protect. Mapsurvey is built for that size of job."
+msgstr "Ein Gemeinde- oder Stadtrat braucht selten eine Beteiligungsplattform. Er braucht eine Kartenumfrage: wo neue Hundekotbehälter hingehören, welche Straßen Aufmerksamkeit brauchen, was der Nachbarschaftsplan schützen soll. Für Aufgaben dieser Größe ist Mapsurvey gebaut."
+
+msgid "Start on the free plan: unlimited surveys and responses, no time limit, no procurement round."
+msgstr "Starten Sie im kostenlosen Tarif: unbegrenzt viele Umfragen und Antworten, ohne Zeitlimit, ohne Vergabeverfahren."
+
+#, python-format
+msgid "When you need more, Pro is one flat workspace price, published on our <a href=\"%(pricing_url)s\">pricing page</a>, with no licence per project."
+msgstr "Wenn Sie mehr brauchen, kostet Pro einen festen Preis pro Arbeitsbereich, veröffentlicht auf unserer <a href=\"%(pricing_url)s\">Preisseite</a>, ohne Lizenz pro Projekt."
+
+msgid "Share one link, or a QR code on the noticeboard; residents answer on their phones without an account."
+msgstr "Teilen Sie einen Link oder einen QR-Code am Aushang; Anwohnende antworten auf dem Smartphone, ohne Konto."
+
+msgid "The clerk gets the answers as a spreadsheet for the minutes and as GIS files for the district or county council."
+msgstr "Die Verwaltung erhält die Antworten als Tabelle für das Protokoll und als GIS-Dateien für Kreis oder Bezirk."
+
+#, python-format
+msgid "Whitehouse Community Council in Milton Keynes asked its residents on a map where dog bins are needed. <a href=\"%(story_url)s\">Read their story</a>."
+msgstr "Der Whitehouse Community Council in Milton Keynes hat seine Anwohnenden auf einer Karte gefragt, wo Hundekotbehälter fehlen. <a href=\"%(story_url)s\">Lesen Sie die Geschichte</a>."
+
+msgid "Does Mapsurvey suit a parish or town council?"
+msgstr "Eignet sich Mapsurvey für einen Gemeinde- oder Stadtrat?"
+
+msgid "Yes. A parish or town council can run a map survey on the free plan, with unlimited surveys and responses and no time limit, and without a procurement round. Residents answer from a link or a QR code with no account, and the clerk exports the answers as a spreadsheet or as GIS files."
+msgstr "Ja. Ein Gemeinde- oder Stadtrat kann eine Kartenumfrage im kostenlosen Tarif durchführen, mit unbegrenzt vielen Umfragen und Antworten, ohne Zeitlimit und ohne Vergabeverfahren. Anwohnende antworten über einen Link oder QR-Code ohne Konto, und die Verwaltung exportiert die Antworten als Tabelle oder als GIS-Dateien."
+
+msgid "No; a branded sandbox for internal testing"
+msgstr "Nein; eine Sandbox im eigenen Design für interne Tests"
+
+msgid "No; no free trial on the G-Cloud listing"
+msgstr "Nein; laut G-Cloud-Eintrag keine kostenlose Testphase"
+
+msgid "Quote only; a licence rate is listed on UK G-Cloud"
+msgstr "Nur auf Anfrage; ein Lizenzpreis steht im britischen G-Cloud"
+
+msgid "Pin-drop and polygon drawing on collaborative maps, as named in its accessibility statement"
+msgstr "Markierungen und Polygonzeichnen auf gemeinsamen Karten, laut Erklärung zur Barrierefreiheit"
+
+msgid "Translation listed; count not published"
+msgstr "Übersetzung angegeben; Anzahl nicht veröffentlicht"
+
+msgid "Language setup listed; count not published"
+msgstr "Spracheinstellung angegeben; Anzahl nicht veröffentlicht"
+
+msgid "UK or EEA, chosen by the customer"
+msgstr "Vereinigtes Königreich oder EWR, nach Wahl der Kundschaft"
+
+msgid "EEA (AWS) on the G-Cloud listing"
+msgstr "EWR (AWS) laut G-Cloud-Eintrag"
+
+msgid "WCAG 2.2 AA, ISO 27001, Cyber Essentials"
+msgstr "WCAG 2.2 AA, ISO 27001, Cyber Essentials"
+
+msgid "WCAG 2.2 AA except collaborative maps, ISO 27001, Cyber Essentials"
+msgstr "WCAG 2.2 AA außer gemeinsamen Karten, ISO 27001, Cyber Essentials"
+
+msgid "Competitor details reflect the vendors' published pages and UK G-Cloud listings as of December 2026; verify current specifics with the vendor. 'Not published' means the vendor's public material does not say."
+msgstr "Die Angaben zu anderen Anbietern geben deren veröffentlichte Seiten und Einträge im britischen G-Cloud mit Stand Dezember 2026 wieder; prüfen Sie aktuelle Details beim Anbieter. „Nicht veröffentlicht“ heißt, dass die öffentlichen Unterlagen des Anbieters dazu nichts sagen."
+
+msgid "You need a statutory consultation suite with document publishing, response management and a compliance stack your procurement already accepts, and UK or EEA data residency on the hosted service is non-negotiable."
+msgstr "Sie brauchen eine Suite für förmliche Beteiligungsverfahren mit Dokumentenveröffentlichung, Verwaltung der Stellungnahmen und Compliance-Nachweisen, die Ihre Beschaffung bereits akzeptiert, und die Datenhaltung im Vereinigten Königreich oder im EWR ist beim gehosteten Dienst nicht verhandelbar."
+
+msgid "For councils"
+msgstr "Für Räte und Verwaltungen"
+
+msgid "Council consultation software for every size of council"
+msgstr "Beteiligungssoftware für Kommunen jeder Größe"
+
+msgid "County, district and unitary councils usually buy a consultation platform through G-Cloud; parish and town councils rarely can. Mapsurvey works at both ends: a map consultation a planning team runs next to its platform, or the only consultation tool a small council needs."
+msgstr "Kreise und größere Kommunen kaufen eine Beteiligungsplattform meist über G-Cloud; Gemeinde- und Stadträte können das selten. Mapsurvey funktioniert an beiden Enden: als Kartenbeteiligung, die ein Planungsteam neben seiner Plattform betreibt, oder als einziges Beteiligungswerkzeug, das eine kleine Kommune braucht."
+
+msgid "For parish and town councils"
+msgstr "Für Gemeinde- und Stadträte"
+
+msgid "A pin drop with a photo, on one of eight map types; drawing by participants not published"
+msgstr "Eine Markierung mit Foto auf einem von acht Kartentypen; Zeichnen durch Teilnehmende nicht veröffentlicht"
+
+msgid "Activity templates for statutory consultation, permits and licensing, by subscription tier"
+msgstr "Vorlagen für förmliche Beteiligung, Genehmigungen und Lizenzen, je nach Abonnementstufe"
+
+msgid "Beyond engagement"
+msgstr "Über Beteiligung hinaus"
+
+msgid "Branded sandbox for internal testing, usually a few weeks"
+msgstr "Sandbox im eigenen Design für interne Tests, meist für einige Wochen"
+
+msgid "CSV, PDF"
+msgstr "CSV, PDF"
+
+msgid "Company: Zencity, formerly Commonplace; commonplace.is now redirects to zencity.io"
+msgstr "Unternehmen: Zencity, ehemals Commonplace; commonplace.is leitet inzwischen auf zencity.io weiter"
+
+msgid "EEA on the G-Cloud listing (AWS); ISO 27001, Cyber Essentials"
+msgstr "EWR laut G-Cloud-Eintrag (AWS); ISO 27001, Cyber Essentials"
+
+msgid "Engagement-suite extras"
+msgstr "Weitere Werkzeuge der Beteiligungssuite"
+
+msgid "Granicus's engagement suite, sold as Sentiment & Feedback (EngagementHQ): surveys, polls, forums, ideas and a Places map tool where participants drop a pin with a photo."
+msgstr "Die Beteiligungssuite von Granicus, verkauft als Sentiment & Feedback (EngagementHQ): Umfragen, Abstimmungen, Foren, Ideen und ein Places-Kartenwerkzeug, in dem Teilnehmende eine Markierung mit Foto setzen."
+
+msgid "Is Mapsurvey an open-source alternative to Open Point (formerly Social Pinpoint)?"
+msgstr "Ist Mapsurvey eine Open-Source-Alternative zu Open Point (ehemals Social Pinpoint)?"
+
+msgid "Is Open Point the same as Social Pinpoint?"
+msgstr "Ist Open Point dasselbe wie Social Pinpoint?"
+
+msgid "Yes. Social Pinpoint now trades as Open Point, which also sells Social Point and MetroQuest; the Social Map tool compared on this page is part of it."
+msgstr "Ja. Social Pinpoint firmiert heute als Open Point und verkauft auch Social Point und MetroQuest; das auf dieser Seite verglichene Werkzeug Social Map gehört dazu."
+
+msgid "Language setup listed; number of languages not published"
+msgstr "Spracheinstellung angegeben; Anzahl der Sprachen nicht veröffentlicht"
+
+msgid "No formal WCAG audit yet"
+msgstr "Noch kein formales WCAG-Audit"
+
+msgid "No free trial on the G-Cloud listing"
+msgstr "Laut G-Cloud-Eintrag keine kostenlose Testphase"
+
+msgid "No; map surveys and their results"
+msgstr "Nein; Kartenumfragen und ihre Ergebnisse"
+
+msgid "No; you build each survey"
+msgstr "Nein; Sie erstellen jede Umfrage selbst"
+
+msgid "Not published; moderation in English, Spanish, Welsh and French"
+msgstr "Nicht veröffentlicht; Moderation auf Englisch, Spanisch, Walisisch und Französisch"
+
+msgid "Open Point (Social Pinpoint) Alternative"
+msgstr "Open-Point-Alternative (Social Pinpoint)"
+
+msgid "Representative resident surveys, social and news listening, resident updates"
+msgstr "Repräsentative Bevölkerungsumfragen, Beobachtung sozialer Medien und Nachrichten, Mitteilungen an Anwohnende"
+
+msgid "Statutory consultation templates"
+msgstr "Vorlagen für förmliche Beteiligung"
+
+msgid "Surveys, quick polls, discussion forums, ideation; 24/7 moderation"
+msgstr "Umfragen, Kurzabstimmungen, Diskussionsforen, Ideensammlung; Moderation rund um die Uhr"
+
+msgid "Translation listed among core features; number of languages not published"
+msgstr "Übersetzung unter den Kernfunktionen genannt; Anzahl der Sprachen nicht veröffentlicht"
+
+msgid "UK and EEA, storage location chosen by the customer; ISO 27001, Cyber Essentials"
+msgstr "Vereinigtes Königreich und EWR, Speicherort nach Wahl der Kundschaft; ISO 27001, Cyber Essentials"
+
+msgid "UK planning-engagement platform, now sold as Zencity: pin-drop surveys and a Community Heatmap, beside representative surveys and social listening."
+msgstr "Britische Plattform für Planungsbeteiligung, heute als Zencity verkauft: Umfragen mit Markierungen und eine Community Heatmap, neben repräsentativen Umfragen und Social Listening."
+
+msgid "United Kingdom on the G-Cloud listing; ISO 27001, Cyber Essentials; WCAG 2.2 AA"
+msgstr "Vereinigtes Königreich laut G-Cloud-Eintrag; ISO 27001, Cyber Essentials; WCAG 2.2 AA"
+
+msgid "WCAG 2.2 AA"
+msgstr "WCAG 2.2 AA"
+
+msgid "WCAG 2.2 AA, except collaborative maps and drawing, which need an alternative page"
+msgstr "WCAG 2.2 AA, außer gemeinsamen Karten und dem Zeichnen, für die es eine Alternativseite braucht"
+
+msgid "On the pages we read: Mapsurvey, Maptionnaire, PARTIMAP, WikiMapping, Pocitové mapy, Go Vocal, Senf, Citizen Space and DIPAS state line and area drawing for respondents, and Commonplace (now Zencity) names polygon drawing on its collaborative maps in its accessibility statement; ArcGIS Survey123, KoboToolbox and Mergin Maps do too, for trained collectors. Open Point, EngagementHQ, MetroQuest, CrowdSpot, Decidim, Consul and Jotform publish a pin or an address and do not state drawing, and E-Mitwirkung does not say which shapes. The table on this page links the page each statement comes from."
+msgstr "Auf den Seiten, die wir gelesen haben: Mapsurvey, Maptionnaire, PARTIMAP, WikiMapping, Pocitové mapy, Go Vocal, Senf, Citizen Space und DIPAS geben an, dass Teilnehmende Linien und Flächen zeichnen können, und Commonplace (heute Zencity) nennt in seiner Erklärung zur Barrierefreiheit das Zeichnen von Polygonen auf gemeinsamen Karten; ArcGIS Survey123, KoboToolbox und Mergin Maps können das ebenfalls, für geschulte Erfassende. Open Point, EngagementHQ, MetroQuest, CrowdSpot, Decidim, Consul und Jotform veröffentlichen eine Markierung oder eine Adresse und nennen kein Zeichnen, und E-Mitwirkung sagt nicht, welche Formen möglich sind. Die Tabelle auf dieser Seite verlinkt die Seite, aus der jede Angabe stammt."
+
+# Change uk-alternatives (#809, #598): the Senf, EngagementHQ, Commonplace and Citizen Space pages
+msgid "Senf Alternative — A Free Plan That Goes Live, One Flat Price | Mapsurvey"
+msgstr "Senf-Alternative – ein kostenloser Tarif, der live geht, ein fester Preis | Mapsurvey"
+
+msgid "A Senf alternative for consultancies and councils: residents draw points, routes and areas, the free plan runs live surveys, one flat workspace price."
+msgstr "Eine Senf-Alternative für Planungsbüros und Kommunen: Bürger zeichnen Punkte, Wege und Flächen, der kostenlose Tarif geht live, ein fester Preis."
+
+msgid "Senf alternative, Senf.app alternative, Senf vs Mapsurvey, map-based engagement, participation software for consultancies, citizen participation map"
+msgstr "Senf Alternative, Senf.app Alternative, Senf vs. Mapsurvey, kartenbasierte Beteiligung, Beteiligungssoftware für Planungsbüros, Bürgerbeteiligung Karte"
+
+msgid "A Senf alternative whose free plan goes live — Mapsurvey"
+msgstr "Eine Senf-Alternative, deren kostenloser Tarif live geht – Mapsurvey"
+
+msgid "A Senf alternative whose free plan goes live"
+msgstr "Eine Senf-Alternative, deren kostenloser Tarif live geht"
+
+msgid "Senf, from Cologne, is a strong engagement platform for planning and engineering consultancies: project websites, surveys and comment maps with points, lines and areas, and a live sync to ArcGIS Online. Its free tier builds drafts for proposals; going live needs a licence per project or per year. Mapsurvey takes another route for the map survey itself: the free plan runs a live survey with real respondents, and when you need more, one flat workspace price covers every project."
+msgstr "Senf aus Köln ist eine starke Beteiligungsplattform für Planungs- und Ingenieurbüros: Projektwebsites, Umfragen und Kommentarkarten mit Punkten, Linien und Flächen sowie eine Live-Synchronisierung mit ArcGIS Online. Im kostenlosen Tarif entstehen Entwürfe für Angebote; live gehen braucht eine Lizenz pro Projekt oder pro Jahr. Mapsurvey geht für die Kartenumfrage selbst einen anderen Weg: Der kostenlose Tarif betreibt eine Live-Umfrage mit echten Teilnehmenden, und wenn Sie mehr brauchen, deckt ein fester Preis pro Arbeitsbereich jedes Projekt ab."
+
+msgid "Free plan that goes live"
+msgstr "Kostenloser Tarif, der live geht"
+
+msgid "One flat price"
+msgstr "Ein fester Preis"
+
+msgid "Places, routes & areas"
+msgstr "Orte, Wege & Flächen"
+
+msgid "Same map, different economics"
+msgstr "Dieselbe Karte, andere Konditionen"
+
+msgid "Put a working survey in the bid"
+msgstr "Eine funktionierende Umfrage ins Angebot"
+
+msgid "Senf's free tier gives drafts and preview links; publishing to residents needs a licence. On Mapsurvey's free plan the survey in your proposal is already live, and it keeps running after you win."
+msgstr "Der kostenlose Tarif von Senf bietet Entwürfe und Vorschaulinks; die Veröffentlichung für Bürger braucht eine Lizenz. Im kostenlosen Tarif von Mapsurvey ist die Umfrage in Ihrem Angebot bereits live und läuft nach dem Zuschlag einfach weiter."
+
+msgid "One price for every project"
+msgstr "Ein Preis für jedes Projekt"
+
+msgid "Senf sells a licence per project or an annual licence. Mapsurvey Pro is one flat workspace price, published, for as many surveys as you run."
+msgstr "Senf verkauft eine Lizenz pro Projekt oder eine Jahreslizenz. Mapsurvey Pro kostet einen festen, veröffentlichten Preis pro Arbeitsbereich, für so viele Umfragen, wie Sie durchführen."
+
+msgid "More GIS formats, public results"
+msgstr "Mehr GIS-Formate, öffentliche Ergebnisse"
+
+msgid "Senf exports Excel, GeoJSON and Shapefile. Mapsurvey adds GeoPackage, KML and CSV, and every survey can have a public results page."
+msgstr "Senf exportiert Excel, GeoJSON und Shapefile. Mapsurvey ergänzt GeoPackage, KML und CSV, und jede Umfrage kann eine öffentliche Ergebnisseite haben."
+
+msgid "75 languages, open code"
+msgstr "75 Sprachen, offener Code"
+
+msgid "Senf translates automatically into 17 languages. Mapsurvey translates survey content into 75, and its code is open under AGPLv3 when a client's IT department asks where the data lives."
+msgstr "Senf übersetzt automatisch in 17 Sprachen. Mapsurvey übersetzt Umfrageinhalte in 75, und sein Code ist unter AGPLv3 offen, wenn die IT eines Auftraggebers fragt, wo die Daten liegen."
+
+msgid "Mapsurvey vs Senf"
+msgstr "Mapsurvey vs. Senf"
+
+msgid "When Senf may be the better fit"
+msgstr "Wann Senf besser passen kann"
+
+msgid "You want a project website in the client's branding, with story maps and an event calendar, under the same licence as the survey."
+msgstr "Sie wollen eine Projektwebsite im Design des Auftraggebers, mit Story-Maps und Veranstaltungskalender, unter derselben Lizenz wie die Umfrage."
+
+msgid "Your client's GIS team works in ArcGIS Online and wants responses to arrive there live."
+msgstr "Das GIS-Team Ihres Auftraggebers arbeitet in ArcGIS Online und will die Antworten dort live ankommen sehen."
+
+msgid "You want AI to suggest categories and sentiment for open-text answers, for your team to review."
+msgstr "Sie wollen, dass eine KI Kategorien und Stimmung für Freitextantworten vorschlägt, die Ihr Team dann prüft."
+
+msgid "On-site and paper participation matter: Senf takes responses on a shared tablet and scans paper surveys back into the results."
+msgstr "Beteiligung vor Ort und auf Papier ist wichtig: Senf nimmt Antworten auf einem gemeinsamen Tablet entgegen und scannt Papierbögen zurück in die Ergebnisse."
+
+msgid "The hosted service must keep an EU project's data in Germany. Senf hosts EU projects in Germany; Mapsurvey's hosted service runs in the United States, and self-hosting is the alternative."
+msgstr "Der gehostete Dienst muss die Daten eines EU-Projekts in Deutschland halten. Senf hostet EU-Projekte in Deutschland; der gehostete Dienst von Mapsurvey läuft in den USA, die Alternative ist das Selbsthosten."
+
+msgid "We keep this honest on purpose. If you need the whole project platform, buy the platform — if you need the map survey, try the map survey."
+msgstr "Wir halten das bewusst ehrlich. Wenn Sie die ganze Projektplattform brauchen, kaufen Sie die Plattform – wenn Sie die Kartenumfrage brauchen, probieren Sie die Kartenumfrage."
+
+msgid "Mapsurvey for consultancies"
+msgstr "Mapsurvey für Planungsbüros"
+
+msgid "EngagementHQ Alternative — Free Map Consultation, Routes and Areas, Not Just Pins | Mapsurvey"
+msgstr "EngagementHQ-Alternative – kostenlose Kartenbeteiligung, Wege und Flächen statt nur Markierungen | Mapsurvey"
+
+msgid "A free, open-source EngagementHQ alternative for map consultation: residents draw routes and areas, not just pins, and you export GeoJSON. Published price."
+msgstr "Kostenlose Open-Source-Alternative zu EngagementHQ für Kartenbeteiligung: Bürger zeichnen Wege und Flächen, Sie exportieren GeoJSON. Öffentlicher Preis."
+
+msgid "EngagementHQ alternative, EngagementHQ vs Mapsurvey, Granicus EngagementHQ alternative, community engagement platform, map-based consultation, council consultation software"
+msgstr "EngagementHQ Alternative, EngagementHQ vs. Mapsurvey, Granicus EngagementHQ Alternative, Beteiligungsplattform, kartenbasierte Beteiligung, Beteiligungssoftware für Kommunen"
+
+msgid "A free, open-source EngagementHQ alternative for map consultation — Mapsurvey"
+msgstr "Eine kostenlose Open-Source-Alternative zu EngagementHQ für Kartenbeteiligung – Mapsurvey"
+
+msgid "A free EngagementHQ alternative for map-based consultation"
+msgstr "Eine kostenlose EngagementHQ-Alternative für kartenbasierte Beteiligung"
+
+msgid "EngagementHQ, Granicus's engagement suite, runs a council's whole programme: surveys, polls, forums, ideas, and a Places tool where participants drop a pin with a photo. If the consultation you need happens on the map — residents marking places, drawing routes, outlining areas — and the result has to land in your GIS, Mapsurvey does that one job: free to start, open source (AGPLv3), with one published price."
+msgstr "EngagementHQ, die Beteiligungssuite von Granicus, trägt das ganze Beteiligungsprogramm einer Kommune: Umfragen, Abstimmungen, Foren, Ideen und ein Places-Werkzeug, in dem Teilnehmende eine Markierung mit Foto setzen. Wenn Ihre Beteiligung auf der Karte stattfindet – Bürger markieren Orte, zeichnen Wege, umreißen Flächen – und das Ergebnis in Ihrem GIS landen muss, erledigt Mapsurvey genau diese eine Aufgabe: kostenlos zum Start, Open Source (AGPLv3), mit einem veröffentlichten Preis."
+
+msgid "GeoJSON & Shapefile export"
+msgstr "Export als GeoJSON & Shapefile"
+
+msgid "One tool for the map question, done fully"
+msgstr "Ein Werkzeug für die Kartenfrage, vollständig umgesetzt"
+
+msgid "Routes and areas, not only pins"
+msgstr "Wege und Flächen statt bloßer Markierungen"
+
+msgid "The Places tool takes a pin drop with a photo; Granicus publishes nothing about participants drawing. In Mapsurvey people mark places, draw routes and outline areas, with follow-up questions about each."
+msgstr "Das Places-Werkzeug nimmt eine Markierung mit Foto entgegen; über das Zeichnen durch Teilnehmende veröffentlicht Granicus nichts. In Mapsurvey markieren Menschen Orte, zeichnen Wege und umreißen Flächen, mit Folgefragen zu jedem Element."
+
+msgid "GIS files, not only spreadsheets"
+msgstr "GIS-Dateien, nicht nur Tabellen"
+
+msgid "EngagementHQ's G-Cloud listing names CSV, Excel and PDF exports. Mapsurvey exports GeoJSON, GeoPackage, Shapefile and KML beside CSV and Excel, so the layer opens in QGIS or ArcGIS as it is."
+msgstr "Der G-Cloud-Eintrag von EngagementHQ nennt Exporte als CSV, Excel und PDF. Mapsurvey exportiert GeoJSON, GeoPackage, Shapefile und KML neben CSV und Excel, sodass sich der Layer direkt in QGIS oder ArcGIS öffnet."
+
+msgid "Start today, without a procurement round"
+msgstr "Heute starten, ohne Vergabeverfahren"
+
+msgid "EngagementHQ starts with a demo and a licence bought through G-Cloud or a quote. Mapsurvey is self-serve: sign up, build and publish on the free plan the same day."
+msgstr "EngagementHQ beginnt mit einer Demo und einer Lizenz über G-Cloud oder ein Angebot. Mapsurvey funktioniert in Eigenregie: registrieren, erstellen und im kostenlosen Tarif noch am selben Tag veröffentlichen."
+
+msgid "Results residents can see"
+msgstr "Ergebnisse, die Bürger sehen können"
+
+msgid "Every Mapsurvey survey can have a public results page that needs no account. The Granicus pages we read do not say whether participants see each other's input."
+msgstr "Jede Mapsurvey-Umfrage kann eine öffentliche Ergebnisseite haben, die kein Konto braucht. Die von uns gelesenen Granicus-Seiten sagen nicht, ob Teilnehmende die Beiträge anderer sehen."
+
+msgid "When EngagementHQ may be the better fit"
+msgstr "Wann EngagementHQ besser passen kann"
+
+msgid "You need a standing engagement hub — surveys, quick polls, discussion forums and ideation in one place, with 24/7 moderation — not one map consultation."
+msgstr "Sie brauchen einen dauerhaften Beteiligungs-Hub – Umfragen, Kurzabstimmungen, Diskussionsforen und Ideensammlung an einem Ort, mit Moderation rund um die Uhr – und nicht eine einzelne Kartenbeteiligung."
+
+msgid "You already use other Granicus products, such as govDelivery or its website platform, and want engagement under the same supplier."
+msgstr "Sie nutzen bereits andere Granicus-Produkte wie govDelivery oder dessen Website-Plattform und wollen die Beteiligung beim selben Anbieter."
+
+msgid "Procurement asks the supplier for ISO 27001, Cyber Essentials and a stated WCAG 2.2 AA level. Mapsurvey has no formal audit or certificate yet."
+msgstr "Die Beschaffung verlangt vom Anbieter ISO 27001, Cyber Essentials und ein angegebenes WCAG-2.2-AA-Niveau. Mapsurvey hat noch kein formales Audit und kein Zertifikat."
+
+msgid "The hosted service must keep data in the United Kingdom under contract. Mapsurvey's hosted service runs in the United States; self-hosting is the alternative."
+msgstr "Der gehostete Dienst muss Daten vertraglich im Vereinigten Königreich halten. Der gehostete Dienst von Mapsurvey läuft in den USA; die Alternative ist das Selbsthosten."
+
+msgid "Already on EngagementHQ? Run the map question of one scheme in Mapsurvey and link it from your project page; the responses come back as GIS files for the report."
+msgstr "Schon bei EngagementHQ? Führen Sie die Kartenfrage eines Vorhabens in Mapsurvey durch und verlinken Sie sie von Ihrer Projektseite; die Antworten kommen als GIS-Dateien für den Bericht zurück."
+
+msgid "Commonplace Alternative (now Zencity) — Free Map Surveys with GIS Export | Mapsurvey"
+msgstr "Commonplace-Alternative (heute Zencity) – kostenlose Kartenumfragen mit GIS-Export | Mapsurvey"
+
+msgid "A free, open-source alternative to Commonplace, now Zencity: residents mark places, routes and areas, and you export GeoJSON or Shapefile. Published price."
+msgstr "Kostenlose Open-Source-Alternative zu Commonplace, heute Zencity: Bürger markieren Orte, Wege und Flächen, Sie exportieren GeoJSON oder Shapefile."
+
+msgid "Commonplace alternative, Zencity alternative, Commonplace vs Mapsurvey, community heatmap alternative, planning consultation software, map-based consultation"
+msgstr "Commonplace Alternative, Zencity Alternative, Commonplace vs. Mapsurvey, Community-Heatmap Alternative, Software für Planungsbeteiligung, kartenbasierte Beteiligung"
+
+msgid "A free, open-source Commonplace alternative — Mapsurvey"
+msgstr "Eine kostenlose Open-Source-Alternative zu Commonplace – Mapsurvey"
+
+msgid "A free Commonplace alternative for map-based consultation"
+msgstr "Eine kostenlose Commonplace-Alternative für kartenbasierte Beteiligung"
+
+msgid "Commonplace, the UK planning-engagement platform behind the Community Heatmap, is now sold as Zencity, beside representative surveys and social listening. If what you need is the map itself — residents marking places, drawing routes and outlining areas, and a dataset your planners can open in a GIS — Mapsurvey does that job: free to start, open source (AGPLv3), with one published price."
+msgstr "Commonplace, die britische Plattform für Planungsbeteiligung mit der Community Heatmap, wird heute als Zencity verkauft, neben repräsentativen Umfragen und Social Listening. Wenn Sie die Karte selbst brauchen – Bürger markieren Orte, zeichnen Wege und umreißen Flächen, und Ihre Planung erhält einen Datensatz für das GIS –, erledigt Mapsurvey genau das: kostenlos zum Start, Open Source (AGPLv3), mit einem veröffentlichten Preis."
+
+msgid "The map survey, without the rest of the suite"
+msgstr "Die Kartenumfrage, ohne den Rest der Suite"
+
+msgid "GIS files from every response"
+msgstr "GIS-Dateien aus jeder Antwort"
+
+msgid "The G-Cloud listing names CSV and PDF exports. Mapsurvey exports GeoJSON, GeoPackage, Shapefile and KML beside CSV and Excel, so planners open the layer in QGIS or ArcGIS as it is."
+msgstr "Der G-Cloud-Eintrag nennt Exporte als CSV und PDF. Mapsurvey exportiert GeoJSON, GeoPackage, Shapefile und KML neben CSV und Excel, sodass die Planung den Layer direkt in QGIS oder ArcGIS öffnet."
+
+msgid "A free plan instead of a demo"
+msgstr "Ein kostenloser Tarif statt einer Demo"
+
+msgid "The G-Cloud listing offers no free trial, and Zencity starts with a demo. Mapsurvey's free plan publishes live surveys with unlimited responses and no time limit."
+msgstr "Der G-Cloud-Eintrag bietet keine kostenlose Testphase, und Zencity beginnt mit einer Demo. Der kostenlose Tarif von Mapsurvey veröffentlicht Live-Umfragen mit unbegrenzt vielen Antworten und ohne Zeitlimit."
+
+msgid "One tool, one job"
+msgstr "Ein Werkzeug, eine Aufgabe"
+
+msgid "Zencity sells engagement together with resident surveys, social listening and analytics. Mapsurvey is the map survey and its results only, so a parish council or a project team pays for nothing else."
+msgstr "Zencity verkauft Beteiligung zusammen mit Bevölkerungsumfragen, Social Listening und Analysen. Mapsurvey ist nur die Kartenumfrage und ihre Ergebnisse, sodass ein Gemeinderat oder ein Projektteam für nichts anderes bezahlt."
+
+msgid "Open source, if IT asks"
+msgstr "Open Source, wenn die IT fragt"
+
+msgid "The code is published under AGPLv3. A council that wants respondents' data on its own servers runs the same Docker stack in-house, at no licence cost."
+msgstr "Der Code ist unter AGPLv3 veröffentlicht. Eine Kommune, die die Daten der Teilnehmenden auf eigenen Servern will, betreibt denselben Docker-Stack im Haus, ohne Lizenzkosten."
+
+msgid "Mapsurvey vs Commonplace (now Zencity)"
+msgstr "Mapsurvey vs. Commonplace (heute Zencity)"
+
+msgid "When Commonplace may be the better fit"
+msgstr "Wann Commonplace besser passen kann"
+
+msgid "You want one supplier for engagement and resident insight: representative surveys, social and news listening and resident updates, which Zencity sells as one UK product line."
+msgstr "Sie wollen einen Anbieter für Beteiligung und Bevölkerungsanalyse: repräsentative Umfragen, Beobachtung sozialer Medien und Nachrichten sowie Mitteilungen an Bürger, die Zencity im Vereinigten Königreich als eine Produktlinie verkauft."
+
+msgid "Your planners already run consultations on the Community Heatmap and residents in your area know it."
+msgstr "Ihre Planung führt Beteiligungen bereits auf der Community Heatmap durch, und die Bürger in Ihrer Gegend kennen sie."
+
+msgid "Procurement asks the supplier for ISO 27001, Cyber Essentials and WCAG 2.2 AA. Zencity states WCAG 2.2 AA, with an alternative page for its collaborative maps; Mapsurvey has no formal audit yet."
+msgstr "Die Beschaffung verlangt vom Anbieter ISO 27001, Cyber Essentials und WCAG 2.2 AA. Zencity gibt WCAG 2.2 AA an, mit einer Alternativseite für seine gemeinsamen Karten; Mapsurvey hat noch kein formales Audit."
+
+msgid "The hosted service must keep data in Europe under contract: the G-Cloud listing names the EEA. Mapsurvey's hosted service runs in the United States; self-hosting is the alternative."
+msgstr "Der gehostete Dienst muss Daten vertraglich in Europa halten: Der G-Cloud-Eintrag nennt den EWR. Der gehostete Dienst von Mapsurvey läuft in den USA; die Alternative ist das Selbsthosten."
+
+msgid "We keep this honest on purpose. If you need the whole insight suite, buy the suite — if you need the map, try the map."
+msgstr "Wir halten das bewusst ehrlich. Wenn Sie die ganze Analyse-Suite brauchen, kaufen Sie die Suite – wenn Sie die Karte brauchen, probieren Sie die Karte."
+
+msgid "Citizen Space Alternative — Free, Self-Serve Map Consultation | Mapsurvey"
+msgstr "Citizen-Space-Alternative – kostenlose Kartenbeteiligung in Eigenregie | Mapsurvey"
+
+msgid "A free, open-source Citizen Space alternative for map consultation: pins, routes and areas, GeoJSON and Shapefile export, self-serve sign-up, published price."
+msgstr "Kostenlose Open-Source-Alternative zu Citizen Space: Markierungen, Wege und Flächen, Export als GeoJSON und Shapefile, Start in Eigenregie, öffentlicher Preis."
+
+msgid "Citizen Space alternative, Delib Citizen Space alternative, Citizen Space vs Mapsurvey, Citizen Space Geospatial alternative, council consultation software, statutory consultation map"
+msgstr "Citizen Space Alternative, Delib Citizen Space Alternative, Citizen Space vs. Mapsurvey, Citizen Space Geospatial Alternative, Beteiligungssoftware für Kommunen, Karte für förmliche Beteiligung"
+
+msgid "A free, self-serve Citizen Space alternative for map consultation — Mapsurvey"
+msgstr "Eine kostenlose Citizen-Space-Alternative für Kartenbeteiligung in Eigenregie – Mapsurvey"
+
+msgid "A free, self-serve Citizen Space alternative for map consultation"
+msgstr "Eine kostenlose Citizen-Space-Alternative für Kartenbeteiligung in Eigenregie"
+
+msgid "Citizen Space by Delib is the consultation platform many UK public bodies already run, and its Geospatial mapping takes pins, lines and areas and exports GeoJSON and Shapefile. On the map, the two tools are close. The difference is how you start and what you pay for: Mapsurvey is self-serve, with a free plan, one published price and open-source code, for a team that needs a map consultation rather than a consultation platform."
+msgstr "Citizen Space von Delib ist die Beteiligungsplattform, die viele britische Behörden bereits betreiben, und sein Geospatial-Modul nimmt Markierungen, Linien und Flächen entgegen und exportiert GeoJSON und Shapefile. Auf der Karte liegen die beiden Werkzeuge nah beieinander. Der Unterschied liegt darin, wie Sie starten und wofür Sie bezahlen: Mapsurvey funktioniert in Eigenregie, mit kostenlosem Tarif, einem veröffentlichten Preis und offenem Code, für ein Team, das eine Kartenbeteiligung braucht und keine Beteiligungsplattform."
+
+msgid "The same map, a different way to start"
+msgstr "Dieselbe Karte, ein anderer Start"
+
+msgid "Same geometry, no licence first"
+msgstr "Dieselbe Geometrie, keine Lizenz vorab"
+
+msgid "Both take pins, routes and areas and hand back GeoJSON and Shapefile. Mapsurvey needs no instance licence and no demo: sign up and publish the same day."
+msgstr "Beide nehmen Markierungen, Wege und Flächen entgegen und geben GeoJSON und Shapefile zurück. Mapsurvey braucht keine Instanzlizenz und keine Demo: registrieren und am selben Tag veröffentlichen."
+
+msgid "A free plan, not a sandbox"
+msgstr "Ein kostenloser Tarif, keine Sandbox"
+
+msgid "Citizen Space's trial is a branded sandbox for internal testing, usually for a few weeks. Mapsurvey's free plan runs live public surveys with unlimited responses and no time limit."
+msgstr "Die Testphase von Citizen Space ist eine Sandbox im eigenen Design für interne Tests, meist für einige Wochen. Der kostenlose Tarif von Mapsurvey betreibt öffentliche Live-Umfragen mit unbegrenzt vielen Antworten und ohne Zeitlimit."
+
+msgid "Delib lists translation among Citizen Space's core features without saying how many languages. Mapsurvey translates survey content into 75 languages at no extra cost."
+msgstr "Delib nennt Übersetzung unter den Kernfunktionen von Citizen Space, ohne zu sagen, wie viele Sprachen. Mapsurvey übersetzt Umfrageinhalte ohne Aufpreis in 75 Sprachen."
+
+msgid "When Citizen Space may be the better fit"
+msgstr "Wann Citizen Space besser passen kann"
+
+msgid "Most of your consultations are documents with a few map questions, and you want one platform for all of them, with tagging and AI-assisted first-pass analysis of responses."
+msgstr "Die meisten Ihrer Beteiligungen sind Dokumente mit wenigen Kartenfragen, und Sie wollen eine Plattform für alle, mit Verschlagwortung und KI-gestützter Erstauswertung der Antworten."
+
+msgid "You want ready templates for statutory consultation, permits and licensing (offered by subscription tier)."
+msgstr "Sie wollen fertige Vorlagen für förmliche Beteiligung, Genehmigungen und Lizenzen (je nach Abonnementstufe)."
+
+msgid "Procurement asks the supplier for ISO 27001, Cyber Essentials and WCAG 2.2 AA, or buys through G-Cloud. Mapsurvey has no formal audit or certificate yet."
+msgstr "Die Beschaffung verlangt vom Anbieter ISO 27001, Cyber Essentials und WCAG 2.2 AA oder kauft über G-Cloud. Mapsurvey hat noch kein formales Audit und kein Zertifikat."
+
+msgid "Respondents' data must be hosted in the UK or the EEA under contract. Mapsurvey's hosted service runs in the United States; self-hosting is the alternative."
+msgstr "Die Daten der Teilnehmenden müssen vertraglich im Vereinigten Königreich oder im EWR gehostet werden. Der gehostete Dienst von Mapsurvey läuft in den USA; die Alternative ist das Selbsthosten."
+
+msgid "Already on Citizen Space? Run the map consultation of one scheme in Mapsurvey and link or embed it from the consultation page; the responses export to GeoJSON, Shapefile, CSV or Excel for the report."
+msgstr "Schon bei Citizen Space? Führen Sie die Kartenbeteiligung eines Vorhabens in Mapsurvey durch und verlinken oder betten Sie sie auf der Beteiligungsseite ein; die Antworten lassen sich für den Bericht als GeoJSON, Shapefile, CSV oder Excel exportieren."
+
+msgid "vs Senf"
+msgstr "vs. Senf"
+
+msgid "The consultancies' project platform from Cologne, against a free plan that goes live."
+msgstr "Die Projektplattform für Planungsbüros aus Köln, verglichen mit einem kostenlosen Tarif, der live geht."
+
+msgid "Is there a free alternative to Senf?"
+msgstr "Gibt es eine kostenlose Alternative zu Senf?"
+
+msgid "Yes. Mapsurvey's free plan publishes live map surveys with unlimited responses and no time limit. Senf's free tier is for drafts and preview links; going live needs a licence."
+msgstr "Ja. Der kostenlose Tarif von Mapsurvey veröffentlicht Live-Kartenumfragen mit unbegrenzt vielen Antworten und ohne Zeitlimit. Der kostenlose Tarif von Senf dient Entwürfen und Vorschaulinks; live gehen braucht eine Lizenz."
+
+msgid "Can respondents draw lines and areas in Mapsurvey, as in Senf?"
+msgstr "Können Teilnehmende in Mapsurvey Linien und Flächen zeichnen, wie in Senf?"
+
+msgid "How is Mapsurvey priced compared with Senf?"
+msgstr "Wie ist Mapsurvey im Vergleich zu Senf bepreist?"
+
+msgid "Senf sells a licence per project or an annual licence and lists its rates on its site; we do not repeat other vendors' prices. Mapsurvey is free, or one flat workspace price for Pro that covers every project."
+msgstr "Senf verkauft eine Lizenz pro Projekt oder eine Jahreslizenz und nennt die Preise auf seiner Website; die Preise anderer Anbieter wiederholen wir nicht. Mapsurvey ist kostenlos, oder Pro kostet einen festen Preis pro Arbeitsbereich, der jedes Projekt abdeckt."
+
+msgid "Can a consultancy run client projects on Mapsurvey?"
+msgstr "Kann ein Planungsbüro Kundenprojekte auf Mapsurvey durchführen?"
+
+msgid "Yes. Build the survey in your workspace, invite the client's team as collaborators, and hand over GIS files and a public results page at the end."
+msgstr "Ja. Erstellen Sie die Umfrage in Ihrem Arbeitsbereich, laden Sie das Team des Auftraggebers als Mitwirkende ein und übergeben Sie am Ende GIS-Dateien und eine öffentliche Ergebnisseite."
+
+msgid "Can we host it ourselves?"
+msgstr "Können wir es selbst hosten?"
+
+msgid "Senf Alternative"
+msgstr "Senf-Alternative"
+
+msgid "Is there a free alternative to EngagementHQ?"
+msgstr "Gibt es eine kostenlose Alternative zu EngagementHQ?"
+
+msgid "Yes. Mapsurvey has a free plan with unlimited surveys and responses and no time limit, and its code is open source (AGPLv3). It replaces EngagementHQ's map tool, not the whole engagement suite: there are no forums, idea boards or polls."
+msgstr "Ja. Mapsurvey hat einen kostenlosen Tarif mit unbegrenzt vielen Umfragen und Antworten ohne Zeitlimit, und sein Code ist Open Source (AGPLv3). Es ersetzt das Kartenwerkzeug von EngagementHQ, nicht die ganze Beteiligungssuite: Foren, Ideenwände und Abstimmungen gibt es nicht."
+
+msgid "Can residents draw on the map, not just drop a pin?"
+msgstr "Können Bürger auf der Karte zeichnen, statt nur eine Markierung zu setzen?"
+
+msgid "Can we export map responses to our GIS?"
+msgstr "Können wir Kartenantworten in unser GIS exportieren?"
+
+msgid "How much does EngagementHQ cost compared with Mapsurvey?"
+msgstr "Was kostet EngagementHQ im Vergleich zu Mapsurvey?"
+
+msgid "Granicus does not publish a price on its own site; it lists a licence on the UK G-Cloud marketplace and quotes otherwise. We do not repeat other vendors' prices. Mapsurvey publishes its own: a free plan, or one flat workspace price for Pro."
+msgstr "Granicus veröffentlicht auf der eigenen Website keinen Preis; es führt eine Lizenz im britischen G-Cloud-Marktplatz und erstellt sonst Angebote. Die Preise anderer Anbieter wiederholen wir nicht. Mapsurvey veröffentlicht seinen eigenen: einen kostenlosen Tarif oder einen festen Preis pro Arbeitsbereich für Pro."
+
+msgid "Do residents need an account to respond?"
+msgstr "Brauchen Bürger ein Konto, um zu antworten?"
+
+msgid "EngagementHQ Alternative"
+msgstr "EngagementHQ-Alternative"
+
+msgid "Is Commonplace now Zencity?"
+msgstr "Ist Commonplace heute Zencity?"
+
+msgid "Yes. commonplace.is now redirects to Zencity, which sells the platform in the UK beside representative surveys and social listening; its G-Cloud listings name the supplier 'Commonplace (powered by Zencity)'."
+msgstr "Ja. commonplace.is leitet inzwischen auf Zencity weiter, das die Plattform im Vereinigten Königreich neben repräsentativen Umfragen und Social Listening verkauft; die G-Cloud-Einträge nennen als Anbieter „Commonplace (powered by Zencity)“."
+
+msgid "Is there a free alternative to Commonplace?"
+msgstr "Gibt es eine kostenlose Alternative zu Commonplace?"
+
+msgid "Yes. Mapsurvey has a free plan with unlimited surveys and responses and no time limit, self-serve sign-up the same day, and open-source code (AGPLv3). It is a map survey, not a resident-insights suite."
+msgstr "Ja. Mapsurvey hat einen kostenlosen Tarif mit unbegrenzt vielen Umfragen und Antworten ohne Zeitlimit, eine Registrierung in Eigenregie am selben Tag und offenen Code (AGPLv3). Es ist eine Kartenumfrage, keine Suite für Bevölkerungsanalysen."
+
+msgid "Can residents mark routes and areas, not only drop a pin?"
+msgstr "Können Bürger Wege und Flächen markieren, nicht nur eine Markierung setzen?"
+
+msgid "Can we get the responses as GIS files?"
+msgstr "Bekommen wir die Antworten als GIS-Dateien?"
+
+msgid "Commonplace Alternative"
+msgstr "Commonplace-Alternative"
+
+msgid "Is there a free alternative to Citizen Space?"
+msgstr "Gibt es eine kostenlose Alternative zu Citizen Space?"
+
+msgid "Yes. Mapsurvey has a free plan with unlimited surveys and responses and no time limit, and its code is open source (AGPLv3). It is a map survey, not a full consultation hub."
+msgstr "Ja. Mapsurvey hat einen kostenlosen Tarif mit unbegrenzt vielen Umfragen und Antworten ohne Zeitlimit, und sein Code ist Open Source (AGPLv3). Es ist eine Kartenumfrage, kein vollständiger Beteiligungs-Hub."
+
+msgid "Citizen Space has Geospatial too. Why look elsewhere?"
+msgstr "Citizen Space hat auch Geospatial. Warum woanders suchen?"
+
+msgid "Both take pins, lines and areas and export GeoJSON and Shapefile. The difference is how you start and pay: Mapsurvey is self-serve with a free plan and one published flat price, and open source; Citizen Space is licensed per instance through G-Cloud or a quote, with a demo first."
+msgstr "Beide nehmen Markierungen, Linien und Flächen entgegen und exportieren GeoJSON und Shapefile. Der Unterschied liegt darin, wie Sie starten und bezahlen: Mapsurvey funktioniert in Eigenregie mit kostenlosem Tarif und einem veröffentlichten Festpreis und ist Open Source; Citizen Space wird pro Instanz über G-Cloud oder ein Angebot lizenziert, mit einer Demo vorab."
+
+msgid "Can we run one map consultation in Mapsurvey next to Citizen Space?"
+msgstr "Können wir eine Kartenbeteiligung in Mapsurvey neben Citizen Space durchführen?"
+
+msgid "Yes. Run the map question of one scheme in Mapsurvey and link or embed it from the consultation page; the responses export to GeoJSON, Shapefile, CSV or Excel for the consultation report."
+msgstr "Ja. Führen Sie die Kartenfrage eines Vorhabens in Mapsurvey durch und verlinken oder betten Sie sie auf der Beteiligungsseite ein; die Antworten lassen sich für den Beteiligungsbericht als GeoJSON, Shapefile, CSV oder Excel exportieren."
+
+msgid "Do respondents need an account?"
+msgstr "Müssen sich Teilnehmende registrieren?"
+
+msgid "Citizen Space Alternative"
+msgstr "Citizen-Space-Alternative"
+
+msgid "Excel, GeoJSON and Shapefile"
+msgstr "Excel, GeoJSON und Shapefile"
+
+msgid "US projects in the United States, EU projects in Germany (Hetzner); GDPR as the baseline; ISO 27001 in progress"
+msgstr "US-Projekte in den USA, EU-Projekte in Deutschland (Hetzner); DSGVO als Grundlage; ISO 27001 in Arbeit"
+
+msgid "Live sync to ArcGIS Online"
+msgstr "Live-Synchronisierung mit ArcGIS Online"
+
+msgid "No; GeoJSON, GeoPackage or Shapefile to import"
+msgstr "Nein; GeoJSON, GeoPackage oder Shapefile zum Importieren"
+
+msgid "Spatial responses sync live into ArcGIS Online as they arrive"
+msgstr "Räumliche Antworten werden beim Eingang live mit ArcGIS Online synchronisiert"
+
+msgid "Company: Senf, a partnership (GbR) in Cologne"
+msgstr "Unternehmen: Senf, eine GbR in Köln"

@@ -47,6 +47,9 @@ TRANSLATED_PAGES = {
         'public_consultation_software', 'civic_engagement', 'participatory_budgeting',
         'participatory_mapping_tools', 'maptionnaire_alternative',
         'social_pinpoint_alternative', 'metroquest_alternative',
+        # Change uk-alternatives (#809, #598).
+        'senf_alternative', 'engagementhq_alternative', 'commonplace_alternative',
+        'citizen_space_alternative',
         'pricing', 'pro_early_access', 'services', 'trust_page',
         'demo_request', 'demo_request_details', 'demo_request_done',
         'terms_page', 'blog_index', 'stories_index',
