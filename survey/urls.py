@@ -327,6 +327,7 @@ urlpatterns = [
     path('public-consultation-software/', views.public_consultation_software, name='public_consultation_software'),
     path('civic-engagement/', views.civic_engagement, name='civic_engagement'),
     path('citizen-engagement-platform/', views.citizen_engagement_platform, name='citizen_engagement_platform'),
+    path('pride-in-place/', views.pride_in_place, name='pride_in_place'),
     path('participatory-budgeting/', views.participatory_budgeting, name='participatory_budgeting'),
     path('for-consultants/', views.for_consultants, name='for_consultants'),
     path('participatory-mapping-tools/', views.participatory_mapping_tools, name='participatory_mapping_tools'),
