@@ -1398,3 +1398,28 @@ msgstr "Mai multe rezultate"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Schimbă poziția"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Atingeți elementele în ordinea preferinței, începând cu prima alegere. Atingeți un element clasat pentru a-l pune înapoi."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Clasamentul dvs."
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Nimic clasat încă"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Începe din nou"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Locul {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Eliminat: {item}"

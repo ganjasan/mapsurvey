@@ -1399,3 +1399,28 @@ msgstr "Rhagor o ganlyniadau"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Newid y safle"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Tapiwch yr eitemau yn nhrefn eich dewis, gan ddechrau gyda'ch dewis cyntaf. Tapiwch eitem sydd wedi'i rhestru i'w rhoi'n ôl."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Eich trefn"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Dim byd wedi'i restru eto"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Dechrau eto"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Safle {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Wedi'i dynnu: {item}"

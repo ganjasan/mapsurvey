@@ -1397,3 +1397,28 @@ msgstr "მეტი შედეგი"
 # change map-picker-lock
 msgid "Change position"
 msgstr "პოზიციის შეცვლა"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "შეეხეთ ელემენტებს უპირატესობის მიხედვით, დაიწყეთ პირველი არჩევანით. დალაგებული ელემენტის დასაბრუნებლად შეეხეთ მას."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "თქვენი რეიტინგი"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "ჯერ არაფერია დალაგებული"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "თავიდან დაწყება"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "ადგილი {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "წაიშალა: {item}"

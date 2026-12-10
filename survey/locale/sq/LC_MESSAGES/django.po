@@ -1397,3 +1397,28 @@ msgstr "Më shumë rezultate"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Ndrysho pozicionin"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Prekni artikujt sipas rendit të preferencës, duke filluar me zgjedhjen tënde të parë. Prekni një artikull të renditur për ta kthyer."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Renditja jote"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Ende asgjë e renditur"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Fillo nga e para"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Vendi {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "U hoq: {item}"

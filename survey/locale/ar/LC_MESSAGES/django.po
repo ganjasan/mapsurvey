@@ -1400,3 +1400,28 @@ msgstr "المزيد من النتائج"
 # change map-picker-lock
 msgid "Change position"
 msgstr "تغيير الموضع"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "اضغط على العناصر بترتيب تفضيلك، بدءًا باختيارك الأول. اضغط على عنصر مرتّب لإعادته."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "ترتيبك"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "لم يُرتَّب شيء بعد"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "ابدأ من جديد"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "المرتبة {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "أُزيل: {item}"

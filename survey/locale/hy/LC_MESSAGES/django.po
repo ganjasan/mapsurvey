@@ -1397,3 +1397,28 @@ msgstr "Ավելի շատ արդյունքներ"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Փոխել դիրքը"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Հպեք տարրերին ըստ նախընտրության հերթականության՝ սկսելով առաջին ընտրությունից։ Դասակարգված տարրը վերադարձնելու համար հպեք դրան։"
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Ձեր դասակարգումը"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Դեռ ոչինչ դասակարգված չէ"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Սկսել նորից"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Տեղ {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Հեռացված է՝ {item}"

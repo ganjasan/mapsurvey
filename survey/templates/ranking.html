@@ -1,33 +1,54 @@
-{% comment %}
-Drag-to-order list. Each row carries a hidden input under the question's field
-name, so the submitted order IS the DOM order — moving a row moves its input,
-and getlist() reads the ranking back with nothing to parse.
+{% load i18n %}{% comment %}
+Tap-in-order-of-preference ranking (change ranking-tap-order, #817).
 
-Without JavaScript the rows do not move and the question stays unanswered,
-which is the same trade-off the map questions make. The alternative — typed
-rank boxes — is the tie problem this question type exists to remove.
+The ranking starts EMPTY and the items sit in the pool (ranking.js shuffles
+it, so no option gets a head start). A tap puts a pool item in the next place,
+a tap on a ranked item returns it; the last item places itself. The hidden
+inputs live in [data-ranking-inputs] and exist only for a COMPLETE ranking, in
+rank order — so an untouched or partial ranking submits nothing, the shell's
+required check sees it as unanswered, and getlist() on the server reads the
+order with nothing to parse. A revisit renders the stored order ranked, with
+its inputs. Without JavaScript nothing can be ranked and the question stays
+unanswered, the same trade-off the map questions make.
 {% endcomment %}
-<div class="ranking" data-ranking>
+<div class="ranking" data-ranking data-name="{{ widget.name }}"
+     data-msg-ranked="{% trans 'Ranked {n}: {item}' %}"
+     data-msg-removed="{% trans 'Removed: {item}' %}">
     {% if widget.items %}
     <p class="ranking__hint">
-        Drag the items into order, or pick one up with Space and move it with the arrow keys.
+        {% trans "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back." %}
     </p>
-    <ol class="ranking__list" data-ranking-list>
-        {% for item in widget.items %}
-        <li class="ranking__item" draggable="true" tabindex="0" role="option"
-            aria-grabbed="false" data-code="{{ item.code }}">
-            <span class="ranking__rank" data-ranking-rank>{{ forloop.counter }}</span>
+    <p class="ranking__heading">{% trans "Your ranking" %}</p>
+    <div class="ranking__slots">
+        <ol class="ranking__list ranking__list--ranked" data-ranking-ranked{% if not widget.ranked %} hidden{% endif %}>
+            {% for item in widget.ranked %}
+            <li><button type="button" class="ranking__item is-ranked" data-code="{{ item.code }}">
+                <span class="ranking__rank" data-ranking-rank>{{ forloop.counter }}</span>
+                <span class="ranking__label">{{ item.name }}</span>
+                <span class="ranking__mark" aria-hidden="true"><i class="fas fa-times"></i></span>
+            </button></li>
+            {% endfor %}
+        </ol>
+        <p class="ranking__none" data-ranking-none{% if widget.ranked %} hidden{% endif %}>{% trans "Nothing ranked yet" %}</p>
+    </div>
+    <ul class="ranking__list ranking__list--pool" data-ranking-pool>
+        {% for item in widget.pool %}
+        <li><button type="button" class="ranking__item" data-code="{{ item.code }}">
+            <span class="ranking__rank" data-ranking-rank></span>
             <span class="ranking__label">{{ item.name }}</span>
-            <span class="ranking__grip" aria-hidden="true"><i class="fas fa-grip-lines"></i></span>
-            <input type="hidden" name="{{ widget.name }}" value="{{ item.code }}">
-        </li>
+            <span class="ranking__mark" aria-hidden="true"><i class="fas fa-times"></i></span>
+        </button></li>
         {% endfor %}
-    </ol>
+    </ul>
+    <button type="button" class="ranking__reset" data-ranking-reset{% if not widget.ranked %} hidden{% endif %}>
+        <i class="fas fa-undo" aria-hidden="true"></i> {% trans "Start over" %}
+    </button>
+    <div data-ranking-inputs>{% for item in widget.ranked %}<input type="hidden" name="{{ widget.name }}" value="{{ item.code }}">{% endfor %}</div>
     <p class="ranking__status" aria-live="polite" data-ranking-status></p>
     {% else %}
     {% comment %}
     A ranking with no items is what a creator sees the moment they pick the
-    type: say what is missing instead of showing a drag hint over nothing.
+    type: say what is missing instead of showing a hint over nothing.
     {% endcomment %}
     <p class="ranking__empty">
         <i class="fas fa-list-ol" aria-hidden="true"></i>

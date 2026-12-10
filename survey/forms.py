@@ -423,11 +423,14 @@ class ThumbsWidget(widgets.RadioSelect):
 
 
 class RankingWidget(widgets.Widget):
-    """Drag-to-order list.
+    """Tap-in-order-of-preference list (change ranking-tap-order, #817).
 
-    Each item carries a hidden input under the question's field name, so the
-    submitted order is simply the DOM order and `request.POST.getlist(code)`
-    reads it back with no delimiter to parse. Moving an item moves its input.
+    The ranking starts empty: every item sits in the pool and nothing is
+    submitted. ranking.js writes one hidden input per item, in rank order,
+    only once every item is ranked, so `request.POST.getlist(code)` reads the
+    order back and an untouched or partial ranking is no answer at all — the
+    old pre-filled list stored the creator's order for everyone who skipped it.
+    On a revisit the stored order is rendered ranked, with its inputs.
     """
     template_name = 'ranking.html'
 
@@ -442,23 +445,27 @@ class RankingWidget(widgets.Widget):
     def get_context(self, name, value, attrs):
         context = super().get_context(name, value, attrs)
         items = context['widget']['attrs'].get('items', [])
-        context['widget']['items'] = self._ordered(items, value)
+        ranked = self._ordered(items, value)
+        context['widget']['items'] = items
+        context['widget']['ranked'] = ranked or []
+        context['widget']['pool'] = [] if ranked else items
         return context
 
     @staticmethod
     def _ordered(items, value):
-        """Items in the respondent's stored order, if there is one.
+        """Items in the respondent's stored order, or None when there is none.
 
         `value` is whatever the form was given as initial: the stored codes on
-        a revisit, and nothing on a first view. Anything unrecognised leaves
-        the creator's order alone rather than dropping items.
+        a revisit, and nothing on a first view. Anything that is not a
+        permutation of the items (an item added since, a stale answer) is no
+        stored order: the ranking starts empty rather than half-filled.
         """
-        if not value:
-            return items
+        if not value or not items:
+            return None
         wanted = [str(v) for v in value]
         by_code = {str(item['code']): item for item in items}
         if sorted(wanted) != sorted(by_code):
-            return items
+            return None
         return [by_code[code] for code in wanted]
 
 

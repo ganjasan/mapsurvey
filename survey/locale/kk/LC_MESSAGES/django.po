@@ -1397,3 +1397,28 @@ msgstr "Көбірек нәтиже"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Орнын өзгерту"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Элементтерді қалау ретімен түртіңіз, бірінші таңдауыңыздан бастаңыз. Реттелген элементті қайтару үшін оны түртіңіз."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Сіздің рейтингіңіз"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Әзірге ештеңе реттелмеген"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Қайта бастау"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Орын {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Алынды: {item}"

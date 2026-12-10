@@ -1397,3 +1397,28 @@ msgstr "További találatok"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Pozíció módosítása"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Koppintson az elemekre a preferencia sorrendjében, az első választásával kezdve. Egy rangsorolt elemre koppintva visszateheti."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Az Ön rangsora"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Még semmi sincs rangsorolva"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Újrakezdés"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "{n}. hely: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Eltávolítva: {item}"

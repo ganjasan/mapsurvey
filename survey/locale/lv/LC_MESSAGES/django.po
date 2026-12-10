@@ -1398,3 +1398,28 @@ msgstr "Vairāk rezultātu"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Mainīt pozīciju"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Pieskarieties vienumiem vēlamajā secībā, sākot ar pirmo izvēli. Pieskarieties sarindotam vienumam, lai to atgrieztu."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Jūsu secība"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Vēl nekas nav sarindots"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Sākt no jauna"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Vieta {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Noņemts: {item}"

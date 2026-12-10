@@ -1398,3 +1398,28 @@ msgstr "Higit pang resulta"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Baguhin ang posisyon"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "I-tap ang mga item ayon sa iyong kagustuhan, simula sa iyong unang pinili. I-tap ang naka-rank na item para ibalik ito."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Ang iyong ranggo"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Wala pang naka-rank"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Magsimula muli"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Ranggo {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Inalis: {item}"

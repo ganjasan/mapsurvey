@@ -1398,3 +1398,28 @@ msgstr "Više rezultata"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Promijeni položaj"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Dodirnite stavke redom po želji, počevši od prvog izbora. Dodirnite rangiranu stavku da biste je vratili."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Vaš poredak"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Još ništa nije rangirano"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Počni ispočetka"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Mjesto {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Uklonjeno: {item}"

@@ -1397,3 +1397,28 @@ msgstr "ተጨማሪ ውጤቶች"
 # change map-picker-lock
 msgid "Change position"
 msgstr "ቦታውን ቀይር"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "ንጥሎቹን በምርጫ ቅደም ተከተል ይንኩ፤ በመጀመሪያ ምርጫዎ ይጀምሩ። የተደረደረን ንጥል ለመመለስ ይንኩት።"
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "የእርስዎ ደረጃ"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "እስካሁን ምንም አልተደረደረም"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "እንደገና ይጀምሩ"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "ደረጃ {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "ተወግዷል: {item}"

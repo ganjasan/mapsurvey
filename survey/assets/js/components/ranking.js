@@ -1,141 +1,182 @@
-/* Ranking question: drag or keyboard to reorder.
+/* Ranking question: tap in order of preference (change ranking-tap-order, #817).
  *
- * The order lives in the DOM — each row carries a hidden input with its item
- * code, so moving a row moves its value and the form submits the ranking with
- * no serialisation step. Everything here only moves rows and repaints the
- * rank numbers.
+ * The ranking starts empty and the items wait in the pool, shuffled per page
+ * view so no option gets a head start. Selecting a pool item (tap, click,
+ * Enter/Space — items are buttons) puts it in the next place; selecting a
+ * ranked item returns it. When one item is left after a pool selection it
+ * places itself. Hidden inputs exist only for a COMPLETE ranking, written in
+ * rank order into [data-ranking-inputs]: an untouched or partial ranking
+ * submits nothing, which is what the shell's required check and the server's
+ * permutation check already understand.
  *
  * Initialised on load and after every htmx swap, because sections are swapped
- * in without a page load.
+ * in without a page load; map pop-ups call window.initRanking themselves and
+ * restore a stored ranking with window.setRanking.
  */
 (function () {
     'use strict';
 
-    function repaint(list) {
-        var rows = list.querySelectorAll('.ranking__item');
-        rows.forEach(function (row, i) {
-            var rank = row.querySelector('[data-ranking-rank]');
-            if (rank) rank.textContent = i + 1;
-            row.setAttribute('aria-posinset', i + 1);
-            row.setAttribute('aria-setsize', rows.length);
+    function parts(block) {
+        return {
+            ranked: block.querySelector('[data-ranking-ranked]'),
+            pool: block.querySelector('[data-ranking-pool]'),
+            none: block.querySelector('[data-ranking-none]'),
+            reset: block.querySelector('[data-ranking-reset]'),
+            inputs: block.querySelector('[data-ranking-inputs]'),
+            status: block.querySelector('[data-ranking-status]')
+        };
+    }
+
+    function items(list) {
+        return Array.prototype.slice.call(list.querySelectorAll('.ranking__item'));
+    }
+
+    function label(item) {
+        var el = item.querySelector('.ranking__label');
+        return el ? el.textContent.trim() : '';
+    }
+
+    function announce(block, template, item, n) {
+        var p = parts(block);
+        if (!p.status || !template) return;
+        p.status.textContent = template.replace('{item}', label(item)).replace('{n}', n || '');
+    }
+
+    // Repaint ranks and states, and write the inputs when (and only when)
+    // every item is ranked.
+    function sync(block) {
+        var p = parts(block);
+        var ranked = items(p.ranked);
+        var pooled = items(p.pool);
+        ranked.forEach(function (item, i) {
+            item.classList.add('is-ranked');
+            item.querySelector('[data-ranking-rank]').textContent = i + 1;
         });
-    }
+        pooled.forEach(function (item) {
+            item.classList.remove('is-ranked');
+            item.querySelector('[data-ranking-rank]').textContent = '';
+        });
+        if (p.none) p.none.hidden = ranked.length > 0;
+        if (p.reset) p.reset.hidden = ranked.length === 0;
+        p.ranked.hidden = ranked.length === 0;
+        p.pool.hidden = pooled.length === 0;
 
-    function announce(block, message) {
-        var status = block.querySelector('[data-ranking-status]');
-        if (status) status.textContent = message;
-    }
-
-    function move(list, row, delta) {
-        var rows = Array.prototype.slice.call(list.querySelectorAll('.ranking__item'));
-        var from = rows.indexOf(row);
-        var to = from + delta;
-        if (to < 0 || to >= rows.length) return false;
-        if (delta < 0) {
-            list.insertBefore(row, rows[to]);
-        } else {
-            list.insertBefore(row, rows[to].nextSibling);
+        p.inputs.replaceChildren();
+        if (pooled.length === 0 && ranked.length > 0) {
+            var name = block.dataset.name;
+            ranked.forEach(function (item) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = item.dataset.code;
+                p.inputs.appendChild(input);
+            });
         }
-        repaint(list);
-        return true;
+    }
+
+    // After a respondent action only (not on init or restore): tell whoever
+    // listens for answers on the form that this one changed.
+    function changed(block) {
+        sync(block);
+        block.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function rank(block, item) {
+        var p = parts(block);
+        p.ranked.appendChild(item.parentNode);
+        var left = items(p.pool);
+        if (left.length === 1) p.ranked.appendChild(left[0].parentNode);   // the last one places itself
+        changed(block);
+        announce(block, block.dataset.msgRanked, item, items(p.ranked).indexOf(item) + 1);
+        var next = items(p.pool)[0];
+        (next || item).focus();
+    }
+
+    function unrank(block, item) {
+        var p = parts(block);
+        p.pool.appendChild(item.parentNode);
+        changed(block);
+        announce(block, block.dataset.msgRemoved, item);
+        item.focus();
+    }
+
+    function startOver(block) {
+        var p = parts(block);
+        items(p.ranked).forEach(function (item) { p.pool.appendChild(item.parentNode); });
+        changed(block);
+        var first = items(p.pool)[0];
+        if (first) first.focus();
+    }
+
+    function shuffle(list) {
+        var rows = Array.prototype.slice.call(list.children);
+        for (var i = rows.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = rows[i]; rows[i] = rows[j]; rows[j] = tmp;
+        }
+        rows.forEach(function (row) { list.appendChild(row); });
     }
 
     function init(block) {
         if (block.dataset.rankingReady === '1') return;
+        var p = parts(block);
+        if (!p.ranked || !p.pool || !p.inputs) return;
         block.dataset.rankingReady = '1';
 
-        var list = block.querySelector('[data-ranking-list]');
-        if (!list) return;
-        var dragged = null;
-        var grabbed = null;
+        if (items(p.ranked).length === 0) shuffle(p.pool);
 
-        list.addEventListener('dragstart', function (e) {
-            var row = e.target.closest('.ranking__item');
-            if (!row) return;
-            dragged = row;
-            row.classList.add('is-dragging');
-            e.dataTransfer.effectAllowed = 'move';
-            // Firefox refuses to start a drag without data set.
-            e.dataTransfer.setData('text/plain', row.dataset.code || '');
-        });
-
-        list.addEventListener('dragend', function () {
-            if (dragged) dragged.classList.remove('is-dragging');
-            dragged = null;
-            repaint(list);
-        });
-
-        list.addEventListener('dragover', function (e) {
-            if (!dragged) return;
-            e.preventDefault();
-            var over = e.target.closest('.ranking__item');
-            if (!over || over === dragged) return;
-            var box = over.getBoundingClientRect();
-            var below = e.clientY > box.top + box.height / 2;
-            list.insertBefore(dragged, below ? over.nextSibling : over);
-            repaint(list);
-        });
-
-        list.addEventListener('drop', function (e) { e.preventDefault(); });
-
-        list.addEventListener('keydown', function (e) {
-            var row = e.target.closest('.ranking__item');
-            if (!row) return;
-
-            if (e.key === ' ' || e.key === 'Enter') {
+        block.addEventListener('click', function (e) {
+            if (e.target.closest('[data-ranking-reset]')) {
                 e.preventDefault();
-                if (grabbed === row) {
-                    grabbed = null;
-                    row.classList.remove('is-grabbed');
-                    row.setAttribute('aria-grabbed', 'false');
-                    announce(block, row.querySelector('.ranking__label').textContent.trim() +
-                        ' dropped at position ' + (row.getAttribute('aria-posinset') || ''));
-                } else {
-                    if (grabbed) {
-                        grabbed.classList.remove('is-grabbed');
-                        grabbed.setAttribute('aria-grabbed', 'false');
-                    }
-                    grabbed = row;
-                    row.classList.add('is-grabbed');
-                    row.setAttribute('aria-grabbed', 'true');
-                    announce(block, row.querySelector('.ranking__label').textContent.trim() +
-                        ' picked up. Use the arrow keys to move it, Space to drop it.');
-                }
+                startOver(block);
                 return;
             }
-
-            if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+            var item = e.target.closest('.ranking__item');
+            if (!item || !block.contains(item)) return;
             e.preventDefault();
-            var delta = e.key === 'ArrowUp' ? -1 : 1;
-
-            if (grabbed === row) {
-                if (move(list, row, delta)) {
-                    row.focus();
-                    announce(block, row.querySelector('.ranking__label').textContent.trim() +
-                        ' moved to position ' + (row.getAttribute('aria-posinset') || ''));
-                }
-            } else {
-                // Not carrying anything: arrows walk the list.
-                var rows = Array.prototype.slice.call(list.querySelectorAll('.ranking__item'));
-                var next = rows[rows.indexOf(row) + delta];
-                if (next) next.focus();
-            }
+            if (p.ranked.contains(item)) unrank(block, item);
+            else rank(block, item);
         });
 
-        repaint(list);
+        sync(block);
     }
 
     function initAll(root) {
         (root || document).querySelectorAll('[data-ranking]').forEach(init);
     }
 
+    /* Put a stored ranking back (map pop-ups, whose restore loops cannot set
+     * inputs that do not exist yet). Returns true when `root` holds a ranking
+     * named `name`, so the caller skips its generic restore. Codes that do not
+     * make a full permutation leave the ranking empty. */
+    function setRanking(root, name, codes) {
+        if (!root) return false;
+        var block = null;
+        root.querySelectorAll('[data-ranking]').forEach(function (b) {
+            if (b.dataset.name === name) block = b;
+        });
+        if (!block) return false;
+        var p = parts(block);
+        if (!p.ranked || !p.pool) return true;
+        var all = items(p.ranked).concat(items(p.pool));
+        var byCode = {};
+        all.forEach(function (item) { byCode[item.dataset.code] = item; });
+        var wanted = (codes || []).map(String);
+        var complete = wanted.length === all.length && wanted.every(function (c) { return byCode[c]; }) &&
+            new Set(wanted).size === wanted.length;
+        all.forEach(function (item) { p.pool.appendChild(item.parentNode); });
+        if (complete) wanted.forEach(function (c) { p.ranked.appendChild(byCode[c].parentNode); });
+        init(block);
+        sync(block);
+        return true;
+    }
+
+    window.initRanking = initAll;
+    window.setRanking = setRanking;
+
     // Listened for on document, not document.body: this file is loaded from
     // <head>, where body does not exist yet. htmx events bubble up to
     // document either way.
-    // Map popups insert their sub-question forms with neither a load nor a
-    // swap; they call this when one opens.
-    window.initRanking = initAll;
-
     document.addEventListener('DOMContentLoaded', function () { initAll(document); });
     document.addEventListener('htmx:afterSwap', function (e) { initAll(e.target); });
 })();

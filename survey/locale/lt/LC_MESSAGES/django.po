@@ -1399,3 +1399,28 @@ msgstr "Daugiau rezultatų"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Keisti padėtį"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Palieskite elementus pagal pirmenybę, pradėdami nuo pirmojo pasirinkimo. Palieskite surikiuotą elementą, kad jį grąžintumėte."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Jūsų reitingas"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Dar niekas nesurikiuota"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Pradėti iš naujo"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Vieta {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Pašalinta: {item}"

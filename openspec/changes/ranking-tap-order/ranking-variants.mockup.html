@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking variants</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  :root {
+    --ink: #1a1d21; --muted: #6b7280; --line: #dee2e6; --line-strong: #adb5bd;
+    --accent: #4f46e5; --accent-soft: #eef2ff; --ok: #1b7f3b; --ok-soft: #e7f6ec;
+    --bad: #b42318; --bad-soft: #fdecea; --warn: #b26a00; --warn-soft: #fff4e0;
+    --page: #f3f4f6; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { max-width: 1180px; margin: 0 auto; padding: 24px 16px 8px; }
+  header.top h1 { margin: 0 0 6px; font-size: 22px; }
+  header.top p { margin: 0 0 6px; color: var(--muted); max-width: 820px; }
+  .grid { max-width: 1180px; margin: 0 auto; padding: 8px 16px 40px;
+          display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .variant { display: flex; flex-direction: column; gap: 10px; }
+  .variant__head h2 { margin: 0; font-size: 16px; }
+  .variant__head .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+                        border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .tag--now { background: var(--bad-soft); color: var(--bad); }
+  .tag--rec { background: var(--ok-soft); color: var(--ok); }
+  .tag--alt { background: var(--accent-soft); color: var(--accent); }
+  .variant__head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .phone { background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+           padding: 18px 16px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.06); max-width: 380px; width: 100%; }
+  .q-title { font-weight: 700; font-size: 16px; margin: 0 0 4px; }
+  .q-sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff;
+         border: 1px solid var(--line); border-radius: 10px; user-select: none; }
+  .opt + .opt { margin-top: 6px; }
+  .opt__icon { flex: 0 0 34px; height: 34px; border-radius: 8px; background: #edf7ea; color: #5fa446;
+               display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .opt__text { flex: 1 1 auto; min-width: 0; }
+  .opt__name { font-weight: 600; font-size: 14px; }
+  .opt__meta { font-size: 12px; color: var(--muted); }
+  .rank { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+          font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .rank--empty { background: transparent; border: 1.5px dashed var(--line-strong); color: transparent; }
+  .grip { color: #ced4da; }
+  .tap { cursor: pointer; transition: border-color .12s, background .12s; }
+  .tap:hover { border-color: var(--line-strong); }
+  .is-picked { border-color: var(--accent); background: var(--accent-soft); }
+  .slots { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px; margin-bottom: 10px; min-height: 60px; }
+  .slots__empty { font-size: 12.5px; color: var(--muted); text-align: center; padding: 12px 0; }
+  .label-sm { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+         padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn--link { border: 0; background: none; color: var(--accent); padding: 4px 0; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .result { margin-top: 12px; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; }
+  .result--none { background: var(--warn-soft); color: var(--warn); }
+  .result--ok { background: var(--ok-soft); color: var(--ok); }
+  .result--bad { background: var(--bad-soft); color: var(--bad); }
+  .pros { font-size: 12.5px; margin: 0; padding-left: 18px; color: #374151; }
+  .pros li + li { margin-top: 2px; }
+  .pros .p::marker { content: "+  "; color: var(--ok); font-weight: 700; }
+  .pros .c::marker { content: "–  "; color: var(--bad); font-weight: 700; }
+  .chip-row { display: flex; gap: 6px; margin-top: 8px; }
+  .chip { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 4px; font: inherit;
+          font-size: 12px; cursor: pointer; color: var(--ink); }
+  .chip.on-yes { background: var(--ok-soft); border-color: #9fd3ae; color: var(--ok); font-weight: 700; }
+  .chip.on-ok  { background: var(--accent-soft); border-color: #c7c4f5; color: var(--accent); font-weight: 700; }
+  .chip.on-no  { background: var(--bad-soft); border-color: #f0b5ad; color: var(--bad); font-weight: 700; }
+  .opt--stack { flex-direction: column; align-items: stretch; }
+  .opt--stack .opt__line { display: flex; align-items: center; gap: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
+  .pair .opt { flex-direction: column; text-align: center; justify-content: center; margin: 0; padding: 14px 8px; }
+  .pair .opt + .opt { margin-top: 0; }
+  .vs { align-self: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .progress { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .bw { display: grid; grid-template-columns: 1fr 44px 44px; gap: 6px; align-items: center; }
+  .bw__h { font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
+  .bw .opt { margin: 0; }
+  .bw .opt + .opt { margin-top: 0; }
+  .radio { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: #fff;
+           cursor: pointer; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 14px; justify-self: center; }
+  .radio.best.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .radio.worst.on { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .drag-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .note { max-width: 1180px; margin: 0 auto; padding: 0 16px 32px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Ranking: six ways to ask a city's tree canopy question</h1>
+  <p>Every panel is live: try it with a mouse and on a phone. The coloured line under each phone is what the server would store, and that is the point of the comparison: <b>can we tell "agrees with this order" from "never touched it"?</b></p>
+  <p>Real survey, 47 respondents: 29 submitted the default order 1-2-3; of the 18 who reordered, 12 put Accelerated first, 6 Expanded, nobody Steady.</p>
+</header>
+
+<main class="grid">
+
+  <section class="variant" id="v0">
+    <div class="variant__head">
+      <h2>0. Now: drag a pre-filled list <span class="tag tag--now">bug</span></h2>
+      <p>The list arrives already ordered 1-2-3 and is submitted as is. Drag does not work on touch screens.</p>
+    </div>
+    <div class="phone">
+      <p class="q-title">How should the city's tree canopy grow?</p>
+      <p class="q-sub">Rank the options from most to least preferred.</p>
+      <p class="hint">Drag the items into order, or pick one up with Space and move it with the arrow keys.</p>
+      <ol style="list-style:none;margin:0;padding:0" data-list></ol>
+      <div class="result" data-result></div>
+    </div>
+    <ul class="pros">
+      <li class="c">Untouched = 1-2-3 = "Steady is my favourite". 62% of the real answers look like this.</li>
+      <li class="c">Native drag-and-drop does nothing on a phone; two respondents wrote so.</li>
+      <li class="c">The first option gets a head start even from people who do engage.</li>
+    </ul>
+  </section>
+
+  <section class="variant" id="v1">
+    <div class="variant__head">
+      <h2>1. Tap in order of preference <span class="tag tag--rec">recommended</span></h2>
+      <p>Starts empty, options shuffled per respondent. Tap = next place; tap a ranked one to put it back.</p>
+    </div>
+    <div class="phone">
+      <p class="q-title">How should the city's tree canopy grow?</p>
+      <p class="q-sub">Tap the options from most to least preferred.</p>
+      <p class="label-sm">Your ranking</p>
+      <div class="slots" data-slots></div>
+      <p class="label-sm" data-pool-label>Tap to rank</p>
+      <div data-pool></div>
+      <div class="row"><button class="btn btn--link" data-reset><i class="fas fa-undo"></i> Start over</button></div>
+      <div class="result" data-result></div>
+    </div>
+    <ul class="pros">
+      <li class="p">No tap = no answer; a required question will not let the respondent past.</li>
+      <li class="p">Works on a phone: tapping, no dragging.</li>
+      <li class="p">Shuffling removes the head start of the first option.</li>
+      <li class="c">Someone happy with a given order still taps (two taps: the last one places itself).</li>
+    </ul>
+  </section>
+
+  <section class="variant" id="v2">
+    <div class="variant__head">
+      <h2>2. Shuffled list + "This order is right" <span class="tag tag--alt">minimal change</span></h2>
+      <p>Today's list in random order, counted only after a move or the confirm button. Arrows for phones.</p>
+    </div>
+    <div class="phone">
+      <p class="q-title">How should the city's tree canopy grow?</p>
+      <p class="q-sub">Put the options in order, from most to least preferred.</p>
+      <p class="hint">Use the arrows to reorder.</p>
+      <ol style="list-style:none;margin:0;padding:0" data-list></ol>
+      <div class="row"><button class="btn" data-confirm><i class="fas fa-check"></i> This order is right</button></div>
+      <div class="result" data-result></div>
+    </div>
+    <ul class="pros">
+      <li class="p">Smallest change to the current widget.</li>
+      <li class="p">The shuffle spreads lazy answers evenly instead of crowning option 1.</li>
+      <li class="c">People press "confirm" without reading: it measures clicking, not agreement.</li>
+      <li class="c">Arrow buttons get clumsy past 5 options.</li>
+    </ul>
+  </section>
+
+  <section class="variant" id="v3">
+    <div class="variant__head">
+      <h2>3. Tier list <span class="tag tag--alt">new style</span></h2>
+      <p>Each option goes into Support / Acceptable / Don't want. Ties allowed.</p>
+    </div>
+    <div class="phone">
+      <p class="q-title">How should the city's tree canopy grow?</p>
+      <p class="q-sub">For each option, tell us how you feel about it.</p>
+      <div data-cards></div>
+      <div class="result" data-result></div>
+    </div>
+    <ul class="pros">
+      <li class="p">Captures rejection: "I won't accept Expanded" is what a plan needs to know.</li>
+      <li class="p">Scales to long lists of measures (5–15).</li>
+      <li class="c">No strict order: two options in "Support" tie, which ranking exists to avoid.</li>
+      <li class="c">For three alternatives, more taps than it is worth.</li>
+    </ul>
+  </section>
+
+  <section class="variant" id="v4">
+    <div class="variant__head">
+      <h2>4. Pairwise: which do you prefer? <span class="tag tag--alt">long lists</span></h2>
+      <p>Two options at a time; the order is computed from the pairs (3 pairs for 3 options).</p>
+    </div>
+    <div class="phone">
+      <p class="q-title">How should the city's tree canopy grow?</p>
+      <p class="q-sub">Which of the two would you rather see?</p>
+      <p class="progress" data-progress></p>
+      <div data-pair></div>
+      <div class="row"><button class="btn btn--link" data-reset><i class="fas fa-undo"></i> Start over</button></div>
+      <div class="result" data-result></div>
+    </div>
+    <ul class="pros">
+      <li class="p">Each step is one easy tap; very good on a phone.</li>
+      <li class="p">Reveals inconsistent answers (A beats B, B beats C, C beats A).</li>
+      <li class="c">Pairs grow fast: 10 options = 45 pairs, needs sampling.</li>
+      <li class="c">Overkill for three options.</li>
+    </ul>
+  </section>
+
+  <section class="variant" id="v5">
+    <div class="variant__head">
+      <h2>5. Best and worst <span class="tag tag--alt">fits three options</span></h2>
+      <p>Two taps: the most preferred and the least acceptable. For three options this is a full ranking.</p>
+    </div>
+    <div class="phone">
+      <p class="q-title">How should the city's tree canopy grow?</p>
+      <p class="q-sub">Pick the option you prefer most and the one you'd accept least.</p>
+      <div class="bw" data-bw><span></span><span class="bw__h">Most</span><span class="bw__h">Least</span></div>
+      <div class="result" data-result></div>
+    </div>
+    <ul class="pros">
+      <li class="p">Two taps, no dragging, nothing pre-selected.</li>
+      <li class="p">"Least acceptable" is an answer planners can use on its own.</li>
+      <li class="p">Doable today with two choice questions, no release needed.</li>
+      <li class="c">For 4+ options it tells the ends, not the middle.</li>
+    </ul>
+  </section>
+
+</main>
+<p class="note">Option texts follow the real question: Steady (1x canopy growth, $ current investment), Accelerated (2x, $$ more investment), Expanded (3x, $$$ sustained increased investment). The mock-up stores nothing.</p>
+
+<script>
+const OPTS = [
+  {code: 1, name: 'Steady Growth', meta: '1x canopy · $ current investment', icon: 'fa-tree'},
+  {code: 2, name: 'Accelerated Growth', meta: '2x canopy · $$ more investment', icon: 'fa-seedling'},
+  {code: 3, name: 'Expanded Growth', meta: '3x canopy · $$$ sustained investment', icon: 'fa-leaf'},
+];
+// Static markup built from the constants above only.
+const put = (el, s) => el.replaceChildren(document.createRange().createContextualFragment(s));
+const byCode = c => OPTS.find(o => o.code === c);
+const short = c => byCode(c).name.split(' ')[0];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const optHTML = (o, lead = '', trail = '') => `${lead}<span class="opt__icon"><i class="fas ${o.icon}"></i></span>
+  <span class="opt__text"><span class="opt__name">${o.name}</span><br><span class="opt__meta">${o.meta}</span></span>${trail}`;
+const setResult = (el, kind, s) => { el.className = 'result result--' + kind; put(el, s); };
+
+/* 0. current: pre-filled, HTML5 drag (mouse only, which is the bug) */
+(() => {
+  const root = document.getElementById('v0'), list = root.querySelector('[data-list]'), res = root.querySelector('[data-result]');
+  let order = [1, 2, 3], touched = false, dragFrom = null;
+  function render() {
+    put(list, order.map((c, i) => `<li class="opt" draggable="true" data-i="${i}" style="cursor:grab">
+      ${optHTML(byCode(c), `<span class="rank">${i + 1}</span>`, '<span class="grip"><i class="fas fa-grip-lines"></i></span>')}</li>`).join(''));
+    list.querySelectorAll('li').forEach(li => {
+      li.addEventListener('dragstart', () => { dragFrom = +li.dataset.i; });
+      li.addEventListener('dragover', e => { e.preventDefault(); li.classList.add('drag-over'); });
+      li.addEventListener('dragleave', () => li.classList.remove('drag-over'));
+      li.addEventListener('drop', e => { e.preventDefault(); const to = +li.dataset.i;
+        const [m] = order.splice(dragFrom, 1); order.splice(to, 0, m); touched = true; render(); });
+    });
+    setResult(res, touched ? 'ok' : 'bad', touched
+      ? `Stored: <b>${order.map(short).join(' › ')}</b>`
+      : `Stored: <b>${order.map(short).join(' › ')}</b>, counted as an answer although nothing was touched`);
+  }
+  render();
+})();
+
+/* 1. tap to rank */
+(() => {
+  const root = document.getElementById('v1'), slots = root.querySelector('[data-slots]'), pool = root.querySelector('[data-pool]'),
+        poolLabel = root.querySelector('[data-pool-label]'), res = root.querySelector('[data-result]');
+  const start = shuffle(OPTS.map(o => o.code)); let ranked = [];
+  function render() {
+    put(slots, ranked.length ? ranked.map((c, i) => `<div class="opt tap is-picked" data-c="${c}">
+      ${optHTML(byCode(c), `<span class="rank">${i + 1}</span>`, '<span class="grip"><i class="fas fa-times"></i></span>')}</div>`).join('')
+      : '<div class="slots__empty">Nothing ranked yet</div>');
+    const left = start.filter(c => !ranked.includes(c));
+    poolLabel.style.display = left.length ? '' : 'none';
+    put(pool, left.map(c => `<div class="opt tap" data-c="${c}">${optHTML(byCode(c), '<span class="rank rank--empty">0</span>')}</div>`).join(''));
+    slots.querySelectorAll('[data-c]').forEach(el => el.onclick = () => { ranked = ranked.filter(c => c !== +el.dataset.c); render(); });
+    pool.querySelectorAll('[data-c]').forEach(el => el.onclick = () => {
+      ranked.push(+el.dataset.c);
+      if (ranked.length === OPTS.length - 1) ranked.push(start.find(c => !ranked.includes(c)));  // the last one places itself
+      render(); });
+    if (!ranked.length) setResult(res, 'none', 'Stored: <b>nothing</b>; "Please rank the options" if the question is required');
+    else setResult(res, 'ok', `Stored: <b>${ranked.map(short).join(' › ')}</b>, every place chosen by the respondent`);
+  }
+  root.querySelector('[data-reset]').onclick = () => { ranked = []; render(); };
+  render();
+})();
+
+/* 2. shuffled + confirm, with move buttons */
+(() => {
+  const root = document.getElementById('v2'), list = root.querySelector('[data-list]'), res = root.querySelector('[data-result]'),
+        confirm = root.querySelector('[data-confirm]');
+  let order = shuffle(OPTS.map(o => o.code)), state = 'none';
+  function move(i, d) { const j = i + d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; state = 'moved'; render(); }
+  function render() {
+    put(list, order.map((c, i) => `<li class="opt">${optHTML(byCode(c), `<span class="rank">${i + 1}</span>`,
+      `<span style="display:flex;flex-direction:column;gap:2px">
+        <button class="btn" style="padding:2px 8px" data-up="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-chevron-up"></i></button>
+        <button class="btn" style="padding:2px 8px" data-down="${i}" ${i === order.length - 1 ? 'disabled' : ''}><i class="fas fa-chevron-down"></i></button></span>`)}</li>`).join(''));
+    list.querySelectorAll('[data-up]').forEach(b => b.onclick = () => move(+b.dataset.up, -1));
+    list.querySelectorAll('[data-down]').forEach(b => b.onclick = () => move(+b.dataset.down, 1));
+    confirm.classList.toggle('btn--primary', state === 'confirmed');
+    if (state === 'none') setResult(res, 'none', 'Stored: <b>nothing</b> until the respondent moves an option or confirms');
+    else setResult(res, 'ok', `Stored: <b>${order.map(short).join(' › ')}</b> (${state === 'moved' ? 'reordered' : 'confirmed as shown'})`);
+  }
+  confirm.onclick = () => { state = 'confirmed'; render(); };
+  render();
+})();
+
+/* 3. tier list (tap chips, phone friendly) */
+(() => {
+  const root = document.getElementById('v3'), cards = root.querySelector('[data-cards]'), res = root.querySelector('[data-result]');
+  const tiers = {}; const order = shuffle(OPTS.map(o => o.code));
+  const T = [['yes', 'Support', 'fa-thumbs-up'], ['ok', 'Acceptable', 'fa-minus'], ['no', "Don't want", 'fa-thumbs-down']];
+  function render() {
+    put(cards, order.map(c => `<div class="opt opt--stack"><div class="opt__line">${optHTML(byCode(c))}</div>
+      <div class="chip-row">${T.map(([k, l, ic]) => `<button class="chip ${tiers[c] === k ? 'on-' + k : ''}" data-c="${c}" data-t="${k}"><i class="fas ${ic}"></i> ${l}</button>`).join('')}</div></div>`).join(''));
+    cards.querySelectorAll('.chip').forEach(b => b.onclick = () => { tiers[+b.dataset.c] = b.dataset.t; render(); });
+    const done = Object.keys(tiers).length;
+    if (!done) { setResult(res, 'none', 'Stored: <b>nothing</b>; each option needs a tier'); return; }
+    const parts = T.map(([k, l]) => { const xs = order.filter(c => tiers[c] === k).map(short); return xs.length ? `${l}: <b>${xs.join(', ')}</b>` : ''; }).filter(Boolean);
+    setResult(res, done < OPTS.length ? 'none' : 'ok', (done < OPTS.length ? 'Not complete yet · ' : 'Stored · ') + parts.join(' · '));
+  }
+  render();
+})();
+
+/* 4. pairwise */
+(() => {
+  const root = document.getElementById('v4'), pairEl = root.querySelector('[data-pair]'), prog = root.querySelector('[data-progress]'), res = root.querySelector('[data-result]');
+  let pairs, wins, step;
+  function reset() { pairs = shuffle([[1, 2], [1, 3], [2, 3]]).map(p => shuffle(p)); wins = {1: 0, 2: 0, 3: 0}; step = 0; render(); }
+  function render() {
+    if (step < pairs.length) {
+      const [a, b] = pairs[step];
+      prog.textContent = `Pair ${step + 1} of ${pairs.length}`;
+      put(pairEl, `<div class="pair"><div class="opt tap" data-w="${a}">${optHTML(byCode(a))}</div><span class="vs">or</span>
+        <div class="opt tap" data-w="${b}">${optHTML(byCode(b))}</div></div>`);
+      pairEl.querySelectorAll('[data-w]').forEach(el => el.onclick = () => { wins[+el.dataset.w]++; step++; render(); });
+      setResult(res, 'none', step ? `Stored so far: ${step} of 3 pairs` : 'Stored: <b>nothing</b> yet');
+    } else {
+      prog.textContent = 'All pairs answered';
+      put(pairEl, '');
+      const ranking = OPTS.map(o => o.code).sort((x, y) => wins[y] - wins[x]);
+      const cyclic = Object.values(wins).every(w => w === 1);
+      setResult(res, cyclic ? 'none' : 'ok', cyclic
+        ? 'Stored: 3 pairs forming <b>a cycle</b> (each option won once), an inconsistent answer we can detect'
+        : `Stored: 3 pairs → <b>${ranking.map(short).join(' › ')}</b>`);
+    }
+  }
+  root.querySelector('[data-reset]').onclick = reset;
+  reset();
+})();
+
+/* 5. best / worst */
+(() => {
+  const root = document.getElementById('v5'), grid = root.querySelector('[data-bw]'), res = root.querySelector('[data-result]');
+  let best = null, worst = null;
+  OPTS.forEach(o => grid.append(document.createRange().createContextualFragment(`<div class="opt">${optHTML(o)}</div>
+    <button class="radio best" data-c="${o.code}" aria-label="Most preferred"><i class="fas fa-check"></i></button>
+    <button class="radio worst" data-c="${o.code}" aria-label="Least acceptable"><i class="fas fa-times"></i></button>`)));
+  function render() {
+    grid.querySelectorAll('.best').forEach(b => b.classList.toggle('on', +b.dataset.c === best));
+    grid.querySelectorAll('.worst').forEach(b => b.classList.toggle('on', +b.dataset.c === worst));
+    if (best == null && worst == null) setResult(res, 'none', 'Stored: <b>nothing</b>');
+    else if (best == null || worst == null) setResult(res, 'none', 'Not complete yet: pick both ends');
+    else {
+      const mid = OPTS.map(o => o.code).find(c => c !== best && c !== worst);
+      setResult(res, 'ok', `Stored: most <b>${short(best)}</b>, least <b>${short(worst)}</b> → full order ${[best, mid, worst].map(short).join(' › ')}`);
+    }
+  }
+  grid.querySelectorAll('.best').forEach(b => b.onclick = () => { best = +b.dataset.c; if (worst === best) worst = null; render(); });
+  grid.querySelectorAll('.worst').forEach(b => b.onclick = () => { worst = +b.dataset.c; if (best === worst) best = null; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

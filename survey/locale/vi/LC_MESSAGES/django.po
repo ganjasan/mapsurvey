@@ -1396,3 +1396,28 @@ msgstr "Thêm kết quả"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Thay đổi vị trí"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Chạm vào các mục theo thứ tự ưu tiên, bắt đầu từ lựa chọn đầu tiên. Chạm vào một mục đã xếp hạng để đưa nó trở lại."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Xếp hạng của bạn"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Chưa xếp hạng mục nào"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Bắt đầu lại"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Hạng {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Đã bỏ: {item}"

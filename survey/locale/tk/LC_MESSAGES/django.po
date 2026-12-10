@@ -1397,3 +1397,28 @@ msgstr "Has köp netije"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Ýerini üýtget"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Elementlere ileri tutýan tertibiňizde basyň, ilkinji saýlawyňyzdan başlaň. Tertiplenen elementi yzyna gaýtarmak üçin oňa basyň."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Siziň tertibiňiz"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Entek hiç zat tertiplenmedi"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Täzeden başla"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Orun {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Aýryldy: {item}"

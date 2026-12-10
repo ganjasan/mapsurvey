@@ -1400,3 +1400,28 @@ msgstr "Tuilleadh torthaí"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Athraigh an suíomh"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Tapáil na míreanna in ord do rogha, ag tosú le do chéad rogha. Tapáil mír rangaithe chun í a chur ar ais."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Do rangú"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Níl aon rud rangaithe fós"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Tosaigh arís"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Áit {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Bainte: {item}"

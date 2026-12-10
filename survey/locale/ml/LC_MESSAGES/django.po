@@ -1397,3 +1397,28 @@ msgstr "കൂടുതൽ ഫലങ്ങൾ"
 # change map-picker-lock
 msgid "Change position"
 msgstr "സ്ഥാനം മാറ്റുക"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "ഇഷ്ടമുള്ള ക്രമത്തിൽ ഇനങ്ങൾ ടാപ്പ് ചെയ്യുക, നിങ്ങളുടെ ആദ്യ തിരഞ്ഞെടുപ്പിൽ നിന്ന് തുടങ്ങുക. റാങ്ക് ചെയ്ത ഒരു ഇനം തിരികെ വയ്ക്കാൻ അതിൽ ടാപ്പ് ചെയ്യുക."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "നിങ്ങളുടെ റാങ്കിംഗ്"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "ഇതുവരെ ഒന്നും റാങ്ക് ചെയ്തിട്ടില്ല"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "വീണ്ടും തുടങ്ങുക"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "സ്ഥാനം {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "നീക്കം ചെയ്തു: {item}"
