@@ -457,6 +457,32 @@ class SelfReportedSourceTest(TestCase):
         self.assertContains(response, 'name="heard_from"')
         self.assertContains(response, 'id="heard-from-detail-group"')
 
+    def test_question_is_not_marked_optional(self):
+        """
+        GIVEN the registration form in English and in every catalog that translates the question
+        WHEN its "How did you hear" field is built
+        THEN the empty choice reads "Choose an option" (translated), neither it nor the label says
+             "optional", and the field is still not required
+             (change signup-heard-from-no-optional-mark)
+        """
+        from django.utils import translation
+        from survey.abuse import RegistrationAbuseForm
+        optional_words = ("optional", "opcional", "valikuline", "valinnainen", "facultatif",
+                          "opsional", "facoltativo", "optioneel", "opcjonalnie", "необязательно")
+        for lang in ("en", "de", "es", "et", "fi", "fr", "id", "it", "nl", "pl", "pt", "ru"):
+            with self.subTest(lang=lang), translation.override(lang):
+                field = RegistrationAbuseForm().fields["heard_from"]
+                empty_value, empty_label = field.choices[0]
+                self.assertEqual(empty_value, "")
+                if lang == "en":
+                    self.assertEqual(str(empty_label), "Choose an option")
+                text = f"{field.label} {empty_label}".lower()
+                for word in optional_words:
+                    self.assertNotIn(word, text)
+                self.assertFalse(field.required)
+        response = self.client.get("/accounts/register/")
+        self.assertNotContains(response, "(optional)")
+
     def test_invited_signup_is_not_asked(self):
         """
         GIVEN a registration page opened from a workspace invitation

@@ -275,7 +275,9 @@ class RegistrationAbuseForm(RegistrationForm):
             if name in self.fields:
                 self.fields[name].help_text = ""
         # "How did you hear about Mapsurvey?" (change signup-heard-from, #810):
-        # optional, so a blank answer never costs a sign-up. The detail is in
+        # optional, so a blank answer never costs a sign-up, but not labelled
+        # optional (change signup-heard-from-no-optional-mark: the word invited
+        # skipping). The detail is in
         # the HTML for no-JS visitors; the template shows it only for `other`
         # and clean() keeps it only then. The view removes both for invited
         # sign-ups (`drop_heard_from`).
@@ -283,7 +285,7 @@ class RegistrationAbuseForm(RegistrationForm):
         self.fields["heard_from"] = forms.ChoiceField(
             required=False,
             label=_("How did you hear about Mapsurvey?"),
-            choices=[("", _("Choose one (optional)"))] + list(HEARD_FROM_CHOICES),
+            choices=[("", _("Choose an option"))] + list(HEARD_FROM_CHOICES),
         )
         self.fields["heard_from_detail"] = forms.CharField(
             required=False,
