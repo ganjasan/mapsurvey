@@ -38,7 +38,7 @@ PICKER_TYPES = {
     "rating":      {"group": "plain", "icon": "fa-star",
                     "hint": "One point on a labelled scale — scores each item independently"},
     "ranking":     {"group": "plain", "icon": "fa-sort-amount-down",
-                    "hint": "Respondent drags items into order — every rank used once"},
+                    "hint": "Respondent taps items in order of preference — every rank used once"},
     "budget":      {"group": "plain", "icon": "fa-coins",
                     "label": "Budget",
                     "hint": "Respondent splits a fixed budget between items, or picks projects until it runs out"},

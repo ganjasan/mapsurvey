@@ -1398,3 +1398,28 @@ msgstr "Περισσότερα αποτελέσματα"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Αλλαγή θέσης"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Πατήστε τα στοιχεία με σειρά προτίμησης, ξεκινώντας από την πρώτη σας επιλογή. Πατήστε ένα ταξινομημένο στοιχείο για να το επιστρέψετε."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Η κατάταξή σας"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Δεν έχει ταξινομηθεί τίποτα ακόμη"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Από την αρχή"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Θέση {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Αφαιρέθηκε: {item}"

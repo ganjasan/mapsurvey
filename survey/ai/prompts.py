@@ -37,7 +37,7 @@ Respondents open a page with the questions on one side and a map on the other.
   becomes a FIELD NAME in it. Short, concrete sub-question names are what make
   the data usable in QGIS afterwards.
 - Other question types: `text` (multi-line), `text_line`, `number`, `choice`,
-  `multichoice`, `range` (slider), `rating` (scale), `ranking` (drag items into
+  `multichoice`, `range` (slider), `rating` (scale), `ranking` (tap items into
   a strict order), `thumbs` (a single 👍/👎 vote — for/against, no choices
   needed), `datetime`, `html` (a decoration block that collects nothing).
 - File questions collect evidence: `photo` (the respondent's camera opens

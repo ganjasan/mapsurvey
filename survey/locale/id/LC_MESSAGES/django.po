@@ -15526,3 +15526,32 @@ msgstr "LinkedIn atau media sosial"
 #: survey/events.py
 msgid "Article, blog or tool directory"
 msgstr "Artikel, blog, atau direktori alat"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Ketuk item sesuai urutan pilihan, dimulai dari pilihan pertama Anda. Ketuk item yang sudah diurutkan untuk mengembalikannya."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Urutan Anda"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Belum ada yang diurutkan"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Mulai lagi"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Peringkat {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Dihapus: {item}"
+
+#: survey/templates/editor/partials/question_form_modal.html
+msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
+msgstr "Daftar dimulai kosong dan item diacak untuk setiap responden, sehingga peringkat yang tidak disentuh bukan jawaban dan tidak ada item yang diuntungkan."

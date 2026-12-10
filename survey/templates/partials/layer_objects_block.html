@@ -280,6 +280,8 @@ description, which the object endpoint passed through coerce_creator_html.
                 var $form = $popup.find('form.lo-form');   // scoped: never by id
                 var stored = (window._objectAnswers[state.code] || {})[key] || {};
                 Object.keys(stored).forEach(function(name) {
+                    // A ranking has no inputs until complete: its widget restores it.
+                    if (window.setRanking && window.setRanking($form[0], name, stored[name])) return;
                     var $el = $form.find('[name="' + name + '"]');
                     if ($el.length > 1 || ($el.length && ($el[0].type === 'radio' || $el[0].type === 'checkbox'))) {
                         stored[name].forEach(function(v) { $form.find('[name="' + name + '"][value="' + v + '"]').prop('checked', true); });

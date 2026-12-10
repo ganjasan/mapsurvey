@@ -1658,13 +1658,37 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
 .image-block__caption > :last-child,
 .geo-question-subtitle > :last-child { margin-bottom: 0; }
 
-/* ── Ranking question ──────────────────────────────────────────────────────
-   The order lives in the DOM; these styles only make it draggable-looking and
-   keep the rank column steady while rows move. */
+/* ── Ranking question (change ranking-tap-order) ──────────────────────────
+   Two lists: the ranked one inside a dashed frame, the pool beneath it.
+   Items are buttons, so the whole row is the tap target. */
 .ranking__hint {
   margin: 0 0 8px;
   font-size: 0.8rem;
   color: #6b7280;
+}
+
+.ranking__heading {
+  margin: 12px 0 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.ranking__slots {
+  border: 1.5px dashed #dee2e6;
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 10px;
+}
+
+.ranking__none {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-align: center;
 }
 
 .ranking__list {
@@ -1676,35 +1700,37 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
   gap: 6px;
 }
 
+.ranking__list[hidden] { display: none; }
+
 .ranking__item {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  min-height: 44px;
   padding: 10px 12px;
   background: #fff;
   border: 1px solid #dee2e6;
   border-radius: 8px;
-  cursor: grab;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color .12s ease, box-shadow .12s ease, background .12s ease;
 }
 
 .ranking__item:hover { border-color: #adb5bd; }
 
+.ranking__item:focus { outline: none; }
 .ranking__item:focus-visible {
   outline: 2px solid #4f46e5;
   outline-offset: 2px;
 }
 
-.ranking__item.is-dragging {
-  opacity: 0.5;
-  cursor: grabbing;
-}
-
-.ranking__item.is-grabbed {
-  border-color: #4f46e5;
+.ranking__item.is-ranked {
+  border-color: #c7c4f5;
   background: #eef2ff;
-  box-shadow: 0 2px 8px rgba(79, 70, 229, .18);
 }
 
 .ranking__rank {
@@ -1727,13 +1753,44 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
   color: #1a1d21;
 }
 
-.ranking__grip { color: #ced4da; }
+.ranking__item.is-ranked .ranking__rank {
+  background: #4f46e5;
+  color: #fff;
+}
 
+/* An unranked item shows an empty dashed badge where its rank will go. */
+.ranking__item:not(.is-ranked) .ranking__rank {
+  background: transparent;
+  border: 1.5px dashed #ced4da;
+}
+
+/* × on a ranked item: tapping it returns the item to the pool. */
+.ranking__mark { color: #adb5bd; font-size: 0.8rem; }
+.ranking__item:not(.is-ranked) .ranking__mark { visibility: hidden; }
+
+.ranking__reset {
+  margin-top: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #4f46e5;
+  cursor: pointer;
+}
+.ranking__reset[hidden] { display: none; }
+
+/* For screen readers only: the ranks themselves already show the change. */
 .ranking__status {
-  margin: 8px 0 0;
-  font-size: 0.75rem;
-  color: #6b7280;
-  min-height: 1em;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ── Type examples in the question dialog ──────────────────────────────────
@@ -1746,9 +1803,8 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
    shows — so it is dropped entirely for prefers-reduced-motion.            */
 @media (prefers-reduced-motion: no-preference) {
 
-  /* Ranking reorders for real — the loop and the FLIP live in the example
-     frame's own script, because renumbering the rank badges is not something
-     CSS can do and a move without renumbering would be a lie. */
+  /* Ranking taps for real — the loop lives in the example frame's own script,
+     because numbering the rank badges is not something CSS can do. */
 
   /* Stars: a fill sweep, then reset — the interaction in three seconds. */
   .is-type-example .rating-stars__star {

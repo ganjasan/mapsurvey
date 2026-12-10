@@ -15630,3 +15630,32 @@ msgstr "LinkedIn ou réseaux sociaux"
 #: survey/events.py
 msgid "Article, blog or tool directory"
 msgstr "Article, blog ou annuaire d’outils"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Touchez les éléments par ordre de préférence, en commençant par votre premier choix. Touchez un élément classé pour le remettre."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Votre classement"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Rien n'est encore classé"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Recommencer"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Rang {n} : {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Retiré : {item}"
+
+#: survey/templates/editor/partials/question_form_modal.html
+msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
+msgstr "La liste commence vide et les éléments sont mélangés pour chaque répondant : un classement non touché n'est pas une réponse et aucun élément n'est avantagé."

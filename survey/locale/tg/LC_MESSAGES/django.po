@@ -1397,3 +1397,28 @@ msgstr "Натиҷаҳои бештар"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Тағйир додани мавқеъ"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Ба унсурҳо бо тартиби афзалият ламс кунед, аз интихоби аввалатон сар кунед. Барои баргардонидани унсури тартибдодашуда онро ламс кунед."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Рейтинги шумо"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Ҳоло чизе тартиб дода нашудааст"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Аз нав оғоз кардан"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Ҷои {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Хориҷ шуд: {item}"

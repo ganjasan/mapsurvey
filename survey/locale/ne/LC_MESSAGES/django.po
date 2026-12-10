@@ -1397,3 +1397,28 @@ msgstr "थप नतिजाहरू"
 # change map-picker-lock
 msgid "Change position"
 msgstr "स्थिति परिवर्तन गर्नुहोस्"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "प्राथमिकताको क्रममा वस्तुहरूमा ट्याप गर्नुहोस्, आफ्नो पहिलो रोजाइबाट सुरु गर्नुहोस्। क्रमबद्ध वस्तु फिर्ता राख्न त्यसमा ट्याप गर्नुहोस्।"
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "तपाईंको क्रम"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "अहिलेसम्म केही पनि क्रमबद्ध गरिएको छैन"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "फेरि सुरु गर्नुहोस्"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "स्थान {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "हटाइयो: {item}"

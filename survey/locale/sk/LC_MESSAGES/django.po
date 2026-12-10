@@ -1399,3 +1399,28 @@ msgstr "Ďalšie výsledky"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Zmeniť polohu"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Ťukajte na položky v poradí podľa preferencie, začnite prvou voľbou. Ťuknutím na zoradenú položku ju vrátite."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Vaše poradie"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Zatiaľ nič nezoradené"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Začať odznova"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Miesto {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Odstránené: {item}"

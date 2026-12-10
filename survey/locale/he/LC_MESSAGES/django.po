@@ -1398,3 +1398,28 @@ msgstr "תוצאות נוספות"
 # change map-picker-lock
 msgid "Change position"
 msgstr "שינוי מיקום"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "הקישו על הפריטים לפי סדר העדפה, החל מהבחירה הראשונה. הקישו על פריט מדורג כדי להחזיר אותו."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "הדירוג שלך"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "עדיין לא דורג דבר"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "התחלה מחדש"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "מקום {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "הוסר: {item}"

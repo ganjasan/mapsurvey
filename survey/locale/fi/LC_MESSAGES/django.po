@@ -15545,3 +15545,32 @@ msgstr "LinkedIn tai sosiaalinen media"
 #: survey/events.py
 msgid "Article, blog or tool directory"
 msgstr "Artikkeli, blogi tai työkaluhakemisto"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Napauta kohteita mieluisuusjärjestyksessä, ensimmäisestä valinnastasi alkaen. Napauta järjestettyä kohdetta palauttaaksesi sen."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Sinun järjestyksesi"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Mitään ei ole vielä järjestetty"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Aloita alusta"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Sija {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Poistettu: {item}"
+
+#: survey/templates/editor/partials/question_form_modal.html
+msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
+msgstr "Lista alkaa tyhjänä ja kohteet sekoitetaan jokaiselle vastaajalle, joten koskematon järjestys ei ole vastaus eikä mikään kohde saa etumatkaa."

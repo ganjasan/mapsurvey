@@ -23,13 +23,11 @@
     </div>
 {% if is_type_example %}
 <script>
-/* Type-example only: show the ranking interaction instead of describing it.
- *
- * A CSS-only version cannot renumber the rank badges, so it could either move
- * rows (leaving "1" sitting in position 3) or nudge them in place, which says
- * "these wiggle" rather than "these reorder". This does the real thing: move
- * the bottom item to the top, renumber, and FLIP the rows to their new places
- * so the change is legible rather than a jump.
+/* Type-example only: show the ranking interaction instead of describing it
+ * (change ranking-tap-order). This frame does not load ranking.js, so the
+ * loop moves the rows itself: the pool items are "tapped" one by one, from the
+ * bottom up so the order visibly differs from the list's, each landing in the
+ * next place with its number; the last one places itself, then it starts over.
  *
  * Never runs in the "Respondent sees" pane — that frame does not carry
  * .is-type-example, because the creator's own question should sit still while
@@ -37,42 +35,42 @@
  */
 (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var list = document.querySelector('.is-type-example .ranking__list');
-    if (!list) return;
+    var root = document.querySelector('.is-type-example [data-ranking]');
+    if (!root) return;
+    var ranked = root.querySelector('[data-ranking-ranked]');
+    var pool = root.querySelector('[data-ranking-pool]');
+    var none = root.querySelector('[data-ranking-none]');
+    if (!ranked || !pool) return;
+    var start = Array.prototype.slice.call(pool.children);
 
-    function rows() { return Array.prototype.slice.call(list.children); }
-
-    function step() {
-        var before = rows().map(function (r) { return r.getBoundingClientRect().top; });
-        var moving = rows()[rows().length - 1];
-
-        list.insertBefore(moving, list.firstElementChild);
-        rows().forEach(function (row, i) {
-            var badge = row.querySelector('[data-ranking-rank]');
-            if (badge) badge.textContent = i + 1;
+    function paint() {
+        var r = Array.prototype.slice.call(ranked.children);
+        r.forEach(function (li, i) {
+            var item = li.querySelector('.ranking__item');
+            item.classList.add('is-ranked');
+            item.querySelector('[data-ranking-rank]').textContent = i + 1;
         });
-
-        // FLIP: put every row back where it was, then let it travel.
-        var after = rows().map(function (r) { return r.getBoundingClientRect().top; });
-        var order = rows();
-        order.forEach(function (row, i) {
-            var wasIndex = i === 0 ? before.length - 1 : i - 1;
-            var delta = before[wasIndex] - after[i];
-            if (!delta) return;
-            row.style.transition = 'none';
-            row.style.transform = 'translateY(' + delta + 'px)';
+        Array.prototype.slice.call(pool.children).forEach(function (li) {
+            var item = li.querySelector('.ranking__item');
+            item.classList.remove('is-ranked');
+            item.querySelector('[data-ranking-rank]').textContent = '';
         });
-        requestAnimationFrame(function () {
-            order.forEach(function (row) {
-                row.style.transition = 'transform .45s cubic-bezier(.2,.7,.3,1)';
-                row.style.transform = '';
-            });
-        });
-        moving.classList.add('is-grabbed');
-        setTimeout(function () { moving.classList.remove('is-grabbed'); }, 600);
+        ranked.hidden = r.length === 0;
+        pool.hidden = pool.children.length === 0;
+        if (none) none.hidden = r.length > 0;
     }
 
-    setInterval(step, 2200);
+    function step() {
+        if (pool.children.length === 0) {
+            start.forEach(function (li) { pool.appendChild(li); });
+        } else {
+            ranked.appendChild(pool.lastElementChild);
+            if (pool.children.length === 1) ranked.appendChild(pool.lastElementChild);
+        }
+        paint();
+    }
+
+    setInterval(step, 1400);
 })();
 </script>
 {% endif %}

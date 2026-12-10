@@ -1396,3 +1396,28 @@ msgstr "លទ្ធផលបន្ថែម"
 # change map-picker-lock
 msgid "Change position"
 msgstr "ប្ដូរទីតាំង"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "ប៉ះធាតុតាមលំដាប់ចំណូលចិត្ត ដោយចាប់ផ្តើមពីជម្រើសទីមួយរបស់អ្នក។ ប៉ះធាតុដែលបានចាត់ថ្នាក់ ដើម្បីដាក់វាត្រឡប់វិញ។"
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "ចំណាត់ថ្នាក់របស់អ្នក"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "មិនទាន់មានអ្វីត្រូវបានចាត់ថ្នាក់ទេ"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "ចាប់ផ្តើមម្តងទៀត"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "លំដាប់ {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "បានដកចេញ: {item}"

@@ -1397,3 +1397,28 @@ msgstr "Emaitza gehiago"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Aldatu kokapena"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Ukitu elementuak hobespen-ordenan, zure lehen aukeratik hasita. Ukitu sailkatutako elementu bat itzultzeko."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Zure sailkapena"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Oraindik ez dago ezer sailkatuta"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Hasi berriro"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "{n}. postua: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Kenduta: {item}"

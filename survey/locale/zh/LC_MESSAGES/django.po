@@ -1396,3 +1396,28 @@ msgstr "更多结果"
 # change map-picker-lock
 msgid "Change position"
 msgstr "更改位置"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "按偏好顺序点按各项，从您的首选开始。点按已排序的项可将其放回。"
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "您的排序"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "尚未排序"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "重新开始"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "第 {n} 位：{item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "已移除：{item}"

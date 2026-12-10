@@ -10782,3 +10782,32 @@ msgstr "Статья, блог или каталог сервисов"
 #: survey/events.py
 msgid "Other"
 msgstr "Другой вариант"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Нажимайте на пункты в порядке предпочтения, начиная с первого выбора. Нажмите на пункт в рейтинге, чтобы вернуть его."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Ваш рейтинг"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Пока ничего не выбрано"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Начать заново"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Место {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Убрано: {item}"
+
+#: survey/templates/editor/partials/question_form_modal.html
+msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
+msgstr "Список начинается пустым, а пункты перемешиваются для каждого респондента: нетронутый рейтинг — не ответ, и ни один пункт не получает форы."

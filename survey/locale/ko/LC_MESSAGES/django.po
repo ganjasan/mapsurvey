@@ -1396,3 +1396,28 @@ msgstr "결과 더 보기"
 # change map-picker-lock
 msgid "Change position"
 msgstr "위치 변경"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "선호하는 순서대로 항목을 탭하세요. 첫 번째 선택부터 시작합니다. 순위를 매긴 항목을 탭하면 되돌릴 수 있습니다."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "내 순위"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "아직 순위를 매긴 항목이 없습니다"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "처음부터 다시"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "{n}위: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "제거됨: {item}"

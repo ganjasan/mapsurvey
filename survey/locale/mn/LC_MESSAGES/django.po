@@ -1397,3 +1397,28 @@ msgstr "Илүү олон үр дүн"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Байрлалыг өөрчлөх"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Зүйлсийг илүүд үзэх дарааллаар нь дарна уу, эхний сонголтоосоо эхэлнэ. Эрэмбэлсэн зүйлийг буцаахын тулд түүн дээр дарна уу."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Таны эрэмбэ"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Одоогоор юу ч эрэмбэлээгүй"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Дахин эхлэх"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Байр {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Хасагдсан: {item}"

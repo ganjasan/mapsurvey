@@ -15583,3 +15583,32 @@ msgstr "LinkedIn of sociale media"
 #: survey/events.py
 msgid "Article, blog or tool directory"
 msgstr "Artikel, blog of tooloverzicht"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Tik de items aan in volgorde van voorkeur, te beginnen met je eerste keuze. Tik op een gerangschikt item om het terug te zetten."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "Jouw rangorde"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Nog niets gerangschikt"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Opnieuw beginnen"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Plaats {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Verwijderd: {item}"
+
+#: survey/templates/editor/partials/question_form_modal.html
+msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
+msgstr "De lijst begint leeg en de items worden per respondent geschud: een onaangeroerde rangorde is geen antwoord en geen item krijgt een voorsprong."

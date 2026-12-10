@@ -1397,3 +1397,28 @@ msgstr "Més resultats"
 # change map-picker-lock
 msgid "Change position"
 msgstr "Canvia la posició"
+
+# change ranking-tap-order
+#: survey/templates/ranking.html
+msgid "Tap the items in order of preference, starting with your first choice. Tap a ranked item to put it back."
+msgstr "Toca els elements per ordre de preferència, començant per la teva primera opció. Toca un element classificat per retornar-lo."
+
+#: survey/templates/ranking.html
+msgid "Your ranking"
+msgstr "La teva classificació"
+
+#: survey/templates/ranking.html
+msgid "Nothing ranked yet"
+msgstr "Encara no hi ha res classificat"
+
+#: survey/templates/ranking.html
+msgid "Start over"
+msgstr "Torna a començar"
+
+#: survey/templates/ranking.html
+msgid "Ranked {n}: {item}"
+msgstr "Posició {n}: {item}"
+
+#: survey/templates/ranking.html
+msgid "Removed: {item}"
+msgstr "Tret: {item}"

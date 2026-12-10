@@ -1084,6 +1084,9 @@ effective area as #section-data[data-study-area] (config only, the outline comes
         var properties = tempLayer.feature.properties;
         for (var key in properties){
             if (key != 'question_id'){
+                // A ranking has no inputs until it is complete, so it is put
+                // back by its own widget (change ranking-tap-order).
+                if (window.setRanking && window.setRanking($form[0], key, properties[key])) { continue; }
                 var element = $form.find('*[name=' + key +']');
                 if (element.length>1) {
                     let type = element[0].type
@@ -1144,6 +1147,7 @@ effective area as #section-data[data-study-area] (config only, the outline comes
             }
             var subquestion_form_result = $('#' + tempLayer._formId).serializeArray();
             var grouped_by_name_result = subquestion_form_result.groupBy("name");
+            _clearRankingProperties(tempLayer.feature.properties, document.getElementById(tempLayer._formId));
             for (var prop in grouped_by_name_result) {
                 tempLayer.feature.properties[prop] = grouped_by_name_result[prop].map(function(arg) { return arg.value});
             }
@@ -1159,12 +1163,23 @@ effective area as #section-data[data-study-area] (config only, the outline comes
         var tempLayer = this;
         var subquestion_form_result = $('#' + tempLayer._formId).serializeArray();
         var grouped_by_name_result = subquestion_form_result.groupBy("name");
+        _clearRankingProperties(tempLayer.feature.properties, document.getElementById(tempLayer._formId));
         for (var prop in grouped_by_name_result) {
             tempLayer.feature.properties[prop] = grouped_by_name_result[prop].map(function(arg) { return arg.value});
         }
         _pruneHiddenProperties(tempLayer.feature.properties, document.getElementById(tempLayer._formId));
         toggleInfo(true);
         refreshGeoQuestionUI();
+    }
+
+    // Collecting only overwrites the names serializeArray() returns, and a
+    // ranking that was emptied or broken returns none: forget its old value
+    // first, or the feature would keep the ranking the respondent undid.
+    function _clearRankingProperties(properties, form) {
+        if (!form) { return; }
+        form.querySelectorAll('[data-ranking]').forEach(function (block) {
+            delete properties[block.dataset.name];
+        });
     }
 
     // --- Restore geo answers from server data ---
