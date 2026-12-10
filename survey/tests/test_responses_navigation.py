@@ -94,7 +94,7 @@ class ResponsesV2NavigationTest(TestCase):
 
     def test_no_badge_with_unanswered_required_questions(self):
         """
-        GIVEN a survey with an empty session (shown) and a session that skipped a required question
+        GIVEN a survey with an empty session and a session that skipped a required question
         WHEN GET the v2 dashboard
         THEN the Responses pane item carries no badge (change responses-required-unanswered)
         """
@@ -105,7 +105,6 @@ class ResponsesV2NavigationTest(TestCase):
         sess = SurveySession.objects.create(survey=self.survey)
         Answer.objects.create(survey_session=sess, question=self.q, text='partial')
         refresh(sess)
-        self.client.cookies['rv2_show_empty'] = '1'
         response = self.client.get(self.url)
         self.assertNotContains(response, 'rv2-responses-badge')
 

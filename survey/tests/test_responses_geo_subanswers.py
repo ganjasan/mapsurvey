@@ -270,11 +270,14 @@ class GeoSubanswerVisibilityTest(TestCase):
 
     def test_detail_partial_without_geo_has_no_preview(self):
         """
-        GIVEN a session with no geo answers
+        GIVEN a session with no geo answers (one text answer: an empty session has no detail)
         WHEN the detail partial is rendered
         THEN no preview container and no map entry point are emitted
         """
         session = SurveySession.objects.create(survey=self.survey)
+        q_text = Question.objects.create(survey_section=self.section, name='Why', code='qt',
+                                         input_type='text', order_number=5)
+        Answer.objects.create(survey_session=session, question=q_text, text='because')
 
         response = self.client.get(
             f'/editor/surveys/{self.survey.uuid}/analytics/sessions/{session.id}/'

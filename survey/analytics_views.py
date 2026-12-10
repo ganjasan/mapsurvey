@@ -19,6 +19,7 @@ from billing.trial import may as trial_may
 from .analytics import (
     SurveyAnalyticsService, PerformanceAnalyticsService, SessionValidationService,
     EDITABLE_ANSWER_TYPES, version_choices, _answers_q as _responses_answers_q,
+    nonempty_sessions,
 )
 from .events import emit_event
 from .layers import build_map_layers_metadata, layers_for, GEOMETRY_TEXT_FIELDS
@@ -118,16 +119,21 @@ def _resolve_filtered_session_ids(survey, filter_map, service=None):
     return session_sets if session_sets is not None else set()
 
 
-SHOW_EMPTY_COOKIE = 'rv2_show_empty'
 
-
-def _show_empty(request):
-    """Whether the Responses page lists empty sessions (spec
-    responses-empty-sessions). Hidden by default on the v2 page; the legacy
-    page (RESPONSES_V2 off) always lists every session."""
-    if not getattr(settings, 'RESPONSES_V2', False):
-        return True
-    return request.COOKIES.get(SHOW_EMPTY_COOKIE) == '1'
+def _limit_notice(request, survey):
+    """The free-plan limit announcement on Responses (change free-plan-limit-announcement):
+    for a survey of a non-Pro workspace already above the limit, before the switch-on date,
+    the announcement's ONE strip (editor/partials/_limit_announcement.html, rendered by the
+    base) names this survey's count and offers its export. The OWNING workspace decides,
+    not the active one. Whether the strip shows at all (closed or not) is the strip's call."""
+    from . import limit_announcement as la
+    org = survey.organization
+    if not la.in_audience(org):
+        return None
+    count = la.response_count(survey)
+    if count <= la.limit():
+        return None
+    return {'count': count}
 
 
 @survey_permission_required('viewer')
@@ -138,8 +144,7 @@ def analytics_dashboard(request, survey_uuid):
     # project-shaped tool. Creator event, survey id only.
     pe.emit(pe.RESPONSES_VIEWED, request.user.pk, {'survey_id': str(survey.id)})
     version = request.GET.get('version', 'all')
-    show_empty = _show_empty(request)
-    service = SurveyAnalyticsService(survey, version=version, include_empty=show_empty)
+    service = SurveyAnalyticsService(survey, version=version)
 
     overview = service.get_overview()
     hourly_sessions = service.get_hourly_sessions()
@@ -172,6 +177,7 @@ def analytics_dashboard(request, survey_uuid):
     overview_extras = service.get_overview_extras() if responses_v2 else None
 
     return render(request, template_name, {
+        'limit_notice': _limit_notice(request, survey),
         'thread_counts': _thread_counts(survey, request.user),
         'overview_extras': overview_extras,
         'survey': survey,
@@ -197,8 +203,6 @@ def analytics_dashboard(request, survey_uuid):
         'total_sessions': overview['total_sessions'],
         'completed_count': overview['completed_count'],
         'completion_rate': overview['completion_rate'],
-        'show_empty': show_empty,
-        'empty_count': service.empty_count if responses_v2 else 0,
         'moderated': service.moderated_counts() if responses_v2 else None,
         'hourly_data_json': json.dumps(hourly_sessions),
         'session_hours_json': json.dumps(session_hours),
@@ -271,7 +275,11 @@ def analytics_text_answers(request, survey_uuid, question_id):
 def analytics_session_detail(request, survey_uuid, session_id):
     """HTMX partial: all answers for one session, with mini-map geo data."""
     survey = request.survey
-    session = get_object_or_404(SurveySession, id=session_id, survey_id__in=family_ids_with_draft(survey))
+    # An empty session is never shown anywhere (spec responses-empty-sessions): 404.
+    session = get_object_or_404(
+        nonempty_sessions(SurveySession.objects.filter(survey_id__in=family_ids_with_draft(survey))),
+        id=session_id,
+    )
 
     service = SurveyAnalyticsService(survey)
     answer_rows, geo_features = service.format_session_answers(session)
@@ -314,10 +322,7 @@ def analytics_table(request, survey_uuid):
     survey = request.survey
     show_trash = request.GET.get('trash') == '1'
     version = request.GET.get('version', 'all')
-    show_empty = _show_empty(request)
-    service = SurveyAnalyticsService(
-        survey, include_deleted=show_trash, version=version, include_empty=show_empty,
-    )
+    service = SurveyAnalyticsService(survey, include_deleted=show_trash, version=version)
 
     # A saved view (change data-analysis-views): `view=<id>` on the first request of a page
     # opened from one. Its stored state — keyed by question CODES — becomes the table's own
@@ -396,18 +401,14 @@ def analytics_table(request, survey_uuid):
 
     trash_count = 0
     if responses_v2:
-        trash_count = (
-            SurveySession.objects.deleted()
-            .filter(survey_id__in=service.scope_ids)
-            .count()
-        )
+        trash_count = nonempty_sessions(
+            SurveySession.objects.deleted().filter(survey_id__in=service.scope_ids)
+        ).count()
 
     return render(request, 'editor/partials/analytics_table.html', {
         'survey': survey,
         'show_trash': show_trash,
         'trash_count': trash_count,
-        'show_empty': show_empty,
-        'empty_count': service.empty_count if responses_v2 else 0,
         'moderated': service.moderated_counts() if responses_v2 else None,
         'is_editor': request.effective_survey_role in ('editor', 'owner'),
         'page_size_options': [10, 25, 50, 100, 250, 500],
@@ -440,7 +441,7 @@ def analytics_view_save(request, survey_uuid):
     from survey.services.context import Actor
     survey = request.survey
     version = request.POST.get('version', 'all')
-    service = SurveyAnalyticsService(survey, version=version, include_empty=True)
+    service = SurveyAnalyticsService(survey, version=version)
     config = responses_views.config_from_params(request.POST, service)
     try:
         view = data_services.save_responses_view(Actor.from_request(request), survey,

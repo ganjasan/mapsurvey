@@ -58,7 +58,7 @@ Rules for this page (help/CONTRIBUTING.md):
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /civic-engagement/, /alternatives/maptionnaire/, /alternatives/metroquest/ -->
 ### Is Mapsurvey free to use?
 
-Yes. The Free plan is the full product, not a trial: every question type, unlimited surveys, responses and team members, every export format, and no time limit. Pro is an optional paid tier per workspace; see [Plans and billing](/reference/plans-and-billing/).
+Yes. The Free plan is the full product, not a trial: every question type, unlimited surveys and team members, every export format, and no time limit. Collection is never limited; from 12 January 2027 a free workspace sees and exports the first 50 responses of each survey ([details](/reference/free-plan-limit/)). Pro is an optional paid tier per workspace; see [Plans and billing](/reference/plans-and-billing/).
 
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### Do respondents need an account or an app?

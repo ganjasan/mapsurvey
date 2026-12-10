@@ -16,7 +16,7 @@ This tutorial takes you from an empty editor to a published survey and a first e
 
 ## Before you start
 
-- A Mapsurvey account. Sign up at [mapsurvey.org](https://mapsurvey.org/) — the free tier has no limits on surveys or responses.
+- A Mapsurvey account. Sign up at [mapsurvey.org](https://mapsurvey.org/) — the free tier has no limit on surveys, and from 12 January 2027 shows the first 50 responses of each one ([details](/reference/free-plan-limit/)).
 - A question you want to ask about places. "Where do you feel unsafe crossing the street?" is the example used throughout, in a survey called "Safe crossings".
 
 Start with [Create a survey](/start-here/create-a-survey/). Each page ends with a link to the next one; the whole path takes about an hour.

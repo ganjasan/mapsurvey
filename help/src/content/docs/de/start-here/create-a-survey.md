@@ -9,7 +9,7 @@ Am Ende dieser Seite haben Sie eine leere Umfrage namens „Safe crossings“, d
 
 ## Anmelden und das Dashboard öffnen
 
-1. Rufen Sie [mapsurvey.org](https://mapsurvey.org/) auf und melden Sie sich an. Wenn Sie noch kein Konto haben, registrieren Sie sich mit Ihrer E-Mail-Adresse; die kostenlose Stufe hat keine Begrenzung für Umfragen oder Antworten. Mit der Registrierung sind Sie sofort angemeldet. Bestätigen Sie die Adresse innerhalb von 24 Stunden über die E-Mail, die wir Ihnen senden: Bis dahin können Sie Umfragen aufbauen, aber nicht veröffentlichen, und nach 24 Stunden fordert die Anmeldeseite Sie auf, zuerst den Link zu öffnen.
+1. Rufen Sie [mapsurvey.org](https://mapsurvey.org/) auf und melden Sie sich an. Wenn Sie noch kein Konto haben, registrieren Sie sich mit Ihrer E-Mail-Adresse; die kostenlose Stufe hat keine Begrenzung für Umfragen und zeigt ab dem 12. Januar 2027 die ersten 50 Antworten jeder Umfrage. Mit der Registrierung sind Sie sofort angemeldet. Bestätigen Sie die Adresse innerhalb von 24 Stunden über die E-Mail, die wir Ihnen senden: Bis dahin können Sie Umfragen aufbauen, aber nicht veröffentlichen, und nach 24 Stunden fordert die Anmeldeseite Sie auf, zuerst den Link zu öffnen.
 2. Nach der Anmeldung gelangen Sie zum **Dashboard**, das Ihre Umfragen auflistet. Bei einem ganz neuen Konto überspringt Mapsurvey das leere Dashboard und öffnet für Sie die Seite **Wie möchten Sie beginnen?**; über den Link **Weiter zum Dashboard →** kommen Sie zurück, wenn Sie sich zuerst umsehen möchten.
 
 ## Die Umfrage erstellen

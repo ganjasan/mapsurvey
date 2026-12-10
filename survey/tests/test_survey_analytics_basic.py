@@ -97,7 +97,8 @@ class AnalyticsServiceTest(TestCase):
         GIVEN a required page-2 question, 3 sessions that answered it, 2 abandoned and
               1 partial session that stopped after page 1
         WHEN get_overview is called
-        THEN total=6, completed=3, rate=50
+        THEN total=4, completed=3, rate=75 -- the 2 abandoned sessions answered nothing and are
+             never counted (spec responses-empty-sessions)
         """
         from survey.required_state import refresh_many
         self.q_text.required = True
@@ -113,9 +114,9 @@ class AnalyticsServiceTest(TestCase):
         service = self.SurveyAnalyticsService(self.survey)
         overview = service.get_overview()
 
-        self.assertEqual(overview['total_sessions'], 6)
+        self.assertEqual(overview['total_sessions'], 4)
         self.assertEqual(overview['completed_count'], 3)
-        self.assertEqual(overview['completion_rate'], 50)
+        self.assertEqual(overview['completion_rate'], 75)
 
     def test_overview_empty_survey(self):
         """
@@ -132,9 +133,9 @@ class AnalyticsServiceTest(TestCase):
 
     def test_daily_sessions(self):
         """
-        GIVEN sessions created on the same day
+        GIVEN a completed and an abandoned (unanswered) session created on the same day
         WHEN get_daily_sessions is called
-        THEN returns one entry with correct counts
+        THEN returns one entry counting the completed response only
         """
         self._create_completed_session()
         self._create_abandoned_session()
@@ -143,7 +144,7 @@ class AnalyticsServiceTest(TestCase):
         daily = service.get_daily_sessions()
 
         self.assertEqual(len(daily), 1)
-        self.assertEqual(daily[0]['total'], 2)
+        self.assertEqual(daily[0]['total'], 1)
         self.assertEqual(daily[0]['completed'], 1)
 
     def test_question_stats_choice(self):

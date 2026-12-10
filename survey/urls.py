@@ -90,6 +90,7 @@ urlpatterns = [
     # In-app changelog (change in-app-changelog): the page marks everything seen on GET.
     path('editor/whats-new/', editor_views.whats_new_page, name='whats_new'),
     path('editor/whats-new/seen/', editor_views.whats_new_seen, name='whats_new_seen'),
+    path('editor/limit-announcement/', editor_views.limit_announcement_action, name='limit_announcement_action'),
     path('editor/whats-new/cards/', editor_views.whats_new_cards, name='whats_new_cards'),
 
     # Ways to start (change first-survey-onboarding): the start page, the

@@ -253,7 +253,9 @@ MAPSURVEY = Vendor(
         "hosting": Fact("Hosted in the United States (Render, Oregon); self-host anywhere for EU "
                         "residency; no formal accessibility audit yet", _MS_TRUST, D),
         "pricing": Fact("Published: free, or one flat workspace price", _MS_PRO, D),
-        "free": Fact("Free plan, unlimited surveys and responses, no time limit", _MS_PRO, D),
+        "free": Fact("Free plan, unlimited surveys, no time limit; from 12 January 2027 it shows "
+                     "the first 50 responses of each survey", "https://mapsurvey.org/pricing/",
+                     "2026-12-10"),
         "public_results": Fact("Yes, a public results page per survey, no account needed", _MS_HOME, D),
         "onboarding": Fact("Self-serve sign-up; the developer answers questions directly", _MS_HOME, D),
         "languages": Fact("75, translation included", _MS_HOME, D),

@@ -327,6 +327,7 @@ class CommentBadgeTest(_CommentFixture):
         WHEN the public-results config and the session detail render
         THEN the block row shows the badge and the session detail includes the inline thread
         """
+        Answer.objects.create(survey_session=self.session, question=self.q1, text='answered')
         self._open('block', self.block.id, 'map question')
         self._open('session', self.session.id, 'looks right')
         r = self.client.get(self._u('editor_survey_public_results'))

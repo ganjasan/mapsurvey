@@ -445,3 +445,49 @@ def marketing_page(request):
         if getattr(request, 'page_english_path', '/') != '/':
             context['page_prefix'] = f'/{code}'
     return context
+
+
+def limit_announcement(request):
+    """The free-plan limit announcement (change free-plan-limit-announcement, #819).
+
+    Lazy like `whats_new`: only `editor/editor_base.html` and `base.html` read it, and
+    nothing runs until they do. It emits nothing: `limit_announcement_shown` is posted by
+    the page when the modal actually opens, so a rendered-but-unseen page (a test client,
+    a prefetch) never counts as shown.
+    """
+    from django.utils.functional import SimpleLazyObject
+
+    def build():
+        from . import limit_announcement as la
+        from .changelog import RESPONDENT_PREFIXES
+        from .models import CreatorPreferences
+        empty = {'show': False}
+        user = getattr(request, 'user', None)
+        if user is None or not user.is_authenticated:
+            return empty
+        path = getattr(request, 'path', '') or ''
+        if any(path.startswith(prefix) for prefix in RESPONDENT_PREFIXES):
+            return empty
+        org = getattr(request, 'active_org', None)
+        if not la.in_audience(org):
+            return empty
+        prefs = (CreatorPreferences.objects.filter(user=user)
+                 .values('limit_announcement_seen_at', 'limit_strip_closed_at').first()) or {}
+        open_on_load = prefs.get('limit_announcement_seen_at') is None
+        show_strip = prefs.get('limit_strip_closed_at') is None
+        if not open_on_load and not show_strip:
+            return empty
+        over = la.surveys_over_limit(org)
+        return {
+            'show': True,
+            'open_on_load': open_on_load,
+            'show_strip': show_strip,
+            'limit': la.limit(),
+            'starts_on': la.starts_on(),
+            'over': over[:la.MODAL_SURVEY_ROWS],
+            'over_more': max(0, len(over) - la.MODAL_SURVEY_ROWS),
+            'pro_url': la.pro_url(user, org),
+            'org_id': org.pk,
+        }
+
+    return {'limit_announcement': SimpleLazyObject(build)}

@@ -401,7 +401,7 @@ class EntryOnReadSurfacesTest(_EntryFixture):
         Answer.objects.create(survey_session=online, question=self.q_like, selected_choices=[2])
         self._entered()
         self._entered(source='assisted')
-        overview = SurveyAnalyticsService(self.survey, include_empty=False).get_overview()
+        overview = SurveyAnalyticsService(self.survey).get_overview()
         self.assertEqual(overview['total_sessions'], 3)
 
 

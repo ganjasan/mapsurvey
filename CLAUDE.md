@@ -95,8 +95,9 @@ Each block: the rules you must not break. Detail → the linked file.
 - Embedding: access control marks, middleware sets `frame-ancestors`. Never turn
   `CROSS_SITE_COOKIES` back on for embeds (#388); framed sessions use the cookie-less carrier. A new
   full-page respondent form needs `{% embed_session_field %}`.
-- Empty session = no top-level `Answer`; one definition `analytics.nonempty_sessions`. Exports never
-  contain empty sessions.
+- Empty session = no top-level `Answer`; one definition `analytics.nonempty_sessions`. It is shown
+  NOWHERE a creator reads responses (Responses, cards, API/MCP, exports) — only as an open
+  in the Performance pane / Engagement step. A new surface that counts sessions uses `nonempty`.
 - Required/completed state is STORED on the session (`survey/required_state.py`); every new path that
   writes answers or changes the required set must call `refresh()` / `schedule_survey_refresh()`.
   No per-session "issues" engine — removed on purpose.

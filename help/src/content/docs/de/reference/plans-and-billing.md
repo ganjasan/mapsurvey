@@ -11,14 +11,16 @@ Tarife gelten pro Organisation (Ihrem Arbeitsbereich). Der Eigentümer der Organ
 
 | | Free | Pro |
 |---|---|---|
-| Umfragen, Antworten, Mitglieder | Unbegrenzt | Unbegrenzt |
+| Umfragen und Mitglieder | Unbegrenzt | Unbegrenzt |
+| Gesammelte Antworten | Unbegrenzt | Unbegrenzt |
+| Antworten, die Sie sehen und exportieren | Alle bis zum 12. Januar 2027; danach die ersten 50 jeder Umfrage – siehe [Das Antwortlimit im kostenlosen Tarif](/de/reference/free-plan-limit/) | Alle |
 | Fragetypen, Kartenfragen, Referenzebenen, Exporte, öffentliche Ergebnisse, Einbettung, Übersetzungen | Alle | Alle |
 | **Remove "Made with Mapsurvey" from your surveys** („Made with Mapsurvey“ aus Ihren Umfragen entfernen) | – | Ja: Der Schalter **Show the "Made with Mapsurvey" badge** („Made with Mapsurvey“-Badge anzeigen) in den Umfrageeinstellungen wird bedienbar |
 | **Beratung zu Ihrer Umfrage und den Ergebnissen** | – | Ja: das Anfrageformular im Kontomenü und im „?“-Menü |
 | **REST-API, MCP-Server und persönliche Zugriffstoken** | Token lassen sich erstellen; Aufrufe antworten mit `pro_required` | Ja: Aufrufe zu den Umfragen des Arbeitsbereichs funktionieren – siehe [Ein persönliches Zugriffstoken erstellen](/de/how-to/personal-tokens/) |
 | **Websites für Ihre Beteiligungsverfahren** | Eine Website in der Pro-Testphase | Ja: [Websites](/de/how-to/sites/) erstellen und veröffentlichen; eine veröffentlichte Website bleibt online, wenn der Tarif endet |
 
-Alles, was heute kostenlos ist, bleibt kostenlos. Pro bietet Ihrem Team Beratung durch das Mapsurvey-Team zu Ihrer Umfrage und ihren Ergebnissen, eine aufgeräumte Umfrage ohne Branding, die Erfassung von Papierantworten und die API. Praktische Arbeit – eine Umfrage für Sie erstellen, ein Auswertungspaket, ein schriftlicher Bericht – wird gesondert angeboten. Jede Free-Organisation erhält eine kostenlose Pro-Testphase, die mit der ersten Pro-Nutzung von selbst beginnt; Pro-Bedienelemente tragen eine violette **Pro**-Markierung.
+Alles andere, was heute kostenlos ist, bleibt kostenlos. Pro bietet Ihrem Team Beratung durch das Mapsurvey-Team zu Ihrer Umfrage und ihren Ergebnissen, eine aufgeräumte Umfrage ohne Branding, die Erfassung von Papierantworten und die API. Praktische Arbeit – eine Umfrage für Sie erstellen, ein Auswertungspaket, ein schriftlicher Bericht – wird gesondert angeboten. Jede Free-Organisation erhält eine kostenlose Pro-Testphase, die mit der ersten Pro-Nutzung von selbst beginnt; Pro-Bedienelemente tragen eine violette **Pro**-Markierung.
 
 Eine Free-Organisation, die eine Seite öffnet, die es nur in Pro gibt, sieht „This is a Pro feature“ („Dies ist eine Pro-Funktion“) mit einem Link zu den Tarifen.
 

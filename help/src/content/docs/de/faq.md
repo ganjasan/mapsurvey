@@ -58,7 +58,7 @@ Rules for this page (help/CONTRIBUTING.md):
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /civic-engagement/, /alternatives/maptionnaire/, /alternatives/metroquest/ -->
 ### Ist Mapsurvey kostenlos?
 
-Ja. Der Free-Tarif ist das vollständige Produkt, keine Testphase: jeder Fragetyp, unbegrenzt viele Umfragen, Antworten und Teammitglieder, jedes Exportformat und keine zeitliche Begrenzung. Pro ist eine optionale kostenpflichtige Stufe pro Arbeitsbereich; siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Ja. Der Free-Tarif ist das vollständige Produkt, keine Testphase: jeder Fragetyp, unbegrenzt viele Umfragen und Teammitglieder, jedes Exportformat und keine zeitliche Begrenzung. Die Erhebung ist nie begrenzt; ab dem 12. Januar 2027 sieht und exportiert ein kostenloser Arbeitsbereich die ersten 50 Antworten jeder Umfrage ([Details](/de/reference/free-plan-limit/)). Pro ist eine optionale kostenpflichtige Stufe pro Arbeitsbereich; siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### Brauchen Teilnehmende ein Konto oder eine App?

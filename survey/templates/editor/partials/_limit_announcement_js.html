@@ -1,0 +1,57 @@
+{% comment %}
+Controls of the free-plan limit announcement (change free-plan-limit-announcement): the
+modal and the strip. Included by _limit_announcement.html; `window.MsLimitWired` keeps a
+second include from binding twice. Every control posts to limit_announcement_action and
+then does its own thing.
+{% endcomment %}
+<script>
+(function () {
+    if (window.MsLimitWired) return;
+    window.MsLimitWired = true;
+    var url = "{% url 'limit_announcement_action' %}";
+    var chatOn = {% if SUPPORT_CHAT %}true{% else %}false{% endif %};
+    var acked = false;
+    function csrf() { return (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || ''; }
+    function post(fields) {
+        try {
+            fetch(url, {method: 'POST', credentials: 'same-origin', keepalive: true, body: new URLSearchParams(fields),
+                        headers: {'X-CSRFToken': csrf(), 'X-Requested-With': 'XMLHttpRequest'}});
+        } catch (e) {}
+    }
+    function modal(action) { if (window.jQuery && jQuery.fn.modal) jQuery('#msLimitModal').modal(action); }
+    function ack(how) { if (!acked) { acked = true; post({action: 'ack', how: how}); } }
+
+    document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-ms-limit-ack], [data-ms-limit-click], [data-ms-limit-details], [data-ms-limit-close]');
+        if (!el) return;
+        if (el.hasAttribute('data-ms-limit-ack')) { ack('got_it'); modal('hide'); return; }
+        var surface = el.getAttribute('data-surface');
+        var fields = {action: 'click', target: el.getAttribute('data-target-name'), surface: surface};
+        if (el.getAttribute('data-survey-id')) fields.survey_id = el.getAttribute('data-survey-id');
+        post(fields);
+        if (el.hasAttribute('data-ms-limit-close')) {
+            var box = el.closest('[data-ms-limit-box]');
+            if (box) box.remove();
+            return;
+        }
+        if (el.hasAttribute('data-ms-limit-details')) { modal('show'); return; }
+        // Any control inside the modal answers it; the server stores that with the click.
+        if (surface === 'modal') acked = true;
+        if (el.getAttribute('data-chat') === '1' && chatOn && window.openSupportChat) {
+            modal('hide');
+            window.openSupportChat(e, {limit_reason: el.getAttribute('data-target-name')});
+        }
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        var m = document.getElementById('msLimitModal');
+        if (!m) return;
+        acked = m.getAttribute('data-open-on-load') !== '1';
+        // ×, Escape and the backdrop close it too; closing counts as read.
+        if (window.jQuery) jQuery(m).on('hidden.bs.modal', function () { ack('close'); });
+        if (!acked) {
+            modal('show');
+            post({action: 'shown', surveys_over_limit: m.getAttribute('data-over-count') || '0'});
+        }
+    });
+})();
+</script>

@@ -31,14 +31,18 @@ FORM needs `{% embed_session_field %}` next to its `{% csrf_token %}`.
 (`parent_answer_id IS NULL`) is EMPTY — someone opened the survey and left (71% of external
 sessions in Sept 2026). One definition, `analytics.nonempty_sessions(qs)` / `empty_sessions(qs)`;
 the completion state, the v2 Responses page and `export.excluded_sessions` all go through it.
-The v2 page hides empties unless the `rv2_show_empty` cookie is `1` (`analytics_views._show_empty`;
-the legacy page and every other `SurveyAnalyticsService` caller keep `include_empty=True` and see
-all sessions). `service.empty_count` feeds the "N opened without answering" line
-(`editor/partials/_empty_sessions_toggle.html`). Response numbers `#N` come from
-`service.sequence_numbers()` — rank among non-empty sessions; empty rows carry none — and
-`comments.session_seq` follows the same rule. An empty row keeps its "Empty" badge and no marker. Exports
-never contain empty sessions, whatever `include_all` says, and since `data-scope` neither does the
-public results `response_count`; the funnel/Perf pane (`SurveyEvent`) still counts every session. The section POST treats
+**Empty sessions are shown NOWHERE but the opens statistics** (owner, 2026-12-10, change
+`free-plan-limit-announcement`): `SurveyAnalyticsService` always scopes `nonempty=True` (there is no
+`include_empty` any more), so the Responses page (v2 and legacy), its Trash and trash count, the
+per-session detail (404), the dashboard card ("N responses", from `family_completion_counts`), the
+survey header, REST `/responses` and MCP `list_responses` and comment anchors all leave them out
+(the `survey.json` backup archive keeps them for a faithful round trip); there is no Show control and no "opened without answering" line. An empty session
+counts only as an open: the Performance pane (`SurveyEvent`), tracked links' "started" and the
+Engagement step "opened the survey" (`data/analysis.py`). A new surface that lists or counts
+sessions for a creator goes through `nonempty`. Response numbers `#N` come from
+`service.sequence_numbers()` — rank among non-empty sessions — and `comments.session_seq` follows the
+same rule. Exports never contain empty sessions, whatever `include_all` says, nor does the public
+results `response_count`. The section POST treats
 whitespace-only values as blank and stores text/number values stripped.
 
 **Required questions unanswered / completed (`survey/required_state.py`, change

@@ -22,6 +22,7 @@ HELP_LINKS = {
     'embedding': 'how-to/embed-a-survey/',
     'export': 'how-to/export-responses/',
     'pro': 'reference/plans-and-billing/',
+    'free_plan_limit': 'reference/free-plan-limit/',
     'rest_api': 'how-to/use-the-rest-api/',
     # The MCP server (change mcp-server, #306): the set-up guide, the generated
     # tool reference, and the OAuth connectors page that waited for it.
