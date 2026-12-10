@@ -15492,8 +15492,8 @@ msgid "How did you hear about Mapsurvey?"
 msgstr "Dari mana Anda mengetahui Mapsurvey?"
 
 #: survey/abuse.py
-msgid "Choose one (optional)"
-msgstr "Pilih salah satu (opsional)"
+msgid "Choose an option"
+msgstr "Pilih salah satu"
 
 #: survey/abuse.py
 msgid "Where did you hear about it?"

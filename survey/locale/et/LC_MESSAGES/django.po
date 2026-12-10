@@ -15490,8 +15490,8 @@ msgid "How did you hear about Mapsurvey?"
 msgstr "Kust kuulsid Mapsurveyst?"
 
 #: survey/abuse.py
-msgid "Choose one (optional)"
-msgstr "Vali üks (valikuline)"
+msgid "Choose an option"
+msgstr "Vali sobiv"
 
 #: survey/abuse.py
 msgid "Where did you hear about it?"

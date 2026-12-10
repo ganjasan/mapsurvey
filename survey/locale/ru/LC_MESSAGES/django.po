@@ -10744,8 +10744,8 @@ msgid "How did you hear about Mapsurvey?"
 msgstr "Откуда вы узнали о Mapsurvey?"
 
 #: survey/abuse.py
-msgid "Choose one (optional)"
-msgstr "Выберите вариант (необязательно)"
+msgid "Choose an option"
+msgstr "Выберите вариант"
 
 #: survey/abuse.py
 msgid "Where did you hear about it?"
