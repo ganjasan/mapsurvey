@@ -147,11 +147,11 @@ class ResponsesV2TableTest(TestCase):
         Answer.objects.create(
             survey_session=self.sess_complete, question=self.q, text='done here',
         )
-        self.sess_empty = SurveySession.objects.create(survey=self.survey)
+        # An abandoned response: one answer, required questions left open. (A session
+        # with no answer at all is never listed -- spec responses-empty-sessions.)
+        self.sess_empty = SurveySession.objects.create(survey=self.survey, required_complete=False)
+        Answer.objects.create(survey_session=self.sess_empty, question=self.q, text='started')
         self.url = f'/editor/surveys/{self.survey.uuid}/analytics/table/'
-        # These tests exercise the table with its empty session listed, so they
-        # show empty sessions the way a creator does (spec responses-empty-sessions).
-        self.client.cookies['rv2_show_empty'] = '1'
 
     def test_duration_reads_the_session_row(self):
         """
@@ -170,6 +170,7 @@ class ResponsesV2TableTest(TestCase):
         SurveySession.objects.filter(pk=self.sess_empty.pk).update(
             start_datetime=t0, last_activity_at=t0 + timedelta(seconds=45))
         untimed = SurveySession.objects.create(survey=self.survey, start_datetime=t0)
+        Answer.objects.create(survey_session=untimed, question=self.q, text='untimed')
         page = SurveyAnalyticsService(self.survey, version='all').get_table_page(page=1, page_size=10, v2=True)
         by_id = {r['session_id']: r for r in page['rows']}
         self.assertEqual(by_id[self.sess_complete.pk]['duration_display'], '3:20')

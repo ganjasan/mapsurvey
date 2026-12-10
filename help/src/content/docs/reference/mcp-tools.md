@@ -400,7 +400,6 @@ Permission `responses:read` · role **viewer** · read-only
 | Argument | Type | | Notes |
 |---|---|---|---|
 | `survey` | uuid | **required** | The survey uuid (from list_surveys). |
-| `include_empty` | boolean |  | Also responses that answered nothing. Default `False`. |
 | `cursor` | string |  | `next_cursor` of the previous page. |
 | `limit` | integer |  | Default `20`. |
 

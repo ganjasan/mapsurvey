@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/2.2/ref/settings/
 """
 
 import os
+from datetime import date
 import json
 from pathlib import Path
 from urllib.parse import urlparse
@@ -176,6 +177,7 @@ TEMPLATES = [
                 'survey.context_processors.mobile_adaptive',
                 'survey.context_processors.icon_sprites',
                 'survey.context_processors.whats_new',
+                'survey.context_processors.limit_announcement',
                 'survey.context_processors.survey_start',
                 'survey.context_processors.support_chat',
                 'survey.context_processors.help_site',
@@ -638,6 +640,14 @@ POSTHOG_AARRR_DASHBOARD_URL = os.environ.get(
 
 # Landing page
 CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'konuchovartem@mapsurvey.org')
+
+# The free plan's response limit (owner decision 2026-11-29, epic free-plan-limit).
+# From FREE_RESPONSE_LIMIT_FROM a workspace without Pro sees and exports the first
+# FREE_RESPONSE_LIMIT responses of each survey. Until then only the announcement
+# reads these (change free-plan-limit-announcement, #819); the limit change reads
+# the same two values. Not env-driven: the date was promised in writing.
+FREE_RESPONSE_LIMIT = 50
+FREE_RESPONSE_LIMIT_FROM = date(2027, 1, 12)
 CONTACT_TELEGRAM = os.environ.get('CONTACT_TELEGRAM', 'Konuchovartem')
 GITHUB_REPO_URL = os.environ.get('GITHUB_REPO_URL', 'https://github.com/ganjasan/mapsurvey')
 DEMO_SURVEY_URL = os.environ.get('DEMO_SURVEY_URL', '')

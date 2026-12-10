@@ -899,22 +899,11 @@ def editor(request):
 	# The survey's report (`survey.report`) feeds the "Results live" card chip — avoid N+1
 	survey_list = survey_list.prefetch_related('reports')
 
-	# Session counts span the whole version family: publish_draft() moves
-	# sessions onto archived headers, so a per-header Count would collapse to
-	# ~0 right after publishing. One grouped query over all families.
+	# Counts span the whole version family: publish_draft() moves sessions onto
+	# archived headers, so a per-header Count would collapse to ~0 right after
+	# publishing. The card's "responses" is family_completion_counts' total --
+	# non-empty, non-deleted sessions (spec responses-empty-sessions).
 	survey_list = list(survey_list)
-	from django.db.models.functions import Coalesce
-	family_counts = dict(
-		SurveySession.objects
-		.filter(
-			Q(survey__in=[s.id for s in survey_list])
-			| Q(survey__canonical_survey_id__in=[s.id for s in survey_list])
-		)
-		.annotate(fam=Coalesce('survey__canonical_survey_id', 'survey_id'))
-		.values('fam')
-		.annotate(n=Count('id'))
-		.values_list('fam', 'n')
-	)
 
 	# Completion KPIs for every card in a fixed number of queries (#362): the
 	# same family-wide numbers get_overview() reports, without running the
@@ -943,10 +932,10 @@ def editor(request):
 	)
 	surveys_with_kpi = []
 	for survey in survey_list:
-		survey.session_count = family_counts.get(survey.id, 0)
 		survey.has_unpublished_changes = survey.id in with_drafts
 		survey.has_files = survey.id in families_with_files
 		total, completed = completion[survey.id]
+		survey.session_count = total
 		survey.completed_count = completed
 		survey.completion_rate = round(completed / total * 100) if total else 0
 		survey.open_comments, survey.unseen_comments = comment_counts.get(survey.id, (0, 0))
@@ -2678,7 +2667,7 @@ def trust_page(request):
 
 # Bump only when the text of terms.html changes: the page shows this as its
 # "Last updated" date, and the DPGA application links the page as evidence.
-TERMS_UPDATED = datetime(2026, 11, 9).date()
+TERMS_UPDATED = datetime(2026, 12, 10).date()
 
 
 def terms_page(request):

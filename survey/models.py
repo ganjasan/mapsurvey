@@ -2370,6 +2370,13 @@ class CreatorPreferences(models.Model):
     # "Tell me when it's ready" on /editor/account/mcp/ before the MCP server
     # exists (#306): the launch mailing list, first click only.
     agent_access_requested_at = models.DateTimeField(null=True, blank=True)
+    # When the creator pressed "Got it" on the free-plan limit announcement
+    # (change free-plan-limit-announcement, #819). Its own column, not the
+    # changelog watermark: closing a What's new card is not reading a pricing change.
+    limit_announcement_seen_at = models.DateTimeField(null=True, blank=True)
+    # The same announcement's strip (every editor page), closed with its ×: it stays
+    # closed for this creator on every page and device.
+    limit_strip_closed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

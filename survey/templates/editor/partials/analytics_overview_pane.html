@@ -17,14 +17,12 @@ latest-responses feeds. Rendered only inside analytics_dashboard_v2.html.
     <a class="btn btn-outline-secondary btn-sm mt-2" href="/surveys/{{ survey.uuid }}" target="_blank" rel="noopener">
         <i class="fas fa-eye"></i> {% trans "Preview as respondent" %}
     </a>
-    {% if empty_count %}<p class="mt-3 mb-0">{% include "editor/partials/_empty_sessions_toggle.html" %}</p>{% endif %}
 </div>
 {% else %}
 <div class="rv2-kstrip" data-testid="rv2-kpi-strip">
     <div class="rv2-kpi">
         <b>{{ total_sessions }}</b><span>{% trans "responses" %}</span>
         {% if overview_extras.responses_today %}<span class="rv2-delta">+{{ overview_extras.responses_today }} {% trans "today" %}</span>{% endif %}
-        {% include "editor/partials/_empty_sessions_toggle.html" %}
         {% include "editor/partials/_moderated_sessions_line.html" %}
     </div>
     <div class="rv2-kpi"><b class="rv2-green">{{ completion_rate }}%</b><span>{% trans "completion" %}</span></div>

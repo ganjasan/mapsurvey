@@ -19730,3 +19730,125 @@ msgstr "Entfernt: {item}"
 #: survey/templates/editor/partials/question_form_modal.html
 msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
 msgstr "Die Liste beginnt leer und die Einträge werden für jede teilnehmende Person gemischt: Eine unberührte Rangfolge ist keine Antwort, und kein Eintrag hat einen Vorsprung."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "From %(date)s, the free plan shows the first %(limit)s responses of each survey. Export what you have collected before then."
+msgstr "Ab dem %(date)s zeigt der kostenlose Tarif die ersten %(limit)s Antworten jeder Umfrage. Exportieren Sie bis dahin, was Sie gesammelt haben."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "A change to the free plan from %(date)s"
+msgstr "Eine Änderung im kostenlosen Tarif ab dem %(date)s"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "From %(date)s, a workspace on the free plan will see and export the first %(limit)s responses of each survey. This applies to every survey, including the ones already running or closed."
+msgstr "Ab dem %(date)s sieht und exportiert ein Arbeitsbereich im kostenlosen Tarif die ersten %(limit)s Antworten jeder Umfrage. Das gilt für jede Umfrage, auch für bereits laufende oder geschlossene."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Collection does not stop: respondents notice nothing, every response is kept, and Pro shows all of them."
+msgstr "Die Erhebung läuft weiter: Die Teilnehmenden merken nichts, jede Antwort wird gespeichert, und Pro zeigt alle."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Until %(date)s, export works in full. Download everything you have collected now."
+msgstr "Bis zum %(date)s funktioniert der Export vollständig. Laden Sie jetzt alles herunter, was Sie gesammelt haben."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Surveys in this workspace with more than %(limit)s responses:"
+msgstr "Umfragen in diesem Arbeitsbereich mit mehr als %(limit)s Antworten:"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Academic or non-profit work?"
+msgstr "Wissenschaftliche oder gemeinnützige Arbeit?"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Write to me personally, and we will find a way for your project."
+msgstr "Schreiben Sie mir persönlich, wir finden eine Lösung für Ihr Projekt."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Academic or non-profit use of Mapsurvey"
+msgstr "Wissenschaftliche oder gemeinnützige Nutzung von Mapsurvey"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Write to me"
+msgstr "Mir schreiben"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "An agency or consultancy?"
+msgstr "Eine Agentur oder ein Planungsbüro?"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "If you run projects for clients, there will be a separate offer for you."
+msgstr "Wenn Sie Projekte für Auftraggeber durchführen, gibt es ein eigenes Angebot für Sie."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Mapsurvey offer for agencies"
+msgstr "Mapsurvey-Angebot für Agenturen"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Ask about the offer"
+msgstr "Nach dem Angebot fragen"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Artem Koniukhov, founder of Mapsurvey. Prefer email? Write to %(email)s."
+msgstr "Artem Koniukhov, Gründer von Mapsurvey. Lieber per E-Mail? Schreiben Sie an %(email)s."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Got it"
+msgstr "Verstanden"
+
+#: survey/templates/editor/partials/_limit_notice_responses.html
+msgid "This survey has %(n)s responses. From %(date)s, the free plan shows the first %(limit)s of them. Export everything now, or move this workspace to Pro to keep seeing all of them."
+msgstr "Diese Umfrage hat %(n)s Antworten. Ab dem %(date)s zeigt der kostenlose Tarif die ersten %(limit)s davon. Exportieren Sie jetzt alles oder wechseln Sie mit diesem Arbeitsbereich zu Pro, um weiterhin alle zu sehen."
+
+#: survey/templates/editor/partials/_limit_notice_responses.html
+msgid "Export data"
+msgstr "Daten exportieren"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Not a trial: no limit on surveys or members, and collection never stops."
+msgstr "Keine Testphase: keine Begrenzung bei Umfragen oder Mitgliedern, und die Erhebung stoppt nie."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Unlimited surveys and team members"
+msgstr "Unbegrenzt viele Umfragen und Teammitglieder"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "From 12 January 2027, the first 50 responses of each survey to see and export"
+msgstr "Ab dem 12. Januar 2027 die ersten 50 Antworten jeder Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Every response of every survey to see and export"
+msgstr "Jede Antwort jeder Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "and %(n)s more survey"
+msgid_plural "and %(n)s more surveys"
+msgstr[0] "und %(n)s weitere Umfrage"
+msgstr[1] "und %(n)s weitere Umfragen"
+
+#: survey/templates/participatory_budgeting.html
+msgid "Yes, hosted, unlimited proposals; from 12 January 2027, 50 responses per survey to see and export"
+msgstr "Ja, gehostet, unbegrenzt viele Vorschläge; ab dem 12. Januar 2027 50 Antworten pro Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/public_consultation_software.html
+msgid "Yes, unlimited consultations; from 12 January 2027, 50 responses per survey to see and export"
+msgstr "Ja, unbegrenzt viele Beteiligungsverfahren; ab dem 12. Januar 2027 50 Antworten pro Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/participatory_mapping_tools.html
+msgid "You start today: self-serve sign-up, and a free plan that publishes a live survey with no time limit and shows the first 50 responses of each survey from 12 January 2027."
+msgstr "Sie starten heute: Registrierung in Eigenregie und ein kostenloser Tarif, der eine Live-Umfrage ohne zeitliche Begrenzung veröffentlicht und ab dem 12. Januar 2027 die ersten 50 Antworten jeder Umfrage zeigt."
+
+#: survey/templates/pricing.html
+msgid "Every question type, map and export is free, with no limit on surveys or members. From 12 January 2027 the free plan shows and exports the first 50 responses of each survey; Pro shows all of them. Pro is per workspace. If you would rather not run the survey yourself, we run it for you."
+msgstr "Jeder Fragetyp, jede Karte und jeder Export ist kostenlos, ohne Begrenzung bei Umfragen oder Mitgliedern. Ab dem 12. Januar 2027 zeigt und exportiert der kostenlose Tarif die ersten 50 Antworten jeder Umfrage; Pro zeigt alle. Pro gilt pro Arbeitsbereich. Wenn Sie die Umfrage lieber nicht selbst durchführen möchten, übernehmen wir das für Sie."
+
+#: survey/templates/pricing.html
+msgid "Mapsurvey is free for a real project, with no limit on surveys; from 12 January 2027 the free plan shows 50 responses per survey. Pro adds every response, an unbranded survey, the team's consulting and reports, and the API, per workspace. Or we run the survey for you."
+msgstr "Mapsurvey ist für ein echtes Projekt kostenlos, ohne Begrenzung bei Umfragen; ab dem 12. Januar 2027 zeigt der kostenlose Tarif 50 Antworten pro Umfrage. Pro ergänzt alle Antworten, eine Umfrage ohne Branding, die Beratung des Teams, Berichte und die API, pro Arbeitsbereich. Oder wir führen die Umfrage für Sie durch."
+
+#: survey/templates/terms.html
+msgid "<strong>The free plan's response limit.</strong> From 12 January 2027, a workspace on the free plan sees and exports the first 50 responses of each survey, including surveys created earlier. Collection does not stop: every response is kept, and a workspace on Pro sees and exports all of them. Until that date, export is not limited."
+msgstr "<strong>Das Antwortlimit im kostenlosen Tarif.</strong> Ab dem 12. Januar 2027 sieht und exportiert ein Arbeitsbereich im kostenlosen Tarif die ersten 50 Antworten jeder Umfrage, auch bei früher erstellten Umfragen. Die Erhebung läuft weiter: Jede Antwort wird gespeichert, und ein Arbeitsbereich mit Pro sieht und exportiert alle. Bis zu diesem Datum ist der Export nicht begrenzt."
+
+#: survey/vendors.py
+msgid "Free plan, unlimited surveys, no time limit; from 12 January 2027 it shows the first 50 responses of each survey"
+msgstr "Kostenloser Tarif, unbegrenzt viele Umfragen, keine zeitliche Begrenzung; ab dem 12. Januar 2027 zeigt er die ersten 50 Antworten jeder Umfrage"

@@ -444,7 +444,7 @@
                     </div>
                     {% if survey.tags.all %}<div class="card-tags" style="font-size:.72rem;margin:-.15rem 0 .35rem;">{% for t in survey.tags.all %}<span class="badge badge-light mr-1" data-card-tag="{{ t.slug }}"><i class="fas fa-tag" aria-hidden="true"></i> {{ t.name }}</span>{% endfor %}</div>{% endif %}
                     <div class="card-kpi">
-                        <span><span class="kpi-value">{{ survey.session_count }}</span> {% trans "started" %}</span>
+                        <span><span class="kpi-value">{{ survey.session_count }}</span> {% trans "responses" %}</span>
                         <span><span class="kpi-value">{{ survey.completed_count }}</span> {% trans "completed" %}</span>
                         <span><span class="kpi-value">{{ survey.completion_rate }}%</span> {% trans "rate" %}</span>
                     </div>
@@ -495,7 +495,7 @@
                     </div>
                 </div>
                 <div class="row-kpi">
-                    <span><span class="kpi-value">{{ survey.session_count }}</span> {% trans "started" %}</span>
+                    <span><span class="kpi-value">{{ survey.session_count }}</span> {% trans "responses" %}</span>
                     <span><span class="kpi-value">{{ survey.completed_count }}</span> {% trans "completed" %}</span>
                     <span><span class="kpi-value">{{ survey.completion_rate }}%</span> {% trans "rate" %}</span>{% if survey.open_comments %}<a class="cm-dash-badge{% if survey.unseen_comments %} cm-dash-badge--new{% endif %}" href="{% url 'editor_survey_detail' survey.uuid %}#comments" title="{% if survey.unseen_comments %}{{ survey.unseen_comments }} {% trans 'new' %} · {% endif %}{{ survey.open_comments }} {% trans 'open comments' %}" aria-label="{{ survey.open_comments }} {% trans 'open comments' %}{% if survey.unseen_comments %}, {{ survey.unseen_comments }} {% trans 'new' %}{% endif %}"><i class="fas fa-comment" aria-hidden="true"></i> {{ survey.open_comments }}{% if survey.unseen_comments %} <b>· {{ survey.unseen_comments }} {% trans "new" %}</b>{% endif %}</a>{% endif %}
                 </div>

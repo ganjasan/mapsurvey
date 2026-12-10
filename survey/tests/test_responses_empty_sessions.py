@@ -72,71 +72,32 @@ class EmptySessionDefinitionTest(_EmptySessionFixture):
         Answer.objects.create(survey_session=sess, question=self.q_text, layer_object=obj, text='nice')
         self.assertFalse(empty_sessions(SurveySession.objects.filter(pk=sess.pk)).exists())
 
-    def test_table_badge_and_helper_agree(self):
-        """
-        GIVEN an answered and an empty session
-        WHEN the table is built with empties shown
-        THEN exactly the helper's empty session is flagged empty and carries no required marker
-        """
-        answered = self._session()
-        blank = self._session(answered=False)
-        rows = SurveyAnalyticsService(self.survey).get_table_page(v2=True)['rows']
-        by_id = {r['session_id']: r for r in rows}
-        self.assertTrue(by_id[blank.id]['is_empty'])
-        self.assertEqual(by_id[blank.id]['required'], [])
-        self.assertFalse(by_id[answered.id]['is_empty'])
-
-
 class EmptySessionServiceTest(_EmptySessionFixture):
-    """SurveyAnalyticsService with include_empty False/True."""
+    """SurveyAnalyticsService never counts or lists an empty session (owner, 2026-12-10)."""
 
-    def test_default_keeps_every_session(self):
+    def test_service_counts_responses_only(self):
         """
         GIVEN 3 answered and 2 empty sessions
         WHEN the service is built with the default arguments
-        THEN it counts all 5 (survey list, legacy dashboard unchanged)
+        THEN it counts 3, with completion over those 3
         """
         for _ in range(3):
             self._session()
         for _ in range(2):
             self._session(answered=False)
-        self.assertEqual(SurveyAnalyticsService(self.survey).get_overview()['total_sessions'], 5)
-
-    def test_hidden_empties_leave_kpis(self):
-        """
-        GIVEN 2 answered sessions (no required questions) and 2 empty sessions
-        WHEN the service hides empty sessions
-        THEN total is 2, completion is 100% and empty_count is 2
-        """
-        self._session()
-        self._session()
-        self._session(answered=False)
-        self._session(answered=False)
-        service = SurveyAnalyticsService(self.survey, include_empty=False)
-        overview = service.get_overview()
-        self.assertEqual(overview['total_sessions'], 2)
+        overview = SurveyAnalyticsService(self.survey).get_overview()
+        self.assertEqual(overview['total_sessions'], 3)
         self.assertEqual(overview['completion_rate'], 100)
-        self.assertEqual(service.empty_count, 2)
 
-    def test_empty_count_ignores_trash(self):
-        """
-        GIVEN one live empty session and one trashed empty session
-        WHEN empty_count is read
-        THEN it counts only the live one
-        """
-        self._session(answered=False)
-        self._session(answered=False, is_deleted=True)
-        self.assertEqual(SurveyAnalyticsService(self.survey, include_empty=False).empty_count, 1)
-
-    def test_feeds_skip_hidden_empties(self):
+    def test_feeds_skip_empties(self):
         """
         GIVEN 30 recent empty sessions and one older answered session
-        WHEN the overview extras are built with empties hidden
-        THEN the latest feed lists no empty session
+        WHEN the overview extras are built
+        THEN the latest feed lists only the answered session
         """
         answered = self._session()
         empties = [self._session(answered=False).id for _ in range(30)]
-        extras = SurveyAnalyticsService(self.survey, include_empty=False).get_overview_extras()
+        extras = SurveyAnalyticsService(self.survey).get_overview_extras()
         self.assertEqual([f['id'] for f in extras['latest_feed']], [answered.id])
         self.assertFalse(set(empties) & {f['id'] for f in extras['latest_feed']})
         self.assertNotIn('needs_review', extras)
@@ -144,136 +105,126 @@ class EmptySessionServiceTest(_EmptySessionFixture):
     def test_sequence_numbers_count_responses_only(self):
         """
         GIVEN sessions A (answered), B (empty), C (answered) in start order
-        WHEN sequence numbers are read with empties hidden and shown
-        THEN A is #1, C is #2 both times and B has no number
+        WHEN the table is built
+        THEN A is #1, C is #2 and B is not listed
         """
         a = self._session()
         b = self._session(answered=False)
         c = self._session()
-        for include_empty in (False, True):
-            service = SurveyAnalyticsService(self.survey, include_empty=include_empty)
-            page = service.get_table_page(v2=True)
-            seq = {r['session_id']: r['seq'] for r in page['rows']}
-            self.assertEqual(seq[a.id], 1)
-            self.assertEqual(seq[c.id], 2)
-            if include_empty:
-                self.assertIsNone(seq[b.id])
-            else:
-                self.assertNotIn(b.id, seq)
+        page = SurveyAnalyticsService(self.survey).get_table_page(v2=True)
+        seq = {r['session_id']: r['seq'] for r in page['rows']}
+        self.assertEqual((seq[a.id], seq[c.id]), (1, 2))
+        self.assertNotIn(b.id, seq)
 
-    def test_table_counts_leave_empties_out_of_the_partition(self):
+    def test_table_counts_leave_empties_out(self):
         """
         GIVEN 2 answered and 3 empty sessions
-        WHEN the v2 table page is built with empties shown
-        THEN All counts 5, Complete counts the 2 answered and Required unanswered counts none
+        WHEN the v2 table page is built
+        THEN All counts 2, Complete counts 2 and Required unanswered counts none
         """
         self._session()
         self._session()
         for _ in range(3):
             self._session(answered=False)
-        page = SurveyAnalyticsService(self.survey, include_empty=True).get_table_page(v2=True)
-        self.assertEqual(page['v2_counts']['all'], 5)
-        self.assertEqual(page['v2_counts']['complete'], 2)
-        self.assertEqual(page['v2_counts']['required'], 0)
+        counts = SurveyAnalyticsService(self.survey).get_table_page(v2=True)['v2_counts']
+        self.assertEqual((counts['all'], counts['complete'], counts['required']), (2, 2, 0))
 
 
 @override_settings(RESPONSES_V2=True)
 class EmptySessionPageTest(_EmptySessionFixture):
-    """The v2 Responses page: default, cookie, headline, trash, empty state."""
+    """Empty sessions are shown nowhere a creator reads responses."""
 
-    def test_default_hides_and_states_the_count(self):
+    def test_responses_never_mention_them(self):
         """
-        GIVEN 3 answered and 2 empty sessions
-        WHEN the creator opens Responses without the cookie
-        THEN the responses KPI reads 3 and the line says 2 opened without answering, with Show
-        """
-        for _ in range(3):
-            self._session()
-        for _ in range(2):
-            self._session(answered=False)
-        response = self.client.get(self.url)
-        self.assertEqual(response.context['total_sessions'], 3)
-        self.assertEqual(response.context['empty_count'], 2)
-        self.assertContains(response, '2 opened without answering (hidden)')
-        self.assertContains(response, 'rv2-empty-show')
-
-    def test_cookie_shows_them(self):
-        """
-        GIVEN the same sessions and the rv2_show_empty cookie
-        WHEN the creator opens Responses, also under a version scope
-        THEN all 5 are counted and the control offers Hide
+        GIVEN 3 answered and 2 empty sessions, and the old rv2_show_empty cookie
+        WHEN the creator opens Responses
+        THEN the responses KPI reads 3 and nothing mentions the other 2
         """
         for _ in range(3):
             self._session()
         for _ in range(2):
             self._session(answered=False)
         self.client.cookies['rv2_show_empty'] = '1'
-        for url in (self.url, self.url + '?version=all'):
-            response = self.client.get(url)
-            self.assertEqual(response.context['total_sessions'], 5)
-            self.assertContains(response, 'rv2-empty-hide')
-
-    def test_no_line_without_empties(self):
-        """
-        GIVEN only answered sessions
-        WHEN the creator opens Responses
-        THEN no empty-session line or toggle renders
-        """
-        self._session()
         response = self.client.get(self.url)
-        self.assertNotContains(response, 'data-testid="rv2-empty-sessions"')
+        self.assertEqual(response.context['total_sessions'], 3)
+        self.assertNotIn('empty_count', response.context)
+        self.assertNotContains(response, 'opened without answering')
+        self.assertNotContains(response, 'rv2-empty-show')
 
-    def test_only_empties_show_the_empty_state_with_count(self):
+    def test_only_empties_show_the_plain_empty_state(self):
         """
         GIVEN 12 empty sessions and nothing else
         WHEN the creator opens Responses
-        THEN the "No responses yet" state renders with "12 opened without answering" and Show
+        THEN the "No responses yet" state renders with no line about the 12
         """
         for _ in range(12):
             self._session(answered=False)
         response = self.client.get(self.url)
         self.assertContains(response, 'No responses yet')
-        self.assertContains(response, '12 opened without answering')
-        self.assertContains(response, 'rv2-empty-show')
+        self.assertNotContains(response, 'opened without answering')
 
-    def test_table_hides_by_default_and_trash_ignores_the_choice(self):
+    def test_table_and_trash_leave_empties_out(self):
         """
-        GIVEN an answered session, a live empty session and a trashed empty session
+        GIVEN an answered session, a live empty session, a trashed empty one and a trashed answered one
         WHEN the table loads normally and in trash mode
-        THEN the normal table lists only the answered one and trash lists the trashed empty one
+        THEN the table lists the answered one, Trash lists only the trashed answered one and counts 1
         """
         answered = self._session()
         self._session(answered=False)
-        trashed = self._session(answered=False, is_deleted=True)
+        self._session(answered=False, is_deleted=True)
+        trashed = self._session(is_deleted=True)
         normal = self.client.get(self.table_url)
         self.assertEqual([r['session_id'] for r in normal.context['rows']], [answered.id])
-        self.assertContains(normal, '1 opened without answering (hidden)')
+        self.assertEqual(normal.context['trash_count'], 1)
         trash = self.client.get(self.table_url + '?trash=1')
         self.assertEqual([r['session_id'] for r in trash.context['rows']], [trashed.id])
 
-    def test_shown_empty_row_has_no_number(self):
+    def test_session_detail_of_an_empty_session_is_404(self):
         """
-        GIVEN an answered session and an empty one, empties shown
-        WHEN the table renders
-        THEN the answered row reads #1 and the empty row a dash
+        GIVEN an empty session of the survey
+        WHEN its detail is requested directly
+        THEN the answer is 404
         """
-        self._session()
-        self._session(answered=False)
-        self.client.cookies['rv2_show_empty'] = '1'
-        html = self.client.get(self.table_url).content.decode()
-        self.assertIn('#1', html)
-        self.assertRegex(html, r'<td data-col="id">\s*—')
+        blank = self._session(answered=False)
+        url = f'/editor/surveys/{self.survey.uuid}/analytics/sessions/{blank.id}/'
+        self.assertEqual(self.client.get(url).status_code, 404)
 
     @override_settings(RESPONSES_V2=False)
-    def test_legacy_dashboard_lists_every_session(self):
+    def test_legacy_dashboard_counts_responses_only(self):
         """
         GIVEN 1 answered and 1 empty session and RESPONSES_V2 off
         WHEN the legacy dashboard renders
-        THEN it counts both
+        THEN it counts 1
         """
         self._session()
         self._session(answered=False)
-        self.assertEqual(self.client.get(self.url).context['total_sessions'], 2)
+        self.assertEqual(self.client.get(self.url).context['total_sessions'], 1)
+
+    def test_dashboard_card_counts_responses(self):
+        """
+        GIVEN 2 answered, 3 empty and 1 trashed answered session
+        WHEN the card numbers are computed
+        THEN the card's count is 2
+        """
+        from survey.analytics import family_completion_counts
+        self._session()
+        self._session()
+        for _ in range(3):
+            self._session(answered=False)
+        self._session(is_deleted=True)
+        total, _completed = family_completion_counts([self.survey])[self.survey.id]
+        self.assertEqual(total, 2)
+
+    def test_comment_cannot_anchor_on_an_empty_session(self):
+        """
+        GIVEN an empty session
+        WHEN a thread anchor is resolved for it
+        THEN the anchor is refused
+        """
+        from survey.comments import AnchorError, anchor_fields
+        blank = self._session(answered=False)
+        with self.assertRaises(AnchorError):
+            anchor_fields(self.survey, 'session', blank.id)
 
 
 class EmptySessionExportTest(_EmptySessionFixture):

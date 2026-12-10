@@ -73,6 +73,13 @@ COMMENT_THREAD_RESOLVED = 'comment_thread_resolved'
 # `shown` is sent from the browser on card render; the other two from the
 # views that move the seen watermark. Every one carries `entry_id`.
 CHANGELOG_CARD_SHOWN = 'changelog_card_shown'           # + tier: card | hero
+# The free-plan limit announcement (change free-plan-limit-announcement, #819). `shown`
+# when the modal opens on load (+ org_id, surveys_over_limit), `acknowledged` on "Got it",
+# `clicked` with target (pro | academic_nonprofit | agency | help | export | details) and
+# surface (modal | strip | responses). Ids only.
+LIMIT_ANNOUNCEMENT_SHOWN = 'limit_announcement_shown'
+LIMIT_ANNOUNCEMENT_ACKNOWLEDGED = 'limit_announcement_acknowledged'
+LIMIT_ANNOUNCEMENT_CLICKED = 'limit_announcement_clicked'
 CHANGELOG_CARD_DISMISSED = 'changelog_card_dismissed'   # how: got_it | close | cta | muted; + tier
 # The hero's buttons (change changelog-hero): `target` is `cta` (the one call to
 # action, sent by the view that also dismisses) or `help` ("How it works", browser).

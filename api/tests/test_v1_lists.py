@@ -26,11 +26,11 @@ class V1ListsTest(TestCase):
                                   parent_answer_id=parent)
         return session
 
-    def test_empty_sessions_hidden_by_default(self):
+    def test_empty_sessions_are_never_listed(self):
         """
         GIVEN one empty and one answered session
-        WHEN responses are listed, then with include_empty
-        THEN one item, then two; the answered one carries #1, its point and its nested sub-answer
+        WHEN responses are listed, then with the old include_empty parameter
+        THEN one item both times; the answered one carries #1, its point and its nested sub-answer
         """
         self._session(answered=False)
         answered = self._session()
@@ -41,8 +41,8 @@ class V1ListsTest(TestCase):
         self.assertEqual(item['answers'][0]['geometry']['type'], 'Point')
         self.assertEqual(item['answers'][0]['answers'][0]['text'], 'Shade')
         self.assertNotIn('ip', str(item).lower().replace('ship', ''))
-        everything = self.api.get(f'/surveys/{self.survey.uuid}/responses', {'include_empty': 'true'}).json()
-        self.assertEqual(len(everything['items']), 2)
+        old_param = self.api.get(f'/surveys/{self.survey.uuid}/responses', {'include_empty': 'true'}).json()
+        self.assertEqual(len(old_param['items']), 1)
 
     def test_limit_is_clamped_and_cursor_pages(self):
         """

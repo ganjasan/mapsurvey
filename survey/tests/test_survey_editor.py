@@ -639,7 +639,8 @@ class DashboardCompletionCountsTest(TestCase):
               question and sessions that did not on both, a deleted completed session,
               an empty session and a completed preview session on its draft copy
         WHEN the dashboard is loaded
-        THEN the card's completed count and rate equal get_overview() — 3 of 6, 50%
+        THEN the card's count, completed count and rate equal get_overview() — 3 of 5, 60%
+             (the empty session is never counted: spec responses-empty-sessions)
         """
         from survey.analytics import SurveyAnalyticsService
         canonical, c_first, c_last = self._header('kpi_family', status='published', version_number=2)
@@ -661,7 +662,8 @@ class DashboardCompletionCountsTest(TestCase):
 
         overview = SurveyAnalyticsService(canonical).get_overview()
         card = self._card(response, canonical)
-        self.assertEqual((overview['completed_count'], overview['completion_rate']), (3, 50))
+        self.assertEqual((overview['completed_count'], overview['completion_rate']), (3, 60))
+        self.assertEqual(card.session_count, overview['total_sessions'])
         self.assertEqual(card.completed_count, overview['completed_count'])
         self.assertEqual(card.completion_rate, overview['completion_rate'])
 

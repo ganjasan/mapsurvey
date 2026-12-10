@@ -16,7 +16,7 @@ Dieses Tutorial führt Sie vom leeren Editor zu einer veröffentlichten Umfrage 
 
 ## Bevor Sie beginnen
 
-- Ein Mapsurvey-Konto. Registrieren Sie sich auf [mapsurvey.org](https://mapsurvey.org/) – die kostenlose Stufe hat keine Begrenzung für Umfragen oder Antworten.
+- Ein Mapsurvey-Konto. Registrieren Sie sich auf [mapsurvey.org](https://mapsurvey.org/) – die kostenlose Stufe hat keine Begrenzung für Umfragen und zeigt ab dem 12. Januar 2027 die ersten 50 Antworten jeder Umfrage ([Details](/de/reference/free-plan-limit/)).
 - Eine Frage, die Sie zu Orten stellen möchten. „Where do you feel unsafe crossing the street?“ („Wo fühlen Sie sich beim Überqueren der Straße unsicher?“) ist das durchgehend verwendete Beispiel, in einer Umfrage namens „Safe crossings“ („Sichere Übergänge“).
 
 Beginnen Sie mit [Eine Umfrage erstellen](/de/start-here/create-a-survey/). Jede Seite endet mit einem Link zur nächsten; der gesamte Weg dauert etwa eine Stunde.

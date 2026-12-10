@@ -191,7 +191,9 @@ def family_completion_counts(surveys):
         .annotate(fam=Coalesce('survey__canonical_survey_id', 'survey_id'))
         .values('fam')
     )
-    totals = dict(sessions.annotate(n=Count('id')).values_list('fam', 'n'))
+    # Responses only: an empty session is never counted where a creator reads it
+    # (spec responses-empty-sessions), the card included.
+    totals = dict(nonempty_sessions(sessions).annotate(n=Count('id')).values_list('fam', 'n'))
     completed = dict(
         completed_session_filter(sessions).annotate(n=Count('id')).values_list('fam', 'n')
     )
@@ -211,7 +213,7 @@ class SurveyAnalyticsService:
     reported only under the explicit 'draft' scope.
     """
 
-    def __init__(self, survey, include_deleted=False, version='all', include_empty=True, sessions=None):
+    def __init__(self, survey, include_deleted=False, version='all', sessions=None):
         self.survey = survey
         # The API's response scope (change api-v2-responses, D2): when given, the
         # per-question statistics count only these sessions -- the export's set --
@@ -221,13 +223,12 @@ class SurveyAnalyticsService:
         self.scope = resolve_scope(survey, version)
         self.scope_ids = self.scope.ids
         # Responses keeps moderated sessions (the creator moderates here) and names
-        # them in the headline (ADR-001 §6.5). The v2 page hides empty sessions
-        # unless the creator shows them (spec responses-empty-sessions); every other
-        # caller keeps the default and sees every session, as before.
-        self.include_empty = include_empty
+        # them in the headline (ADR-001 §6.5). Empty sessions are never shown
+        # (owner, 2026-12-10, spec responses-empty-sessions): someone who opened the
+        # survey and answered nothing counts only as an open, in the Performance pane.
         self.session_scope = SessionScope(
             self.scope_ids, include_deleted=include_deleted, include_moderated=True,
-            nonempty=not include_empty,
+            nonempty=True,
         )
         self.base_qs = self.session_scope.sessions()
 
@@ -241,14 +242,6 @@ class SurveyAnalyticsService:
         """Every non-trashed session of the scope, empty or not, moderated or not."""
         return SessionScope(self.scope_ids, include_moderated=True).sessions()
 
-    @property
-    def empty_count(self):
-        """Non-deleted empty sessions in scope, shown or not — the number the
-        headline states next to the responses count."""
-        if not hasattr(self, '_empty_count_cache'):
-            self._empty_count_cache = empty_sessions(self._active_scope_qs()).count()
-        return self._empty_count_cache
-
     def moderated_counts(self):
         """{'on_hold': n, 'not_approved': m} among the responses shown — what the headline
         names (ADR-001 §6.5): Responses keeps moderated sessions, so it says how many."""
@@ -258,9 +251,8 @@ class SurveyAnalyticsService:
 
     def sequence_numbers(self):
         """{session_id: N} — the per-survey response number: rank by start
-        time among non-empty, non-deleted sessions of the scope. Empty
-        sessions get no number, so showing or hiding them never renumbers
-        responses, and the newest response carries the headline count."""
+        time among non-empty, non-deleted sessions of the scope, so the newest
+        response carries the headline count."""
         if not hasattr(self, '_seq_cache'):
             ordered = (
                 nonempty_sessions(self._active_scope_qs())
@@ -855,8 +847,7 @@ class SurveyAnalyticsService:
 
     def _stats_language(self):
         """Build a choices-style stat for the session language (multilingual surveys only)."""
-        lang_qs = SessionScope(self.scope_ids, include_moderated=True,
-                               nonempty=not self.include_empty).sessions()
+        lang_qs = SessionScope(self.scope_ids, include_moderated=True, nonempty=True).sessions()
         langs = list(lang_qs.values_list('language', flat=True))
         counts = {}
         for lang in langs:
@@ -1356,7 +1347,8 @@ class SurveyAnalyticsService:
 
         # Base session queryset
         if show_trash:
-            qs = SurveySession.objects.deleted().filter(survey_id__in=self.scope_ids)
+            # Trash lists deleted RESPONSES: an empty session is never shown, deleted or not.
+            qs = nonempty_sessions(SurveySession.objects.deleted().filter(survey_id__in=self.scope_ids))
         else:
             qs = self.base_qs
         if session_ids is not None:

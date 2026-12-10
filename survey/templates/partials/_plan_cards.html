@@ -25,11 +25,12 @@ Pro bullets are the labels of the Pro features in billing/features.py.
       <h3 class="plan-card__name" id="{{ p }}-free">{% trans "Free" %}</h3>
       <p class="plan-card__lead">{% trans "The whole product for a real project, hosted by us or on your own servers." %}</p>
       <div class="plan-price"><span class="plan-price__figure">$0</span><span class="plan-price__unit">{% trans "forever" %}</span></div>
-      <p class="plan-card__terms">{% trans "Not a trial: no limit on surveys, responses or members." %}</p>
+      <p class="plan-card__terms">{% trans "Not a trial: no limit on surveys or members, and collection never stops." %}</p>
       <ul class="plan-card__features">
         <li>{% trans "Every question type, including marking places, drawing routes and outlining areas on the map" %}</li>
         <li>{% trans "Follow-up questions attached to each place a respondent marks" %}</li>
-        <li>{% trans "Unlimited surveys, responses and team members" %}</li>
+        <li>{% trans "Unlimited surveys and team members" %}</li>
+        <li>{% trans "From 12 January 2027, the first 50 responses of each survey to see and export" %}</li>
         <li>{% trans "Survey text in 75 languages" %}</li>
         <li>{% trans "Responses map, filters, heat maps, charts and public results pages" %}</li>
         <li>{% trans "Export as GeoJSON, CSV, Excel, GeoPackage, Shapefile or KML" %}</li>
@@ -61,6 +62,7 @@ Pro bullets are the labels of the Pro features in billing/features.py.
       <p class="plan-card__terms">{% trans "Per workspace, any number of members. No per-seat or per-response fees." %}</p>
       <ul class="plan-card__features">
         <li class="plan-card__features-base">{% trans "Everything in Free" %}</li>
+        <li>{% trans "Every response of every survey to see and export" %}</li>
         {% plan_feature_labels 'pro' as pro_features %}
         {% for label in pro_features %}<li>{{ label }}</li>{% endfor %}
       </ul>

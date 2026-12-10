@@ -48,6 +48,7 @@ from .ai.tasks import generate_survey_draft_task
 from .models import AIGenerationEvent
 from .forms import SurveySectionAnswerForm
 from .comments import open_counts as _thread_counts
+from .limit_announcement import response_count as _response_count
 from .permissions import (
     _check_org_role, org_permission_required, survey_permission_required,
     get_effective_survey_role,
@@ -718,7 +719,9 @@ def editor_survey_detail(request, survey_uuid):
         'no_public_pages': no_public_pages,
         'thread_counts': _thread_counts(survey, request.user),
         'visibility_lint_hints': visibility_lint_hints,
-        'session_count': survey.surveysession_set.count(),
+        # Responses as Responses heads them: the family's non-empty, non-trashed
+        # sessions (spec responses-empty-sessions) -- not every row of this header.
+        'session_count': _response_count(survey),
         'ai_feedback_trace_id': feedback_trace_id,
         'survey': survey,
         'sections': sections,
@@ -2956,6 +2959,59 @@ def whats_new_page(request):
         'new_count': len(unseen_ids),
         'cards_enabled': prefs.changelog_cards,
     })
+
+
+@require_POST
+@login_required
+def limit_announcement_action(request):
+    """The free-plan limit announcement's controls (change free-plan-limit-announcement).
+
+    `action=shown`: the page opened the modal on load. `action=ack` closes the modal --
+    `how=got_it` (the button) or `how=close` (×, Escape, the backdrop) -- and either way it
+    never opens on load again. `action=click` records which control was used, from which
+    surface; the browser follows the link itself. Every control of the modal also answers
+    it, and `target=close` on the strip or the Responses notice keeps that block closed
+    for this creator. Server-side so an ad blocker that hides the browser PostHog does not
+    hide the answer to "did anyone ask about the academic programme"."""
+    from . import limit_announcement as la
+    action = request.POST.get('action', '')
+    org = getattr(request, 'active_org', None)
+    props = {'org_id': org.pk if org is not None else None}
+    survey_id = request.POST.get('survey_id', '')
+    if survey_id.isdigit():
+        props['survey_id'] = int(survey_id)
+
+    def stamp(field):
+        prefs = _changelog_prefs(request.user)
+        if getattr(prefs, field) is None:
+            setattr(prefs, field, timezone.now())
+            prefs.save(update_fields=[field, 'updated_at'])
+
+    if action == 'shown':
+        over = request.POST.get('surveys_over_limit', '')
+        props['surveys_over_limit'] = int(over) if over.isdigit() else 0
+        pe.emit(pe.LIMIT_ANNOUNCEMENT_SHOWN, request.user.pk, props)
+        return HttpResponse(status=204)
+    if action == 'ack':
+        how = request.POST.get('how', 'got_it')
+        if how not in ('got_it', 'close'):
+            return HttpResponse(status=400)
+        stamp(la.CLOSE_FIELDS['modal'])
+        pe.emit(pe.LIMIT_ANNOUNCEMENT_ACKNOWLEDGED, request.user.pk, dict(props, how=how))
+        return HttpResponse(status=204)
+    if action == 'click':
+        target = request.POST.get('target', '')
+        surface = request.POST.get('surface', '')
+        if target not in la.TARGETS or surface not in la.SURFACES:
+            return HttpResponse(status=400)
+        pe.emit(pe.LIMIT_ANNOUNCEMENT_CLICKED, request.user.pk,
+                dict(props, target=target, surface=surface))
+        # A creator who left the modal for Pro or the chat has answered it; a × on the
+        # strip or the notice keeps that block closed.
+        if surface == 'modal' or target == 'close':
+            stamp(la.CLOSE_FIELDS[surface])
+        return HttpResponse(status=204)
+    return HttpResponse(status=400)
 
 
 @require_POST

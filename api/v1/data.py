@@ -121,17 +121,15 @@ def _response(session, numbers):
 
 
 @router.get('/surveys/{uuid}/responses', response=ResponseList, auth=RESPONSES, openapi_extra=list_errors())
-def list_responses(request, uuid: UUID, include_empty: bool = False, cursor: Optional[str] = None,
-                   limit: int = 50):
+def list_responses(request, uuid: UUID, cursor: Optional[str] = None, limit: int = 50):
     """Responses of every version of the survey, newest first. Sessions that
-    answered nothing are left out unless `include_empty=true`. Answers carry
-    no respondent IP or browser."""
-    return response_page(deps.survey(request, uuid), include_empty, cursor, limit)
+    answered nothing are never listed. Answers carry no respondent IP or browser."""
+    return response_page(deps.survey(request, uuid), cursor, limit)
 
 
-def response_page(survey, include_empty=False, cursor=None, limit=50):
+def response_page(survey, cursor=None, limit=50):
     """One page of responses -- the route's body, shared with the MCP tool."""
-    service = SurveyAnalyticsService(survey, include_empty=include_empty)
+    service = SurveyAnalyticsService(survey)
     qs = service.base_qs.select_related('survey').prefetch_related(
         Prefetch('answer_set', queryset=Answer.objects.select_related('question', 'layer_object')
                  .order_by('question__order_number', 'id')))

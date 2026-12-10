@@ -1,0 +1,111 @@
+{% load i18n %}
+{% comment %}
+The free-plan limit announcement (change free-plan-limit-announcement, #819): a strip on
+every editor page and a modal that opens once, on the first page after it ships, for every
+creator whose active workspace is not on Pro, until the switch-on date. Who sees it is
+decided in survey/limit_announcement.py through the lazy `limit_announcement` context
+processor; this partial tests nothing but `show`, `show_strip` and `open_on_load`.
+Included from editor/editor_base.html AND base.html (the dashboard extends base.html),
+never from respondent bases. The creator can close everything: the modal (×, Escape, the
+backdrop, or any of its buttons -- each counts as read, so it never opens on load again)
+and the strip (its ×, remembered per creator). Controls: _limit_announcement_js.html.
+{% endcomment %}
+{% if limit_announcement.show %}
+{% with la=limit_announcement %}
+{% with date=la.starts_on|date:"j E Y" limit=la.limit %}
+<style>
+.ms-limit-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.25rem .9rem;
+  padding:.45rem 1rem; font-size:.85rem; line-height:1.35; background:var(--color-warning-soft); color:var(--color-text);
+  border-bottom:1px solid var(--color-warning-line); text-align:center; }
+.ms-limit-strip a, .ms-limit-strip button { color:var(--color-warning); font-weight:600; text-decoration:underline; background:none;
+  border:0; padding:0; font-size:inherit; cursor:pointer; }
+.ms-limit-strip .ms-limit-x { text-decoration:none; font-size:1.1rem; line-height:1; color:var(--color-text-muted); margin-left:.25rem; }
+.ms-limit-modal .modal-title { font-size:1.15rem; font-weight:700; }
+.ms-limit-modal .ms-limit-lead { font-size:1rem; }
+.ms-limit-modal ul.ms-limit-over { margin:.25rem 0 .75rem; padding-left:1.1rem; }
+.ms-limit-modal .ms-limit-paths { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem; }
+@media (max-width:575px) { .ms-limit-modal .ms-limit-paths { grid-template-columns:1fr; } }
+.ms-limit-modal .ms-limit-path { border:1px solid var(--color-border); border-radius:8px; padding:.75rem .85rem; }
+.ms-limit-modal .ms-limit-path h6 { font-weight:700; margin-bottom:.3rem; font-size:.95rem; }
+.ms-limit-modal .ms-limit-path p { font-size:.88rem; margin-bottom:.55rem; color:var(--color-text-muted); }
+.ms-limit-modal .ms-limit-mail { font-size:.82rem; color:var(--color-text-faint); margin:.75rem 0 0; }
+</style>
+
+{% if la.show_strip %}
+{% comment %}ONE strip (owner, 2026-12-10: «Достаточно одной плашки»). On Responses of a survey
+already above the limit the view passes `limit_notice` and the same strip names that
+survey's count and opens the page's export dialog; everywhere else it speaks generally.{% endcomment %}
+{% with surface=limit_notice|yesno:"responses,strip" %}
+<div class="ms-limit-strip" role="status" data-testid="limit-strip" data-ms-limit-box>
+    {% if limit_notice %}
+    <span data-testid="limit-strip-survey">{% blocktrans trimmed with n=limit_notice.count %}This survey has {{ n }} responses. From {{ date }}, the free plan shows the first {{ limit }} of them. Export everything now, or move this workspace to Pro to keep seeing all of them.{% endblocktrans %}</span>
+    <button type="button" data-toggle="modal" data-target="#exportModal"
+            data-survey-uuid="{{ survey.uuid }}" data-survey-name="{{ survey.name }}"
+            data-version="all" data-versions="{{ version_choices_json }}"
+            data-has-files="{% if has_files %}1{% else %}0{% endif %}"
+            data-ms-limit-click data-target-name="export" data-surface="responses" data-survey-id="{{ survey.id }}">{% trans "Export data" %}</button>
+    {% else %}
+    <span>{% blocktrans trimmed %}From {{ date }}, the free plan shows the first {{ limit }} responses of each survey. Export what you have collected before then.{% endblocktrans %}</span>
+    <button type="button" data-ms-limit-details data-target-name="details" data-surface="strip">{% trans "Details" %}</button>
+    {% endif %}
+    <a href="{{ la.pro_url }}" data-ms-limit-click data-target-name="pro" data-surface="{{ surface }}"{% if limit_notice %} data-survey-id="{{ survey.id }}"{% endif %}>{% trans "See Pro" %}</a>
+    <button type="button" class="ms-limit-x" data-ms-limit-close data-target-name="close" data-surface="{{ surface }}"
+            aria-label="{% trans 'Close' %}" title="{% trans 'Close' %}" data-testid="limit-strip-close">&times;</button>
+</div>
+{% endwith %}
+{% endif %}
+
+<div class="modal fade ms-limit-modal" id="msLimitModal" tabindex="-1" role="dialog" aria-labelledby="msLimitTitle"
+     aria-hidden="true"
+     data-open-on-load="{% if la.open_on_load %}1{% else %}0{% endif %}" data-over-count="{{ la.over|length|add:la.over_more }}">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="msLimitTitle">{% blocktrans trimmed %}A change to the free plan from {{ date }}{% endblocktrans %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="{% trans 'Close' %}"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <p class="ms-limit-lead">{% blocktrans trimmed %}From {{ date }}, a workspace on the free plan will see and export the first {{ limit }} responses of each survey. This applies to every survey, including the ones already running or closed.{% endblocktrans %}</p>
+                <p>{% blocktrans trimmed %}Collection does not stop: respondents notice nothing, every response is kept, and Pro shows all of them.{% endblocktrans %}</p>
+                <p><strong>{% blocktrans trimmed %}Until {{ date }}, export works in full. Download everything you have collected now.{% endblocktrans %}</strong></p>
+
+                {% if la.over %}
+                <p class="mb-1">{% blocktrans trimmed %}Surveys in this workspace with more than {{ limit }} responses:{% endblocktrans %}</p>
+                <ul class="ms-limit-over" data-testid="limit-over">
+                    {% for survey, count in la.over %}
+                    <li><a href="{% url 'editor_survey_analytics' survey.uuid %}" data-ms-limit-click data-target-name="export" data-surface="modal">{{ survey.name }}</a> — {% blocktrans trimmed count n=count %}{{ n }} response{% plural %}{{ n }} responses{% endblocktrans %}</li>
+                    {% endfor %}
+                    {% if la.over_more %}<li>{% blocktrans trimmed count n=la.over_more %}and {{ n }} more survey{% plural %}and {{ n }} more surveys{% endblocktrans %}</li>{% endif %}
+                </ul>
+                {% endif %}
+
+                <div class="ms-limit-paths">
+                    <div class="ms-limit-path">
+                        <h6>{% trans "Academic or non-profit work?" %}</h6>
+                        <p>{% trans "Write to me personally, and we will find a way for your project." %}</p>
+                        <a class="btn btn-sm btn-outline-primary" href="mailto:{{ CONTACT_EMAIL }}?subject={{ _('Academic or non-profit use of Mapsurvey')|urlencode }}"
+                           data-ms-limit-click data-target-name="academic_nonprofit" data-surface="modal" data-chat="1">{% trans "Write to me" %}</a>
+                    </div>
+                    <div class="ms-limit-path">
+                        <h6>{% trans "An agency or consultancy?" %}</h6>
+                        <p>{% trans "If you run projects for clients, there will be a separate offer for you." %}</p>
+                        <a class="btn btn-sm btn-outline-primary" href="mailto:{{ CONTACT_EMAIL }}?subject={{ _('Mapsurvey offer for agencies')|urlencode }}"
+                           data-ms-limit-click data-target-name="agency" data-surface="modal" data-chat="1">{% trans "Ask about the offer" %}</a>
+                    </div>
+                </div>
+                <p class="ms-limit-mail">{% blocktrans trimmed with email=CONTACT_EMAIL %}Artem Koniukhov, founder of Mapsurvey. Prefer email? Write to {{ email }}.{% endblocktrans %}</p>
+            </div>
+            <div class="modal-footer">
+                {% if HELP_URL.free_plan_limit %}<a class="mr-auto" href="{{ HELP_URL.free_plan_limit }}" target="_blank" rel="noopener"
+                   data-ms-limit-click data-target-name="help" data-surface="modal">{% trans "Learn more" %}</a>{% endif %}
+                <a class="btn btn-outline-secondary" href="{{ la.pro_url }}" data-ms-limit-click data-target-name="pro" data-surface="modal">{% trans "See Pro" %}</a>
+                <button type="button" class="btn btn-primary" data-ms-limit-ack data-testid="limit-ack">{% trans "Got it" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include "editor/partials/_limit_announcement_js.html" %}
+{% endwith %}
+{% endwith %}
+{% endif %}

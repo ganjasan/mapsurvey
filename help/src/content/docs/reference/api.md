@@ -1215,13 +1215,11 @@ Errors: `forbidden_role`, `invalid_token`, `method_not_allowed`, `not_found`, `p
 ### `GET /surveys/{uuid}/responses`
 
 Responses of every version of the survey, newest first. Sessions that
-answered nothing are left out unless `include_empty=true`. Answers carry
-no respondent IP or browser.
+answered nothing are never listed. Answers carry no respondent IP or browser.
 
 | Parameter | In | Type | Required |
 |---|---|---|---|
 | `uuid` | path | uuid | yes |
-| `include_empty` | query | boolean |  |
 | `cursor` | query | string or null |  |
 | `limit` | query | integer |  |
 

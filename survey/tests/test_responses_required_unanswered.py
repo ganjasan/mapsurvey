@@ -406,7 +406,7 @@ class CompletionAgreementTest(_RequiredFixture):
         service = SurveyAnalyticsService(self.survey)
         overview = service.get_overview()
         self.assertEqual((overview['completed_count'], overview['completion_rate']), (3, 60))
-        table = SurveyAnalyticsService(self.survey, include_empty=False).get_table_page(v2=True)
+        table = SurveyAnalyticsService(self.survey).get_table_page(v2=True)
         self.assertEqual(table['v2_counts']['complete'], 3)
         self.assertEqual(table['v2_counts']['required'], 2)
         parts = version_parts(self.survey, None)
@@ -464,11 +464,11 @@ class RequiredMarkerTest(_RequiredFixture):
         WHEN the table is filtered with required=missing, then required=complete
         THEN it lists only the partial session, then only the complete one
         """
-        missing = SurveyAnalyticsService(self.survey, include_empty=False).get_table_page(
+        missing = SurveyAnalyticsService(self.survey).get_table_page(
             v2=True, required_filter='missing')
         self.assertEqual([r['session_id'] for r in missing['rows']], [self.partial.id])
         self.assertEqual(missing['v2_counts']['required'], 1)
-        complete = SurveyAnalyticsService(self.survey, include_empty=False).get_table_page(
+        complete = SurveyAnalyticsService(self.survey).get_table_page(
             v2=True, required_filter='complete')
         self.assertEqual([r['session_id'] for r in complete['rows']], [self.full.id])
 
@@ -488,7 +488,7 @@ class RequiredMarkerTest(_RequiredFixture):
         WHEN the table is sorted by the Required column, descending
         THEN the partial session comes first
         """
-        page = SurveyAnalyticsService(self.survey, include_empty=False).get_table_page(
+        page = SurveyAnalyticsService(self.survey).get_table_page(
             v2=True, sort_col='required', sort_dir='desc')
         self.assertEqual(page['rows'][0]['session_id'], self.partial.id)
 
@@ -525,7 +525,7 @@ class RemovedSignalsTest(_RequiredFixture):
         SurveyEvent.objects.create(session=a, event_type='session_start', created_at=now, metadata={'user_agent': ua})
         SurveyEvent.objects.create(session=b, event_type='session_start', created_at=now + timezone.timedelta(minutes=10),
                                    metadata={'user_agent': ua})
-        page = SurveyAnalyticsService(self.survey, include_empty=False).get_table_page(v2=True)
+        page = SurveyAnalyticsService(self.survey).get_table_page(v2=True)
         self.assertTrue(all(not r['required'] and not r['lints'] for r in page['rows']))
         self.assertEqual(page['v2_counts']['complete'], 2)
 

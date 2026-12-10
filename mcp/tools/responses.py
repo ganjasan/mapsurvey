@@ -65,13 +65,12 @@ def get_response_summary(request, args):
     scope=scopes.RESPONSES_READ, role='viewer', read_only=True, idempotent=True,
     args=args_model(
         'ListResponsesArgs', survey=SURVEY,
-        include_empty=(bool, Field(False, description='Also responses that answered nothing.')),
         cursor=(Optional[str], Field(None, description='`next_cursor` of the previous page.')),
         limit=(int, Field(20, ge=1, le=200)),
     ),
 )
 def list_responses(request, args):
-    return response_page(survey(request, args.survey), args.include_empty, args.cursor, args.limit)
+    return response_page(survey(request, args.survey), args.cursor, args.limit)
 
 
 @tool(

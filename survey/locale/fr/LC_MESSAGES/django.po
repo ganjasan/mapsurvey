@@ -15659,3 +15659,97 @@ msgstr "Retiré : {item}"
 #: survey/templates/editor/partials/question_form_modal.html
 msgid "The list starts empty and the items are shuffled for each respondent, so an untouched ranking is no answer and no item gets a head start."
 msgstr "La liste commence vide et les éléments sont mélangés pour chaque répondant : un classement non touché n'est pas une réponse et aucun élément n'est avantagé."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "From %(date)s, the free plan shows the first %(limit)s responses of each survey. Export what you have collected before then."
+msgstr "À partir du %(date)s, l'offre gratuite affiche les %(limit)s premières réponses de chaque enquête. Exportez ce que vous avez collecté avant cette date."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "A change to the free plan from %(date)s"
+msgstr "Un changement de l'offre gratuite à partir du %(date)s"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "From %(date)s, a workspace on the free plan will see and export the first %(limit)s responses of each survey. This applies to every survey, including the ones already running or closed."
+msgstr "À partir du %(date)s, un espace de travail sur l'offre gratuite verra et exportera les %(limit)s premières réponses de chaque enquête. Cela vaut pour toutes les enquêtes, y compris celles déjà en cours ou clôturées."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Collection does not stop: respondents notice nothing, every response is kept, and Pro shows all of them."
+msgstr "La collecte ne s'arrête pas : les répondants ne remarquent rien, chaque réponse est conservée et Pro les affiche toutes."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Until %(date)s, export works in full. Download everything you have collected now."
+msgstr "Jusqu'au %(date)s, l'export fonctionne en entier. Téléchargez dès maintenant tout ce que vous avez collecté."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Surveys in this workspace with more than %(limit)s responses:"
+msgstr "Enquêtes de cet espace de travail avec plus de %(limit)s réponses :"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Academic or non-profit work?"
+msgstr "Travail universitaire ou associatif ?"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Write to me personally, and we will find a way for your project."
+msgstr "Écrivez-moi personnellement, et nous trouverons une solution pour votre projet."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Academic or non-profit use of Mapsurvey"
+msgstr "Usage universitaire ou associatif de Mapsurvey"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Write to me"
+msgstr "M'écrire"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "An agency or consultancy?"
+msgstr "Une agence ou un bureau d'études ?"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "If you run projects for clients, there will be a separate offer for you."
+msgstr "Si vous menez des projets pour des clients, une offre distincte vous sera proposée."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Mapsurvey offer for agencies"
+msgstr "Offre Mapsurvey pour les agences"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Ask about the offer"
+msgstr "Se renseigner sur l'offre"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Artem Koniukhov, founder of Mapsurvey. Prefer email? Write to %(email)s."
+msgstr "Artem Koniukhov, fondateur de Mapsurvey. Vous préférez l'e-mail ? Écrivez à %(email)s."
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "Got it"
+msgstr "Compris"
+
+#: survey/templates/editor/partials/_limit_notice_responses.html
+msgid "This survey has %(n)s responses. From %(date)s, the free plan shows the first %(limit)s of them. Export everything now, or move this workspace to Pro to keep seeing all of them."
+msgstr "Cette enquête compte %(n)s réponses. À partir du %(date)s, l'offre gratuite en affiche les %(limit)s premières. Exportez tout maintenant, ou passez cet espace de travail à Pro pour continuer à toutes les voir."
+
+#: survey/templates/editor/partials/_limit_notice_responses.html
+msgid "Export data"
+msgstr "Exporter les données"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Not a trial: no limit on surveys or members, and collection never stops."
+msgstr "Pas un essai : aucune limite d'enquêtes ni de membres, et la collecte ne s'arrête jamais."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Unlimited surveys and team members"
+msgstr "Enquêtes et membres d'équipe illimités"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "From 12 January 2027, the first 50 responses of each survey to see and export"
+msgstr "À partir du 12 janvier 2027, les 50 premières réponses de chaque enquête à consulter et exporter"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Every response of every survey to see and export"
+msgstr "Toutes les réponses de chaque enquête à consulter et exporter"
+
+#: survey/templates/editor/partials/_limit_announcement.html
+msgid "and %(n)s more survey"
+msgid_plural "and %(n)s more surveys"
+msgstr[0] "et %(n)s autre enquête"
+msgstr[1] "et %(n)s autres enquêtes"

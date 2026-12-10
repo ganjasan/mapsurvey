@@ -197,7 +197,10 @@ def anchor_fields(survey, kind, key):
             raise AnchorError('group not in survey')
         return {'anchor_kind': 'group', 'group_code': g.code}
     if kind == 'session':
-        sess = SurveySession.objects.filter(pk=pk, survey_id__in=family).first()
+        # Only a response can carry a thread: an empty session is never shown
+        # (spec responses-empty-sessions), so it cannot be discussed either.
+        from data.scope import nonempty
+        sess = nonempty(SurveySession.objects.filter(pk=pk, survey_id__in=family)).first()
         if sess is None:
             raise AnchorError('session not in survey')
         return {'anchor_kind': 'session', 'session': sess}

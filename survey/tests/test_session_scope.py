@@ -157,7 +157,7 @@ class SurfaceScopeTest(_ScopeFixture):
             self._session('approved', answered=False)
         page = Report.objects.create(survey=self.survey, slug='scope-pr', is_published=True)
         self.assertEqual(ReportService(page).response_count(), 5)
-        overview = SurveyAnalyticsService(self.survey, include_empty=False).get_overview()
+        overview = SurveyAnalyticsService(self.survey).get_overview()
         self.assertEqual(overview['total_sessions'], 5)
 
     def test_export_leaves_out_on_hold_unless_include_all(self):
