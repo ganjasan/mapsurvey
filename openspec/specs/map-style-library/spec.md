@@ -83,11 +83,13 @@ Owners, admins and editors SHALL be able to duplicate any style whose base the g
 - **THEN** its card carries *Edit* linking to the editor and no separate rename form; a preset's card carries no *Edit*
 
 ### Requirement: Creating a style is a Pro feature; using one is not
-`billing/features.py` SHALL declare `map_styles` for `PLAN_PRO` with a trial allowance of 2. The duplicate view SHALL pass `require_feature('map_styles')` and count a use through `billing.trial.use` when the row is created. Rename, delete, the library page itself and selecting any existing style in a survey SHALL NOT be gated.
+`billing/features.py` SHALL declare `map_styles` for every plan. The duplicate view SHALL pass
+`require_feature('map_styles')`; nothing SHALL be counted when the row is created. Rename, delete,
+the library page itself and selecting any existing style in a survey SHALL NOT be gated.
 
-#### Scenario: Free workspace, trial spent
-- **WHEN** a Free workspace whose trial allowance for `map_styles` is exhausted posts a duplicate
-- **THEN** the response is the Pro-required page and no row is created
+#### Scenario: Free workspace duplicates a preset
+- **WHEN** an editor of a Free workspace posts a duplicate
+- **THEN** the workspace style is created and no grant or counter is written
 
 #### Scenario: Lapsed workspace keeps its maps
 - **WHEN** a workspace's subscription lapses while a survey shows `style:<uuid>`
@@ -116,10 +118,10 @@ The survey settings form, the section map picker, the create wizard and the publ
 - **THEN** none references `MAPBOX_STYLES_TOKEN`
 
 ### Requirement: New style starts from a preset and opens the editor
-The library SHALL offer owners, admins and editors a *New style* button whose menu lists the presets the generator can rebuild (Streets, Paper A, Paper B) with their preview tiles. Choosing one SHALL create a workspace style named "New style" — with ` (2)`, ` (3)` … when the name is taken — whose version 1 is `pending` with that preset's settings, enqueue its publication, count one `map_styles` use, and redirect to the new style's editor.
+The library SHALL offer owners, admins and editors a *New style* button whose menu lists the presets the generator can rebuild (Streets, Paper A, Paper B) with their preview tiles. Choosing one SHALL create a workspace style named "New style" — with ` (2)`, ` (3)` … when the name is taken — whose version 1 is `pending` with that preset's settings, enqueue its publication, and redirect to the new style's editor.
 
 #### Scenario: New style from Paper B
-- **WHEN** an editor of a Pro workspace chooses *New style* → Paper B
+- **WHEN** an editor of a Free workspace chooses *New style* → Paper B
 - **THEN** a workspace style "New style" exists with version 1 `pending` carrying Paper B's settings, the publish task is enqueued, and the response redirects to its editor
 
 #### Scenario: Second new style
@@ -129,10 +131,6 @@ The library SHALL offer owners, admins and editors a *New style* button whose me
 #### Scenario: Menu lists rebuildable presets only
 - **WHEN** an editor opens the library
 - **THEN** the *New style* menu offers Streets, Paper A and Paper B and not Satellite or Topo; a viewer sees no *New style*
-
-#### Scenario: Spent trial
-- **WHEN** a Free workspace whose `map_styles` allowance is spent chooses *New style*
-- **THEN** the Pro-required page answers and nothing is created
 
 ### Requirement: The settings base-map picker scales and the position map shows the default
 Survey settings SHALL show *Base maps* as one folded line naming the base maps that are on, opening

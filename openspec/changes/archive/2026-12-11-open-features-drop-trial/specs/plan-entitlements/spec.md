@@ -71,9 +71,3 @@ Pro label next to a gated control.
 #### Scenario: No mark on opened features
 - **WHEN** Responses, the question modal, the question-type picker and the API & connections page render for a Free workspace
 - **THEN** none carries a `data-pro-state` mark
-
-## REMOVED Requirements
-
-### Requirement: Navigation carries a lock, not a Pro label
-**Reason**: Every navigation item now leads to a feature on the free plan; `{% pro_nav_mark %}` is deleted.
-**Migration**: None.

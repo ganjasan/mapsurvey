@@ -157,7 +157,7 @@ SPECS_WITHOUT_SURVEY_TESTS = {
                      'personal-access-tokens', 'rest-api-v1'], 'api/tests'),
     'mcp-server': 'mcp/tests',
     **dict.fromkeys(['billing-checkout', 'billing-webhooks', 'made-with-badge', 'plan-entitlements',
-                     'pricing', 'pro-help-channel', 'pro-trial-allowances', 'subscription-management'],
+                     'pricing', 'pro-help-channel', 'subscription-management'],
                     'billing/tests'),
     **dict.fromkeys(['abuse-event-log', 'analytics-transport', 'crosshair-marker-edit', 'deploy-startup',
                      'geo-field-validation', 'map-place-search', 'marker-popup-isolation',

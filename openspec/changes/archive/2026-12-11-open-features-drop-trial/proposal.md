@@ -53,7 +53,8 @@ from 12 January, **every response** (separate change).
 - `plan-entitlements`: one plan answer (`has`), the registry lists the opened features for both
   plans, `covers` honours a live grant only for what it already holds, two-state Pro mark, no
   navigation mark.
-- `pro-trial-allowances`: every requirement removed.
+- `pro-trial-allowances`: every requirement removed. `openspec archive` cannot rebuild a spec
+  with no requirements, so the capability folder was deleted by hand at archive time.
 - `api-pro-gate`: `api` is on every plan; the gate no longer counts or starts anything.
 - `operator-entry`: open to editors of every workspace, no Pro mark.
 - `survey-sites`: Sites are on every plan.

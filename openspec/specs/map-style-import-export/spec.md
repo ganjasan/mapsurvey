@@ -15,7 +15,7 @@ A map style as a portable file (epic #545, vision FE-6): the `mapsurvey-map-styl
 - **THEN** Paper A downloads with `preset: paper` and Satellite answers 404
 
 ### Requirement: Import creates a workspace style from a valid document
-`POST /org/<slug>/map-styles/import/` with a file SHALL refuse a file over 64 KB, a non-object, a wrong `format`, a `version` above 1, an unsupported `base`, a missing name or settings that fail the control schema, naming the reason on the library page; otherwise it SHALL create a workspace style named like the document — with ` (2)`, ` (3)` … appended when the name is taken — whose version 1 is `pending` with the normalised settings, enqueue `publish_map_style_version`, count one `map_styles` use, and emit `map_style_imported`.
+`POST /org/<slug>/map-styles/import/` with a file SHALL refuse a file over 64 KB, a non-object, a wrong `format`, a `version` above 1, an unsupported `base`, a missing name or settings that fail the control schema, naming the reason on the library page; otherwise it SHALL create a workspace style named like the document — with ` (2)`, ` (3)` … appended when the name is taken — whose version 1 is `pending` with the normalised settings, enqueue `publish_map_style_version`, and emit `map_style_imported`. It SHALL need the `map_styles` feature, which every plan includes, and SHALL count nothing.
 
 #### Scenario: Round trip
 - **WHEN** a style is exported and the file is imported into another workspace
@@ -33,9 +33,9 @@ A map style as a portable file (epic #545, vision FE-6): the `mapsurvey-map-styl
 - **WHEN** the file is not JSON, or `format` is not `mapsurvey-map-style`, or `version` is 2
 - **THEN** nothing is created and the page says the file is not a Mapsurvey map style (or needs a newer Mapsurvey)
 
-#### Scenario: Free workspace with a spent trial
-- **WHEN** an import is posted in a Free workspace whose `map_styles` allowance is spent
-- **THEN** the Pro-required page answers and nothing is created
+#### Scenario: Free workspace imports
+- **WHEN** an import is posted in a Free workspace
+- **THEN** the style is created
 
 #### Scenario: Viewer cannot import or export
 - **WHEN** a member with the viewer role posts an import or requests an export

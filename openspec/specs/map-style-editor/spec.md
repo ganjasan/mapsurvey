@@ -46,7 +46,7 @@ How a creator changes a workspace map style (epic #545, ADR 0001): the editor pa
 - **THEN** the response is 403
 
 ### Requirement: Save publishes a new version and leaves live surveys where they are
-Saving SHALL create `MapStyleVersion` number `last + 1` with the cleaned settings, status `pending`, enqueue `publish_map_style_version`, record the name, and emit `map_style_saved`. Saving SHALL need the `map_styles` feature (plan or trial) and SHALL NOT consume a trial allowance. While the latest version is `pending`, a further save SHALL be refused with 409. A published survey pinned to an earlier version SHALL keep showing it.
+Saving SHALL create `MapStyleVersion` number `last + 1` with the cleaned settings, status `pending`, enqueue `publish_map_style_version`, record the name, and emit `map_style_saved`. Saving SHALL need the `map_styles` feature, which every plan includes. While the latest version is `pending`, a further save SHALL be refused with 409. A published survey pinned to an earlier version SHALL keep showing it.
 
 #### Scenario: Save creates version 2
 - **WHEN** an editor saves changed settings on a style with one ready version
@@ -56,9 +56,9 @@ Saving SHALL create `MapStyleVersion` number `last + 1` with the cleaned setting
 - **WHEN** a save is posted while the latest version is `pending`
 - **THEN** the response is 409 and no version is created
 
-#### Scenario: Free workspace with a spent trial
-- **WHEN** a save is posted in a Free workspace whose trial allowance for `map_styles` is spent
-- **THEN** the response is the Pro-required page and no version is created
+#### Scenario: Free workspace saves
+- **WHEN** a save is posted in a Free workspace
+- **THEN** the version is created
 
 ### Requirement: Live base-map edits re-pin the survey
 When a published or closed survey's `basemaps`, `default_basemap` or a section's `override_basemap` is saved in place (a content edit), the survey's `basemap_pins` SHALL be set to the latest ready versions of the styles it now names, so a version saved later in the editor does not change it.
