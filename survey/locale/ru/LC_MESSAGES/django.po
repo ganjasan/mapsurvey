@@ -11050,3 +11050,16 @@ msgstr "Есть тендер или техническое задание? Пр
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Прислать ТЗ"
+
+#: survey/templates/landing.html
+msgid "Choosing a tool? Participatory mapping tools, compared"
+msgstr "Выбираете инструмент? Инструменты партисипативного картирования: сравнение"
+
+#: survey/templates/landing.html
+#, python-format
+msgid "A verdict per scenario, then %(n)s tools side by side: what residents can draw, how responses export, where it is hosted, the pricing model and the free plan. Every fact sourced and dated."
+msgstr "Рекомендация для каждого сценария, а затем %(n)s инструментов рядом: что могут нарисовать жители, как экспортируются ответы, где размещён сервис, модель цены и бесплатный тариф. У каждого факта есть источник и дата."
+
+#: survey/templates/landing.html
+msgid "Open the comparison"
+msgstr "Открыть сравнение"

@@ -220,6 +220,17 @@ page shows the survey a visitor can open themselves. 1920x1200 for the lightbox,
                 <h3 class="use-case-card__title">{% trans "Municipalities & Government" %}</h3>
                 <p class="use-case-card__text">{% trans "Collect citizen input on a map without a GIS team. Open source, no vendor lock-in, and every response exports to GeoJSON, Excel or Shapefile." %}</p>
             </div>
+            {# The market guide as its own card (owner, 2026-12-11): whoever is choosing a tool gets the comparison one click from the homepage. #}
+            <a class="use-case-card use-case-card--guide reveal" href="{% url 'participatory_mapping_tools' %}">
+                <div class="use-case-card__icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 12H28M13 12V26M20.5 12V26" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="use-case-card--guide__body">
+                    <h3 class="use-case-card__title">{% trans "Choosing a tool? Participatory mapping tools, compared" %}</h3>
+                    <p class="use-case-card__text">{% blocktrans with n=guide_vendor_count %}A verdict per scenario, then {{ n }} tools side by side: what residents can draw, how responses export, where it is hosted, the pricing model and the free plan. Every fact sourced and dated.{% endblocktrans %}</p>
+                </div>
+                <span class="use-case-card--guide__cta">{% trans "Open the comparison" %} &rarr;</span>
+            </a>
         </div>
     </div>
 </section>

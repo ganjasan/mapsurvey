@@ -20164,3 +20164,16 @@ msgstr "Sie haben eine Ausschreibung oder Leistungsbeschreibung? Schicken Sie si
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Ausschreibung senden"
+
+#: survey/templates/landing.html
+msgid "Choosing a tool? Participatory mapping tools, compared"
+msgstr "Sie wählen ein Werkzeug? Werkzeuge für partizipative Kartierung im Vergleich"
+
+#: survey/templates/landing.html
+#, python-format
+msgid "A verdict per scenario, then %(n)s tools side by side: what residents can draw, how responses export, where it is hosted, the pricing model and the free plan. Every fact sourced and dated."
+msgstr "Eine Empfehlung je Szenario, dann %(n)s Werkzeuge nebeneinander: was Teilnehmende zeichnen können, wie Antworten exportiert werden, wo gehostet wird, das Preismodell und der kostenlose Tarif. Jede Angabe mit Quelle und Datum."
+
+#: survey/templates/landing.html
+msgid "Open the comparison"
+msgstr "Zum Vergleich"

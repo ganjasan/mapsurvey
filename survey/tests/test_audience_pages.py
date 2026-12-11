@@ -66,3 +66,43 @@ class ForGovernmentLandingTest(TestCase):
         c = Client()
         self.assertContains(c.get("/sitemap.xml"), "/for-government/")
         self.assertContains(c.get("/robots.txt"), "/for-government/")
+
+
+class MobileSolutionsTest(TestCase):
+    """Spec audience-pages / Requirement: Solutions is collapsed on a phone (#830)."""
+
+    def test_button_reports_its_state(self):
+        """
+        GIVEN any page built on base_landing.html
+        WHEN it is rendered
+        THEN the Solutions button starts with aria-expanded="false" and its click both toggles
+             is-open on the item and writes the new state into aria-expanded
+        """
+        html = Client().get("/").content.decode()
+        start = html.index('class="landing-nav__dd-btn"')
+        button = html[start:html.index(">", start)]
+        self.assertIn('aria-expanded="false"', button)
+        self.assertIn("this.setAttribute('aria-expanded', this.parentElement.classList.toggle('is-open'))", button)
+
+    def test_burger_menu_keeps_solutions_collapsed(self):
+        """
+        GIVEN landing.css
+        WHEN its burger-menu block (max-width: 1100px) is read
+        THEN the Solutions button is clickable, hover and focus do not open the sub-list, is-open
+             does, and the old always-open flattening is gone
+        """
+        import os
+        import re
+        from django.conf import settings
+        with open(os.path.join(settings.BASE_DIR, "survey", "assets", "css", "landing.css")) as fh:
+            css = fh.read()
+        start = css.index("@media (max-width: 1100px)")
+        block = css[start:css.index("\n}\n", start)]
+        self.assertNotIn("pointer-events: none", block)
+        self.assertRegex(block, r"\.landing-nav__dd:hover \.landing-nav__dd-menu,\s*\.landing-nav__dd:focus-within \.landing-nav__dd-menu \{ display: none; \}")
+        hide = block.index(".landing-nav__dd:focus-within .landing-nav__dd-menu { display: none; }")
+        show = block.index(".landing-nav__dd.is-open .landing-nav__dd-menu { display: block; }")
+        self.assertLess(hide, show, "is-open must come after the hover/focus rule to win")
+        # The bare sub-list rule (not the .is-open one) must not force it open.
+        self.assertIsNone(re.search(r"^\s*\.landing-nav__dd-menu \{[^}]*display: block", block, re.M))
+
