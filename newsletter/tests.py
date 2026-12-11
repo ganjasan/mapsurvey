@@ -444,7 +444,7 @@ class ChosenListCampaignTest(TestCase):
     def _campaign(self, data, **kw):
         return Campaign.objects.create(
             subject='Limit', status='sending',
-            body_html='<p>{greeting}</p><p>{over_line}</p><p>Bye</p>',
+            body_html='<p>{greeting}</p><p style="margin:0">{over_line}</p><p>Bye</p>',
             recipients_data=data, **kw)
 
     def test_only_listed_users_receive_it(self):
@@ -492,7 +492,7 @@ class ChosenListCampaignTest(TestCase):
         self.assertIn('&lt;Parks&gt;', by_to['alice@example.com'])
         self.assertNotIn('<Parks>', by_to['alice@example.com'])
         self.assertNotIn('{over_line}', by_to['bob@example.com'])
-        self.assertNotIn('<p></p>', by_to['bob@example.com'])
+        self.assertNotIn('<p style="margin:0"></p>', by_to['bob@example.com'])
         self.assertIn('Hello,', by_to['bob@example.com'])
 
     def test_reply_to_header(self):

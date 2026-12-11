@@ -62,7 +62,7 @@ def _personalize(text, user, values=None):
         text = text.replace(placeholder, value)
     for key, value in (values or {}).items():
         text = text.replace('{%s}' % key, escape(value))
-    return re.sub(r'<p>\s*</p>', '', text)
+    return re.sub(r'<p(?: [^>]*)?>\s*</p>', '', text)
 
 
 def _html_to_text(html):
