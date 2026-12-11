@@ -106,9 +106,14 @@ class SeoCategoryLandingContractTest(TestCase):
                     if path == holder or not name.endswith((".html", ".txt")):
                         continue
                     with open(path) as fh:
-                        self.assertFalse("$49" in fh.read(), f"{path}: the Pro figure belongs in _plan_cards.html only")
+                        text = fh.read()
+                    # The Project figure too (change free-pro-project-plans, #827).
+                    for figure in ("$49", "$1,500"):
+                        self.assertFalse(figure in text, f"{path}: {figure} belongs in _plan_cards.html only")
         with open(holder) as fh:
-            self.assertIn("$49", fh.read())
+            text = fh.read()
+        self.assertIn("$49", text)
+        self.assertIn("$1,500", text)
 
     def test_no_eu_hosting_claims_on_category_pages(self):
         """

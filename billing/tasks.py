@@ -1,4 +1,4 @@
-"""Celery tasks of the billing app: the two Pro help mails and the lapse notice.
+"""Celery tasks of the billing app: the two Project enquiry mails (ex Pro help) and the lapse notice.
 
 Same rules as survey/tasks.py: `fail_silently=False` so a transport failure
 raises and Celery retries; past the last retry the task_failure receiver in
@@ -27,17 +27,20 @@ def send_pro_help_request(self, request_id):
     except ProHelpRequest.DoesNotExist:
         logger.warning('pro help request %s: row gone before send', request_id)
         return
+    from .entitlements import for_organization
     context = {
         'req': req,
         'org': req.organization,
+        # The enquiry is open to every workspace since change free-pro-project-plans (#827).
+        'plan': for_organization(req.organization).plan,
         'admin_url': absolute_url(reverse('admin:billing_prohelprequest_change', args=[req.pk])),
         'survey_url': absolute_url(reverse('editor_survey_detail', args=[req.survey.uuid])) if req.survey else '',
     }
     try:
         send_templated_mail('billing/email/help_request_team', settings.CONTACT_EMAIL,
-                            f'[Pro] {req.get_kind_display()} — {req.organization.name}', context, fail_silently=False)
+                            f'[Project] {req.get_kind_display()} — {req.organization.name}', context, fail_silently=False)
         send_templated_mail('billing/email/help_request_confirm', req.contact_email,
-                            'We received your request — Mapsurvey Pro', context, fail_silently=False)
+                            'We received your project request — Mapsurvey', context, fail_silently=False)
     except Exception as exc:  # noqa: BLE001 -- retried, then reported by task_failure
         raise self.retry(exc=exc)
 

@@ -15673,3 +15673,119 @@ msgstr "Semua fitur Mapsurvey lainnya gratis di setiap paket."
 #: api/templates/api/connections.html
 msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
 msgstr "Token memungkinkan skrip, alat GIS, atau agen AI bertindak atas nama Anda — dengan izin yang Anda pilih dan di ruang kerja yang Anda izinkan."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Build the engagement and win the project. The whole product, hosted by us or on your own servers."
+msgstr "Siapkan partisipasi dan menangkan proyeknya. Seluruh produk, di-hosting oleh kami atau di server Anda sendiri."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The first 50 responses of each survey to see and export"
+msgstr "50 jawaban pertama setiap survei untuk dilihat dan diekspor"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Send us your tender and we build your demo, free."
+msgstr "Kirimkan dokumen tender Anda dan kami buatkan demo Anda, gratis."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Pro"
+msgstr "Pro"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Run your surveys yourselves, with every response."
+msgstr "Jalankan survei Anda sendiri, dengan semua jawaban."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Academic work: Pro is free under our academic programme. Non-profits: price by agreement, from $0."
+msgstr "Pekerjaan akademik: Pro gratis melalui program akademik kami. Organisasi nirlaba: harga sesuai kesepakatan, mulai dari $0."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Project"
+msgstr "Project"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Run the project with us: we win it with you, deliver it with you and hand it to your client."
+msgstr "Jalankan proyek bersama kami: kami memenangkannya bersama Anda, melaksanakannya bersama Anda, dan menyerahkannya kepada klien Anda."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "from"
+msgstr "mulai"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "per project"
+msgstr "per proyek"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "One project, one workspace. The invoice names the project, so it fits a grant budget line."
+msgstr "Satu proyek, satu ruang kerja. Faktur menyebut nama proyeknya, sehingga sesuai dengan pos anggaran hibah."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Everything in Pro"
+msgstr "Semua yang ada di Pro"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The proposal and a demo built from your tender"
+msgstr "Proposal dan demo yang dibuat dari dokumen tender Anda"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The survey built with you, in your languages"
+msgstr "Survei yang disusun bersama Anda, dalam bahasa-bahasa Anda"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Help reaching respondents: links, QR posters and an embed"
+msgstr "Bantuan menjangkau responden: tautan, poster QR, dan sematan"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Analysis and the final report for your client or funder"
+msgstr "Analisis dan laporan akhir untuk klien atau pemberi dana Anda"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "At the end the workspace and all its data go to your client"
+msgstr "Di akhir, ruang kerja beserta seluruh datanya diserahkan kepada klien Anda"
+
+#: survey/templates/partials/_plan_cards.html survey/templates/services.html
+msgid "Talk to us"
+msgstr "Hubungi kami"
+
+#: survey/templates/partials/_plan_cards.html billing/templates/billing/org_help.html survey/templates/services.html
+msgid "How a project runs"
+msgstr "Cara proyek berjalan"
+
+#: billing/templates/billing/org_help.html billing/templates/billing/_help_entries.html
+msgid "Run a project with us"
+msgstr "Jalankan proyek bersama kami"
+
+#: billing/templates/billing/org_help.html
+msgid "Received. We read every request ourselves and reply within two working days."
+msgstr "Diterima. Kami membaca sendiri setiap permintaan dan membalas dalam dua hari kerja."
+
+#: billing/templates/billing/org_help.html
+msgid "We build the proposal with you from the tender. When you win, we run the engagement together and prepare the final report. At the end the workspace and all its data go to your client."
+msgstr "Kami menyusun proposal bersama Anda dari dokumen tender. Saat Anda menang, kami menjalankan partisipasi bersama dan menyiapkan laporan akhir. Di akhir, ruang kerja beserta seluruh datanya diserahkan kepada klien Anda."
+
+#: billing/templates/billing/org_help.html
+msgid "Priced per project, after a short conversation."
+msgstr "Harga per proyek, setelah percakapan singkat."
+
+#: billing/templates/billing/org_help.html
+msgid "Send request"
+msgstr "Kirim permintaan"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Win the project."
+msgstr "Menangkan proyeknya."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Every feature, no limit on surveys or members, and collection never stops. You see and export the first 50 responses of each survey."
+msgstr "Semua fitur, tanpa batas survei atau anggota, dan pengumpulan tidak pernah berhenti. Anda dapat melihat dan mengekspor 50 tanggapan pertama dari setiap survei."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "For consultancies, cities and researchers preparing a proposal, a pilot or a first survey. Build the engagement your client will see — map questions, a site, a report — and show it live before the contract is signed."
+msgstr "Untuk konsultan, kota, dan peneliti yang sedang menyiapkan proposal, uji coba, atau survei pertama. Bangun keterlibatan publik yang akan dilihat klien Anda — pertanyaan peta, situs, laporan — dan tunjukkan secara langsung sebelum kontrak ditandatangani."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Have a tender or an RFP? Send it to us and we build your demo, free."
+msgstr "Punya dokumen tender atau RFP? Kirimkan kepada kami dan kami buatkan demo Anda, gratis."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Send your tender"
+msgstr "Kirim dokumen tender"

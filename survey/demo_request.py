@@ -24,7 +24,9 @@ DEMO_REQUESTED = 'demo_requested'
 # Marketing surfaces that link to /demo/?src=<surface>. Anything else -- a typo,
 # a hand-edited URL, a crawler -- is stored as 'direct' so the column stays a
 # closed set that a breakdown can trust.
-SOURCES = frozenset({'hero', 'how_to_start', 'services', 'educators', 'footer'})
+# 'pricing' / 'billing' are the Project card's "Talk to us", 'tender' the Free card's "send us your
+# tender" (change free-pro-project-plans, #827).
+SOURCES = frozenset({'hero', 'how_to_start', 'services', 'educators', 'footer', 'pricing', 'billing', 'tender'})
 DEFAULT_SOURCE = 'direct'
 
 # Step two stops accepting edits after this long; the row is a lead by then.

@@ -1,4 +1,4 @@
-/* Plan cards (change pricing-page, #433): Free / Pro / Done for you, rendered by
+/* Plan cards (change pricing-page, #433): Free / Pro / Project, rendered by
    partials/_plan_cards.html on /pricing/, the category landings and Plan & billing.
    Colours read the landing tokens when landing.css is on the page (so dark mode follows it)
    and fall back to the light values under base.html + Bootstrap. */
@@ -182,6 +182,34 @@
 }
 
 .plan-card__features li.plan-card__features-base { color: var(--pc-text); font-weight: 600; }
+
+/* The Free card: a short pitch and the tender offer instead of a feature list
+   (change free-pro-project-plans, #827). */
+.plan-card__pitch {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--pc-text-2);
+    padding: 1.1rem 0 0;
+    margin: 0 0 1.1rem;
+    border-top: 1px solid var(--pc-border);
+    flex: 1;
+}
+
+.plan-card__offer {
+    background: var(--pc-accent-soft);
+    border-radius: 8px;
+    padding: 0.85rem 1rem 0.5rem;
+    margin: 0 0 1rem;
+}
+
+.plan-card__offer p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--pc-text);
+    margin: 0 0 0.25rem;
+}
+
+.plan-card__offer .plan-btn--link { text-align: left; padding-left: 0; }
 
 .plan-card__actions { display: flex; flex-direction: column; gap: 0.5rem; }
 .plan-card__actions form { margin: 0; }

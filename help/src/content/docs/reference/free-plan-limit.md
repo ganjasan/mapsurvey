@@ -24,9 +24,9 @@ Until the date, export is not limited. If a survey has more than 50 responses, e
 
 ## Your options
 
-- **Pro** — every response, no "Made with Mapsurvey" badge, and our full support: building the survey, reaching respondents and the final report. See [Plans and billing](/reference/plans-and-billing/).
+- **Pro** — every response of every survey and no "Made with Mapsurvey" badge. See [Plans and billing](/reference/plans-and-billing/).
 - **Academic or non-profit work** — write to the founder personally through the chat (**?** menu → **Help & support**) or at konuchovartem@mapsurvey.org, and say what your project is.
-- **Agencies and consultancies** that run projects for clients — there is a separate offer. Ask through the chat or by email.
+- **Agencies and consultancies** that run projects for clients — run the project with us as a [Project](/reference/plans-and-billing/#project): a demo for your proposal, the engagement run together, the final report, and the workspace handed to your client. Ask under **?** → **Run a project with us**.
 
 ## Related
 

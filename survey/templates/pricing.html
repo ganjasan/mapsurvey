@@ -1,13 +1,14 @@
 {% extends "base_landing.html" %}
 {% load static i18n %}
 {% comment %}
-/pricing/ (change pricing-page, #433). The cards and every figure come from
-partials/_plan_cards.html; this page adds the payment questions buyers ask before procurement.
+/pricing/ (change pricing-page, #433; change free-pro-project-plans, #827). The cards and every
+figure come from partials/_plan_cards.html; this page adds the payment questions buyers ask before
+procurement. Free is described without the date its response limit starts (owner, 2026-12-11).
 /pro/ stays the questionnaire about what Pro should do next and is linked below.
 {% endcomment %}
 
-{% block title %}{% trans "Pricing: Free, Pro and Done for you | Mapsurvey" %}{% endblock %}
-{% block meta_description %}{% trans "Every Mapsurvey feature is free, with no limit on surveys; from 12 January 2027 the free plan shows 50 responses per survey. Pro adds every response, an unbranded survey and our full support, from building the survey to the final report, per workspace." %}{% endblock %}
+{% block title %}{% trans "Pricing: Free, Pro and Project | Mapsurvey" %}{% endblock %}
+{% block meta_description %}{% trans "Every Mapsurvey feature is free, and the free plan shows 50 responses per survey. Pro shows them all, per workspace. Or run the whole project with our team." %}{% endblock %}
 {% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/pricing/{% endblock %}
 {% block og_url %}https://mapsurvey.org{{ page_prefix }}/pricing/{% endblock %}
 {% block og_title %}{% trans "Mapsurvey pricing" %}{% endblock %}
@@ -32,8 +33,8 @@ partials/_plan_cards.html; this page adds the payment questions buyers ask befor
 
 {% block content %}
 <section class="prc-hero">
-  <h1>{% trans "Free to run a real project. One flat price when you need more." %}</h1>
-  <p>{% trans "Every feature is free — question types, maps, exports, the API and MCP server, Sites and Reports — with no limit on surveys or members. From 12 January 2027 the free plan shows and exports the first 50 responses of each survey; Pro shows all of them and adds our full support. Pro is per workspace. If you would rather not run the survey yourself, we run it for you." %}</p>
+  <h1>{% trans "Win the project for free. Run it yourselves, or with us." %}</h1>
+  <p>{% trans "Every feature is free — question types, maps, exports, the API and MCP server, Sites and Reports — with no limit on surveys or members. The free plan shows and exports the first 50 responses of each survey. Pro shows all of them, per workspace. A Project is run with our team, from your tender to the final report, and handed to your client at the end." %}</p>
 </section>
 
 <section class="prc-cards" id="plans">
@@ -58,14 +59,25 @@ partials/_plan_cards.html; this page adds the payment questions buyers ask befor
     <summary>{% trans "What happens if we cancel?" %}</summary>
     <p>{% trans "Pro stays on until the end of the period you paid for, then the workspace returns to Free. Every survey, response and setting stays where it is; only the Pro extras switch off." %}</p>
   </details>
-  <details>
-    <summary>{% trans "How is Done for you priced?" %}</summary>
-    <p>{% blocktrans with url="/services/" %}By the project. On a short call we go through the brief, the audience and the timeline, then send a quote for the work. The survey runs in your own workspace, so the data stays yours. <a href="{{ url }}">How the service works</a>.{% endblocktrans %}</p>
+  <details id="project">
+    <summary>{% trans "How is a Project priced?" %}</summary>
+    <p>{% blocktrans with url="/services/" %}Per project, from the figure on the card. On a short call we go through your tender, the audience and the timeline, then send a quote. The demo for your proposal is free; you pay when the project goes ahead. The invoice names the project, so it fits a grant budget line, and at the end the workspace and all its data go to your client. <a href="{{ url }}">How a project runs</a>.{% endblocktrans %}</p>
+  </details>
+  <details id="academic">
+    <summary>{% trans "Academic or non-profit work?" %}</summary>
+    <p>{% blocktrans with email=CONTACT_EMAIL %}Students, educators and researchers get Pro free for non-commercial academic work under our academic programme, for 12 months and renewable. Non-profits get Pro at a price we agree with you, which can be zero. Write to <a href="mailto:{{ email }}">{{ email }}</a> from your institution's address and tell us about the work.{% endblocktrans %}</p>
   </details>
   <details>
     <summary>{% trans "Is the free plan a trial?" %}</summary>
-    <p>{% trans "No. Free has every feature, no time limit and no cap on surveys or members; from 12 January 2027 it shows the first 50 responses of each survey. The code is open source (AGPLv3) if you want to host it yourself." %}</p>
+    <p>{% trans "No. Free has every feature, no time limit and no cap on surveys or members; it shows and exports the first 50 responses of each survey. The code is open source (AGPLv3) if you want to host it yourself." %}</p>
   </details>
   <p class="prc-next">{% blocktrans with url="/pro/" %}Pro is growing with its first customers. <a href="{{ url }}">Tell us what it should do next</a>.{% endblocktrans %}</p>
 </section>
+<script>
+  // A link to /pricing/#academic or #project opens that answer.
+  (function () {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  })();
+</script>
 {% endblock %}

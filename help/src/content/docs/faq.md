@@ -44,6 +44,8 @@ Rules for this page (help/CONTRIBUTING.md):
 **Account and Pro**
 
 - [What does Pro cost, and what does it add?](#what-does-pro-cost-and-what-does-it-add)
+- [How is a Project priced, and what do we get?](#how-is-a-project-priced-and-what-do-we-get)
+- [Is there a discount for academic or non-profit work?](#is-there-a-discount-for-academic-or-non-profit-work)
 - [Are there per-project, per-survey or per-seat fees?](#are-there-per-project-per-survey-or-per-seat-fees)
 - [Can one workspace run engagement for a whole city?](#can-one-workspace-run-engagement-for-a-whole-city)
 - [What are the uptime and support arrangements?](#what-are-the-uptime-and-support-arrangements)
@@ -58,7 +60,7 @@ Rules for this page (help/CONTRIBUTING.md):
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /civic-engagement/, /alternatives/maptionnaire/, /alternatives/metroquest/ -->
 ### Is Mapsurvey free to use?
 
-Yes. The Free plan is the full product, not a trial: every question type, unlimited surveys and team members, every export format, and no time limit. Collection is never limited; from 12 January 2027 a free workspace sees and exports the first 50 responses of each survey ([details](/reference/free-plan-limit/)). Pro is an optional paid tier per workspace; see [Plans and billing](/reference/plans-and-billing/).
+Yes. The Free plan is the full product, not a trial: every question type, unlimited surveys and team members, every export format, and no time limit. Collection is never limited, and a free workspace sees and exports the first 50 responses of each survey ([details](/reference/free-plan-limit/)). Pro is an optional paid tier per workspace; see [Plans and billing](/reference/plans-and-billing/).
 
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### Do respondents need an account or an app?
@@ -146,13 +148,22 @@ Publish a public results page with aggregated maps and charts, so participants s
 <!-- source: landing /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### What does Pro cost, and what does it add?
 
-Pro is $49 a month or $490 a year per workspace, with any number of users, surveys and responses. It shows every response of every survey (the free plan shows the first 50 from 12 January 2027), removes the "Made with Mapsurvey" badge from your surveys, and adds our full support: building the survey, reaching respondents and the final report; every other feature is on the free plan too. See [Plans and billing](/reference/plans-and-billing/) and [Upgrade to Pro](/how-to/upgrade-to-pro/).
-<!-- TODO verify: the pricing section on mapsurvey.org lists "Public results pages" under Pro, but billing/features.py gates only 'unbranded' and 'pro_help'; the public results editor is not feature-gated in code. Confirm which is intended before adding it here. -->
+Pro is $49 a month or $490 a year per workspace, with any number of users, surveys and responses. It shows every response of every survey (the free plan shows the first 50 of each) and removes the "Made with Mapsurvey" badge from your surveys; every other feature is on the free plan too. Pro is for running your surveys yourselves: our hands-on work is a Project. See [Plans and billing](/reference/plans-and-billing/) and [Upgrade to Pro](/how-to/upgrade-to-pro/).
+
+<!-- source: landing /pricing/ ("How is a Project priced?") -->
+### How is a Project priced, and what do we get?
+
+From $1,500 per project, quoted after a short call about your tender, audience and timeline. The demo for your proposal is free; when you win, we run the engagement with you, from the survey to the analysis and the final report, and you pay when the project goes ahead. One project is one workspace, handed over with all its data to your client at the end, and the invoice names the project. See [Project](/reference/plans-and-billing/#project) or [talk to us](https://mapsurvey.org/demo/).
+
+<!-- source: landing /pricing/ ("Academic or non-profit work?") -->
+### Is there a discount for academic or non-profit work?
+
+Students, educators and researchers get Pro free for non-commercial academic work under the academic programme, and non-profits get Pro at a price we agree with them, from $0; both on request. See [Academic Pro](/reference/citing-mapsurvey/#academic-pro) and [Plans and billing](/reference/plans-and-billing/#academic-non-profit-and-city-work).
 
 <!-- source: landing /for-consultants/, /citizen-engagement-platform/ -->
 ### Are there per-project, per-survey or per-seat fees?
 
-No. Free has no cap on surveys, responses or team members, and Pro is one flat price per workspace with no per-project, per-seat or per-response metering. See [Plans and billing](/reference/plans-and-billing/).
+Not on Free or Pro. Free has no cap on surveys, responses or team members, and Pro is one flat price per workspace with no per-project, per-seat or per-response metering. Only a Project, where we run the engagement with you, is priced per project. See [Plans and billing](/reference/plans-and-billing/).
 
 <!-- source: landing /civic-engagement/ -->
 ### Can one workspace run engagement for a whole city?
@@ -162,7 +173,7 @@ Yes. A workspace holds any number of surveys, team members and respondents; each
 <!-- source: landing /citizen-engagement-platform/ -->
 ### What are the uptime and support arrangements?
 
-The hosted service has no contractual SLA; deploys are zero-downtime, the stack is monitored, and incidents are fixed by the developer who runs it. Pro includes direct support from the developer, Free is supported by email and the public issue tracker, and an organisation that needs an uptime guarantee can self-host. See [Plans and billing](/reference/plans-and-billing/).
+The hosted service has no contractual SLA; deploys are zero-downtime, the stack is monitored, and incidents are fixed by the developer who runs it. Every workspace, on any plan, is supported by email and the public issue tracker; on a Project we work alongside your team throughout. An organisation that needs an uptime guarantee can self-host. See [Plans and billing](/reference/plans-and-billing/).
 
 ## Self-hosting
 

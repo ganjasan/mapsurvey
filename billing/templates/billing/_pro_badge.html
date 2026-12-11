@@ -1,6 +1,6 @@
 {% load i18n %}{% comment %}
 The Pro mark. Rendered only by {% pro_badge org "feature" %}, and only for Pro-only features
-(unbranded, pro_help); never hand-write a Pro label next to a gated control. Context: `state`
+(unbranded); never hand-write a Pro label next to a gated control. Context: `state`
 (plan | locked | None), `org`, `link` (False inside another link: the locked mark then renders
 as a span). Styles: css/pro_badge.css.
 {% endcomment %}{% if state == 'plan' %}<span class="pro-badge pro-badge--plan" data-pro-state="plan" title="{% trans 'Included in your Pro plan.' %}">Pro</span>{% elif state == 'locked' %}{% if link %}<a class="pro-badge pro-badge--locked" data-pro-state="locked" href="{% url 'org_billing' org.slug %}" title="{% trans 'A Pro feature. See Plan & billing.' %}">{% else %}<span class="pro-badge pro-badge--locked" data-pro-state="locked" title="{% trans 'A Pro feature. See Plan & billing.' %}">{% endif %}<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 118 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 10-4 0v2z"/></svg>Pro{% if link %}</a>{% else %}</span>{% endif %}{% endif %}

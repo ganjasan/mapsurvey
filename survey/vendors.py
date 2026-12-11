@@ -234,7 +234,6 @@ D3 = "2026-11-11"  # change market-guide-filters (#651): who is behind each tool
 
 # --- Mapsurvey -------------------------------------------------------------------------------
 _MS_TRUST = "https://mapsurvey.org/trust/"
-_MS_PRO = "https://mapsurvey.org/pro/"
 _MS_HOME = "https://mapsurvey.org/"
 _MS_GITHUB = "https://github.com/ganjasan/mapsurvey"
 
@@ -252,10 +251,10 @@ MAPSURVEY = Vendor(
         "licence": Fact("Yes, AGPLv3; Docker stack on your own servers", _MS_GITHUB, D),
         "hosting": Fact("Hosted in the United States (Render, Oregon); self-host anywhere for EU "
                         "residency; no formal accessibility audit yet", _MS_TRUST, D),
-        "pricing": Fact("Published: free, or one flat workspace price", _MS_PRO, D),
-        "free": Fact("Free plan, unlimited surveys, no time limit; from 12 January 2027 it shows "
-                     "the first 50 responses of each survey", "https://mapsurvey.org/pricing/",
-                     "2026-12-10"),
+        "pricing": Fact("Published: free, one flat workspace price, or per project with the team",
+                        "https://mapsurvey.org/pricing/", "2026-12-11"),
+        "free": Fact("Free plan, unlimited surveys, no time limit; it shows the first 50 responses "
+                     "of each survey", "https://mapsurvey.org/pricing/", "2026-12-11"),
         "public_results": Fact("Yes, a public results page per survey, no account needed", _MS_HOME, D),
         "onboarding": Fact("Self-serve sign-up; the developer answers questions directly", _MS_HOME, D),
         "languages": Fact("75, translation included", _MS_HOME, D),

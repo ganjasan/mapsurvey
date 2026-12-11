@@ -1,4 +1,4 @@
-<p><strong>Pro help request — {{ org.name }}</strong></p>
+<p><strong>Project request — {{ org.name }} (plan: {{ plan }})</strong></p>
 <p>Kind: {{ req.get_kind_display }}<br>
 From: {{ req.user.username }} &lt;{{ req.contact_email }}&gt;<br>
 Survey: {% if req.survey %}<a href="{{ survey_url }}">{{ req.survey.name }}</a>{% else %}(not about one survey){% endif %}<br>

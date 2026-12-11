@@ -5,9 +5,9 @@ sidebar:
   order: 90
 ---
 
-Am Ende ist Ihre Organisation im Pro-Tarif: Jede Antwort jeder Umfrage ist sichtbar und exportierbar, das Abzeichen „Made with Mapsurvey“ lässt sich in jeder Umfrage ausschalten, und das Anfrageformular **Full support from the Mapsurvey team** („Umfassende Unterstützung durch das Mapsurvey-Team“) steht Ihrem Team offen.
+Am Ende ist Ihre Organisation im Pro-Tarif: Jede Antwort jeder Umfrage ist sichtbar und exportierbar, und das Abzeichen „Made with Mapsurvey“ lässt sich in jeder Umfrage ausschalten.
 
-Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten; für die API, Websites, Berichte, Kartenstile oder das Erfassen von Papierantworten brauchen Sie kein Pro. Die vollständige Aufteilung steht unter [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten; für die API, Websites, Berichte, Kartenstile oder das Erfassen von Papierantworten brauchen Sie kein Pro. Pro umfasst keine Mitarbeit unseres Teams an Ihrer Umfrage: Dafür führen Sie ein Project mit uns durch. Die vollständige Aufteilung steht unter [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 
 ## Bevor Sie beginnen
 
@@ -16,7 +16,7 @@ Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten; für die API, We
 
 ## Schritte
 
-1. Öffnen Sie das Kontomenü und wählen Sie **Tarif & Abrechnung**. Die Seite zeigt die Tarife nebeneinander: **Free** (Ihr aktueller Tarif), **Pro** und **Komplettservice**.
+1. Öffnen Sie das Kontomenü und wählen Sie **Tarif & Abrechnung**. Die Seite zeigt die Tarife nebeneinander: **Free** (Ihr aktueller Tarif), **Pro** und **Project**.
    <!-- screenshot: the Plan & billing page with the plan cards -->
 2. Wählen Sie auf der Karte **Pro** **Monatlich** ($49 pro Monat) oder **Jährlich** ($490 pro Jahr) und dann die Zahlungsweise:
    - **Auf Pro upgraden** öffnet den Bezahlvorgang von PayPro Global für Karte oder PayPal. Der Bezahlvorgang für den Jahrestarif bietet außerdem Banküberweisung und Bestellung (Purchase Order) an.
@@ -29,7 +29,6 @@ Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten; für die API, We
 
 - Jede Antwort jeder Umfrage ist unter „Antworten“ und in Exporten sichtbar, auch die, die eingegangen sind, während die Organisation im Free-Tarif war.
 - In den **Einstellungen** jeder Umfrage können Sie **Show the "Made with Mapsurvey" badge** (Abzeichen „Made with Mapsurvey“ anzeigen) ausschalten – für die Umfrage, die Dankeseite und die öffentliche Ergebnisseite.
-- **Full support from the Mapsurvey team** im Kontomenü und im Menü „?“ öffnet das Anfrageformular. Schreiben Sie, was das Projekt braucht: Wir bauen die Umfrage mit Ihnen auf, helfen Ihnen, Ihre Teilnehmenden zu erreichen, und erstellen den Abschlussbericht, wenn die Umfrage endet.
 
 Alles andere bleibt unverändert. Wenn Sie es sich später anders überlegen: **Switch to yearly** / **Switch to monthly** (auf jährlich / auf monatlich wechseln) wirkt ab der nächsten Abbuchung; **Cancel plan** („Tarif kündigen“) behält Pro bis zum Ende des bezahlten Zeitraums und setzt die Organisation dann auf Free zurück – jede Umfrage, jede Antwort und jede Einstellung bleibt erhalten. Rechnungen, Belege und Erstattungen finden Sie unter **Manage in PayPro customer account** („Im PayPro-Kundenkonto verwalten“).
 

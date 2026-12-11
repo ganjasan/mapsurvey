@@ -1,4 +1,4 @@
-"""Subscriptions, the raw webhook log, checkout intents and Pro help requests.
+"""Subscriptions, the raw webhook log, checkout intents and Project enquiries (ProHelpRequest).
 
 `Subscription` is a *projection* of what PayPro told us, never an opinion of
 our own: every field that decides access (`status`, `current_period_end`) is
@@ -184,7 +184,7 @@ class CheckoutIntent(models.Model):
 
 
 class ProHelpRequest(models.Model):
-    """A Pro organisation asking for the service it pays for."""
+    """A workspace asking for a Project (change free-pro-project-plans, #827); open to every plan."""
     KIND_CHOICES = (
         ('consulting', _('Project consulting')),
         ('analysis', _('Analysis of responses')),

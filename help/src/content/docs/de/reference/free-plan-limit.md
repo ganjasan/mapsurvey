@@ -24,9 +24,9 @@ Bis zum Stichtag ist der Export nicht begrenzt. Hat eine Umfrage mehr als 50 Ant
 
 ## Ihre Möglichkeiten
 
-- **Pro** – alle Antworten, kein Abzeichen „Made with Mapsurvey“ und unsere umfassende Unterstützung: Aufbau der Umfrage, Erreichen der Teilnehmenden und Abschlussbericht. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+- **Pro** – alle Antworten jeder Umfrage und kein Abzeichen „Made with Mapsurvey“. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 - **Wissenschaftliche oder gemeinnützige Arbeit** – schreiben Sie dem Gründer persönlich über den Chat (**?**-Menü → **Help & support**) oder an konuchovartem@mapsurvey.org und beschreiben Sie kurz Ihr Projekt.
-- **Agenturen und Planungsbüros**, die Projekte für Auftraggeber durchführen – für Sie gibt es ein eigenes Angebot. Fragen Sie über den Chat oder per E-Mail.
+- **Agenturen und Planungsbüros**, die Projekte für Auftraggeber durchführen – führen Sie das Projekt als [Project](/de/reference/plans-and-billing/#project) mit uns durch: eine Demo für Ihr Angebot, die gemeinsam durchgeführte Beteiligung, der Abschlussbericht und am Ende die Übergabe des Arbeitsbereichs an Ihren Auftraggeber. Anfragen unter **?** → **Run a project with us**.
 
 ## Verwandte Seiten
 

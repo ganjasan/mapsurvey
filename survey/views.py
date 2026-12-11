@@ -2813,8 +2813,8 @@ def services(request):
 
 
 def pricing(request):
-	"""`/pricing/` -- Free, Pro and Done for you, from `partials/_plan_cards.html` (change
-	pricing-page, #433). `/pro/` stays the questionnaire and is linked from here."""
+	"""`/pricing/` -- Free, Pro and Project, from `partials/_plan_cards.html` (change
+	pricing-page, #433; free-pro-project-plans, #827). `/pro/` stays the questionnaire and is linked from here."""
 	capture_signup_source(request)
 	return render(request, 'pricing.html')
 
