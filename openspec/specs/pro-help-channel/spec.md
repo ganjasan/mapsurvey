@@ -3,25 +3,6 @@
 ## Purpose
 TBD - created by archiving change paywall-payproglobal. Update Purpose after archive.
 ## Requirements
-### Requirement: The form is a Pro feature; Free organisations see the offer
-`/org/<slug>/help/` SHALL render the request form for members of organisations whose plan includes
-`pro_help`. For members of other organisations it SHALL render the service description with, for
-the owner or an admin, an Upgrade link to Plan & billing, and for other members an "ask your
-organisation owner" note; it SHALL say nothing about a trial. It SHALL reject POSTs from
-organisations whose plan lacks `pro_help` with HTTP 403 and store nothing.
-
-#### Scenario: Pro member opens the page
-- **WHEN** an editor of a Pro organisation opens `/org/<slug>/help/`
-- **THEN** the request form is rendered
-
-#### Scenario: Free owner opens the page
-- **WHEN** the owner of a Free organisation opens the page
-- **THEN** the service description and the Upgrade link are rendered, no form, and no "trial"
-
-#### Scenario: Free POST
-- **WHEN** a member of a Free organisation POSTs to the page
-- **THEN** the response is HTTP 403 and nothing is stored
-
 ### Requirement: A request records what is needed to act on it
 The form SHALL collect `kind` (consulting / analysis / report / other), an optional survey of the
 organisation, a message (required, max 5000 characters) and a preferred contact (email prefilled
@@ -58,20 +39,34 @@ whether a survey was attached, keyed on the requester.
 - **WHEN** a request is stored
 - **THEN** `pro_help_requested` is emitted once
 
-### Requirement: The service is named by what the creator gets, beside free support
-The `pro_help` feature label SHALL be "Our full support: building the survey, reaching respondents
-and the final report" (one registry string, `billing/features.py`, followed by the plan cards, Plan
-& billing, `/pricing/`, the landings and the help centre). Every menu entry point to
-`/org/<slug>/help/` (the "?" menu, the account menus of both base templates) SHALL carry
-`{% pro_badge org "pro_help" %}`, and SHALL sit below a free entry "Suggest an idea or report a bug"
-without a Pro mark, which opens the support chat (`openSupportChat(event, {topic:
-'feature_request'})`) or, without the chat, the support e-mail. The help page SHALL say in one line
-what the support covers: building the survey with the creator, getting it to respondents, and the
-final report when it closes.
+### Requirement: The form is the Project enquiry, open to every workspace
+`/org/<slug>/help/` SHALL render the request form, headed "Run a project with us", for every
+member of the organisation whatever its plan. It SHALL say in one line what a Project covers:
+the proposal built with the creator, the engagement run together, the final report, and the
+workspace and its data handed to their client at the end. It SHALL link to `/services/`, SHALL
+carry no Pro mark and SHALL say nothing about a trial. Non-members SHALL get HTTP 403.
+
+#### Scenario: Free member opens the page
+- **WHEN** an editor of a Free organisation opens `/org/<slug>/help/`
+- **THEN** the form is rendered under "Run a project with us", with no Pro mark and no Upgrade link
+
+#### Scenario: Free member submits
+- **WHEN** a member of a Free organisation submits a valid request
+- **THEN** a `ProHelpRequest` row is stored and the page confirms receipt
+
+#### Scenario: Outsider
+- **WHEN** a user who is not a member of the organisation opens or POSTs to the page
+- **THEN** the response is HTTP 403 and nothing is stored
+
+### Requirement: The menu offers the Project beside free support
+Every menu entry SHALL link to `/org/<slug>/help/` (the "?" menu, the account menus of both base
+templates) as "Run a project with us" without a Pro mark, and SHALL sit below a free
+entry "Suggest an idea or report a bug", which opens the support chat (`openSupportChat(event,
+{topic: 'feature_request'})`) or, without the chat, the support e-mail.
 
 #### Scenario: Menu on a Free workspace
 - **WHEN** a member of a Free workspace opens the "?" menu
-- **THEN** "Suggest an idea or report a bug" is listed without a Pro mark, followed by the support entry with the locked Pro mark
+- **THEN** "Suggest an idea or report a bug" is listed, followed by "Run a project with us", neither with a Pro mark
 
 #### Scenario: Ideas stay free
 - **WHEN** a member of a Free workspace clicks "Suggest an idea or report a bug"

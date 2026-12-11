@@ -14,11 +14,11 @@ rendered. No PayPro API or network call SHALL occur, and nothing SHALL be counte
 
 #### Scenario: Organisation without subscription
 - **WHEN** an organisation has no `Subscription` and no grant
-- **THEN** plan is `free`, state `none`, `until` is `None`, `has('api')` is true and `has('unbranded')` and `has('pro_help')` are false
+- **THEN** plan is `free`, state `none`, `until` is `None`, `has('api')` is true and `has('unbranded')` is false
 
 #### Scenario: Active Pro
 - **WHEN** the current subscription is `active` with `current_period_end` in the future
-- **THEN** plan is `pro`, state `active`, and features contains `unbranded`, `pro_help` and `api`
+- **THEN** plan is `pro`, state `active`, and features contains `unbranded` and `api`
 
 #### Scenario: A live grant keeps a badge off
 - **WHEN** a Free organisation holds a live grant with an `unbranded` allowance row
@@ -44,9 +44,10 @@ The organisation SHALL be Pro while `now < current_period_end` in states `active
 ### Requirement: Features are declared in a registry, not in columns
 Plan capabilities SHALL be declared in `billing/features.py` as named entries mapping a feature
 key to the plans that include it and a human label. Adding a feature SHALL require only a new
-registry entry. The registry SHALL contain `unbranded` and `pro_help` for plan `pro` only, and
-`api`, `operator_entry`, `map_styles`, `sites`, `budget_map` and `reports` for plans `free` and
-`pro`. The registry SHALL hold no trial allowances.
+registry entry. The registry SHALL contain `unbranded` for plan `pro` only, and `api`,
+`operator_entry`, `map_styles`, `sites`, `budget_map` and `reports` for plans `free` and `pro`.
+Hands-on help is the Project, sold after a conversation, and SHALL NOT be a registry feature. The
+registry SHALL hold no trial allowances.
 
 #### Scenario: Registry drives the feature set
 - **WHEN** a new key `custom_domain` is added to the registry for plan `pro`
@@ -54,7 +55,11 @@ registry entry. The registry SHALL contain `unbranded` and `pro_help` for plan `
 
 #### Scenario: Opened features are on the free plan
 - **WHEN** `features_for_plan('free')` is read
-- **THEN** it contains `api`, `operator_entry`, `map_styles`, `sites`, `budget_map` and `reports`, and neither `unbranded` nor `pro_help`
+- **THEN** it contains `api`, `operator_entry`, `map_styles`, `sites`, `budget_map` and `reports`, and not `unbranded`
+
+#### Scenario: Pro adds only the unbranded survey
+- **WHEN** `features_for_plan('pro') - features_for_plan('free')` is read
+- **THEN** it is exactly `{'unbranded'}`
 
 ### Requirement: Views and templates gate on features through shared helpers
 A view decorator `require_feature(key)` SHALL return HTTP 403 with an upgrade hint for
@@ -64,7 +69,7 @@ states set earlier. Controls that offer a new use SHALL be decided by `has`. The
 say nothing about a trial.
 
 #### Scenario: Decorator blocks a Free organisation
-- **WHEN** a member of a Free organisation requests a view decorated with `require_feature("pro_help")`
+- **WHEN** a member of a Free organisation requests a view decorated with `require_feature("unbranded")`
 - **THEN** the response is HTTP 403, its body links to the billing page and contains no "trial"
 
 #### Scenario: Decorator admits an opened feature

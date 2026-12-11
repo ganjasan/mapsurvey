@@ -5,19 +5,22 @@ TBD - created by archiving change expert-help-service-page. Update Purpose after
 ## Requirements
 ### Requirement: Public expert-help service page
 
-The system SHALL serve a public page at `/services/` that describes optional paid
-help with survey design and getting responses. The page SHALL render for
-anonymous visitors, extend the landing layout, state clearly that the platform
-itself stays free and open source, present the help as two tiers (launch help and
-a done-with-you engagement), and provide a call-to-action that opens an email to
-`konuchovartem@mapsurvey.org` to request a call. The path SHALL be allowed in
-`robots.txt`.
+The system SHALL serve a public page at `/services/` that describes the **Project**: a participation
+project run with the Mapsurvey team. The page SHALL render for anonymous visitors, extend the
+landing layout, and walk through the project in order: send the tender and get a demo for the
+proposal (free), win the project, run the engagement together, prepare the final report, and hand
+the workspace with all its data to the client. It SHALL say that a Project is priced per project
+and link to `/pricing/` for the figure, SHALL say that teams who run surveys themselves can stay
+on Free or take Pro, and SHALL provide a call-to-action linking to `/demo/?src=services`. It SHALL
+state no price figure. The path SHALL be allowed in `robots.txt`.
 
 #### Scenario: Anonymous visitor loads the services page
 
 - **WHEN** an unauthenticated visitor requests `/services/`
-- **THEN** the response is HTTP 200 and includes the service headline, the "still
-  free / open source" reassurance, both help tiers, and the mailto call-to-action.
+- **THEN** the response is HTTP 200 with the headline "Run your engagement project with us", the
+  steps from the tender to the handoff, the link to `/pricing/` and the call-to-action to
+  `/demo/?src=services`
+- **AND** the page contains no `$`
 
 #### Scenario: Page is crawlable
 
