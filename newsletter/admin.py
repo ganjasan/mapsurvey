@@ -24,7 +24,7 @@ class CampaignAdmin(admin.ModelAdmin):
     list_display = ('subject', 'status', 'total_sent', 'total_opened', 'recipient_count_display', 'created_at', 'sent_at')
     list_filter = ('status',)
     readonly_fields = ('status', 'total_sent', 'total_opened', 'cursor_user_id', 'sent_at', 'created_by')
-    fields = ('subject', 'preheader', 'body_html', 'status', 'created_by', 'sent_at', 'total_sent', 'total_opened', 'cursor_user_id')
+    fields = ('subject', 'preheader', 'body_html', 'reply_to', 'recipients_data', 'status', 'created_by', 'sent_at', 'total_sent', 'total_opened', 'cursor_user_id')
     inlines = [CampaignRecipientInline]
     change_form_template = 'newsletter/admin/campaign_change_form.html'
 
@@ -50,7 +50,7 @@ class CampaignAdmin(admin.ModelAdmin):
         from .email_renderer import _personalize
         campaign = get_object_or_404(Campaign, pk=pk)
         html = render_to_string('newsletter/email_campaign.html', {
-            'body_html': _personalize(campaign.body_html, request.user),
+            'body_html': _personalize(campaign.body_html, request.user, campaign.sample_values()),
             'preheader': campaign.preheader,
             'unsubscribe_url': '#',
             'pixel_url': '',
@@ -74,7 +74,7 @@ class CampaignAdmin(admin.ModelAdmin):
         # Use request user as the recipient context
         preference, _ = NewsletterPreference.objects.get_or_create(user=request.user)
 
-        msg = render_campaign_email(campaign, request.user, preference)
+        msg = render_campaign_email(campaign, request.user, preference, values=campaign.sample_values())
         msg.to = [form.cleaned_data['email']]
         try:
             msg.send()

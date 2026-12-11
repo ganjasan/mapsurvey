@@ -28,6 +28,19 @@ class Campaign(models.Model):
     subject = models.CharField(max_length=998)
     preheader = models.CharField(max_length=150, blank=True)
     body_html = models.TextField(blank=True)
+    reply_to = models.EmailField(
+        blank=True,
+        help_text='Reply-To address; empty = replies go to the From address.',
+    )
+    recipients_data = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text=(
+            'Empty = every confirmed, subscribed account. Otherwise '
+            '{"<user id>": {"<key>": "<text>"}}: only these users receive the '
+            'campaign, and {key} in the body is replaced by their text (escaped).'
+        ),
+    )
     status = models.CharField(max_length=10, choices=CAMPAIGN_STATUS_CHOICES, default='draft')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -58,11 +71,33 @@ class Campaign(models.Model):
         from survey.email_verification import confirmed_q
         # Confirmed addresses only: an unconfirmed one may be a typo or someone
         # else's (change login-grace-period); `is_active` alone is just "not banned".
-        return (
+        qs = (
             User.objects.filter(confirmed_q(), is_active=True)
             .exclude(newsletter_preference__is_unsubscribed=True)
             .order_by('pk')
         )
+        if self.recipients_data:
+            # A chosen list narrows the audience; the rules above still apply.
+            qs = qs.filter(pk__in=[int(k) for k in self.recipients_data])
+        return qs
+
+    def placeholder_keys(self):
+        return sorted({k for values in (self.recipients_data or {}).values() for k in values})
+
+    def recipient_values(self, user):
+        """Per-recipient placeholder values; a key the user has no value for is ''
+        (so a placeholder never reaches the email as literal `{key}`)."""
+        own = (self.recipients_data or {}).get(str(user.pk), {})
+        return {k: own.get(k) or '' for k in self.placeholder_keys()}
+
+    def sample_values(self):
+        """Values for the admin preview and test send: the first recipient who
+        has every placeholder filled, so the fullest variant is what is checked."""
+        keys = self.placeholder_keys()
+        for values in (self.recipients_data or {}).values():
+            if all(values.get(k) for k in keys):
+                return {k: values[k] for k in keys}
+        return {k: '' for k in keys}
 
     def get_recipient_count(self):
         return self.get_recipient_queryset().count()
