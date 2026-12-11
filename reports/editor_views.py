@@ -110,13 +110,11 @@ def paywall(request, organization, surface='editor'):
 
 def _gated(request, organization):
     """None when this request may go on: a read always may, a write when the workspace has the
-    Reports feature (or starts its trial with it). Otherwise the upgrade page."""
-    from billing import trial
+    Reports feature. Otherwise the upgrade page."""
     from reports import gate
     if request.method != 'POST':
         return None
     if gate.use(organization, request.user):
-        trial.flash_started(request, organization)
         return None
     return paywall(request, organization)
 

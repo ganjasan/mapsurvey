@@ -1,4 +1,4 @@
-"""Object lookups every route makes: the survey at a role, gated on Pro, and
+"""Object lookups every route makes: the survey at a role, gated on the plan, and
 nested ids always through that survey (integer ids are IDORs otherwise)."""
 from survey.layers import layers_for
 from survey.models import Question, SurveySection

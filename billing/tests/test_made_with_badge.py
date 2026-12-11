@@ -24,7 +24,7 @@ from ..models import (
     STATUS_SUSPENDED, STATUS_TERMINATED, BillingEvent, CheckoutIntent, ProHelpRequest, Subscription,
 )
 from ..tasks import notify_lapsed
-from .helpers import PPG_IP, PPG_SETTINGS, make_org, make_sub as _sub, payload, post_ipn, sign, trial_used_elsewhere
+from .helpers import PPG_IP, PPG_SETTINGS, make_org, make_sub as _sub, payload, post_ipn, sign
 
 
 @override_settings(**PPG_SETTINGS)
@@ -60,11 +60,10 @@ class BrandingGateTest(TestCase):
 
     def test_settings_form_ignores_value_without_entitlement(self):
         """
-        GIVEN a Free organisation's survey with show_branding=True, whose owner already used their Pro trial
+        GIVEN a Free organisation's survey with show_branding=True
         WHEN the settings form is submitted with show_branding unchecked
         THEN the stored value stays True; a Pro organisation's form stores False
         """
-        trial_used_elsewhere(self.org)
         data ={'name': 'badge_survey', 'redirect_url': '#', 'visibility': 'private', 'basemaps': '["streets"]',
                 'default_basemap': 'streets'}
         form = SurveyHeaderForm(data, instance=self.survey)
@@ -80,17 +79,18 @@ class BrandingGateTest(TestCase):
 
 
 @override_settings(**PPG_SETTINGS)
-class BrandingTrialTest(TestCase):
-    """The badge under a Pro trial (change pro-trial-allowances): one switch-off, counted in the service."""
+class BrandingGrantTest(TestCase):
+    """A badge switched off under the retired Pro trial stays off until the grant expires
+    (change open-features-drop-trial, owner 2026-12-11); nothing is counted."""
 
     DATA = {'redirect_url': '#', 'visibility': 'private', 'basemaps': '["streets"]', 'default_basemap': 'streets'}
 
     def setUp(self):
-        from ..trial import claim
+        from .helpers import live_grant
         self.org, self.owner = make_org()
-        self.a = SurveyHeader.objects.create(organization=self.org, name='survey_a')
+        self.a = SurveyHeader.objects.create(organization=self.org, name='survey_a', show_branding=False)
         self.b = SurveyHeader.objects.create(organization=self.org, name='survey_b')
-        self.grant = claim(self.org, self.owner)
+        self.grant = live_grant(self.org, 'unbranded')
 
     def _save(self, survey, show_branding):
         from survey.services import surveys as svc
@@ -102,92 +102,38 @@ class BrandingTrialTest(TestCase):
         ents.forget(survey.organization)
         return svc.update_settings(Actor(user=self.owner), survey, data)
 
-    def _used(self):
-        return self.grant.allowances.get(feature='unbranded').used
-
-    def test_one_switch_off_then_refused(self):
+    def test_no_new_switch_off_under_a_grant(self):
         """
-        GIVEN a Free workspace whose live trial allows one unbranded survey
-        WHEN the badge is switched off on survey A, then on survey B
-        THEN A is stored unbranded and the allowance is spent; B's save keeps the badge and spends nothing
+        GIVEN a Free workspace holding a live grant with unbranded, and survey B with the badge on
+        WHEN B's badge is switched off
+        THEN the switch is disabled and B keeps the badge
         """
-        self._save(self.a, False)
-        self.a.refresh_from_db()
-        self.assertFalse(self.a.show_branding)
-        self.assertEqual(self._used(), 1)
-        self._save(self.b, False)   # the switch is disabled now: the value is ignored, not an error
-        self.b.refresh_from_db()
-        self.assertTrue(self.b.show_branding)
-        self.assertEqual(self._used(), 1)
-
-    def test_exhausted_between_render_and_save_is_a_field_error(self):
-        """
-        GIVEN two settings forms built while one switch-off was left (two tabs)
-        WHEN both switch the badge off
-        THEN the first is stored, the second raises ValidationFailed on show_branding and keeps the badge
-        """
-        from survey.services import surveys as svc
-        from survey.services.context import Actor
-        from survey.services.errors import ValidationFailed
         ents.forget(self.org)
-        self.b.refresh_from_db()
-        stale = SurveyHeaderForm(dict(self.DATA, name=self.b.name), instance=self.b)
-        self.assertFalse(stale.fields['show_branding'].disabled)
-        self._save(self.a, False)
-        with mock.patch.object(svc, 'bind', return_value=stale), self.assertRaises(ValidationFailed) as cm:
-            svc.update_settings(Actor(user=self.owner), self.b, {})
-        self.assertIn('show_branding', cm.exception.fields)
+        self.assertTrue(SurveyHeaderForm(instance=self.b).fields['show_branding'].disabled)
+        self._save(self.b, False)
         self.b.refresh_from_db()
         self.assertTrue(self.b.show_branding)
-        self.assertEqual(self._used(), 1)
 
-    def test_switch_back_on_refunds_nothing(self):
+    def test_switched_off_survey_can_turn_the_badge_back_on(self):
         """
-        GIVEN survey A was switched off under the trial, spending its only switch-off
-        WHEN A's badge is switched back on
-        THEN A stores the badge, the allowance still reads 1 used, and B's form keeps the switch disabled
+        GIVEN survey A, unbranded under the grant
+        WHEN its settings form is built and saved checked
+        THEN the switch is enabled and A stores the badge; then the switch is disabled
         """
-        self._save(self.a, False)
+        ents.forget(self.org)
+        self.assertFalse(SurveyHeaderForm(instance=self.a).fields['show_branding'].disabled)
         self._save(self.a, True)
         self.a.refresh_from_db()
         self.assertTrue(self.a.show_branding)
-        self.assertEqual(self._used(), 1)
         ents.forget(self.org)
-        self.b.refresh_from_db()
-        self.assertTrue(SurveyHeaderForm(instance=self.b).fields['show_branding'].disabled)
+        self.assertTrue(SurveyHeaderForm(instance=self.a).fields['show_branding'].disabled)
 
-    def test_already_off_survey_can_turn_badge_back_on_after_exhaustion(self):
+    def test_badge_returns_when_the_grant_expires(self):
         """
-        GIVEN survey A is unbranded and the trial's switch-off is spent
-        WHEN A's settings form is built and saved unchecked again
-        THEN the switch is enabled (so the badge can be turned back on) and nothing more is spent
-        """
-        self._save(self.a, False)
-        self.a.refresh_from_db()
-        ents.forget(self.org)
-        self.assertFalse(SurveyHeaderForm(instance=self.a).fields['show_branding'].disabled)
-        self._save(self.a, False)
-        self.assertEqual(self._used(), 1)
-
-    def test_pro_switch_off_spends_nothing(self):
-        """
-        GIVEN a workspace that is Pro and also holds a live trial
-        WHEN the badge is switched off on two surveys
-        THEN both are stored unbranded and the allowance is untouched
-        """
-        _sub(self.org)
-        self._save(self.a, False)
-        self._save(self.b, False)
-        self.assertEqual(self._used(), 0)
-
-    def test_badge_returns_when_the_trial_expires(self):
-        """
-        GIVEN survey A was switched unbranded during the trial
-        WHEN the trial's expires_at passes
+        GIVEN survey A unbranded under a live grant
+        WHEN the grant's expires_at passes
         THEN the badge renders again on the next request, with no data change
         """
-        self._save(self.a, False)
-        self.a.refresh_from_db()
         t = Template('{% include "partials/_made_with_mapsurvey.html" with medium="thanks" %}')
         ents.forget(self.org)
         self.a.organization = self.org

@@ -9,7 +9,6 @@ You end up with paper sheets, interview notes or field observations in your surv
 
 ## Before you start
 
-- Your organisation is on **Pro**. Without Pro the **Enter a response** button shows a lock.
 - You have the **editor** role or higher on the survey.
 - You know which version of the survey the paper form was printed from, if you changed the survey since.
 
@@ -47,4 +46,3 @@ Respondents never see it, and on the entry form it behaves like any other questi
 - [Print a paper form](/how-to/print-a-paper-form/)
 - [Export responses](/how-to/export-responses/)
 - [Edit a published survey](/how-to/edit-a-published-survey/)
-- [Upgrade to Pro](/how-to/upgrade-to-pro/)

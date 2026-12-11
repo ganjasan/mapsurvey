@@ -15714,3 +15714,28 @@ msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "e altro %(n)s sondaggio"
 msgstr[1] "e altri %(n)s sondaggi"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Supporto completo dal team di Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Il nostro supporto completo: creazione del sondaggio, raggiungimento dei rispondenti e report finale"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Il tuo spazio di lavoro ha il nostro supporto completo: creiamo il sondaggio con te, ti aiutiamo a raggiungere i rispondenti e prepariamo il report finale alla chiusura. Dicci di cosa ha bisogno il progetto e ti risponderemo con un piano e, se utile, un momento per parlarne."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Uno spazio di lavoro Pro ha il supporto completo del team di Mapsurvey: creiamo il sondaggio con te, ti aiutiamo a raggiungere i rispondenti e prepariamo il report finale alla chiusura."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Tutte le altre funzionalità di Mapsurvey sono gratuite in ogni piano."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Un token consente a uno script, a uno strumento GIS o a un agente IA di agire per tuo conto, con le autorizzazioni che scegli e negli spazi di lavoro che consenti."

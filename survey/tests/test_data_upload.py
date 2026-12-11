@@ -197,16 +197,25 @@ class PrivateOnArrivalTest(_UploadFixture):
 class LimitsAndVisibilityTest(_UploadFixture):
     """Requirements: uploads respect the workspace's limits; workspace datasets for every member."""
 
-    def test_too_large_for_free_is_refused_before_any_job(self):
+    def test_too_large_is_refused_before_any_job(self):
         """
-        GIVEN a Free workspace
-        WHEN a 12 MB file is uploaded
-        THEN no job is created and the message names the 10 MB limit
+        GIVEN a Free workspace (one limit for every plan since #823)
+        WHEN a file just over 50 MB is uploaded
+        THEN no job is created and the message names the 50 MB limit
         """
         response = self.client.post('/editor/data/upload/',
-                                    {'file': SimpleUploadedFile('big.csv', b'0' * (12 * 1024 * 1024))}, follow=True)
+                                    {'file': SimpleUploadedFile('big.csv', b'0' * (50 * 1024 * 1024 + 1))}, follow=True)
         self.assertFalse(DataImportJob.objects.exists())
-        self.assertContains(response, '10 MB')
+        self.assertContains(response, '50 MB')
+
+    def test_free_gets_what_pro_had(self):
+        """
+        GIVEN the upload limits
+        WHEN they are read for a Free workspace
+        THEN they are 50 MB and 100,000 features
+        """
+        from data.tasks import limits_for
+        self.assertEqual(limits_for(self.org), (50 * 1024 * 1024, 100000))
 
     def test_every_member_sees_an_upload(self):
         """

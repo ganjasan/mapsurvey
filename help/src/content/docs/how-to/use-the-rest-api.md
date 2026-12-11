@@ -9,9 +9,8 @@ The REST API does over HTTP what you do in the editor: create a survey, add sect
 questions, publish it, and read or export its responses. Use it from a script, a reporting
 pipeline, a QGIS workflow or your own app.
 
-**The API is a Pro feature.** Calls on a survey need the workspace that owns it to be on Pro;
-anywhere else they answer `pro_required`. See [Plans and billing](/reference/plans-and-billing/).
-Every endpoint and field is listed in the [REST API reference](/reference/api/).
+The API is part of every plan, Free included. Every endpoint and field is listed in the
+[REST API reference](/reference/api/).
 
 ## Before you start
 
@@ -98,7 +97,6 @@ Respondents keep the live survey until you publish. See
 Every error is `{"error": "<code>", "detail": "<text>"}`. Branch on `error`, never on `detail`.
 The ones you will meet first:
 
-- `pro_required` — the survey's workspace is not on Pro; `upgrade_url` is its billing page.
 - `scope_missing` — the token lacks a permission; create one that has it.
 - `validation` — `fields` says which field is wrong and why. A field the API does not know is
   refused by name, so a typo never passes silently.

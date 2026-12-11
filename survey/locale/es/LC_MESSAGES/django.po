@@ -15732,3 +15732,28 @@ msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "y %(n)s encuesta más"
 msgstr[1] "y %(n)s encuestas más"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Apoyo completo del equipo de Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Nuestro apoyo completo: crear la encuesta, llegar a los encuestados y el informe final"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Su espacio de trabajo cuenta con nuestro apoyo completo: creamos la encuesta con usted, le ayudamos a llegar a sus encuestados y preparamos el informe final cuando se cierra. Cuéntenos qué necesita el proyecto y le responderemos con un plan y, si es útil, un momento para hablar."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Un espacio de trabajo Pro cuenta con el apoyo completo del equipo de Mapsurvey: creamos la encuesta con usted, le ayudamos a llegar a sus encuestados y preparamos el informe final cuando se cierra."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Todas las demás funciones de Mapsurvey son gratuitas en todos los planes."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Un token permite que un script, una herramienta SIG o un agente de IA actúe en su nombre, con los permisos que elija y en los espacios de trabajo que permita."

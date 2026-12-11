@@ -10,9 +10,6 @@ claude.ai's connector dialogs only know how to **sign you in**. Mapsurvey suppor
 app sends you to a Mapsurvey page, you check what it asks for and press **Allow**, and the app
 gets its own keys — limited to the permissions you allowed, revocable from your account at any time.
 
-**The API is a Pro feature.** You can connect an app on any plan; calls on a survey answer
-`pro_required` until that survey's workspace is on Pro.
-
 ## What the Allow page shows
 
 - **The host first.** The address the app will send you back to (for example `claude.ai`) is the
@@ -21,7 +18,7 @@ gets its own keys — limited to the permissions you allowed, revocable from you
   with Allow. **Publishing and deleting** are switches, off unless you turn them on: those calls
   cannot be undone. **Approving, holding or rejecting responses** is a switch too: it can be
   changed back, but rejected responses leave exports and public results.
-- **Where.** Every workspace you belong to, in a folded table with the Pro workspaces first.
+- **Where.** Every workspace you belong to, in a folded table with each one's plan.
 
 Press **Cancel** to send the app away with nothing. Once you allowed an app, it will not ask
 again unless it wants more than you granted.
@@ -57,7 +54,5 @@ access at once; the app will have to ask again.
 
 - **"This app cannot connect"** with an error code — the app sent a request Mapsurvey refuses
   (an address it did not register, a missing PKCE challenge). Tell the app's maker the code.
-- **The app connected but every call fails with `pro_required`** — the survey's workspace is on
-  Free. See [Plans and billing](/reference/plans-and-billing/).
 - **You expected to be asked and were not** — you allowed this app before with the same
   permissions. Disconnect it to be asked again.

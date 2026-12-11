@@ -11,7 +11,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey.map_styles import io as style_io
 from survey.map_styles import tasks as style_tasks
 from survey.models import MapStyle, MapStyleVersion, Membership
@@ -177,15 +177,15 @@ class ImportTest(_IoFixture):
         self.assertContains(response, 'no name')
         self.assertEqual(MapStyle.objects.filter(organization=self.org).count(), 1)
 
-    def test_free_workspace_with_spent_trial(self):
+    def test_refused_when_the_feature_is_pro_only(self):
         """
-        GIVEN a Free workspace whose map_styles allowance is spent
+        GIVEN a Free workspace and a registry in which map_styles is Pro-only
         WHEN an import is posted
         THEN the Pro-required page answers and nothing is created
         """
         from billing.models import Subscription
         Subscription.objects.filter(organization=self.org).delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('map_styles'))
         response = self.client.post(self.import_url, {'file': _file(_doc(name='Blocked'))})
         self.assertEqual(response.status_code, 403)
         self.assertFalse(MapStyle.objects.filter(organization=self.org, name='Blocked').exists())

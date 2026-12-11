@@ -8,7 +8,8 @@ file, so taking the price off the site or changing it is one edit here.
 Params: surface = "public" (default) | "billing"; prefix = id prefix, unique per page.
 On "billing" the parent context carries org, is_owner, entitlements and products_configured
 (billing.views.org_billing), and the period radios belong to the checkout form through `form=`.
-Pro bullets are the labels of the Pro features in billing/features.py.
+Bullets follow billing/features.py: the Free card adds the features every plan has, the Pro card
+lists the features only Pro has (change open-features-drop-trial).
 {% endcomment %}
 {% with p=prefix|default:"plans" %}
 <link rel="stylesheet" href="{% static 'css/plan_cards.css' %}">
@@ -34,6 +35,8 @@ Pro bullets are the labels of the Pro features in billing/features.py.
         <li>{% trans "Survey text in 75 languages" %}</li>
         <li>{% trans "Responses map, filters, heat maps, charts and public results pages" %}</li>
         <li>{% trans "Export as GeoJSON, CSV, Excel, GeoPackage, Shapefile or KML" %}</li>
+        {% plan_feature_labels 'free' as free_features %}
+        {% for label in free_features %}<li>{{ label }}</li>{% endfor %}
         <li>{% trans "Self-host the open-source code (AGPLv3)" %}</li>
       </ul>
       <div class="plan-card__actions">
@@ -63,7 +66,7 @@ Pro bullets are the labels of the Pro features in billing/features.py.
       <ul class="plan-card__features">
         <li class="plan-card__features-base">{% trans "Everything in Free" %}</li>
         <li>{% trans "Every response of every survey to see and export" %}</li>
-        {% plan_feature_labels 'pro' as pro_features %}
+        {% plan_feature_labels 'pro' only=True as pro_features %}
         {% for label in pro_features %}<li>{{ label }}</li>{% endfor %}
       </ul>
       <div class="plan-card__actions">

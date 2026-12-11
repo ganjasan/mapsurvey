@@ -1,7 +1,7 @@
 """List — and freeze — the published live reports of workspaces without the Reports feature
 (change reports-pro, #709).
 
-Reports is a Pro module; a published report of a workspace without it is served as a frozen
+Every plan has Reports since change open-features-drop-trial; a published report of a workspace without it would be served as a frozen
 snapshot. `reports.gate.freeze_if_lapsed` does that the first time such a report is opened; this
 command does it for all of them at once, so that on ship day every snapshot carries the ship day's
 date, and `--dry-run` gives the count for the letter to their owners.

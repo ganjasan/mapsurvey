@@ -246,18 +246,12 @@ class AgentPageTest(TestCase):
         self.assertNotIn('?from=start', panel)
         self.assertIn('data-select="claude"', panel)
 
-    def test_pro_notice_on_free_only(self):
+    def test_no_pro_notice_on_free(self):
         """
-        GIVEN a workspace on Free, then the same workspace on Pro
+        GIVEN a workspace on Free (every plan has the API and MCP since #823)
         WHEN the page is opened
-        THEN the notice and the plans link show on Free and not on Pro
+        THEN no Pro notice is shown
         """
-        from billing.tests.helpers import make_sub
-        html = self.client.get(reverse('editor_survey_start_agent')).content.decode()
-        self.assertIn('class="ag-pro"', html)
-        self.assertIn(reverse('org_billing', args=[self.org.slug]), html)
-
-        make_sub(self.org)
         html = self.client.get(reverse('editor_survey_start_agent')).content.decode()
         self.assertNotIn('class="ag-pro"', html)
 

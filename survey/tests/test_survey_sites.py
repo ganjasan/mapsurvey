@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from billing.models import STATUS_FINISHED
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey import sites
 from survey.content_screening import confirm_phishing
 from survey.models import (
@@ -435,25 +435,27 @@ class SitePublicPageTest(SiteTestBase):
 
 class SiteProGateTest(SiteTestBase):
     def test_free_workspace_refused(self):
-        """GIVEN a Free workspace whose owner's trial is used elsewhere
+        """GIVEN a Free workspace and a registry in which the feature is Pro-only
         WHEN an editor tries to create a site
         THEN the response is 403 with the feature page and no site exists"""
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('sites'))
         self.login(self.editor)
         r = self.client.post(reverse('editor_site_create'), {'title': 'New'})
         self.assertEqual(r.status_code, 403)
         self.assertTemplateUsed(r, 'billing/feature_required.html')
         self.assertFalse(Site.objects.filter(title='New').exists())
 
-    def test_trial_allows_one_site(self):
-        """GIVEN a Free workspace that has never had a trial
+    def test_free_workspace_creates_sites(self):
+        """GIVEN a Free workspace (every plan has Sites since #823)
         WHEN an editor creates two sites
-        THEN the first starts the trial and is created; the second is refused"""
+        THEN both are created and no grant is written"""
+        from billing.models import EntitlementGrant
         self.sub.delete()
         self.login(self.editor)
         self.assertEqual(self.client.post(reverse('editor_site_create'), {'title': 'First'}).status_code, 302)
-        self.assertEqual(self.client.post(reverse('editor_site_create'), {'title': 'Second'}).status_code, 403)
+        self.assertEqual(self.client.post(reverse('editor_site_create'), {'title': 'Second'}).status_code, 302)
+        self.assertFalse(EntitlementGrant.objects.exists())
 
     def test_lapsed_keeps_page(self):
         """GIVEN a site published under Pro whose subscription then ended
@@ -464,7 +466,7 @@ class SiteProGateTest(SiteTestBase):
         self.sub.status = STATUS_FINISHED
         self.sub.current_period_end = timezone.now() - timedelta(days=1)
         self.sub.save()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('sites'))
         self.client.logout()
         self.assertEqual(self.client.get('/p/riverside-park-plan/').status_code, 200)
         self.login(self.editor)
@@ -965,7 +967,7 @@ class SiteEventTest(SiteTestBase):
         THEN they are deleted"""
         self.register()
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('sites'))
         self.login(self.editor)
         self.client.post(reverse('editor_site_attendees_remove', args=[self.site.uuid, self.block.pk]),
                          {'registration': 'all'})
@@ -1144,7 +1146,7 @@ class SiteCanvasBuilderTest(SiteTestBase):
             self.assertIn('<fieldset disabled', html)
             self.assertIn('data-may-edit=""', html)
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('sites'))
         self.login(self.editor)
         html = self.client.get(self.url('editor_site')).content.decode()
         self.assertNotIn('class="lb-tools"', html)
@@ -1626,12 +1628,12 @@ class SiteDuplicateTest(SiteTestBase):
         self.assertEqual(Site.objects.count(), 1)
 
     def test_free_workspace_refused(self):
-        """GIVEN a workspace without Pro whose trial is used
+        """GIVEN a workspace without Pro and a registry in which Sites is Pro-only
         WHEN an editor duplicates a site
         THEN no site is created"""
         from survey.models import Site
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('sites'))
         self.client.post(self.url('editor_site_duplicate'))
         self.assertEqual(Site.objects.count(), 1)
 
@@ -2086,12 +2088,12 @@ class SiteTemplatesTest(SiteTestBase):
         self.assertEqual(Site.objects.filter(organization=self.org).count(), 1)
 
     def test_starter_is_a_sites_use(self):
-        """GIVEN a free workspace whose trial is used
+        """GIVEN a free workspace and a registry in which Sites is Pro-only
         WHEN an editor picks a starter
         THEN no site is created"""
         from survey.models import Site
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('sites'))
         self.client.post(reverse('editor_site_create'), {'template': 'starter:consultation'})
         self.assertEqual(Site.objects.count(), 1)
 

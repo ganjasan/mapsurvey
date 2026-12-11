@@ -193,17 +193,11 @@ class SurveyHeaderForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         # A disabled field keeps its initial value whatever the POST says, which
         # is exactly the "submitted values are ignored" rule for Free organisations.
-        # "May": the plan includes `unbranded` or a live Pro trial has a switch-off
-        # left (change pro-trial-allowances), or the switch-off would start the
-        # workspace's trial (change pro-trial-auto); `consumes_unbranded()` tells
-        # the service when a save spends one.
-        from billing import trial
+        # The plan decides: only a workspace whose plan includes `unbranded` may
+        # switch the badge off (change open-features-drop-trial).
         from billing.entitlements import for_organization
         org = self.instance.organization if self.instance and self.instance.pk else None
-        ent = for_organization(org) if org is not None else None
-        self.unbranded = org is not None and trial.may(org, 'unbranded')
-        self.unbranded_starts_trial = self.unbranded and not ent.may('unbranded')
-        self.unbranded_by_plan = ent is not None and ent.has('unbranded')
+        self.unbranded = org is not None and for_organization(org).has('unbranded')
         self._branding_before = bool(self.instance.show_branding) if self.instance and self.instance.pk else True
         self.fields['show_branding'].required = False
         self.fields['show_branding'].label = _('Show the "Made with Mapsurvey" badge')
@@ -284,12 +278,6 @@ class SurveyHeaderForm(forms.ModelForm):
         if not self.unbranded and self._branding_before and not value:
             return True
         return value
-
-    def consumes_unbranded(self):
-        """This save switches the badge off on a workspace whose PLAN lacks
-        `unbranded`: it spends one Pro-trial switch-off. Call after is_valid()."""
-        return (not self.unbranded_by_plan and self._branding_before
-                and self.cleaned_data.get('show_branding') is False)
 
     def clean_redirect_url(self):
         # Empty means "no redirect", which this model stores as "#".

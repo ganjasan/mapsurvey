@@ -7,7 +7,7 @@ sidebar:
 
 Mit einem persönlichen Zugriffstoken kann etwas, das kein Browser ist, in Ihrem Namen handeln: ein Python-Skript, ein QGIS-Plug-in, Claude Code, Cursor. Es trägt die Berechtigungen, die Sie auswählen, erreicht die Arbeitsbereiche, die Sie erlauben, und lässt sich mit einem Klick widerrufen.
 
-**Die API ist eine Pro-Funktion.** Tokens können Sie in jedem Tarif erstellen, aber Aufrufe für eine Umfrage antworten mit `pro_required`, bis der Arbeitsbereich, dem diese Umfrage gehört, Pro nutzt. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Tokens und die API sind in jedem Tarif enthalten, auch in Free.
 
 ## Ein Token erstellen
 
@@ -29,7 +29,7 @@ Senden Sie es als Bearer-Header:
 curl -H "Authorization: Bearer msk_…" https://mapsurvey.org/api/v1/me
 ```
 
-`/api/v1/me` antwortet mit Ihrem Benutzerkonto, jedem Arbeitsbereich, den das Token erreicht, samt Tarif und der Angabe, ob die API dort verfügbar ist, sowie den Berechtigungen des Tokens selbst. Rufen Sie es in jeder neuen Integration zuerst auf: So erfahren Sie von `pro_required`, bevor ein echter Aufruf scheitert.
+`/api/v1/me` antwortet mit Ihrem Benutzerkonto, jedem Arbeitsbereich, den das Token erreicht, samt Tarif und der Angabe, ob die API dort verfügbar ist, sowie den Berechtigungen des Tokens selbst. Rufen Sie es in jeder neuen Integration zuerst auf: So erfahren Sie, welche Arbeitsbereiche und Berechtigungen das Token tatsächlich hat, bevor ein echter Aufruf scheitert.
 
 Von dort aus führt [Die REST-API nutzen](/de/how-to/use-the-rest-api/) durch das Erstellen und Veröffentlichen einer Umfrage, und die [REST-API-Referenz](/de/reference/api/) führt jeden Endpunkt auf.
 
@@ -47,7 +47,7 @@ Ein Token kann nie mehr, als Sie selbst im Browser tun könnten. Ein Betrachter 
 
 ## Ein Token widerrufen
 
-Klicken Sie unter **API & Verbindungen** neben dem Token auf **Widerrufen**. Alles, was es verwendet, funktioniert sofort nicht mehr. Tokens enden außerdem an ihrem Ablaufdatum, und wenn ein Arbeitsbereich Pro verlässt, beantworten seine Umfragen keine API-Aufrufe mehr, bis er zurückkehrt – das Token selbst bleibt gültig.
+Klicken Sie unter **API & Verbindungen** neben dem Token auf **Widerrufen**. Alles, was es verwendet, funktioniert sofort nicht mehr. Tokens enden außerdem an ihrem Ablaufdatum.
 
 ## Limits
 

@@ -1,7 +1,7 @@
 """Spec: reports-pro (change reports-pro, #709, epic #712).
 
-Reports is a Pro module: writing a report needs the feature (by plan, by a live trial, or by
-starting the trial with that write); the editor opens read-only without it; a published report of
+Writing a report needs the Reports feature (every plan has it since #823; the refusal path is
+tested with `pro_only`); the editor opens read-only without it; a published report of
 a workspace without it is served as a frozen snapshot, never a 404; a command counts and freezes
 the affected reports.
 """
@@ -16,7 +16,7 @@ from django.utils import timezone
 from api.tests.helpers import make_free_org, make_pro_org, make_v1_survey
 from billing import entitlements as ents
 from billing.models import Subscription
-from billing.tests.helpers import trial_used_elsewhere
+from billing.tests.helpers import pro_only
 from reports.models import Report, ReportBlock
 from survey.models import Answer, Question, SurveySession
 
@@ -68,28 +68,28 @@ class WritesTest(_Plans):
         self.assertEqual(self.add_block(report).status_code, 302)
         self.assertEqual(report.blocks.count(), 3)
 
-    def test_the_first_write_starts_the_trial(self):
+    def test_a_free_workspace_writes(self):
         """
-        GIVEN an editor of a workspace that never had a trial
+        GIVEN an editor of a Free workspace (every plan has Reports since #823)
         WHEN they add a block
-        THEN the block is added and the workspace has a live trial that includes Reports
+        THEN the block is added and no grant is written
         """
+        from billing.models import EntitlementGrant
         org, owner, _survey, _q, report = self.workspace(False, 'FreshFreeOrg', 'freshfreeowner')
         self.login(owner, org)
-        self.assertFalse(ents.for_organization(org).covers('reports'))
+        self.assertTrue(ents.for_organization(org).has('reports'))
         self.assertEqual(self.add_block(report).status_code, 302)
         self.assertEqual(report.blocks.count(), 3)
-        ents.forget(org)
-        self.assertTrue(ents.for_organization(org).covers('reports'))
+        self.assertFalse(EntitlementGrant.objects.exists())
 
-    def test_after_the_trial(self):
+    def test_without_the_feature(self):
         """
-        GIVEN an editor of a free workspace whose owner's trial is over
+        GIVEN a registry in which Reports is Pro-only, and an editor of a free workspace
         WHEN they add a block, publish, save settings, create a report and import one
         THEN each is refused with the upgrade page and nothing changes
         """
         org, owner, _survey, _q, report = self.workspace(False, 'SpentFreeOrg', 'spentfreeowner')
-        trial_used_elsewhere(org)
+        self.enterContext(pro_only('reports'))
         self.login(owner, org)
         report.is_published = False
         report.save()
@@ -120,7 +120,7 @@ class ReadOnlyTest(_Plans):
         Subscription.objects.filter(organization=self.org).update(
             current_period_end=timezone.now() - timedelta(days=3))
         ents.forget(self.org)
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('reports'))
         self.login(self.owner, self.org)
 
     def test_a_lapsed_workspace_opens_its_report(self):
@@ -159,7 +159,11 @@ class ReadOnlyTest(_Plans):
 
 
 class FrozenTest(_Plans):
-    """Requirement: A report of a workspace without the feature is served frozen."""
+    """Requirement: A report of a workspace without the feature is served frozen. Every plan has
+    Reports since #823, so "without the feature" is a registry in which Reports is Pro-only."""
+
+    def setUp(self):
+        self.enterContext(pro_only('reports'))
 
     def test_a_free_workspaces_published_page(self):
         """
@@ -228,6 +232,7 @@ class CommandTest(_Plans):
     """Requirement: Affected reports can be counted and frozen at once."""
 
     def setUp(self):
+        self.enterContext(pro_only('reports'))
         _o, _u, _s, _q, self.free = self.workspace(False, 'CmdFreeOrg', 'cmdfreeowner')
         _o, _u, _s, _q, self.pro = self.workspace(True, 'CmdProOrg', 'cmdproowner')
 

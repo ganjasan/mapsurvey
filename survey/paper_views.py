@@ -7,7 +7,7 @@ responses form themselves from the copy numbers), the responses in progress, the
 stored ones, and the photos set aside. A response has its own card (its page
 slots, a drop zone, Check) and is checked page by page of the printed form.
 
-Everything is under `entry_gate` (editor role on the survey, Pro feature
+Everything is under `entry_gate` (editor role on the survey, plan feature
 `operator_entry` on its organisation, per request). Nothing here decodes an image
 or parses a PDF: the upload view hands the file to storage and enqueues the
 worker; the image view streams what the worker stored.

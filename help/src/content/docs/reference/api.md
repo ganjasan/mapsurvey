@@ -12,8 +12,8 @@ The machine-readable contract is [`/api/v1/openapi.json`](https://mapsurvey.org/
 To make your first call, see [Use the REST API](/how-to/use-the-rest-api/).
 
 **Base URL** `https://mapsurvey.org/api/v1` · **Authentication** `Authorization: Bearer <token>` —
-a [personal token](/how-to/personal-tokens/) or an OAuth 2.1 access token · **Plan** the workspace
-that owns the survey must be on [Pro](/reference/plans-and-billing/).
+a [personal token](/how-to/personal-tokens/) or an OAuth 2.1 access token · **Plan** every plan,
+Free included ([Plans and billing](/reference/plans-and-billing/)).
 
 ## Errors
 
@@ -25,7 +25,7 @@ and an unknown field in a request body is refused by name rather than ignored.
 |---|---|---|
 | `invalid_token` | 401 | No bearer token, or one that is unknown, expired or revoked. |
 | `scope_missing` | 403 | The token lacks the permission this call needs (`scope` names it). |
-| `pro_required` | 403 | The survey's workspace is not on Pro (`upgrade_url` links to its billing page). |
+| `pro_required` | 403 | The survey's workspace plan does not include this (`upgrade_url` links to its billing page). |
 | `forbidden_role` | 403 | You can see the survey but your role on it is too low (`role` names the one needed). |
 | `not_found` | 404 | Nothing there — or nothing you may see. The two are deliberately the same answer. |
 | `validation` | 422 | The body or a parameter is invalid; `fields` lists what and why. |
@@ -1303,7 +1303,7 @@ Errors: `forbidden_role`, `invalid_token`, `method_not_allowed`, `not_found`, `p
 ### `POST /surveys/{uuid}/export-link`
 
 A link to the export file, valid 15 minutes, for a person to open. Opening
-it checks again that you may read the survey and that its workspace is on Pro.
+it checks again that you may read the survey and that its workspace's plan includes the API.
 
 | Parameter | In | Type | Required |
 |---|---|---|---|

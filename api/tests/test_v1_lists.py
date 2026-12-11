@@ -77,17 +77,20 @@ class V1ListsTest(TestCase):
 
     def test_survey_list_counts_free_workspaces(self):
         """
-        GIVEN the caller owns a Pro and a Free workspace (whose owners used their Pro trial), each with a survey
-        WHEN surveys are listed
-        THEN only the Pro survey is listed and hidden_by_plan is 1
+        GIVEN the caller owns a Pro and a Free workspace, each with a survey
+        WHEN surveys are listed, then listed again with api Pro-only in the registry
+        THEN both are listed with hidden_by_plan 0; then only the Pro survey with hidden_by_plan 1
         """
-        from billing.tests.helpers import trial_used_elsewhere
+        from billing.tests.helpers import pro_only
         from survey.models import Membership
         from .helpers import make_free_org
         free, _ = make_free_org('Free', 'free_owner3')
         Membership.objects.create(user=self.owner, organization=free, role='owner')
-        trial_used_elsewhere(free)
         make_v1_survey(free, self.owner, 'free_one')
         body = self.api.get('/surveys').json()
+        self.assertEqual(sorted(s['name'] for s in body['items']), ['free_one', 'v1_survey'])
+        self.assertEqual(body['hidden_by_plan'], 0)
+        with pro_only('api'):
+            body = self.api.get('/surveys').json()
         self.assertEqual([s['name'] for s in body['items']], ['v1_survey'])
         self.assertEqual(body['hidden_by_plan'], 1)

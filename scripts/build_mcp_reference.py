@@ -36,7 +36,7 @@ and runs through the same rules as the editor. For setup, see
 |---|---|
 | Server URL | `https://mapsurvey.org/mcp` (Streamable HTTP; one request per call, no streams) |
 | Authentication | Sign in through the client (OAuth) — or a [personal token](/how-to/personal-tokens/) made for the **MCP server**, sent as `Authorization: Bearer msk_…` |
-| Plan | The workspace that owns a survey must be on [Pro](/reference/plans-and-billing/); otherwise tools on it answer `pro_required` |
+| Plan | Every plan, Free included (see [Plans and billing](/reference/plans-and-billing/)) |
 | Scope | Only surveys you own or collaborate on, within the permissions the token or the Allow page granted |
 | Limits | 600 reads and 60 writes a minute and 5,000 calls a day per token; 300 tool calls per 10 minutes per session |
 
@@ -85,7 +85,7 @@ unexpected browser origin is `403`.
 
 CODE_ROWS = (
     ('scope_missing', 'The connection lacks the permission this tool needs (`scope` names it).'),
-    ('pro_required', "The survey's workspace is not on Pro (`upgrade_url` links to its billing page)."),
+    ('pro_required', "The survey's workspace plan does not include this (`upgrade_url` links to its billing page)."),
     ('forbidden_role', 'You can see the survey but your role on it is too low (`role` names the one needed).'),
     ('not_found', 'Nothing there — or nothing you may see. The two are deliberately the same answer.'),
     ('validation', 'An argument is invalid for this survey; `fields` lists what and why.'),

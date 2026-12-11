@@ -9,7 +9,7 @@ You end up with every filled form stored as a paper response — read from a pho
 
 ## Before you start
 
-- Your organisation is on **Pro**, and you have the **editor** role or higher on the survey.
+- You have the **editor** role or higher on the survey.
 - The forms were printed with **[Print a paper form](/how-to/print-a-paper-form/)**. Every page carries a code; it is how a photo finds its survey, version and page. A form printed any other way cannot be read.
 - Best: you printed **numbered copies**. Each copy carries its own number on every page, so photos and scans of a whole stack sort themselves, in any order. With **one copy to photocopy**, every photocopy looks the same, so you tell Mapsurvey which photos belong together (see below).
 - You have the forms as photos (any phone) or scans (a flatbed, an office copier, a PDF).

@@ -31,7 +31,7 @@ Die Datei wird im Hintergrund gelesen – Sie können die Seite verlassen. Sobal
 
 Spalten, die nach E-Mail-Adressen, Telefonnummern oder Personennamen aussehen, bleiben **privat** – sie verlassen den Datensatz nie. Ein neuer Upload ist als Ganzes privat, bis Sie anders entscheiden.
 
-Limits: 10 MB und 5.000 Objekte je Datei in Free; 50 MB und 100.000 Objekte in Pro.
+Limits: 50 MB und 100.000 Objekte je Datei, in jedem Tarif.
 
 ## Einen Datensatz beschreiben
 

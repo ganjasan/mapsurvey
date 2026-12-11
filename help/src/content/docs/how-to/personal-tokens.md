@@ -9,9 +9,7 @@ A personal access token lets something that is not a browser act as you: a Pytho
 plug-in, Claude Code, Cursor. It carries the permissions you pick, reaches the workspaces you allow,
 and can be revoked with one click.
 
-**The API is a Pro feature.** You can create tokens on any plan, but calls on a survey answer
-`pro_required` until the workspace that owns that survey is on Pro. See
-[Plans and billing](/reference/plans-and-billing/).
+Tokens and the API are part of every plan, Free included.
 
 ## Create a token
 
@@ -38,7 +36,8 @@ curl -H "Authorization: Bearer msk_…" https://mapsurvey.org/api/v1/me
 
 `/api/v1/me` answers with your user, every workspace the token reaches with its plan and whether
 the API is available there, and the token's own permissions. Call it first from any new
-integration: it tells you about `pro_required` before a real call fails.
+integration: it tells you which workspaces and permissions the token really has before a real call
+fails.
 
 From there, [Use the REST API](/how-to/use-the-rest-api/) walks through building and publishing a
 survey, and the [REST API reference](/reference/api/) lists every endpoint.
@@ -59,8 +58,7 @@ whatever the token's permissions say; a survey you cannot see does not exist to 
 ## Revoke a token
 
 On **API & connections**, click **Revoke** next to the token. Anything using it stops working at
-once. Tokens also stop at their expiry date, and when a workspace leaves Pro its surveys stop
-answering API calls until it returns — the token itself stays valid.
+once. Tokens also stop at their expiry date.
 
 ## Limits
 

@@ -7,13 +7,11 @@ sidebar:
 
 Manche Apps können kein [persönliches Zugriffstoken](/de/how-to/personal-tokens/) entgegennehmen: Die Connector-Dialoge von ChatGPT und claude.ai können Sie nur **anmelden**. Mapsurvey unterstützt diesen Ablauf. Die App leitet Sie auf eine Mapsurvey-Seite, Sie prüfen, was sie anfragt, und klicken auf **Erlauben**, und die App erhält ihre eigenen Schlüssel – beschränkt auf die Berechtigungen, die Sie erlaubt haben, und jederzeit in Ihrem Konto widerrufbar.
 
-**Die API ist eine Pro-Funktion.** Eine App verbinden können Sie in jedem Tarif; Aufrufe für eine Umfrage antworten mit `pro_required`, bis der Arbeitsbereich dieser Umfrage Pro nutzt.
-
 ## Was die Erlauben-Seite zeigt
 
 - **Zuerst der Host.** Die Adresse, an die die App Sie zurückleitet (zum Beispiel `claude.ai`), ist das Einzige, was eine App nicht fälschen kann. Der Name darunter ist das, was die App sich selbst nennt – lesen Sie den Host.
 - **Was sie tun darf.** Umfragen lesen, erstellen und bearbeiten sowie Antworten lesen werden mit Erlauben gewährt. **Veröffentlichen und Löschen** sind Schalter, die aus sind, solange Sie sie nicht einschalten: Diese Aufrufe lassen sich nicht rückgängig machen. **Antworten freigeben, zurückstellen oder ablehnen** ist ebenfalls ein Schalter: Das lässt sich zurücknehmen, aber abgelehnte Antworten verschwinden aus Exporten und öffentlichen Ergebnissen.
-- **Wo.** Jeder Arbeitsbereich, dem Sie angehören, in einer eingeklappten Tabelle mit den Pro-Arbeitsbereichen zuerst.
+- **Wo.** Jeder Arbeitsbereich, dem Sie angehören, in einer eingeklappten Tabelle mit dem Tarif jedes Arbeitsbereichs.
 
 Klicken Sie auf **Abbrechen**, um die App ohne alles wegzuschicken. Haben Sie eine App einmal erlaubt, fragt sie nicht erneut, sofern sie nicht mehr möchte, als Sie gewährt haben.
 
@@ -34,5 +32,4 @@ Verweisen Sie sie auf `https://mapsurvey.org/.well-known/oauth-authorization-ser
 ## Probleme?
 
 - **„Diese App kann sich nicht verbinden“** mit einem Fehlercode – die App hat eine Anfrage gesendet, die Mapsurvey ablehnt (eine Adresse, die sie nicht registriert hat, eine fehlende PKCE-Challenge). Nennen Sie dem Hersteller der App den Code.
-- **Die App ist verbunden, aber jeder Aufruf scheitert mit `pro_required`** – der Arbeitsbereich der Umfrage nutzt Free. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 - **Sie haben eine Nachfrage erwartet, wurden aber nicht gefragt** – Sie haben diese App bereits mit denselben Berechtigungen erlaubt. Trennen Sie sie, um erneut gefragt zu werden.

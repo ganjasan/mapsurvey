@@ -15753,3 +15753,28 @@ msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "et %(n)s autre enquête"
 msgstr[1] "et %(n)s autres enquêtes"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Accompagnement complet par l'équipe Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Notre accompagnement complet : conception de l'enquête, mobilisation des répondants et rapport final"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Votre espace de travail bénéficie de notre accompagnement complet : nous concevons l'enquête avec vous, vous aidons à atteindre vos répondants et préparons le rapport final à sa clôture. Dites-nous ce dont le projet a besoin et nous reviendrons vers vous avec un plan et, si utile, un créneau pour en parler."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Un espace de travail Pro bénéficie de l'accompagnement complet de l'équipe Mapsurvey : nous concevons l'enquête avec vous, vous aidons à atteindre vos répondants et préparons le rapport final à sa clôture."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Toutes les autres fonctionnalités de Mapsurvey sont gratuites, quelle que soit l'offre."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Un jeton permet à un script, un outil SIG ou un agent IA d'agir en votre nom, avec les autorisations que vous choisissez et dans les espaces de travail que vous autorisez."

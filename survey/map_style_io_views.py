@@ -2,8 +2,8 @@
 
 Export downloads the portable document of `survey/map_styles/io.py`; import reads one,
 normalises it through the editor's controls and creates a workspace style published in
-the background, exactly as Duplicate does. Both are the `map_styles` Pro feature: import
-counts as creating a style, export needs the feature in force.
+the background, exactly as Duplicate does. Both need the `map_styles` feature (every plan):
+import creates a style, export reads one.
 """
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -14,7 +14,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 from billing.gates import feature_required
 
 from . import product_events
@@ -30,7 +30,7 @@ def org_map_style_export(request, slug, uuid):
     org, membership = _acting(request, slug)
     if membership is None:
         return HttpResponseForbidden()
-    if not billing_trial.may(org, 'map_styles'):
+    if not has_feature(org, 'map_styles'):
         return feature_required(request, org, 'map_styles')
     style = get_object_or_404(MapStyle, uuid=uuid, archived_at__isnull=True)
     if (not style.is_preset and style.organization_id != org.pk) or not style.can_duplicate:
@@ -56,10 +56,8 @@ def org_map_style_import(request, slug):
         for error in errors:
             messages.error(request, _('Could not import the map style: %(reason)s') % {'reason': error})
         return redirect('org_map_styles', slug=org.slug)
-    # One style created is one use of `map_styles`, like a duplicate (change pro-trial-auto).
-    if not billing_trial.use(org, 'map_styles', actor=request.user):
+    if not has_feature(org, 'map_styles'):
         return feature_required(request, org, 'map_styles')
-    billing_trial.flash_started(request, org)
     with transaction.atomic():
         style = MapStyle.objects.create(organization=org, name=style_io.unique_name(org, name), base=base,
                                         created_by=request.user)

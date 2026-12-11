@@ -77,15 +77,12 @@ Headers (DENY, no-store) come from OAuthResponseHeadersMiddleware.{% endcomment 
         <table>
           <thead><tr><th>{% trans "Workspace" %}</th><th>{% trans "Plan" %}</th></tr></thead>
           <tbody>
-          {% for w in workspaces %}<tr><td>{{ w.name }}</td><td><span class="oa-plan{% if w.api %} pro{% endif %}">{{ w.plan|capfirst }}</span></td></tr>{% endfor %}
+          {% for w in workspaces %}<tr><td>{{ w.name }}</td><td><span class="oa-plan{% if w.plan == 'pro' %} pro{% endif %}">{{ w.plan|capfirst }}</span></td></tr>{% endfor %}
           </tbody>
         </table>
       </details>
       {% else %}
       <div class="oa-ws">{% trans "You are not a member of any workspace yet." %}</div>
-      {% endif %}
-      {% if not any_pro %}
-      <div class="oa-note">{% blocktrans %}Your workspaces are on the Free plan. The app will connect, but calls on a survey will answer <code>pro_required</code> until its workspace upgrades to Pro.{% endblocktrans %}</div>
       {% endif %}
 
       {{ form.non_field_errors }}

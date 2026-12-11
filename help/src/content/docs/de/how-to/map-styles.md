@@ -32,8 +32,6 @@ Das gedruckte Formular verwendet denselben Stil wie der Abschnitt, den es druckt
 
 **Dublette** auf einer Karte tut dasselbe, ausgehend vom Stil dieser Karte, und öffnet die Kopie ebenfalls im Editor. Satellit und Topografie können kein Ausgangspunkt sein.
 
-Das Anlegen und Bearbeiten von Stilen ist eine **Pro**-Funktion; die Testphase enthält zwei Stile. Einen Stil zu verwenden, den es bereits gibt – eine Vorgabe oder einen eigenen –, erfordert nie Pro; eine Umfrage behält also ihre Karte, wenn ein Abonnement ausläuft.
-
 ## Einen Stil bearbeiten
 
 Der Editor zeigt links die Bedienelemente und rechts die Karte, ausgerichtet auf eine Ihrer Umfragen (wählen Sie in der Auswahlliste über der Karte eine andere).
@@ -62,7 +60,7 @@ Die Datei enthält nur den Stil selbst:
 }
 ```
 
-Sie enthält keine Kennungen Ihres Kontos oder Arbeitsbereichs. Beim Import durchlaufen die Einstellungen dieselben Bedienelemente, die der Editor hat; eine Datei kann also nicht mehr als der Editor. Ein Name, den es in der Bibliothek schon gibt, erhält eine Nummer dahinter. Ein Import zählt als Anlegen eines Stils (eine **Pro**-Funktion); auch der Export erfordert Pro.
+Sie enthält keine Kennungen Ihres Kontos oder Arbeitsbereichs. Beim Import durchlaufen die Einstellungen dieselben Bedienelemente, die der Editor hat; eine Datei kann also nicht mehr als der Editor. Ein Name, den es in der Bibliothek schon gibt, erhält eine Nummer dahinter.
 
 ## Einen Stil löschen
 

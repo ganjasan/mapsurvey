@@ -32,8 +32,6 @@ The printed form uses the same style as the section it prints.
 
 **Duplicate** on a card does the same starting from that card's style, and also opens the copy in the editor. Satellite and Topo cannot be a starting point.
 
-Creating and editing styles is a **Pro** feature; the trial includes two styles. Using a style that already exists — a preset or your own — never needs Pro, so a survey keeps its map if a subscription lapses.
-
 ## Edit a style
 
 The editor shows the controls on the left and the map on the right, framed at one of your surveys (pick another in the dropdown above the map).
@@ -62,7 +60,7 @@ The file carries only the style itself:
 }
 ```
 
-No identifiers of your account or workspace are in it. On import the settings go through the same controls the editor has, so a file cannot do more than the editor can; a name already in the library gets a number after it. Importing counts as creating a style (a **Pro** feature); exporting needs Pro too.
+No identifiers of your account or workspace are in it. On import the settings go through the same controls the editor has, so a file cannot do more than the editor can; a name already in the library gets a number after it.
 
 ## Delete a style
 

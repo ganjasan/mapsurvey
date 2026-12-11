@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% load i18n billing_tags %}
 
-{% block title %}{{ org.name }} — {% trans "Advice on your survey and results" %}{% endblock %}
+{% block title %}{{ org.name }} — {% trans "Full support from the Mapsurvey team" %}{% endblock %}
 
 {% block content %}
 <div class="container mt-4" style="max-width: 720px;">
     {% comment %}The section is the heading; the workspace name is in the sidebar, and so are
-    Plan & billing / Dashboard (change app-sidebar).{% endcomment %}
-    <h4 class="mb-3">{% trans "Advice on your survey and results" %} {% pro_badge org "pro_help" %}</h4>
+    Plan & billing / Dashboard (change app-sidebar). The service is pro_help: since change
+    open-features-drop-trial (owner, 2026-12-11) the owner's full support.{% endcomment %}
+    <h4 class="mb-3">{% trans "Full support from the Mapsurvey team" %} {% pro_badge org "pro_help" link=False %}</h4>
 
     {% if form %}
         {% if submitted %}
@@ -17,11 +18,7 @@
         {% endif %}
         <div class="card mb-4">
             <div class="card-body">
-                <p class="mb-2">{% trans "Ask the team for advice on your survey and its results: a check of the survey before launch, how to reach your respondents, how to read what came in. Tell us what the project needs and we will come back with advice and, if useful, a time to talk." %}</p>
-                <p class="mb-3 text-muted" style="font-size:0.9rem;">{% trans "Hands-on work — building a survey for you, an analysis kit, a written report — is quoted separately." %}</p>
-                {% if starts_trial %}
-                <p class="mb-3" style="font-size:0.9rem;" data-trial-starts="1">{% trans "Sending this request starts your workspace's free Pro trial." %}</p>
-                {% endif %}
+                <p class="mb-3">{% trans "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk." %}</p>
                 <form method="post">
                     {% csrf_token %}
                     {% for error in form.non_field_errors %}<div class="alert alert-danger py-1">{{ error }}</div>{% endfor %}
@@ -37,20 +34,13 @@
             </div>
         </div>
     {% else %}
-        {% if submitted %}
-        <div class="alert alert-success py-2" role="status" style="font-size:0.9rem;">
-            {% trans "Received. We read every request ourselves and reply within two working days." %}
-        </div>
-        {% endif %}
         <div class="card mb-4">
             <div class="card-body">
                 <h5 class="mb-2">{% trans "This is what Pro is for" %}</h5>
-                <p>{% trans "A Pro workspace can ask the Mapsurvey team for advice on its survey and results: a check of the survey before launch, how to reach respondents, how to read what came in. Hands-on work — building a survey for you, an analysis kit, a written report — is quoted separately." %}</p>
-                <p class="mb-3">{% trans "Everything you use today stays free." %}</p>
-                {% include "billing/_trial_offer.html" %}
-                {% if trial.state == 'available' %}
-                {% elif is_owner and products_configured %}
-                    <a href="{% url 'org_billing' org.slug %}" class="btn btn-primary btn-sm">{% trans "Upgrade to Pro" %}</a>
+                <p>{% trans "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes." %}</p>
+                <p class="mb-3">{% trans "Every other feature of Mapsurvey is free on every plan." %}</p>
+                {% if is_owner and products_configured %}
+                    <a href="{% url 'org_billing' org.slug %}?from=help" class="btn btn-primary btn-sm">{% trans "Upgrade to Pro" %}</a>
                 {% elif is_owner %}
                     <a href="{% url 'services' %}" class="btn btn-outline-primary btn-sm">{% trans "Read about the project service" %}</a>
                 {% else %}

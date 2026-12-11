@@ -2,7 +2,7 @@
 
 `/org/<slug>/map-styles/` lists the five presets and the workspace's own styles; every
 member may look. Duplicate, rename and delete are POSTs for owner/admin/editor. Creating
-a style (today: duplicating one) is the `map_styles` Pro feature and counts a trial use;
+a style (today: duplicating one) needs the `map_styles` feature (every plan has it);
 using a style that exists is never gated (billing/features.py). A duplicate is the same
 settings under a new name, published to Mapbox by `survey.map_styles.tasks` — the page
 polls while a version is pending, like the import-jobs card.
@@ -20,7 +20,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 from billing.gates import feature_required
 
 from . import basemaps, map_start, product_events
@@ -141,15 +141,13 @@ def org_map_style_new(request, slug):
 def _create_from(request, org, source, name, surface):
     """Create a workspace style from `source`'s latest ready settings, publish it in the
     background and open it in the editor, where the creator names and shapes it while the
-    worker publishes. One style created is one use of `map_styles`; the first one of a
-    workspace that never had a trial starts it (change pro-trial-auto)."""
+    worker publishes. Needs the `map_styles` feature."""
     version = source.latest_ready()
     if version is None:
         messages.error(request, _('This style has no published version to copy yet.'))
         return redirect('org_map_styles', slug=org.slug)
-    if not billing_trial.use(org, 'map_styles', actor=request.user):
+    if not has_feature(org, 'map_styles'):
         return feature_required(request, org, 'map_styles')
-    billing_trial.flash_started(request, org)
     with transaction.atomic():
         style = MapStyle.objects.create(organization=org, name=name, base=source.base, created_by=request.user)
         new_version = MapStyleVersion.objects.create(

@@ -10,8 +10,9 @@ from .models import BillingEvent, CheckoutIntent, EntitlementGrant, GrantAllowan
 class GrantAllowanceInline(admin.TabularInline):
     model = GrantAllowance
     extra = 0
-    # Counters move only through billing.trial.consume (one atomic UPDATE);
-    # staff end a grant with `revoked_at`, never by editing what was used.
+    # The retired Pro trial's grants (change open-features-drop-trial): kept for one
+    # release, read only. A live grant now only keeps a badge switched off under it
+    # off until `expires_at`; staff end that early with `revoked_at`.
     readonly_fields = ('feature', 'limit', 'used')
     can_delete = False
 

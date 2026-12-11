@@ -3,7 +3,7 @@
 `/editor/sites/` lists the active workspace's sites; `/editor/sites/<uuid>/` is
 the builder. A site is authorised against ITS OWN workspace, never the active one:
 owner / admin / editor act, viewers read, anyone else gets 404. Every change needs the
-`sites` feature (plan or trial; creating one counts the trial use); unpublishing is
+`sites` feature (by plan; every plan has it); unpublishing is
 always allowed, so a lapsed workspace can still take its page down. All writes are plain
 form posts that redirect back to the builder, except block reorder (JSON). Block data goes
 through `sites.clean_block` and nothing else. A save of a published site re-screens it.
@@ -21,7 +21,7 @@ from django.utils import translation
 from django.utils.translation import gettext as _, pgettext
 from django.views.decorators.http import require_POST
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 from billing.entitlements import for_organization
 from billing.gates import feature_required
 
@@ -66,7 +66,7 @@ def _refusal(request, site, membership):
     """The response that refuses a change, or None when the member may make it."""
     if not _can_act(membership):
         return HttpResponseForbidden()
-    if not billing_trial.may(site.organization, sites.FEATURE):
+    if not has_feature(site.organization, sites.FEATURE):
         return feature_required(request, site.organization, sites.FEATURE)
     return None
 
@@ -114,7 +114,7 @@ def editor_sites(request):
                      'surveys': site.survey_links.count()})
     return render(request, 'sites/list.html', {
         'org': org, 'rows': rows, 'templates': templates, 'starters': site_templates.starters(),
-        'can_act': _can_act(membership), 'may_create': billing_trial.may(org, sites.FEATURE),
+        'can_act': _can_act(membership), 'may_create': has_feature(org, sites.FEATURE),
     })
 
 
@@ -149,7 +149,6 @@ def editor_site_create(request):
         return feature_required(request, org, sites.FEATURE)
     except site_service.ValidationFailed:
         return HttpResponseBadRequest('unknown template')
-    billing_trial.flash_started(request, org)
     url = reverse('editor_site', args=[site.uuid])
     return redirect(url if given else url + '?new=1')
 
@@ -158,7 +157,7 @@ def editor_site_create(request):
 @require_POST
 def editor_site_duplicate(request, uuid):
     """A copy of the site to start the next engagement from (change site-duplicate, #607). A new
-    site, so it is a Pro use like New site; the copy opens in the builder, unpublished."""
+    site, so it needs the Sites feature like New site; the copy opens in the builder, unpublished."""
     site, membership = _site(request, uuid)
     if not _can_act(membership):
         return HttpResponseForbidden()
@@ -167,7 +166,6 @@ def editor_site_duplicate(request, uuid):
         copy = site_service.duplicate_site(Actor.from_request(request), site)
     except site_service.SitesFeatureRequired:
         return feature_required(request, org, sites.FEATURE)
-    billing_trial.flash_started(request, org)
     messages.success(request, _('This is a copy of “%(title)s”. It is not published.') % {'title': site.title})
     return redirect('editor_site', uuid=copy.uuid)
 
@@ -201,7 +199,7 @@ def _builder_context(request, site, membership, **extra):
                     for b in blocks if b.kind == 'event'}
     results_missing = {b.pk for b in blocks if b.kind == 'results' and b.site_survey is not None
                        and sites.results_question(b.site_survey.survey, b.data.get('question_code')) is None}
-    may_edit = _can_act(membership) and billing_trial.may(org, sites.FEATURE)
+    may_edit = _can_act(membership) and has_feature(org, sites.FEATURE)
     # One record per block for the canvas, the outline and the panel (change
     # landing-builder-redesign): the same card the public page draws, whether the public page
     # draws it at all, and why not.

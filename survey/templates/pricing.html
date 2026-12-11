@@ -7,7 +7,7 @@ partials/_plan_cards.html; this page adds the payment questions buyers ask befor
 {% endcomment %}
 
 {% block title %}{% trans "Pricing: Free, Pro and Done for you | Mapsurvey" %}{% endblock %}
-{% block meta_description %}{% trans "Mapsurvey is free for a real project, with no limit on surveys; from 12 January 2027 the free plan shows 50 responses per survey. Pro adds every response, an unbranded survey, the team's consulting and reports, and the API, per workspace. Or we run the survey for you." %}{% endblock %}
+{% block meta_description %}{% trans "Every Mapsurvey feature is free, with no limit on surveys; from 12 January 2027 the free plan shows 50 responses per survey. Pro adds every response, an unbranded survey and our full support, from building the survey to the final report, per workspace." %}{% endblock %}
 {% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/pricing/{% endblock %}
 {% block og_url %}https://mapsurvey.org{{ page_prefix }}/pricing/{% endblock %}
 {% block og_title %}{% trans "Mapsurvey pricing" %}{% endblock %}
@@ -33,7 +33,7 @@ partials/_plan_cards.html; this page adds the payment questions buyers ask befor
 {% block content %}
 <section class="prc-hero">
   <h1>{% trans "Free to run a real project. One flat price when you need more." %}</h1>
-  <p>{% trans "Every question type, map and export is free, with no limit on surveys or members. From 12 January 2027 the free plan shows and exports the first 50 responses of each survey; Pro shows all of them. Pro is per workspace. If you would rather not run the survey yourself, we run it for you." %}</p>
+  <p>{% trans "Every feature is free — question types, maps, exports, the API and MCP server, Sites and Reports — with no limit on surveys or members. From 12 January 2027 the free plan shows and exports the first 50 responses of each survey; Pro shows all of them and adds our full support. Pro is per workspace. If you would rather not run the survey yourself, we run it for you." %}</p>
 </section>
 
 <section class="prc-cards" id="plans">
@@ -64,7 +64,7 @@ partials/_plan_cards.html; this page adds the payment questions buyers ask befor
   </details>
   <details>
     <summary>{% trans "Is the free plan a trial?" %}</summary>
-    <p>{% trans "No. Free has no time limit and no cap on surveys, responses or members, and the code is open source (AGPLv3) if you want to host it yourself." %}</p>
+    <p>{% trans "No. Free has every feature, no time limit and no cap on surveys or members; from 12 January 2027 it shows the first 50 responses of each survey. The code is open source (AGPLv3) if you want to host it yourself." %}</p>
   </details>
   <p class="prc-next">{% blocktrans with url="/pro/" %}Pro is growing with its first customers. <a href="{{ url }}">Tell us what it should do next</a>.{% endblocktrans %}</p>
 </section>

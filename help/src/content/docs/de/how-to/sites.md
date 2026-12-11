@@ -7,8 +7,6 @@ sidebar:
 
 Eine Bürgerbeteiligung dauert länger als eine einzelne Umfrage: ein Pilotversuch, die Hauptumfrage, eine Runde Rückmeldungen zum Entwurf, Informationsveranstaltungen. Eine **Website** ist die eine Adresse, die Bürgerinnen und Bürger für all das brauchen. Setzen Sie sie auf Flyer, Plakate und QR-Codes; sie bleibt dieselbe, während die Umfragen dahinter öffnen und schließen.
 
-Websites gehören zu **Pro**. Auch ein Arbeitsbereich in der Pro-Testphase kann eine erstellen.
-
 ## Eine Website erstellen
 
 1. Öffnen Sie **Websites** in der Seitenleiste und klicken Sie auf **Neue Website**. Die Website öffnet sich im Editor als Entwurf, der Titel ist bereits markiert.
@@ -89,6 +87,6 @@ Bis Sie veröffentlichen, können nur Mitglieder Ihres Arbeitsbereichs die Websi
 
 Um den Entwurf einer Auftraggeberin oder einem Auftraggeber zu zeigen, bevor er online geht, kopieren Sie im Panel „Veröffentlichen“ den Link unter **Zur Durchsicht teilen**. Wer ihn hat, sieht den Entwurf 14 Tage lang schreibgeschützt, ohne Konto; die Anmeldung zu Veranstaltungen bleibt geschlossen. **Neuer Link** macht jeden Link ungültig, den Sie zuvor verschickt haben.
 
-## Wenn Ihr Pro-Tarif endet
+## Wie lange eine Website online bleibt
 
-Eine veröffentlichte Website bleibt online, sodass die QR-Codes, die Sie gedruckt haben, weiter funktionieren. Sie können die Veröffentlichung weiterhin zurücknehmen oder die Website löschen, sie aber nicht bearbeiten, bis der Arbeitsbereich wieder Pro hat.
+Eine veröffentlichte Website bleibt online, bis Sie die Veröffentlichung zurücknehmen oder sie löschen, sodass die QR-Codes, die Sie gedruckt haben, weiter funktionieren.
