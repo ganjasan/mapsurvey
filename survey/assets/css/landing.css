@@ -971,6 +971,31 @@ a:hover { color: var(--color-accent-hover); }
     color: var(--color-text-secondary);
 }
 
+/* The market guide card: a full row under the four audiences, the whole card is the link. */
+.use-case-card--guide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+}
+.use-case-card--guide .use-case-card__icon { margin-bottom: 0; flex: none; }
+.use-case-card--guide__body { flex: 1; min-width: 0; }
+.use-case-card--guide__body .use-case-card__text { margin: 0; }
+.use-case-card--guide__cta {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    white-space: nowrap;
+}
+.use-case-card--guide:hover { text-decoration: none; color: inherit; }
+@media (max-width: 760px) {
+    .use-case-card--guide { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
+
 
 /* ============================
    PRICING
@@ -1552,18 +1577,24 @@ html.js-reveal .reveal.is-visible {
     .landing-nav__toggle { display: block; }
     .nav-sep { display: none; }
 
-    /* Dropdown flattens to an inline sub-list inside the mobile menu */
-    .landing-nav__dd-btn { pointer-events: none; }
-    .landing-nav__dd-btn svg { display: none; }
+    /* Solutions inside the burger menu (#830): centred like the other entries, collapsed until
+       tapped (the button toggles .is-open). Hover and focus do not open it here: on a touch screen
+       they stick after the tap and would keep it open after the second tap. */
+    .landing-nav__dd { display: flex; flex-direction: column; align-items: center; }
     .landing-nav__dd-menu {
-        display: block;
         position: static;
         min-width: 0;
-        padding: 0.25rem 0 0 0.9rem;
+        padding: 0.35rem 0 0;
         background: transparent;
         border: 0;
         box-shadow: none;
+        text-align: center;
     }
+    .landing-nav__dd:hover .landing-nav__dd-menu,
+    .landing-nav__dd:focus-within .landing-nav__dd-menu { display: none; }
+    .landing-nav__dd.is-open .landing-nav__dd-menu { display: block; }
+    .landing-nav__dd:hover .landing-nav__dd-btn svg { transform: none; }
+    .landing-nav__dd.is-open .landing-nav__dd-btn svg { transform: rotate(180deg); }
     .landing-nav__dd-menu a { padding: 0.3rem 0; }
 }
 

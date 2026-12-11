@@ -329,3 +329,38 @@ class MarketGuideFiltersTest(TestCase):
                         patch.object(vendors, "_BY_KEY", {**vendors._BY_KEY, bad.key: bad}):
                     with self.assertRaises((ValueError, AttributeError)):
                         vendors._validate()
+
+
+class HomepageGuideCardTest(TestCase):
+    """Spec market-guide-hub / Requirement: The homepage carries a guide card."""
+
+    def _card(self, path):
+        html = Client().get(path).content.decode()
+        section = html[html.index('id="use-cases"'):]
+        section = section[:section.index("</section>")]
+        start = section.index("use-case-card--guide")
+        return section[section.rindex("<a", 0, start):section.index("</a>", start)]
+
+    def test_english_card_counts_the_registry(self):
+        """
+        GIVEN the vendor registry
+        WHEN the English homepage is rendered
+        THEN "Who it's for" holds one card linking to the guide, with the registry's tool count
+             and "Open the comparison"
+        """
+        from survey.vendors import VENDORS
+        card = self._card("/")
+        self.assertIn('href="/participatory-mapping-tools/"', card)
+        self.assertIn(f"then {len(VENDORS)} tools side by side", card)
+        self.assertIn("Open the comparison", card)
+
+    def test_german_card_is_german(self):
+        """
+        GIVEN the German homepage
+        WHEN it is rendered
+        THEN the card is in German and links to the German guide
+        """
+        card = self._card("/de/")
+        self.assertIn('href="/de/participatory-mapping-tools/"', card)
+        self.assertIn("Zum Vergleich", card)
+

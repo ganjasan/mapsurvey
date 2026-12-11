@@ -84,8 +84,8 @@ the pin a German browser would get German chrome around an English page that say
             <li><a href="{{ home_path|default:'/' }}#features">{% trans "Features" %}</a></li>
             <li><a href="{{ home_path|default:'/' }}#demo">{% trans "Demo" %}</a></li>
             <li class="landing-nav__dd">
-                <button type="button" class="landing-nav__dd-btn" aria-haspopup="true"
-                        onclick="this.parentElement.classList.toggle('is-open')">
+                <button type="button" class="landing-nav__dd-btn" aria-haspopup="true" aria-expanded="false"
+                        onclick="this.setAttribute('aria-expanded', this.parentElement.classList.toggle('is-open'))">
                     {% trans "Solutions" %}
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>
                 </button>

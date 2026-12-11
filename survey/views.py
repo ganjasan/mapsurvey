@@ -692,11 +692,14 @@ def _render_home(request, home_path):
 		)
 	)
 	stories = Story.in_showcase_order(Story.objects.filter(is_published=True))
+	from .vendors import VENDORS
 	return render(request, 'landing.html', {
 		'surveys': surveys,
 		'stories': stories,
 		'home_path': home_path,
 		'page_lang': translation.get_language(),
+		# The market guide card in "Who it's for" counts the same registry as the guide itself.
+		'guide_vendor_count': len(VENDORS),
 	})
 
 
