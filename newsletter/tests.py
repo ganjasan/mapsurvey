@@ -430,3 +430,111 @@ class EmailRenderingTest(TestCase):
         msg = render_campaign_email(campaign, user, preference)
 
         self.assertIn('Hello World', msg.body)
+
+
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    NEWSLETTER_SITE_URL='https://test.mapsurvey.org',
+    NEWSLETTER_PHYSICAL_ADDRESS='Test Address, 123',
+)
+class ChosenListCampaignTest(TestCase):
+    """A campaign sent to a chosen list with per-recipient lines and Reply-To (#821)."""
+
+    def _campaign(self, data, **kw):
+        return Campaign.objects.create(
+            subject='Limit', status='sending',
+            body_html='<p>{greeting}</p><p style="margin:0">{over_line}</p><p>Bye</p>',
+            recipients_data=data, **kw)
+
+    def test_only_listed_users_receive_it(self):
+        """GIVEN three accounts and a campaign listing two of them, one unsubscribed
+        WHEN the campaign is sent
+        THEN only the listed, subscribed account gets the email
+        """
+        alice = _create_user('alice', 'alice@example.com')
+        bob = _create_user('bob', 'bob@example.com')
+        _create_user('carol', 'carol@example.com')
+        NewsletterPreference.objects.create(user=bob, is_unsubscribed=True)
+        campaign = self._campaign({str(alice.pk): {'greeting': 'Hi Alice,'},
+                                   str(bob.pk): {'greeting': 'Hi Bob,'}})
+
+        send_campaign_chunk(campaign.pk)
+
+        self.assertEqual([m.to for m in mail.outbox], [['alice@example.com']])
+
+    def test_empty_list_still_means_everyone(self):
+        """GIVEN a campaign without a chosen list
+        WHEN its recipients are listed
+        THEN every confirmed, subscribed account is included as before
+        """
+        alice = _create_user('alice', 'alice@example.com')
+        bob = _create_user('bob', 'bob@example.com')
+        campaign = Campaign.objects.create(subject='All')
+
+        self.assertEqual(list(campaign.get_recipient_queryset()), [alice, bob])
+
+    def test_per_recipient_lines_are_escaped_and_blank_paragraph_dropped(self):
+        """GIVEN one recipient with a survey line quoting a creator's survey name and one without it
+        WHEN the campaign is sent
+        THEN the first email carries the escaped line, the second has no empty paragraph and no literal placeholder
+        """
+        alice = _create_user('alice', 'alice@example.com')
+        bob = _create_user('bob', 'bob@example.com')
+        campaign = self._campaign({
+            str(alice.pk): {'greeting': 'Hi Alice,', 'over_line': 'Your survey "<Parks>" has 120 responses.'},
+            str(bob.pk): {'greeting': 'Hello,'},
+        })
+
+        send_campaign_chunk(campaign.pk)
+
+        by_to = {m.to[0]: m.alternatives[0][0] for m in mail.outbox}
+        self.assertIn('&lt;Parks&gt;', by_to['alice@example.com'])
+        self.assertNotIn('<Parks>', by_to['alice@example.com'])
+        self.assertNotIn('{over_line}', by_to['bob@example.com'])
+        self.assertNotIn('<p style="margin:0"></p>', by_to['bob@example.com'])
+        self.assertIn('Hello,', by_to['bob@example.com'])
+
+    def test_reply_to_header(self):
+        """GIVEN a campaign with a Reply-To address and one without
+        WHEN each is rendered
+        THEN only the first carries Reply-To
+        """
+        from .email_renderer import render_campaign_email
+        alice = _create_user('alice', 'alice@example.com')
+        preference = NewsletterPreference.objects.create(user=alice)
+        with_reply = Campaign.objects.create(subject='A', reply_to='founder@example.org')
+        without = Campaign.objects.create(subject='B')
+
+        self.assertEqual(render_campaign_email(with_reply, alice, preference).reply_to, ['founder@example.org'])
+        self.assertEqual(render_campaign_email(without, alice, preference).reply_to, [])
+
+    def test_sample_values_pick_the_fullest_variant(self):
+        """GIVEN recipients with and without the survey line
+        WHEN the admin preview asks for sample values
+        THEN it gets a recipient that has every placeholder filled
+        """
+        campaign = Campaign.objects.create(subject='S', recipients_data={
+            '1': {'greeting': 'Hello,'},
+            '2': {'greeting': 'Hi Bo,', 'over_line': 'Your survey has 80 responses.'},
+        })
+
+        self.assertEqual(campaign.sample_values(),
+                         {'greeting': 'Hi Bo,', 'over_line': 'Your survey has 80 responses.'})
+
+    def test_text_alternative_has_characters_and_line_breaks(self):
+        """GIVEN a recipient line with quotes and a signature split by <br>
+        WHEN the email is rendered
+        THEN the plain-text part shows real quotes and keeps the two signature lines apart
+        """
+        from .email_renderer import render_campaign_email
+        alice = _create_user('alice', 'alice@example.com')
+        preference = NewsletterPreference.objects.create(user=alice)
+        campaign = Campaign.objects.create(
+            subject='T', body_html='<p>{over_line}</p><p>Artem<br>Founder</p>',
+            recipients_data={str(alice.pk): {'over_line': 'Your survey "L\'accès" has 60 responses.'}})
+
+        text = render_campaign_email(campaign, alice, preference).body
+
+        self.assertIn('Your survey "L\'accès" has 60 responses.', text)
+        self.assertIn('Artem\nFounder', text)
