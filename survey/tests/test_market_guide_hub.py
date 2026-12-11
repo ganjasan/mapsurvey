@@ -334,19 +334,22 @@ class MarketGuideFiltersTest(TestCase):
 class HomepageGuideCardTest(TestCase):
     """Spec market-guide-hub / Requirement: The homepage carries a guide card."""
 
+    @staticmethod
+    def _section(html, section_id):
+        section = html[html.index(f'id="{section_id}"'):]
+        return section[:section.index("</section>")]
+
     def _card(self, path):
-        html = Client().get(path).content.decode()
-        section = html[html.index('id="use-cases"'):]
-        section = section[:section.index("</section>")]
-        start = section.index("use-case-card--guide")
+        section = self._section(Client().get(path).content.decode(), "guide")
+        start = section.index("guide-promo__card")
         return section[section.rindex("<a", 0, start):section.index("</a>", start)]
 
     def test_english_card_counts_the_registry(self):
         """
         GIVEN the vendor registry
         WHEN the English homepage is rendered
-        THEN "Who it's for" holds one card linking to the guide, with the registry's tool count
-             and "Open the comparison"
+        THEN the guide section holds one card linking to the guide, with the registry's tool
+             count and "Open the comparison"
         """
         from survey.vendors import VENDORS
         card = self._card("/")
@@ -363,4 +366,16 @@ class HomepageGuideCardTest(TestCase):
         card = self._card("/de/")
         self.assertIn('href="/de/participatory-mapping-tools/"', card)
         self.assertIn("Zum Vergleich", card)
+
+    def test_card_is_its_own_section(self):
+        """
+        GIVEN the English homepage
+        WHEN it is rendered
+        THEN the guide section comes after "Who it's for" and before the demo, and "Who it's for"
+             no longer links to the guide
+        """
+        html = Client().get("/").content.decode()
+        self.assertLess(html.index('id="use-cases"'), html.index('id="guide"'))
+        self.assertLess(html.index('id="guide"'), html.index('id="demo"'))
+        self.assertNotIn("participatory-mapping-tools", self._section(html, "use-cases"))
 
