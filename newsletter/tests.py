@@ -521,3 +521,20 @@ class ChosenListCampaignTest(TestCase):
 
         self.assertEqual(campaign.sample_values(),
                          {'greeting': 'Hi Bo,', 'over_line': 'Your survey has 80 responses.'})
+
+    def test_text_alternative_has_characters_and_line_breaks(self):
+        """GIVEN a recipient line with quotes and a signature split by <br>
+        WHEN the email is rendered
+        THEN the plain-text part shows real quotes and keeps the two signature lines apart
+        """
+        from .email_renderer import render_campaign_email
+        alice = _create_user('alice', 'alice@example.com')
+        preference = NewsletterPreference.objects.create(user=alice)
+        campaign = Campaign.objects.create(
+            subject='T', body_html='<p>{over_line}</p><p>Artem<br>Founder</p>',
+            recipients_data={str(alice.pk): {'over_line': 'Your survey "L\'accès" has 60 responses.'}})
+
+        text = render_campaign_email(campaign, alice, preference).body
+
+        self.assertIn('Your survey "L\'accès" has 60 responses.', text)
+        self.assertIn('Artem\nFounder', text)

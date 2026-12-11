@@ -1,4 +1,5 @@
 import re
+from html import unescape
 
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
@@ -66,7 +67,12 @@ def _personalize(text, user, values=None):
 
 
 def _html_to_text(html):
-    """Strip HTML to plain text for the text/plain alternative."""
-    text = strip_tags(html)
+    """Strip HTML to plain text for the text/plain alternative: line breaks and
+    paragraph ends become newlines, entities become characters."""
+    text = re.sub(r'<br\s*/?>', '\n', html, flags=re.I)
+    text = re.sub(r'</p>', '</p>\n\n', text, flags=re.I)
+    text = unescape(strip_tags(text))
+    text = re.sub(r'[ \t]+\n', '\n', text)
+    text = re.sub(r'\n[ \t]+', '\n', text)
     text = re.sub(r'\n\s*\n', '\n\n', text)
     return text.strip()
