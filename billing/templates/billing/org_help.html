@@ -1,53 +1,37 @@
 {% extends "base.html" %}
-{% load i18n billing_tags %}
+{% load i18n %}
 
-{% block title %}{{ org.name }} — {% trans "Full support from the Mapsurvey team" %}{% endblock %}
+{% block title %}{{ org.name }} — {% trans "Run a project with us" %}{% endblock %}
 
 {% block content %}
 <div class="container mt-4" style="max-width: 720px;">
     {% comment %}The section is the heading; the workspace name is in the sidebar, and so are
-    Plan & billing / Dashboard (change app-sidebar). The service is pro_help: since change
-    open-features-drop-trial (owner, 2026-12-11) the owner's full support.{% endcomment %}
-    <h4 class="mb-3">{% trans "Full support from the Mapsurvey team" %} {% pro_badge org "pro_help" link=False %}</h4>
+    Plan & billing / Dashboard (change app-sidebar). Since change free-pro-project-plans (#827)
+    this is the Project enquiry, open to every workspace: no Pro mark, no upgrade.{% endcomment %}
+    <h4 class="mb-3">{% trans "Run a project with us" %}</h4>
 
-    {% if form %}
-        {% if submitted %}
-        <div class="alert alert-success py-2" role="status" style="font-size:0.9rem;">
-            {% trans "Received. We read every request ourselves and reply within two working days." %}
-        </div>
-        {% endif %}
-        <div class="card mb-4">
-            <div class="card-body">
-                <p class="mb-3">{% trans "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk." %}</p>
-                <form method="post">
-                    {% csrf_token %}
-                    {% for error in form.non_field_errors %}<div class="alert alert-danger py-1">{{ error }}</div>{% endfor %}
-                    {% for field in form %}
-                    <div class="form-group">
-                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                        {{ field }}
-                        {% for error in field.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
-                    </div>
-                    {% endfor %}
-                    <button type="submit" class="btn btn-primary">{% trans "Send request" %}</button>
-                </form>
-            </div>
-        </div>
-    {% else %}
-        <div class="card mb-4">
-            <div class="card-body">
-                <h5 class="mb-2">{% trans "This is what Pro is for" %}</h5>
-                <p>{% trans "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes." %}</p>
-                <p class="mb-3">{% trans "Every other feature of Mapsurvey is free on every plan." %}</p>
-                {% if is_owner and products_configured %}
-                    <a href="{% url 'org_billing' org.slug %}?from=help" class="btn btn-primary btn-sm">{% trans "Upgrade to Pro" %}</a>
-                {% elif is_owner %}
-                    <a href="{% url 'services' %}" class="btn btn-outline-primary btn-sm">{% trans "Read about the project service" %}</a>
-                {% else %}
-                    <p class="text-muted mb-0" style="font-size:0.9rem;">{% trans "Ask your organisation owner to upgrade." %}</p>
-                {% endif %}
-            </div>
-        </div>
+    {% if submitted %}
+    <div class="alert alert-success py-2" role="status" style="font-size:0.9rem;">
+        {% trans "Received. We read every request ourselves and reply within two working days." %}
+    </div>
     {% endif %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="mb-2">{% trans "We build the proposal with you from the tender. When you win, we run the engagement together and prepare the final report. At the end the workspace and all its data go to your client." %}</p>
+            <p class="mb-3 text-muted" style="font-size:0.9rem;">{% trans "Priced per project, after a short conversation." %} <a href="{% url 'services' %}">{% trans "How a project runs" %}</a></p>
+            <form method="post">
+                {% csrf_token %}
+                {% for error in form.non_field_errors %}<div class="alert alert-danger py-1">{{ error }}</div>{% endfor %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">{% trans "Send request" %}</button>
+            </form>
+        </div>
+    </div>
 </div>
 {% endblock %}

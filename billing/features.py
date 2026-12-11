@@ -20,8 +20,9 @@ PLAN_LABELS = {
 
 
 # Since change open-features-drop-trial (#823, owner 2026-12-11) the free-plan response
-# limit is the paywall: every feature but `unbranded` and `pro_help` is on both plans. The
-# entries and their gates stay so a future plan rule is one line here.
+# limit is the paywall: every feature but `unbranded` is on both plans. The entries and their
+# gates stay so a future plan rule is one line here. Hands-on help is the Project, sold after a
+# conversation (change free-pro-project-plans, #827), not a registry feature.
 EVERY_PLAN = frozenset({PLAN_FREE, PLAN_PRO})
 
 
@@ -37,11 +38,6 @@ FEATURES = {
     # -- only for organisations that hold this.
     'unbranded': Feature('unbranded', frozenset({PLAN_PRO}),
                          _('Remove "Made with Mapsurvey" from your surveys')),
-    # The request form through which a Pro organisation asks the team for help. Since
-    # change open-features-drop-trial (owner, 2026-12-11) it is the owner's full support:
-    # building the survey, getting it to respondents and the final report.
-    'pro_help': Feature('pro_help', frozenset({PLAN_PRO}),
-                        _('Our full support: building the survey, reaching respondents and the final report')),
     # Programmatic access (change auth-core, #379): the REST API, the MCP server
     # and what personal tokens or OAuth grants can reach. Checked at the
     # resource per request on the organisation that owns the object -- never

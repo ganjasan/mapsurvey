@@ -1,21 +1,27 @@
 ---
 title: Plans and billing
-description: What Free and Pro include, what Pro costs, how payment works through PayPro Global, and what happens when a plan is cancelled or lapses.
+description: What Free, Pro and Project include, what they cost, how payment for Pro works through PayPro Global, and what happens when a plan is cancelled or lapses.
 sidebar:
   order: 50
 ---
 
 Plans are per organisation (your workspace). The organisation owner sees them under **Plan & billing** in the account menu and on the **Organization Settings** page.
 
+## Three plans
+
+- **Free, $0: win the project.** Every feature, no limit on surveys or members, no time limit. It is not a trial. Every response is collected and kept; you see and export the first 50 of each survey.
+- **Pro, $49 a month or $490 a year per workspace: run your surveys yourselves.** Everything in Free, plus every response of every survey and surveys without the "Made with Mapsurvey" badge. You buy it yourself on **Plan & billing**.
+- **Project, from $1,500 per project: run the project with us.** We work on the engagement together with you. It is agreed in a conversation, not bought with a button. See [Project](#project).
+
 ## Free and Pro
 
-Every feature of Mapsurvey is on the free plan. Pro adds every response of every survey once the free plan's limit starts, surveys without the badge, and our full support.
+Every feature of Mapsurvey is on the free plan. Pro adds every response of every survey and surveys without the badge.
 
 | | Free | Pro |
 |---|---|---|
 | Surveys and members | Unlimited | Unlimited |
 | Responses collected | Unlimited | Unlimited |
-| Responses you see and export | All until 12 January 2027; from then the first 50 of each survey — see [The free plan's response limit](/reference/free-plan-limit/) | All |
+| Responses you see and export | The first 50 of each survey — see [The free plan's response limit](/reference/free-plan-limit/) | All |
 | Question types, map questions, reference layers, exports, public results, embedding, translations | All | All |
 | [REST API](/how-to/use-the-rest-api/), [MCP server](/how-to/use-the-mcp-server/) and [personal access tokens](/how-to/personal-tokens/) | Yes | Yes |
 | Entering responses for others: [typed in](/how-to/enter-responses-for-others/) or [read from photos of paper forms](/how-to/enter-paper-forms-from-photos/) | Yes | Yes |
@@ -25,11 +31,28 @@ Every feature of Mapsurvey is on the free plan. Pro adds every response of every
 | [Reports](/how-to/share-results-publicly/) | Yes | Yes |
 | [Data](/how-to/data/) uploads | 50 MB and 100,000 objects per file | 50 MB and 100,000 objects per file |
 | **Remove "Made with Mapsurvey" from your surveys** | — | Yes: the **Show the "Made with Mapsurvey" badge** switch in survey settings becomes editable |
-| **Full support from the Mapsurvey team**: building the survey, reaching respondents and the final report | — | Yes: the request form in the account menu and the "?" menu |
 
-If you want us to run the whole survey for you instead, **Done for you** on **Plan & billing** is a separate service, quoted per project after a call.
+Pro does not include our hands-on work on your survey. If you want that, run a [Project](#project) with us.
 
-## Price
+## Project
+
+A Project is for a consultancy or a city that wants to run an engagement together with us.
+
+1. **The proposal.** We build the proposal and a demo survey with you, from your tender.
+2. **The engagement.** When you win, we run it together: we build the survey with you, help you reach respondents, and do the analysis and the final report.
+3. **The handover.** One project is one workspace. At the end, the workspace and all its data are handed over to your client.
+
+The invoice names the project, so it fits a grant budget line. Prices start at $1,500 per project.
+
+A Project is sold after a conversation. Choose **Talk to us** on the Project card, or [book a call](https://mapsurvey.org/demo/). From inside the app, any member of any workspace can open **Run a project with us** in the "?" menu and tell us about the project. The full description is on [mapsurvey.org/services](https://mapsurvey.org/services/).
+
+## Academic, non-profit and city work
+
+- **Students, educators, researchers and other non-commercial academic work:** Pro is free under the academic programme, on request. See [Academic Pro](/reference/citing-mapsurvey/#academic-pro).
+- **Non-profits:** Pro at a price we agree with you, from $0, on request.
+- **Cities:** Pro if your team runs the surveys itself, or a Project, directly or through your consultancy.
+
+## Price of Pro
 
 $49 a month, or $490 a year, per organisation. Prices are in USD (EUR at the same figure); other currencies are converted at checkout.
 
@@ -75,7 +98,7 @@ The switch, cancel and resubscribe controls are not yet active on mapsurvey.org:
 
 ## Cancelling and refunds
 
-You can cancel at any time. The organisation keeps Pro until the end of the period already paid for, then returns to Free — every survey, response and setting stays where it is; the badge comes back, the support form closes and, from 12 January 2027, the free plan's response limit applies. If a payment is refunded or charged back, the organisation returns to Free immediately. Refund requests go to PayPro Global.
+You can cancel at any time. The organisation keeps Pro until the end of the period already paid for, then returns to Free — every survey, response and setting stays where it is; the badge comes back and the free plan's response limit applies. If a payment is refunded or charged back, the organisation returns to Free immediately. Refund requests go to PayPro Global.
 
 ## Related
 

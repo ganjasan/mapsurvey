@@ -411,7 +411,9 @@ STATICFILES_DIRS = (os.path.join(BASE_DIR, 'survey/assets'),)
 
 
 
-INTERNAL_IPS = ('127.0.0.1',)
+# django-debug-toolbar shows only to INTERNAL_IPS (and only under DEBUG). Off by default
+# (owner, 2026-12-11): set DEBUG_TOOLBAR=1 in .env to see it on the dev server.
+INTERNAL_IPS = ('127.0.0.1',) if os.environ.get('DEBUG_TOOLBAR') == '1' else ()
 
 LOGIN_REDIRECT_URL = '/editor/'
 # Skip the "Signed Out" confirmation page — LogoutView redirects straight home.

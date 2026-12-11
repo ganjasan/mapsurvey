@@ -15739,3 +15739,119 @@ msgstr "Tutte le altre funzionalità di Mapsurvey sono gratuite in ogni piano."
 #: api/templates/api/connections.html
 msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
 msgstr "Un token consente a uno script, a uno strumento GIS o a un agente IA di agire per tuo conto, con le autorizzazioni che scegli e negli spazi di lavoro che consenti."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Build the engagement and win the project. The whole product, hosted by us or on your own servers."
+msgstr "Prepara la partecipazione e vinci il progetto. Il prodotto completo, ospitato da noi o sui tuoi server."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The first 50 responses of each survey to see and export"
+msgstr "Le prime 50 risposte di ogni sondaggio da vedere ed esportare"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Send us your tender and we build your demo, free."
+msgstr "Inviaci il tuo bando e prepariamo la tua demo, gratis."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Pro"
+msgstr "Pro"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Run your surveys yourselves, with every response."
+msgstr "Gestisci i sondaggi in autonomia, con tutte le risposte."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Academic work: Pro is free under our academic programme. Non-profits: price by agreement, from $0."
+msgstr "Lavoro accademico: Pro è gratuito con il nostro programma accademico. Organizzazioni non profit: prezzo da concordare, da 0 $."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Project"
+msgstr "Project"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Run the project with us: we win it with you, deliver it with you and hand it to your client."
+msgstr "Porta avanti il progetto con noi: lo vinciamo con te, lo realizziamo con te e lo consegniamo al tuo cliente."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "from"
+msgstr "da"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "per project"
+msgstr "a progetto"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "One project, one workspace. The invoice names the project, so it fits a grant budget line."
+msgstr "Un progetto, uno spazio di lavoro. La fattura riporta il progetto, quindi rientra in una voce di budget di un finanziamento."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Everything in Pro"
+msgstr "Tutto ciò che include Pro"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The proposal and a demo built from your tender"
+msgstr "La proposta e una demo costruita a partire dal tuo bando"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The survey built with you, in your languages"
+msgstr "Il sondaggio costruito con te, nelle tue lingue"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Help reaching respondents: links, QR posters and an embed"
+msgstr "Aiuto per raggiungere i rispondenti: link, poster con QR e incorporamento"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Analysis and the final report for your client or funder"
+msgstr "L'analisi e il report finale per il tuo cliente o finanziatore"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "At the end the workspace and all its data go to your client"
+msgstr "Alla fine lo spazio di lavoro e tutti i suoi dati passano al tuo cliente"
+
+#: survey/templates/partials/_plan_cards.html survey/templates/services.html
+msgid "Talk to us"
+msgstr "Parliamone"
+
+#: survey/templates/partials/_plan_cards.html billing/templates/billing/org_help.html survey/templates/services.html
+msgid "How a project runs"
+msgstr "Come si svolge un progetto"
+
+#: billing/templates/billing/org_help.html billing/templates/billing/_help_entries.html
+msgid "Run a project with us"
+msgstr "Realizza un progetto con noi"
+
+#: billing/templates/billing/org_help.html
+msgid "Received. We read every request ourselves and reply within two working days."
+msgstr "Ricevuto. Leggiamo personalmente ogni richiesta e rispondiamo entro due giorni lavorativi."
+
+#: billing/templates/billing/org_help.html
+msgid "We build the proposal with you from the tender. When you win, we run the engagement together and prepare the final report. At the end the workspace and all its data go to your client."
+msgstr "Prepariamo con te la proposta a partire dal bando. Quando vinci, gestiamo insieme la partecipazione e prepariamo il report finale. Alla fine lo spazio di lavoro e tutti i suoi dati passano al tuo cliente."
+
+#: billing/templates/billing/org_help.html
+msgid "Priced per project, after a short conversation."
+msgstr "Prezzo a progetto, dopo una breve conversazione."
+
+#: billing/templates/billing/org_help.html
+msgid "Send request"
+msgstr "Invia richiesta"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Win the project."
+msgstr "Vinci il progetto."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Every feature, no limit on surveys or members, and collection never stops. You see and export the first 50 responses of each survey."
+msgstr "Tutte le funzioni, nessun limite di sondaggi o membri, e la raccolta non si ferma mai. Vedi ed esporti le prime 50 risposte di ogni sondaggio."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "For consultancies, cities and researchers preparing a proposal, a pilot or a first survey. Build the engagement your client will see — map questions, a site, a report — and show it live before the contract is signed."
+msgstr "Per società di consulenza, città e ricercatori che preparano una proposta, un progetto pilota o un primo sondaggio. Costruisci il percorso partecipativo che vedrà il tuo cliente — domande sulla mappa, un sito, un report — e mostralo dal vivo prima della firma del contratto."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Have a tender or an RFP? Send it to us and we build your demo, free."
+msgstr "Hai una gara o un capitolato? Inviacelo e costruiamo la tua demo, gratis."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Send your tender"
+msgstr "Invia la tua gara"

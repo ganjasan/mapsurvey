@@ -17,14 +17,14 @@ class CitizenEngagementLandingTest(TestCase):
     import re as _re
     PATH = "/citizen-engagement-platform/"
 
-    OWN_PRICES = {"$0", "$49", "$490"}
+    OWN_PRICES = {"$0", "$49", "$490", "$1,500"}
 
     def test_no_competitor_price_figure_on_any_landing(self):
         """
         GIVEN the owner rule (2026-10-06, issues #253/#259) that no other vendor's price
               figure is published: pricing model, free tier and "listed or on request" only
         WHEN every landing template in the registry and every registry FAQ answer is read
-        THEN the only currency figures are Mapsurvey's own ($0, $49, $490)
+        THEN the only currency figures are Mapsurvey's own ($0, $49, $490, Project from $1,500)
         """
         import os
         from django.conf import settings

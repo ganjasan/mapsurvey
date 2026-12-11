@@ -1,4 +1,4 @@
-Pro help request — {{ org.name }}
+Project request — {{ org.name }} (plan: {{ plan }})
 
 Kind:     {{ req.get_kind_display }}
 From:     {{ req.user.username }} <{{ req.contact_email }}>

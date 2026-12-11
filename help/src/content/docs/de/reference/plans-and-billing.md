@@ -1,21 +1,27 @@
 ---
 title: Tarife und Abrechnung
-description: Was Free und Pro enthalten, was Pro kostet, wie die Zahlung über PayPro Global funktioniert und was passiert, wenn ein Tarif gekündigt wird oder ausläuft.
+description: Was Free, Pro und Project enthalten, was sie kosten, wie die Zahlung für Pro über PayPro Global funktioniert und was passiert, wenn ein Tarif gekündigt wird oder ausläuft.
 sidebar:
   order: 50
 ---
 
 Tarife gelten pro Organisation (Ihrem Arbeitsbereich). Der Eigentümer der Organisation findet sie unter **Tarif & Abrechnung** im Kontomenü und auf der Seite **Organisationseinstellungen**.
 
+## Drei Tarife
+
+- **Free, $0: das Projekt gewinnen.** Jede Funktion, keine Begrenzung für Umfragen oder Mitglieder, keine zeitliche Begrenzung. Es ist keine Testphase. Jede Antwort wird erhoben und gespeichert; Sie sehen und exportieren die ersten 50 jeder Umfrage.
+- **Pro, $49 pro Monat oder $490 pro Jahr je Arbeitsbereich: Umfragen selbst durchführen.** Alles aus Free, dazu jede Antwort jeder Umfrage und Umfragen ohne das Abzeichen „Made with Mapsurvey“. Sie buchen Pro selbst unter **Tarif & Abrechnung**.
+- **Project, ab $1.500 pro Projekt: das Projekt mit uns durchführen.** Wir arbeiten gemeinsam mit Ihnen am Beteiligungsverfahren. Ein Project wird im Gespräch vereinbart, nicht per Klick gekauft. Siehe [Project](#project).
+
 ## Free und Pro
 
-Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten. Pro bietet zusätzlich jede Antwort jeder Umfrage, sobald das Limit des kostenlosen Tarifs gilt, Umfragen ohne das Abzeichen und unsere umfassende Unterstützung.
+Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten. Pro bietet zusätzlich jede Antwort jeder Umfrage und Umfragen ohne das Abzeichen.
 
 | | Free | Pro |
 |---|---|---|
 | Umfragen und Mitglieder | Unbegrenzt | Unbegrenzt |
 | Gesammelte Antworten | Unbegrenzt | Unbegrenzt |
-| Antworten, die Sie sehen und exportieren | Alle bis zum 12. Januar 2027; danach die ersten 50 jeder Umfrage – siehe [Das Antwortlimit im kostenlosen Tarif](/de/reference/free-plan-limit/) | Alle |
+| Antworten, die Sie sehen und exportieren | Die ersten 50 jeder Umfrage – siehe [Das Antwortlimit im kostenlosen Tarif](/de/reference/free-plan-limit/) | Alle |
 | Fragetypen, Kartenfragen, Referenzebenen, Exporte, öffentliche Ergebnisse, Einbettung, Übersetzungen | Alle | Alle |
 | [REST-API](/de/how-to/use-the-rest-api/), [MCP-Server](/de/how-to/use-the-mcp-server/) und [persönliche Zugriffstoken](/de/how-to/personal-tokens/) | Ja | Ja |
 | Antworten für andere erfassen: [eingetippt](/de/how-to/enter-responses-for-others/) oder [aus Fotos von Papierformularen gelesen](/de/how-to/enter-paper-forms-from-photos/) | Ja | Ja |
@@ -25,11 +31,28 @@ Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten. Pro bietet zusä
 | [Berichte](/de/how-to/share-results-publicly/) | Ja | Ja |
 | [Daten](/de/how-to/data/)-Uploads | 50 MB und 100.000 Objekte je Datei | 50 MB und 100.000 Objekte je Datei |
 | **Remove "Made with Mapsurvey" from your surveys** („Made with Mapsurvey“ aus Ihren Umfragen entfernen) | – | Ja: Der Schalter **Show the "Made with Mapsurvey" badge** („Made with Mapsurvey“-Badge anzeigen) in den Umfrageeinstellungen wird bedienbar |
-| **Full support from the Mapsurvey team** („Umfassende Unterstützung durch das Mapsurvey-Team“): Aufbau der Umfrage, Erreichen der Teilnehmenden und Abschlussbericht | – | Ja: das Anfrageformular im Kontomenü und im „?“-Menü |
 
-Wenn wir die ganze Umfrage für Sie durchführen sollen, gibt es unter **Tarif & Abrechnung** den **Komplettservice**: ein eigenes Angebot, das nach einem Gespräch pro Projekt kalkuliert wird.
+Pro umfasst keine Mitarbeit unseres Teams an Ihrer Umfrage. Wenn Sie diese möchten, führen Sie ein [Project](#project) mit uns durch.
 
-## Preis
+## Project
+
+Ein Project ist für Planungsbüros und Städte gedacht, die ein Beteiligungsverfahren gemeinsam mit uns durchführen möchten.
+
+1. **Das Angebot.** Wir erstellen mit Ihnen das Angebot und eine Demo-Umfrage auf Grundlage Ihrer Ausschreibung.
+2. **Das Beteiligungsverfahren.** Wenn Sie den Zuschlag erhalten, führen wir es gemeinsam durch: Wir bauen die Umfrage mit Ihnen auf, helfen Ihnen, die Teilnehmenden zu erreichen, und übernehmen die Auswertung und den Abschlussbericht.
+3. **Die Übergabe.** Ein Projekt ist ein Arbeitsbereich. Am Ende werden der Arbeitsbereich und alle seine Daten an Ihren Auftraggeber übergeben.
+
+Die Rechnung nennt das Projekt und passt so zu einer Budgetposition in einem Förderantrag. Die Preise beginnen bei $1.500 pro Projekt.
+
+Ein Project wird nach einem Gespräch vereinbart. Wählen Sie auf der Karte Project **Talk to us** („Sprechen Sie mit uns“) oder [vereinbaren Sie ein Gespräch](https://mapsurvey.org/demo/). In der App kann jedes Mitglied jedes Arbeitsbereichs im Menü „?“ **Run a project with us** („Ein Projekt mit uns durchführen“) öffnen und uns das Projekt beschreiben. Die ausführliche Beschreibung steht unter [mapsurvey.org/services](https://mapsurvey.org/services/).
+
+## Wissenschaft, gemeinnützige Organisationen und Städte
+
+- **Studierende, Lehrende, Forschende und andere nicht kommerzielle wissenschaftliche Arbeit:** Pro ist im Rahmen des Academic-Programms auf Anfrage kostenlos. Siehe [Academic Pro](/de/reference/citing-mapsurvey/#academic-pro).
+- **Gemeinnützige Organisationen:** Pro zu einem Preis nach Vereinbarung, ab 0 $, auf Anfrage.
+- **Städte:** Pro, wenn Ihr Team die Umfragen selbst durchführt, oder ein Project – direkt oder über Ihr Planungsbüro.
+
+## Preis von Pro
 
 $49 pro Monat oder $490 pro Jahr, je Organisation. Die Preise gelten in USD (in EUR derselbe Betrag); andere Währungen werden beim Checkout umgerechnet.
 
@@ -75,7 +98,7 @@ Die Bedienelemente zum Umstellen, Kündigen und erneuten Abonnieren sind auf map
 
 ## Kündigung und Erstattungen
 
-Sie können jederzeit kündigen. Die Organisation behält Pro bis zum Ende des bereits bezahlten Zeitraums und kehrt dann zu Free zurück – jede Umfrage, jede Antwort und jede Einstellung bleibt, wo sie ist; das Abzeichen kehrt zurück, das Anfrageformular schließt sich, und ab dem 12. Januar 2027 gilt das Antwortlimit des kostenlosen Tarifs. Wird eine Zahlung erstattet oder zurückgebucht, kehrt die Organisation sofort zu Free zurück. Erstattungsanfragen gehen an PayPro Global.
+Sie können jederzeit kündigen. Die Organisation behält Pro bis zum Ende des bereits bezahlten Zeitraums und kehrt dann zu Free zurück – jede Umfrage, jede Antwort und jede Einstellung bleibt, wo sie ist; das Abzeichen kehrt zurück, und es gilt das Antwortlimit des kostenlosen Tarifs. Wird eine Zahlung erstattet oder zurückgebucht, kehrt die Organisation sofort zu Free zurück. Erstattungsanfragen gehen an PayPro Global.
 
 ## Verwandte Themen
 

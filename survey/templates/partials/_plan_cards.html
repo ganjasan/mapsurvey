@@ -1,15 +1,19 @@
 {% load static i18n billing_tags %}
 {% comment %}
-Plan cards (change pricing-page, #433): Free, Pro, Done for you. The ONLY template that names the
-Pro figure ($49 a month / $490 a year per workspace, the prices on file with PayPro Global) --
-/pricing/, the category landings (via _landing_pricing.html) and Plan & billing all render this
-file, so taking the price off the site or changing it is one edit here.
+Plan cards (change pricing-page, #433; change free-pro-project-plans, #827): Free, Pro, Project.
+The ONLY template that names a price figure ($49 a month / $490 a year per workspace, the prices on
+file with PayPro Global; Project from $1,500) -- /pricing/, the category landings (via
+_landing_pricing.html) and Plan & billing all render this file, so changing a price is one edit
+here. Free is described as it works from 12 January 2027, with no date (owner, 2026-12-11); the
+date lives only in the announcement, Terms and the free-plan-limit help page.
+Project is sold after a conversation (no checkout); it is the featured card on public pages, Pro
+is on Plan & billing, the one thing that page can buy.
 
 Params: surface = "public" (default) | "billing"; prefix = id prefix, unique per page.
 On "billing" the parent context carries org, is_owner, entitlements and products_configured
 (billing.views.org_billing), and the period radios belong to the checkout form through `form=`.
-Bullets follow billing/features.py: the Free card adds the features every plan has, the Pro card
-lists the features only Pro has (change open-features-drop-trial).
+The Free card lists no features (owner, 2026-12-11): who it is for, what it achieves, the terms and
+the offer to send a tender. The Pro card lists the features only Pro has, from billing/features.py.
 {% endcomment %}
 {% with p=prefix|default:"plans" %}
 <link rel="stylesheet" href="{% static 'css/plan_cards.css' %}">
@@ -24,21 +28,14 @@ lists the features only Pro has (change open-features-drop-trial).
     <section class="plan-card{% if surface == 'billing' and not entitlements.is_pro %} plan-card--current{% endif %}" aria-labelledby="{{ p }}-free">
       {% if surface == 'billing' and not entitlements.is_pro %}<span class="plan-card__badge plan-card__badge--current">{% trans "Current plan" %}</span>{% endif %}
       <h3 class="plan-card__name" id="{{ p }}-free">{% trans "Free" %}</h3>
-      <p class="plan-card__lead">{% trans "The whole product for a real project, hosted by us or on your own servers." %}</p>
+      <p class="plan-card__lead">{% trans "Win the project." %}</p>
       <div class="plan-price"><span class="plan-price__figure">$0</span><span class="plan-price__unit">{% trans "forever" %}</span></div>
-      <p class="plan-card__terms">{% trans "Not a trial: no limit on surveys or members, and collection never stops." %}</p>
-      <ul class="plan-card__features">
-        <li>{% trans "Every question type, including marking places, drawing routes and outlining areas on the map" %}</li>
-        <li>{% trans "Follow-up questions attached to each place a respondent marks" %}</li>
-        <li>{% trans "Unlimited surveys and team members" %}</li>
-        <li>{% trans "From 12 January 2027, the first 50 responses of each survey to see and export" %}</li>
-        <li>{% trans "Survey text in 75 languages" %}</li>
-        <li>{% trans "Responses map, filters, heat maps, charts and public results pages" %}</li>
-        <li>{% trans "Export as GeoJSON, CSV, Excel, GeoPackage, Shapefile or KML" %}</li>
-        {% plan_feature_labels 'free' as free_features %}
-        {% for label in free_features %}<li>{{ label }}</li>{% endfor %}
-        <li>{% trans "Self-host the open-source code (AGPLv3)" %}</li>
-      </ul>
+      <p class="plan-card__terms">{% trans "Every feature, no limit on surveys or members, and collection never stops. You see and export the first 50 responses of each survey." %}</p>
+      <p class="plan-card__pitch">{% trans "For consultancies, cities and researchers preparing a proposal, a pilot or a first survey. Build the engagement your client will see — map questions, a site, a report — and show it live before the contract is signed." %}</p>
+      <div class="plan-card__offer">
+        <p>{% trans "Have a tender or an RFP? Send it to us and we build your demo, free." %}</p>
+        <a href="{% url 'demo_request' %}?src=tender" class="plan-btn plan-btn--link">{% trans "Send your tender" %}</a>
+      </div>
       <div class="plan-card__actions">
         {% if surface == 'billing' %}
           {% if entitlements.is_pro %}<p class="plan-card__state">{% trans "Everything stays if you return to Free." %}</p>
@@ -52,10 +49,10 @@ lists the features only Pro has (change open-features-drop-trial).
     </section>
 
     {# ---------- Pro ---------- #}
-    <section class="plan-card plan-card--featured{% if surface == 'billing' and entitlements.is_pro %} plan-card--current{% endif %}" aria-labelledby="{{ p }}-pro">
+    <section class="plan-card{% if surface == 'billing' %} plan-card--featured{% endif %}{% if surface == 'billing' and entitlements.is_pro %} plan-card--current{% endif %}" aria-labelledby="{{ p }}-pro">
       {% if surface == 'billing' and entitlements.is_pro %}<span class="plan-card__badge plan-card__badge--current">{% trans "Current plan" %}</span>{% endif %}
       <h3 class="plan-card__name" id="{{ p }}-pro">{% trans "Pro" %}</h3>
-      <p class="plan-card__lead">{% trans "For teams that report to a council, a client or a funder." %}</p>
+      <p class="plan-card__lead">{% trans "Run your surveys yourselves, with every response." %}</p>
       <div class="plan-period" role="group" aria-label="{% trans 'Billing period' %}">
         <label class="plan-period__opt plan-period__opt--monthly" for="{{ p }}-monthly">{% trans "Monthly" %}</label>
         <label class="plan-period__opt plan-period__opt--yearly" for="{{ p }}-yearly">{% trans "Yearly" %}<span class="plan-period__save">{% trans "2 months free" %}</span></label>
@@ -69,6 +66,7 @@ lists the features only Pro has (change open-features-drop-trial).
         {% plan_feature_labels 'pro' only=True as pro_features %}
         {% for label in pro_features %}<li>{{ label }}</li>{% endfor %}
       </ul>
+      <p class="plan-card__fine"><a href="{% url 'pricing' %}#academic">{% trans "Academic work: Pro is free under our academic programme. Non-profits: price by agreement, from $0." %}</a></p>
       <div class="plan-card__actions">
         {% if surface == 'billing' %}
           {% if entitlements.is_pro %}
@@ -99,22 +97,23 @@ lists the features only Pro has (change open-features-drop-trial).
       </div>
     </section>
 
-    {# ---------- Done for you ---------- #}
-    <section class="plan-card" aria-labelledby="{{ p }}-service">
-      <h3 class="plan-card__name" id="{{ p }}-service">{% trans "Done for you" %}</h3>
-      <p class="plan-card__lead">{% trans "We run the survey as a service, from the brief to the report." %}</p>
-      <div class="plan-price"><span class="plan-price__figure plan-price__figure--word">{% trans "Custom" %}</span></div>
-      <p class="plan-card__terms">{% trans "Quoted per project after a call." %}</p>
+    {# ---------- Project ---------- #}
+    <section class="plan-card{% if surface != 'billing' %} plan-card--featured{% endif %}" aria-labelledby="{{ p }}-project">
+      <h3 class="plan-card__name" id="{{ p }}-project">{% trans "Project" %}</h3>
+      <p class="plan-card__lead">{% trans "Run the project with us: we win it with you, deliver it with you and hand it to your client." %}</p>
+      <div class="plan-price"><span class="plan-price__unit">{% trans "from" %}</span><span class="plan-price__figure">$1,500</span><span class="plan-price__unit">{% trans "per project" %}</span></div>
+      <p class="plan-card__terms">{% trans "One project, one workspace. The invoice names the project, so it fits a grant budget line." %}</p>
       <ul class="plan-card__features">
-        <li>{% trans "We build the survey from your brief, in your languages" %}</li>
-        <li>{% trans "Launch: links, QR posters and an embed for your site" %}</li>
-        <li>{% trans "We watch the responses and fix what stops people" %}</li>
-        <li>{% trans "Analysis, maps and a report for your council, client or funder" %}</li>
-        <li>{% trans "Runs in your own workspace, so the data stays yours" %}</li>
+        <li class="plan-card__features-base">{% trans "Everything in Pro" %}</li>
+        <li>{% trans "The proposal and a demo built from your tender" %}</li>
+        <li>{% trans "The survey built with you, in your languages" %}</li>
+        <li>{% trans "Help reaching respondents: links, QR posters and an embed" %}</li>
+        <li>{% trans "Analysis and the final report for your client or funder" %}</li>
+        <li>{% trans "At the end the workspace and all its data go to your client" %}</li>
       </ul>
       <div class="plan-card__actions">
-        <a href="{% url 'demo_request' %}?src={% if surface == 'billing' %}billing{% else %}pricing{% endif %}" class="plan-btn plan-btn--ghost">{% trans "Book a call" %}</a>
-        <a href="{% url 'services' %}" class="plan-btn plan-btn--link">{% trans "How the service works" %}</a>
+        <a href="{% url 'demo_request' %}?src={% if surface == 'billing' %}billing{% else %}pricing{% endif %}" class="plan-btn{% if surface == 'billing' %} plan-btn--ghost{% endif %}">{% trans "Talk to us" %}</a>
+        <a href="{% url 'services' %}" class="plan-btn plan-btn--link">{% trans "How a project runs" %}</a>
       </div>
     </section>
   </div>

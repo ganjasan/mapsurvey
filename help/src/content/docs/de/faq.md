@@ -44,6 +44,8 @@ Rules for this page (help/CONTRIBUTING.md):
 **Konto und Pro**
 
 - [Was kostet Pro, und was bietet es zusätzlich?](#was-kostet-pro-und-was-bietet-es-zusätzlich)
+- [Was kostet ein Project, und was bekommen wir dafür?](#was-kostet-ein-project-und-was-bekommen-wir-dafür)
+- [Gibt es Rabatte für wissenschaftliche oder gemeinnützige Arbeit?](#gibt-es-rabatte-für-wissenschaftliche-oder-gemeinnützige-arbeit)
 - [Gibt es Gebühren pro Projekt, pro Umfrage oder pro Nutzerplatz?](#gibt-es-gebühren-pro-projekt-pro-umfrage-oder-pro-nutzerplatz)
 - [Kann ein Arbeitsbereich die Beteiligung für eine ganze Stadt abdecken?](#kann-ein-arbeitsbereich-die-beteiligung-für-eine-ganze-stadt-abdecken)
 - [Welche Regelungen gelten für Verfügbarkeit und Support?](#welche-regelungen-gelten-für-verfügbarkeit-und-support)
@@ -58,7 +60,7 @@ Rules for this page (help/CONTRIBUTING.md):
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /civic-engagement/, /alternatives/maptionnaire/, /alternatives/metroquest/ -->
 ### Ist Mapsurvey kostenlos?
 
-Ja. Der Free-Tarif ist das vollständige Produkt, keine Testphase: jeder Fragetyp, unbegrenzt viele Umfragen und Teammitglieder, jedes Exportformat und keine zeitliche Begrenzung. Die Erhebung ist nie begrenzt; ab dem 12. Januar 2027 sieht und exportiert ein kostenloser Arbeitsbereich die ersten 50 Antworten jeder Umfrage ([Details](/de/reference/free-plan-limit/)). Pro ist eine optionale kostenpflichtige Stufe pro Arbeitsbereich; siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Ja. Der Free-Tarif ist das vollständige Produkt, keine Testphase: jeder Fragetyp, unbegrenzt viele Umfragen und Teammitglieder, jedes Exportformat und keine zeitliche Begrenzung. Die Erhebung ist nie begrenzt, und ein kostenloser Arbeitsbereich sieht und exportiert die ersten 50 Antworten jeder Umfrage ([Details](/de/reference/free-plan-limit/)). Pro ist eine optionale kostenpflichtige Stufe pro Arbeitsbereich; siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### Brauchen Teilnehmende ein Konto oder eine App?
@@ -146,13 +148,22 @@ Veröffentlichen Sie eine öffentliche Ergebnisseite mit aggregierten Karten und
 <!-- source: landing /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### Was kostet Pro, und was bietet es zusätzlich?
 
-Pro kostet $49 pro Monat oder $490 pro Jahr je Arbeitsbereich, mit beliebig vielen Nutzenden, Umfragen und Antworten. Es zeigt jede Antwort jeder Umfrage (der kostenlose Tarif zeigt ab dem 12. Januar 2027 die ersten 50), entfernt das Badge „Made with Mapsurvey“ von Ihren Umfragen und bietet zusätzlich unsere umfassende Unterstützung: Aufbau der Umfrage, Erreichen der Teilnehmenden und Abschlussbericht; jede andere Funktion ist auch im kostenlosen Tarif enthalten. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/) und [Auf Pro umsteigen](/de/how-to/upgrade-to-pro/).
-<!-- TODO verify: the pricing section on mapsurvey.org lists "Public results pages" under Pro, but billing/features.py gates only 'unbranded' and 'pro_help'; the public results editor is not feature-gated in code. Confirm which is intended before adding it here. -->
+Pro kostet $49 pro Monat oder $490 pro Jahr je Arbeitsbereich, mit beliebig vielen Nutzenden, Umfragen und Antworten. Es zeigt jede Antwort jeder Umfrage (der kostenlose Tarif zeigt die ersten 50 jeder Umfrage) und entfernt das Badge „Made with Mapsurvey“ von Ihren Umfragen; jede andere Funktion ist auch im kostenlosen Tarif enthalten. Pro ist dafür gedacht, dass Sie Ihre Umfragen selbst durchführen: Unsere Mitarbeit gibt es als Project. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/) und [Auf Pro umsteigen](/de/how-to/upgrade-to-pro/).
+
+<!-- source: landing /pricing/ ("How is a Project priced?") -->
+### Was kostet ein Project, und was bekommen wir dafür?
+
+Ab $1.500 pro Projekt, mit einem Angebot nach einem kurzen Gespräch über Ihre Ausschreibung, Ihre Zielgruppe und den Zeitplan. Die Demo für Ihr Angebot ist kostenlos; wenn Sie den Zuschlag erhalten, führen wir das Beteiligungsverfahren mit Ihnen durch – von der Umfrage bis zur Auswertung und zum Abschlussbericht –, und Sie zahlen, wenn das Projekt startet. Ein Projekt ist ein Arbeitsbereich, der am Ende mit allen Daten an Ihren Auftraggeber übergeben wird, und die Rechnung nennt das Projekt. Siehe [Project](/de/reference/plans-and-billing/#project) oder [sprechen Sie mit uns](https://mapsurvey.org/demo/).
+
+<!-- source: landing /pricing/ ("Academic or non-profit work?") -->
+### Gibt es Rabatte für wissenschaftliche oder gemeinnützige Arbeit?
+
+Studierende, Lehrende und Forschende erhalten Pro für nicht kommerzielle wissenschaftliche Arbeit im Rahmen des Academic-Programms kostenlos, gemeinnützige Organisationen erhalten Pro zu einem Preis nach Vereinbarung, ab 0 $; beides auf Anfrage. Siehe [Academic Pro](/de/reference/citing-mapsurvey/#academic-pro) und [Tarife und Abrechnung](/de/reference/plans-and-billing/#wissenschaft-gemeinnützige-organisationen-und-städte).
 
 <!-- source: landing /for-consultants/, /citizen-engagement-platform/ -->
 ### Gibt es Gebühren pro Projekt, pro Umfrage oder pro Nutzerplatz?
 
-Nein. Free hat keine Obergrenze für Umfragen, Antworten oder Teammitglieder, und Pro ist ein Pauschalpreis pro Arbeitsbereich ohne Abrechnung nach Projekt, Nutzerplatz oder Antwort. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Nicht bei Free oder Pro. Free hat keine Obergrenze für Umfragen, Antworten oder Teammitglieder, und Pro ist ein Pauschalpreis pro Arbeitsbereich ohne Abrechnung nach Projekt, Nutzerplatz oder Antwort. Nur ein Project, bei dem wir das Beteiligungsverfahren mit Ihnen durchführen, wird pro Projekt berechnet. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 
 <!-- source: landing /civic-engagement/ -->
 ### Kann ein Arbeitsbereich die Beteiligung für eine ganze Stadt abdecken?
@@ -162,7 +173,7 @@ Ja. Ein Arbeitsbereich fasst beliebig viele Umfragen, Teammitglieder und Teilneh
 <!-- source: landing /citizen-engagement-platform/ -->
 ### Welche Regelungen gelten für Verfügbarkeit und Support?
 
-Der gehostete Dienst hat kein vertragliches SLA; Deployments erfolgen ohne Ausfallzeit, das System wird überwacht, und Störungen behebt der Entwickler, der es betreibt. Pro umfasst direkten Support durch den Entwickler, Free wird per E-Mail und über den öffentlichen Issue-Tracker unterstützt, und eine Organisation, die eine Verfügbarkeitsgarantie braucht, kann selbst hosten. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Der gehostete Dienst hat kein vertragliches SLA; Deployments erfolgen ohne Ausfallzeit, das System wird überwacht, und Störungen behebt der Entwickler, der es betreibt. Jeder Arbeitsbereich wird in jedem Tarif per E-Mail und über den öffentlichen Issue-Tracker unterstützt; bei einem Project arbeiten wir durchgehend mit Ihrem Team zusammen. Eine Organisation, die eine Verfügbarkeitsgarantie braucht, kann selbst hosten. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 
 ## Selbst hosten
 

@@ -35,24 +35,24 @@ class EntitlementsTest(TestCase):
         """
         GIVEN an organisation without any subscription
         WHEN entitlements are computed
-        THEN the plan is free with the features every plan has, and neither unbranded nor pro_help
+        THEN the plan is free with the features every plan has, and not unbranded
         """
         e = ents.for_organization(self.org)
         self.assertEqual((e.plan, e.state, e.until), ('free', 'none', None))
         self.assertTrue(e.has('api'))
-        self.assertFalse(e.has('unbranded') or e.has('pro_help'))
+        self.assertFalse(e.has('unbranded'))
 
     def test_active_pro_has_both_features(self):
         """
         GIVEN an active subscription with a future period end
         WHEN entitlements are computed
-        THEN the plan is pro, state active, with unbranded, pro_help, api and operator_entry
+        THEN the plan is pro, state active, with unbranded and every opened feature
         """
         _sub(self.org)
         e = ents.for_organization(self.org)
         self.assertTrue(e.is_pro)
         self.assertEqual(e.state, 'active')
-        self.assertEqual(e.features, frozenset({'unbranded', 'pro_help', 'api', 'operator_entry', 'map_styles', 'budget_map',
+        self.assertEqual(e.features, frozenset({'unbranded', 'api', 'operator_entry', 'map_styles', 'budget_map',
                                                 'sites', 'reports'}))
 
     def test_terminated_but_paid_is_cancelling(self):
@@ -139,11 +139,21 @@ class EntitlementsTest(TestCase):
         """
         GIVEN the feature registry
         WHEN the free plan's features are read
-        THEN the six opened features are in it and unbranded and pro_help are not
+        THEN the six opened features are in it and unbranded is not
         """
         from ..features import PLAN_FREE, features_for_plan
         self.assertEqual(features_for_plan(PLAN_FREE), frozenset(
             {'api', 'operator_entry', 'map_styles', 'sites', 'budget_map', 'reports'}))
+
+    def test_pro_adds_only_the_unbranded_survey(self):
+        """
+        GIVEN the feature registry after change free-pro-project-plans (#827)
+        WHEN the Pro plan's features are compared with the free plan's
+        THEN the difference is exactly unbranded: hands-on help is the Project, not a feature
+        """
+        from ..features import FEATURES, PLAN_FREE, PLAN_PRO, features_for_plan
+        self.assertEqual(features_for_plan(PLAN_PRO) - features_for_plan(PLAN_FREE), frozenset({'unbranded'}))
+        self.assertNotIn('pro_help', FEATURES)
 
     def test_a_live_grant_only_covers_what_it_holds(self):
         """
@@ -158,7 +168,7 @@ class EntitlementsTest(TestCase):
         e = ents.for_organization(self.org)
         self.assertFalse(e.has('unbranded'))
         self.assertTrue(e.covers('unbranded'))
-        self.assertFalse(e.covers('pro_help'))
+        self.assertTrue(e.covers('api'))
         t = Template('{% load billing_tags %}{% has_feature org "unbranded" as u %}{{ u }}')
         self.assertEqual(t.render(Context({'org': self.org})), 'True')
         EntitlementGrant.objects.filter(pk=grant.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
@@ -167,8 +177,8 @@ class EntitlementsTest(TestCase):
 
     def test_decorator_refuses_a_pro_only_feature_and_admits_an_opened_one(self):
         """
-        GIVEN views decorated with require_feature("pro_help") and require_feature("operator_entry")
-        WHEN a member of a Free organisation calls them, even with a live grant holding pro_help
+        GIVEN views decorated with require_feature("unbranded") and require_feature("operator_entry")
+        WHEN a member of a Free organisation calls them, even with a live grant holding unbranded
         THEN the first is 403 without a word about a trial, the second runs, and no grant is created
         """
         from django.http import HttpResponse
@@ -179,14 +189,14 @@ class EntitlementsTest(TestCase):
         ran = lambda request: HttpResponse('ran')  # noqa: E731
         request = RequestFactory().get('/x/')
         request.user = self.owner
-        refused = require_feature('pro_help', lambda request: self.org)(ran)(request)
+        refused = require_feature('unbranded', lambda request: self.org)(ran)(request)
         self.assertEqual(refused.status_code, 403)
         self.assertNotIn(b'trial', refused.content.lower())
         self.assertEqual(require_feature('operator_entry', lambda request: self.org)(ran)(request).content, b'ran')
         self.assertFalse(EntitlementGrant.objects.exists())
-        live_grant(self.org, 'pro_help')
+        live_grant(self.org, 'unbranded')
         ents.forget(self.org)
-        self.assertEqual(require_feature('pro_help', lambda request: self.org)(ran)(request).status_code, 403)
+        self.assertEqual(require_feature('unbranded', lambda request: self.org)(ran)(request).status_code, 403)
 
 
 class NotifyLapsedTest(TestCase):
@@ -282,7 +292,7 @@ class ProBadgeTest(TestCase):
 
 
 class HelpEntriesTest(TestCase):
-    """The menus' "ask us" entries (change pro-trial-auto, #438)."""
+    """The menus' "ask us" entries (change pro-trial-auto, #438; Project enquiry since #827)."""
 
     def setUp(self):
         self.org, self.owner = make_org()
@@ -295,15 +305,15 @@ class HelpEntriesTest(TestCase):
         """
         GIVEN a Free workspace with the support chat configured
         WHEN the entries render
-        THEN "Suggest an idea or report a bug" comes first with no Pro mark and opens the chat with the topic,
-             then "Full support from the Mapsurvey team" with the locked Pro mark
+        THEN "Suggest an idea or report a bug" comes first and opens the chat with the topic, then
+             "Run a project with us" linking to the enquiry page, and neither carries a Pro mark
         """
         html = self._render(SUPPORT_CHAT=True)
-        idea, support = html.index('Suggest an idea or report a bug'), html.index('Full support from the Mapsurvey team')
-        self.assertLess(idea, support)
-        self.assertNotIn('data-pro-state', html[:support])
+        idea, project = html.index('Suggest an idea or report a bug'), html.index('Run a project with us')
+        self.assertLess(idea, project)
         self.assertIn("topic: 'feature_request'", html)
-        self.assertIn('data-pro-state="locked"', html[support:])
+        self.assertIn(f'href="/org/{self.org.slug}/help/"', html)
+        self.assertNotIn('data-pro-state', html)
 
     def test_mail_fallback_without_chat(self):
         """
@@ -313,13 +323,3 @@ class HelpEntriesTest(TestCase):
         """
         html = self._render(SUPPORT_CHAT=False, CONTACT_EMAIL='team@example.test')
         self.assertIn('mailto:team@example.test', html)
-
-    def test_registry_label(self):
-        """
-        GIVEN the feature registry
-        WHEN the pro_help label is read
-        THEN it names the full support the owner gives (change open-features-drop-trial)
-        """
-        from ..features import FEATURES
-        self.assertEqual(str(FEATURES['pro_help'].label),
-                         'Our full support: building the survey, reaching respondents and the final report')

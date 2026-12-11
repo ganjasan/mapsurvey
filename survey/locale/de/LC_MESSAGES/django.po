@@ -19889,3 +19889,278 @@ msgstr "Jede Funktion ist kostenlos – Fragetypen, Karten, Exporte, die API und
 #: survey/templates/pricing.html
 msgid "No. Free has every feature, no time limit and no cap on surveys or members; from 12 January 2027 it shows the first 50 responses of each survey. The code is open source (AGPLv3) if you want to host it yourself."
 msgstr "Nein. Der kostenlose Tarif enthält jede Funktion, hat keine zeitliche Begrenzung und keine Obergrenze bei Umfragen oder Mitgliedern; ab dem 12. Januar 2027 zeigt er die ersten 50 Antworten jeder Umfrage. Der Code ist Open Source (AGPLv3), falls Sie ihn selbst hosten möchten."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Build the engagement and win the project. The whole product, hosted by us or on your own servers."
+msgstr "Gestalten Sie die Beteiligung und gewinnen Sie das Projekt. Das komplette Produkt, gehostet bei uns oder auf Ihren eigenen Servern."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The first 50 responses of each survey to see and export"
+msgstr "Die ersten 50 Antworten jeder Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Send us your tender and we build your demo, free."
+msgstr "Schicken Sie uns Ihre Ausschreibung, und wir bauen Ihre Demo – kostenlos."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Run your surveys yourselves, with every response."
+msgstr "Führen Sie Ihre Umfragen selbst durch, mit allen Antworten."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Academic work: Pro is free under our academic programme. Non-profits: price by agreement, from $0."
+msgstr "Wissenschaftliche Arbeit: Pro ist im Rahmen unseres Programms für Forschung und Lehre kostenlos. Gemeinnützige Organisationen: Preis nach Vereinbarung, ab 0 $."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Project"
+msgstr "Project"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Run the project with us: we win it with you, deliver it with you and hand it to your client."
+msgstr "Führen Sie das Projekt mit uns durch: Wir gewinnen es mit Ihnen, setzen es mit Ihnen um und übergeben es Ihrem Auftraggeber."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "from"
+msgstr "ab"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "per project"
+msgstr "pro Projekt"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "One project, one workspace. The invoice names the project, so it fits a grant budget line."
+msgstr "Ein Projekt, ein Arbeitsbereich. Die Rechnung weist das Projekt aus und passt so in eine Position des Förderbudgets."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Everything in Pro"
+msgstr "Alles aus Pro"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The proposal and a demo built from your tender"
+msgstr "Das Angebot und eine Demo auf Basis Ihrer Ausschreibung"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "The survey built with you, in your languages"
+msgstr "Die Umfrage, gemeinsam mit Ihnen aufgebaut, in Ihren Sprachen"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Help reaching respondents: links, QR posters and an embed"
+msgstr "Hilfe beim Erreichen der Befragten: Links, QR-Plakate und eine Einbettung"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Analysis and the final report for your client or funder"
+msgstr "Auswertung und Abschlussbericht für Ihren Auftraggeber oder Fördermittelgeber"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "At the end the workspace and all its data go to your client"
+msgstr "Am Ende gehen der Arbeitsbereich und alle seine Daten an Ihren Auftraggeber"
+
+#: survey/templates/partials/_plan_cards.html survey/templates/services.html
+msgid "Talk to us"
+msgstr "Sprechen Sie mit uns"
+
+#: survey/templates/partials/_plan_cards.html billing/templates/billing/org_help.html survey/templates/services.html
+msgid "How a project runs"
+msgstr "So läuft ein Projekt ab"
+
+#: billing/templates/billing/org_help.html billing/templates/billing/_help_entries.html
+msgid "Run a project with us"
+msgstr "Ein Projekt mit uns durchführen"
+
+#: billing/templates/billing/org_help.html
+msgid "Received. We read every request ourselves and reply within two working days."
+msgstr "Eingegangen. Wir lesen jede Anfrage selbst und antworten innerhalb von zwei Werktagen."
+
+#: billing/templates/billing/org_help.html
+msgid "We build the proposal with you from the tender. When you win, we run the engagement together and prepare the final report. At the end the workspace and all its data go to your client."
+msgstr "Wir erarbeiten mit Ihnen das Angebot auf Basis der Ausschreibung. Wenn Sie den Zuschlag erhalten, führen wir die Beteiligung gemeinsam durch und erstellen den Abschlussbericht. Am Ende gehen der Arbeitsbereich und alle seine Daten an Ihren Auftraggeber."
+
+#: billing/templates/billing/org_help.html
+msgid "Priced per project, after a short conversation."
+msgstr "Preis pro Projekt, nach einem kurzen Gespräch."
+
+#: billing/templates/billing/org_help.html
+msgid "Send request"
+msgstr "Anfrage senden"
+
+#: survey/templates/pricing.html
+msgid "Pricing: Free, Pro and Project | Mapsurvey"
+msgstr "Preise: Free, Pro und Project | Mapsurvey"
+
+#: survey/templates/pricing.html
+msgid "Every Mapsurvey feature is free, and the free plan shows 50 responses per survey. Pro shows them all, per workspace. Or run the whole project with our team."
+msgstr "Jede Funktion von Mapsurvey ist kostenlos, und der kostenlose Tarif zeigt 50 Antworten pro Umfrage. Pro zeigt alle, pro Arbeitsbereich. Oder Sie führen das ganze Projekt mit unserem Team durch."
+
+#: survey/templates/pricing.html survey/templates/partials/_landing_pricing.html
+msgid "Win the project for free. Run it yourselves, or with us."
+msgstr "Gewinnen Sie das Projekt kostenlos. Führen Sie es selbst durch oder mit uns."
+
+#: survey/templates/pricing.html
+msgid "Every feature is free — question types, maps, exports, the API and MCP server, Sites and Reports — with no limit on surveys or members. The free plan shows and exports the first 50 responses of each survey. Pro shows all of them, per workspace. A Project is run with our team, from your tender to the final report, and handed to your client at the end."
+msgstr "Jede Funktion ist kostenlos – Fragetypen, Karten, Exporte, die API und der MCP-Server, Websites und Berichte –, ohne Begrenzung bei Umfragen oder Mitgliedern. Der kostenlose Tarif zeigt und exportiert die ersten 50 Antworten jeder Umfrage. Pro zeigt alle, pro Arbeitsbereich. Ein Project führen Sie mit unserem Team durch, von Ihrer Ausschreibung bis zum Abschlussbericht, und am Ende wird es Ihrem Auftraggeber übergeben."
+
+#: survey/templates/pricing.html
+msgid "How is a Project priced?"
+msgstr "Wie wird ein Project berechnet?"
+
+#: survey/templates/pricing.html
+msgid "No. Free has every feature, no time limit and no cap on surveys or members; it shows and exports the first 50 responses of each survey. The code is open source (AGPLv3) if you want to host it yourself."
+msgstr "Nein. Der kostenlose Tarif enthält jede Funktion, hat keine zeitliche Begrenzung und keine Obergrenze bei Umfragen oder Mitgliedern; er zeigt und exportiert die ersten 50 Antworten jeder Umfrage. Der Code ist Open Source (AGPLv3), falls Sie ihn selbst hosten möchten."
+
+#: survey/templates/pricing.html
+#, python-format
+msgid "Per project, from the figure on the card. On a short call we go through your tender, the audience and the timeline, then send a quote. The demo for your proposal is free; you pay when the project goes ahead. The invoice names the project, so it fits a grant budget line, and at the end the workspace and all its data go to your client. <a href=\"%(url)s\">How a project runs</a>."
+msgstr "Pro Projekt, ab dem Betrag auf der Karte. In einem kurzen Gespräch gehen wir Ihre Ausschreibung, die Zielgruppe und den Zeitplan durch und schicken Ihnen dann ein Kostenangebot. Die Demo für Ihr Angebot ist kostenlos; Sie zahlen, wenn das Projekt zustande kommt. Die Rechnung weist das Projekt aus und passt so in eine Position des Förderbudgets, und am Ende gehen der Arbeitsbereich und alle seine Daten an Ihren Auftraggeber. <a href=\"%(url)s\">So läuft ein Projekt ab</a>."
+
+#: survey/templates/pricing.html
+#, python-format
+msgid "Students, educators and researchers get Pro free for non-commercial academic work under our academic programme, for 12 months and renewable. Non-profits get Pro at a price we agree with you, which can be zero. Write to <a href=\"mailto:%(email)s\">%(email)s</a> from your institution's address and tell us about the work."
+msgstr "Studierende, Lehrende und Forschende erhalten Pro für nicht kommerzielle wissenschaftliche Arbeit im Rahmen unseres Programms für Forschung und Lehre kostenlos, für 12 Monate und verlängerbar. Gemeinnützige Organisationen erhalten Pro zu einem Preis, den wir mit Ihnen vereinbaren – auch kostenlos. Schreiben Sie an <a href=\"mailto:%(email)s\">%(email)s</a> von der Adresse Ihrer Einrichtung und erzählen Sie uns von Ihrer Arbeit."
+
+#: survey/templates/services.html
+msgid "Run your engagement project with us | Mapsurvey"
+msgstr "Ihr Beteiligungsprojekt mit uns durchführen | Mapsurvey"
+
+#: survey/templates/services.html
+msgid "A Project with the Mapsurvey team: a free demo for your proposal, then the engagement run with you, the final report, and the workspace handed to your client."
+msgstr "Ein Project mit dem Mapsurvey-Team: eine kostenlose Demo für Ihr Angebot, dann die gemeinsam durchgeführte Beteiligung, der Abschlussbericht und die Übergabe des Arbeitsbereichs an Ihren Auftraggeber."
+
+#: survey/templates/services.html
+msgid "participatory mapping service, community engagement project, engagement consultancy partner, map survey for a tender, done-with-you engagement"
+msgstr "Dienstleistung partizipative Kartierung, Beteiligungsprojekt, Partner für Beteiligungsbüros, Kartenumfrage für eine Ausschreibung, Beteiligung gemeinsam durchführen"
+
+#: survey/templates/services.html
+msgid "Run your engagement project with us"
+msgstr "Führen Sie Ihr Beteiligungsprojekt mit uns durch"
+
+#: survey/templates/services.html
+msgid "Send us your tender and we build a demo for your proposal, free. When you win, we run the engagement with you: the survey, reaching respondents, the analysis and the final report. At the end the workspace and all its data go to your client."
+msgstr "Schicken Sie uns Ihre Ausschreibung, und wir bauen kostenlos eine Demo für Ihr Angebot. Wenn Sie den Zuschlag erhalten, führen wir die Beteiligung mit Ihnen durch: die Umfrage, das Erreichen der Befragten, die Auswertung und den Abschlussbericht. Am Ende gehen der Arbeitsbereich und alle seine Daten an Ihren Auftraggeber."
+
+#: survey/templates/services.html
+msgid "See pricing"
+msgstr "Preise ansehen"
+
+#: survey/templates/services.html
+msgid "Free demo for your proposal"
+msgstr "Kostenlose Demo für Ihr Angebot"
+
+#: survey/templates/services.html
+msgid "Priced per project"
+msgstr "Preis pro Projekt"
+
+#: survey/templates/services.html
+msgid "Your client keeps the data"
+msgstr "Die Daten bleiben bei Ihrem Auftraggeber"
+
+#: survey/templates/services.html
+msgid "From the tender to the handoff"
+msgstr "Von der Ausschreibung bis zur Übergabe"
+
+#: survey/templates/services.html
+msgid "Send us your tender or scope. We build a demo on Mapsurvey that you can put into your proposal, free."
+msgstr "Schicken Sie uns Ihre Ausschreibung oder Leistungsbeschreibung. Wir bauen kostenlos eine Demo auf Mapsurvey, die Sie in Ihr Angebot aufnehmen können."
+
+#: survey/templates/services.html
+msgid "You win the project. We agree the scope and send a quote; the invoice names the project, so it fits a grant budget line."
+msgstr "Sie erhalten den Zuschlag. Wir stimmen den Umfang ab und schicken ein Kostenangebot; die Rechnung weist das Projekt aus und passt so in eine Position des Förderbudgets."
+
+#: survey/templates/services.html
+msgid "We build the survey with you, in your languages, with its site, links, QR posters and an embed."
+msgstr "Wir bauen die Umfrage mit Ihnen auf, in Ihren Sprachen, mit eigener Website, Links, QR-Plakaten und einer Einbettung."
+
+#: survey/templates/services.html
+msgid "We watch the responses with you and fix what stops people answering."
+msgstr "Wir verfolgen die Antworten mit Ihnen und beheben, was Menschen vom Antworten abhält."
+
+#: survey/templates/services.html
+msgid "We prepare the analysis and the final report for your client or funder."
+msgstr "Wir erstellen die Auswertung und den Abschlussbericht für Ihren Auftraggeber oder Fördermittelgeber."
+
+#: survey/templates/services.html
+msgid "At the end the workspace, with every response and the report, goes to your client."
+msgstr "Am Ende geht der Arbeitsbereich mit allen Antworten und dem Bericht an Ihren Auftraggeber."
+
+#: survey/templates/services.html
+msgid "Who it is for"
+msgstr "An wen sich das richtet"
+
+#: survey/templates/services.html
+msgid "Consultancies and the cities they work for"
+msgstr "Beratungsbüros und die Kommunen, für die sie arbeiten"
+
+#: survey/templates/services.html
+msgid "Consultancies"
+msgstr "Beratungsunternehmen"
+
+#: survey/templates/services.html
+msgid "You run engagement for municipalities"
+msgstr "Sie führen Beteiligungsverfahren für Kommunen durch"
+
+#: survey/templates/services.html
+msgid "We work as your production partner behind the scenes: the demo that helps you win, the survey that gets answered, the report your client needs. You keep the client relationship; we do not do outreach in your name or compete for your work."
+msgstr "Wir arbeiten als Ihr Produktionspartner im Hintergrund: die Demo, die Ihnen zum Zuschlag verhilft, die Umfrage, die beantwortet wird, der Bericht, den Ihr Auftraggeber braucht. Die Kundenbeziehung bleibt bei Ihnen; wir betreiben keine Ansprache in Ihrem Namen und konkurrieren nicht um Ihre Aufträge."
+
+#: survey/templates/services.html
+msgid "Cities and public bodies"
+msgstr "Kommunen und Behörden"
+
+#: survey/templates/services.html
+msgid "You run a participation project yourselves"
+msgstr "Sie führen ein Beteiligungsprojekt selbst durch"
+
+#: survey/templates/services.html
+msgid "We run the project with your team, from the first draft to the report for the council. The project is one line in your budget, and the workspace with all its data is yours at the end."
+msgstr "Wir führen das Projekt mit Ihrem Team durch, vom ersten Entwurf bis zum Bericht für den Gemeinderat. Das Projekt ist ein Posten in Ihrem Haushalt, und der Arbeitsbereich mit allen Daten gehört am Ende Ihnen."
+
+#: survey/templates/services.html
+msgid "Mapsurvey for consultancies"
+msgstr "Mapsurvey für Beratungsbüros"
+
+#: survey/templates/services.html
+#, python-format
+msgid "Running surveys yourselves? Every feature is free, and Pro shows every response for one price per workspace. <a href=\"%(url)s\">See pricing</a>."
+msgstr "Sie führen Umfragen selbst durch? Jede Funktion ist kostenlos, und Pro zeigt alle Antworten zu einem Preis pro Arbeitsbereich. <a href=\"%(url)s\">Preise ansehen</a>."
+
+#: survey/templates/partials/_landing_pricing.html
+msgid "Pro is one price per workspace, whatever the number of surveys. A Project is priced per project and its invoice names the project, so it fits a grant or council budget line; the yearly Pro plan can also be paid by bank transfer or purchase order."
+msgstr "Pro hat einen Preis pro Arbeitsbereich, unabhängig von der Zahl der Umfragen. Ein Project wird pro Projekt berechnet, und seine Rechnung weist das Projekt aus – so passt sie in eine Position eines Förder- oder Kommunalhaushalts; der Pro-Jahrestarif lässt sich auch per Überweisung oder Bestellung bezahlen."
+
+#: survey/templates/participatory_budgeting.html
+msgid "Yes, hosted, unlimited proposals; 50 responses per survey to see and export"
+msgstr "Ja, gehostet, unbegrenzt viele Vorschläge; 50 Antworten pro Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/public_consultation_software.html
+msgid "Yes, unlimited consultations; 50 responses per survey to see and export"
+msgstr "Ja, unbegrenzt viele Beteiligungsverfahren; 50 Antworten pro Umfrage zum Ansehen und Exportieren"
+
+#: survey/templates/participatory_mapping_tools.html
+msgid "You start today: self-serve sign-up, and a free plan that publishes a live survey with no time limit and shows the first 50 responses of each survey."
+msgstr "Sie starten heute: Registrierung in Eigenregie und ein kostenloser Tarif, der eine Live-Umfrage ohne zeitliche Begrenzung veröffentlicht und die ersten 50 Antworten jeder Umfrage zeigt."
+
+#: survey/vendors.py
+msgid "Published: free, one flat workspace price, or per project with the team"
+msgstr "Veröffentlicht: kostenlos, ein fester Preis pro Arbeitsbereich oder pro Projekt mit dem Team"
+
+#: survey/vendors.py
+msgid "Free plan, unlimited surveys, no time limit; it shows the first 50 responses of each survey"
+msgstr "Kostenloser Tarif, unbegrenzt viele Umfragen, ohne Zeitlimit; er zeigt die ersten 50 Antworten jeder Umfrage"
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Win the project."
+msgstr "Gewinnen Sie das Projekt."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Every feature, no limit on surveys or members, and collection never stops. You see and export the first 50 responses of each survey."
+msgstr "Alle Funktionen, keine Begrenzung bei Umfragen oder Mitgliedern, und die Erhebung stoppt nie. Sie sehen und exportieren die ersten 50 Antworten jeder Umfrage."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "For consultancies, cities and researchers preparing a proposal, a pilot or a first survey. Build the engagement your client will see — map questions, a site, a report — and show it live before the contract is signed."
+msgstr "Für Beratungsbüros, Städte und Forschende, die ein Angebot, ein Pilotprojekt oder eine erste Umfrage vorbereiten. Bauen Sie die Beteiligung, die Ihr Auftraggeber sehen wird – Kartenfragen, eine Website, einen Bericht – und zeigen Sie sie live, bevor der Vertrag unterschrieben ist."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Have a tender or an RFP? Send it to us and we build your demo, free."
+msgstr "Sie haben eine Ausschreibung oder Leistungsbeschreibung? Schicken Sie sie uns, und wir bauen Ihre Demo – kostenlos."
+
+#: survey/templates/partials/_plan_cards.html
+msgid "Send your tender"
+msgstr "Ausschreibung senden"

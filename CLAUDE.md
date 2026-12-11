@@ -16,6 +16,7 @@ pipenv install                         # Pipfile; no requirements.txt
 # Deprecation gate (once per Django bump): python -W error::django.utils.deprecation.RemovedInDjango60Warning
 #   -W error::DeprecationWarning:survey -W error::DeprecationWarning:mapsurvey manage.py test survey
 python manage.py migrate | runserver | createsuperuser | collectstatic
+# django-debug-toolbar is off by default; DEBUG_TOOLBAR=1 in .env shows it on the dev server.
 ./run_tests.sh survey billing api mcp newsletter          # full suite
 ./run_tests.sh survey.tests.test_public_stories           # one capability / class / label
 ```
@@ -146,8 +147,10 @@ through `survey/services/sites.py`; never name a context variable `block` in an 
 **Billing and plans** → [`.claude/architecture/billing.md`](.claude/architecture/billing.md)
 - PayPro URLs built only in `billing/checkout.py`; only the webhook writes `Subscription` state.
 - Gate with `require_feature` / `Entitlements.has` / `{% has_feature %}`, never a column. Only
-  `unbranded` and `pro_help` are Pro-only; there is no trial (#823). A Pro-only control carries
-  `{% pro_badge %}`; the sidebar carries no Pro marks.
+  `unbranded` is Pro-only; there is no trial (#823). A Pro-only control carries `{% pro_badge %}`;
+  the sidebar carries no Pro marks.
+- Plans are Free / Pro / Project (#827). Project is sold after a conversation, never a plan code or
+  a checkout; every price figure lives only in `partials/_plan_cards.html`.
 
 **Data module** → [`.claude/architecture/data.md`](.claude/architecture/data.md)
 - `data/services.py` is the one write path; datasets are LINKED, never copied; a survey edits the

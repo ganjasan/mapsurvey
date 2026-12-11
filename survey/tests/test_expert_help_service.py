@@ -1,27 +1,29 @@
 """Tests for the `expert-help-service` capability (openspec/specs/expert-help-service/spec.md).
 
-Moved from survey/tests.py by #273; classes are unchanged.
+Since change free-pro-project-plans (#827) /services/ is the Project page.
 """
-from django.test import TestCase, Client
+from django.test import Client, TestCase
 
 
 class ServicesPageTest(TestCase):
-    """Expert-help service page: optional paid help on top of the free platform."""
+    """/services/: the Project, a participation project run with the Mapsurvey team."""
 
-    def test_page_renders_with_help_offer_and_free_reassurance(self):
+    def test_page_walks_from_the_tender_to_the_handoff(self):
         """
         GIVEN the services page
         WHEN an anonymous visitor requests it
-        THEN it renders with the two help tiers, the "stays free" reassurance,
-             and both call-to-action buttons pointing at /demo/?src=services
+        THEN it renders with the Project headline, the steps from a free demo for the proposal to
+             the workspace handed to the client, a link to /pricing/#project, two "Talk to us"
+             buttons to /demo/?src=services, and no price figure
         """
         resp = Client().get("/services/")
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Launch help")
-        self.assertContains(resp, "Done-with-you engagement")
-        self.assertContains(resp, "free and open source")
-        self.assertContains(resp, 'href="/demo/?src=services" class="btn-primary-landing">Request a demo', count=2)
-        self.assertNotContains(resp, "mailto:konuchovartem@mapsurvey.org?subject=")
+        self.assertContains(resp, "Run your engagement project with us")
+        self.assertContains(resp, "We build a demo on Mapsurvey that you can put into your proposal, free.")
+        self.assertContains(resp, "At the end the workspace, with every response and the report, goes to your client.")
+        self.assertContains(resp, 'href="/pricing/#project"')
+        self.assertContains(resp, 'href="/demo/?src=services" class="btn-primary-landing">Talk to us', count=2)
+        self.assertNotRegex(resp.content.decode(), r"[$€£]\s?\d")
 
     def test_in_sitemap_and_robots(self):
         """

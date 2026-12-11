@@ -1,5 +1,5 @@
 """Billing views: the webhook, the return page, the organisation's billing page
-and its actions, and the Pro help channel.
+and its actions, and the Project enquiry (ex Pro help channel).
 
 One grant path. `ipn` is the only view that writes `Subscription`; the return
 page polls, the actions ask PayPro and wait for the webhook, the help page
@@ -372,24 +372,18 @@ def org_login_link(request, slug):
 
 
 # ---------------------------------------------------------------------------
-# Pro help channel
+# Project enquiry (ex Pro help channel)
 # ---------------------------------------------------------------------------
 
 @login_required
 def org_help(request, slug):
+    """"Run a project with us": the Project enquiry, open to every member of every
+    workspace (change free-pro-project-plans, #827). The Project is sold after a
+    conversation, so a Free workspace is exactly who should be able to ask."""
     org = get_object_or_404(Organization, slug=slug)
     m = get_org_membership(request.user, org)
     if m is None:
         return HttpResponseForbidden()
-    e = ents.for_organization(org)
-
-    if not e.has('pro_help'):
-        if request.method == 'POST':
-            return HttpResponseForbidden()
-        return render(request, 'billing/org_help.html', {
-            'org': org, 'entitlements': e, 'form': None, 'is_owner': m.role == 'owner',
-            'products_configured': co.products_configured(),
-        })
 
     submitted = False
     if request.method == 'POST':
@@ -407,10 +401,7 @@ def org_help(request, slug):
             form = ProHelpRequestForm(organization=org, initial={'contact_email': request.user.email})
     else:
         form = ProHelpRequestForm(organization=org, initial={'contact_email': request.user.email})
-    return render(request, 'billing/org_help.html', {
-        'org': org, 'entitlements': e, 'form': form, 'submitted': submitted, 'is_owner': m.role == 'owner',
-        'products_configured': co.products_configured(),
-    })
+    return render(request, 'billing/org_help.html', {'org': org, 'form': form, 'submitted': submitted})
 
 
 # ---------------------------------------------------------------------------

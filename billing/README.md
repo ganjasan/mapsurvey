@@ -109,7 +109,9 @@ Send a council both links — card and quote — and let their finance office ch
 - **PostHog events**: `plan_checkout_started`, `plan_activated`, `plan_payment_failed`,
   `plan_cancelled`, `plan_lapsed`, `pro_help_requested` (`billing/events.py`), all keyed on the
   acting user.
-- **Pro help requests**: `/admin/billing/prohelprequest/`; the team mail goes to `CONTACT_EMAIL`.
+- **Project enquiries** ("Run a project with us", open to every workspace since #827; model
+  `ProHelpRequest`): `/admin/billing/prohelprequest/`; the team mail goes to `CONTACT_EMAIL` and
+  names the workspace's plan. A won Project gets Pro by hand (comped `Subscription`).
 - **Retired Pro trial grants** (change `open-features-drop-trial`, #823): `/admin/billing/entitlementgrant/`
   stays read-only for one release. Nothing creates a grant any more; a live one only keeps a badge
   switched off under it off until `expires_at` (set `revoked_at` to end that early).
