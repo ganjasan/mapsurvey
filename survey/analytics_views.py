@@ -15,7 +15,7 @@ from .models import Question, Answer, SurveySession, VALIDATION_STATUS_CHOICES, 
 from .export import OGR_AVAILABLE
 from .comments import open_counts as _thread_counts
 from .permissions import survey_permission_required
-from billing.trial import may as trial_may
+from billing.entitlements import for_organization
 from .analytics import (
     SurveyAnalyticsService, PerformanceAnalyticsService, SessionValidationService,
     EDITABLE_ANSWER_TYPES, version_choices, _answers_q as _responses_answers_q,
@@ -183,11 +183,9 @@ def analytics_dashboard(request, survey_uuid):
         'survey': survey,
         'effective_role': request.effective_survey_role,
         # Operator entry (change operator-entry): editors see the button; it is
-        # live while the owning workspace holds the Pro feature, has it in a
-        # live trial, or would start its trial with the first sheet
-        # (change pro-trial-auto).
+        # live while the owning workspace's plan includes the feature (every plan does).
         'can_enter_responses': request.effective_survey_role in ('editor', 'owner'),
-        'operator_entry_available': trial_may(survey.organization, 'operator_entry'),
+        'operator_entry_available': for_organization(survey.organization).has('operator_entry'),
         'version_choices': version_choices(survey),
         # The export dialog reads the same choices from its opener button.
         'version_choices_json': json.dumps(version_choices(survey)),

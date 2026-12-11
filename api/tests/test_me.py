@@ -21,7 +21,7 @@ class MeTest(TestCase):
         """
         GIVEN a member of a Free and a Pro workspace
         WHEN /me is called
-        THEN 200 with both workspaces, api true/false, and the token block
+        THEN 200 with both workspaces, api true on both (every plan, #823), and the token block
         """
         value, profile = mint(self.owner, scopes_=('surveys:write', 'surveys:read'), audiences=(AUDIENCE_API, AUDIENCE_MCP),
                               label='QGIS')
@@ -31,7 +31,7 @@ class MeTest(TestCase):
         self.assertEqual(body['user'], {'id': self.owner.pk, 'username': self.owner.username, 'email': self.owner.email})
         self.assertEqual(body['workspaces'], [
             {'id': self.free.pk, 'slug': self.free.slug, 'name': self.free.name, 'role': 'editor', 'plan': 'free',
-             'api': False},
+             'api': True},
             {'id': self.pro.pk, 'slug': self.pro.slug, 'name': self.pro.name, 'role': 'owner', 'plan': 'pro',
              'api': True},
         ])
@@ -56,13 +56,13 @@ class MeTest(TestCase):
         """
         GIVEN a token with only responses:read on a user with only Free workspaces
         WHEN /me is called
-        THEN 200 -- the endpoint exists to explain pro_required before it happens
+        THEN 200 and the Free workspace has the API
         """
         free2, owner2 = make_free_org('Solo', 'solo')
         value, _ = mint(owner2, scopes_=('responses:read',))
         response = self.client.get(ME, **bearer(value))
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()['workspaces'][0]['api'], False)
+        self.assertEqual(response.json()['workspaces'][0]['api'], True)
 
     def test_mcp_only_token_refused(self):
         """

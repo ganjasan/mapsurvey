@@ -301,32 +301,24 @@ def _is_map_bound_budget(input_type, validation_settings, layer_id):
     return False
 
 
-def _budget_pro_gate(question, survey, actor, *, was_map_bound):
+def _budget_pro_gate(question, survey, *, was_map_bound):
     """A layer-sourced budget needs `budget_map` on the owning workspace
-    (design D10); budget GROUPS are free on every plan (owner, 2026-11-10).
+    (design D10; every plan has it since change open-features-drop-trial).
     Asked at save; a question that was already map-bound is not re-gated on
-    an ordinary edit (a lapsed workspace keeps editing names). Returns True
-    when the save should COUNT one trial use."""
+    an ordinary edit."""
     now_bound = _is_map_bound_budget(question.input_type, question.validation_settings, question.layer_id)
-    if not now_bound or was_map_bound:
-        return False
-    require_budget_map(survey.organization)
-    return True
+    if now_bound and not was_map_bound:
+        require_budget_map(survey.organization)
 
 
 def require_budget_map(organization):
-    """Raise ProRequired unless the workspace may use `budget_map`."""
-    from billing import trial
-    if not trial.may(organization, BUDGET_MAP_FEATURE):
+    """Raise ProRequired unless the workspace's plan includes `budget_map`."""
+    from billing.entitlements import has_feature
+    if not has_feature(organization, BUDGET_MAP_FEATURE):
         from .errors import ProRequired
         raise ProRequired(BUDGET_MAP_FEATURE,
-                          'A budget over a reference layer is a Pro feature. Upgrade the workspace, '
-                          'or type the items as a list.')
-
-
-def _count_budget_map_use(survey, actor):
-    from billing import trial
-    trial.use(survey.organization, BUDGET_MAP_FEATURE, actor=getattr(actor, 'user', None))
+                          "This workspace's plan does not include a budget over a reference layer. "
+                          'Type the items as a list.')
 
 
 # ─── Shared map (Objects on the map sourced from answers) ────────────────────
@@ -600,14 +592,12 @@ def create(actor, section, data, files=None, *, parent=None, group=None,
         if vs or question.input_type in FILE_TYPES:
             question.validation_settings = vs
     _check_budget(question, form)
-    counted = _budget_pro_gate(question, survey, actor, was_map_bound=False)
+    _budget_pro_gate(question, survey, was_map_bound=False)
     question.save()
     if parent is None:
         _apply_shared_map_settings(question, data)
         _place_layer_of(actor, question)
         _emit_first_question(actor, survey, question)
-    if counted:
-        _count_budget_map_use(survey, actor)
     if translations is not UNSET:
         save_translations_for(question, survey, translations)
     if parent is None and (question.required or question.min_objects):
@@ -675,7 +665,7 @@ def update(actor, question, data, files=None, *, translations=UNSET, visibility_
             raise
     q.validation_settings = vs
     _check_budget(q, form)
-    counted = _budget_pro_gate(q, survey, actor, was_map_bound=_is_map_bound_budget(
+    _budget_pro_gate(q, survey, was_map_bound=_is_map_bound_budget(
         before['input_type'], before.get('validation_settings'), before['layer_id']))
     present, rule = _visibility(visibility_rule, visibility_input, form)
     if present:
@@ -694,8 +684,6 @@ def update(actor, question, data, files=None, *, translations=UNSET, visibility_
     q.save()
     if _required_set_changed(before, q):
         required_state.schedule_survey_refresh(survey.id)
-    if counted:
-        _count_budget_map_use(survey, actor)
     _apply_shared_map_settings(q, data)
     if before['layer_id'] != q.layer_id or before['input_type'] != q.input_type:
         _place_layer_of(actor, q)

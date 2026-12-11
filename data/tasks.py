@@ -8,20 +8,16 @@ from celery import shared_task
 
 logger = logging.getLogger(__name__)
 
-FREE_MAX_BYTES = 10 * 1024 * 1024
-PRO_MAX_BYTES = 50 * 1024 * 1024
-FREE_MAX_FEATURES = 5000
-PRO_MAX_FEATURES = 100000
+# One limit for every plan since change open-features-drop-trial (#823): the free plan got
+# what Pro had (owner defaults 2026-11-14 for Pro).
+MAX_BYTES = 50 * 1024 * 1024
+MAX_FEATURES = 100000
 
 
 def limits_for(org):
-    """(max bytes, max features) of an upload for the workspace's plan (owner defaults 2026-11-14)."""
-    from billing import entitlements
-    try:
-        pro = entitlements.for_organization(org).is_pro
-    except Exception:  # noqa: BLE001 — a billing hiccup must not block Free-sized uploads
-        pro = False
-    return (PRO_MAX_BYTES, PRO_MAX_FEATURES) if pro else (FREE_MAX_BYTES, FREE_MAX_FEATURES)
+    """(max bytes, max features) of an upload. Every plan has the same limits; `org` stays in
+    the signature so a future plan rule changes one place."""
+    return MAX_BYTES, MAX_FEATURES
 
 
 def import_file(job):

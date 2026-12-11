@@ -21,9 +21,7 @@ most agent tools use to reach outside services. Its address is one URL:
 https://mapsurvey.org/mcp
 ```
 
-**The MCP server is a Pro feature.** You can connect on any plan; tools on a survey answer
-`pro_required` until the workspace that owns it is on Pro. See
-[Plans and billing](/reference/plans-and-billing/).
+The MCP server is part of every plan, Free included.
 
 ## Two ways to connect
 
@@ -267,8 +265,6 @@ agent built before you publish, and grant a token only the permissions its job n
 
 - **The client says "could not connect" or asks you to authenticate again** — the token was revoked
   or expired, or the app's grant was disconnected. Create a token or connect again.
-- **Every tool answers `pro_required`** — the survey's workspace is on Free. Upgrade it, or ask the
-  agent to work in a Pro workspace (`get_me` lists them).
 - **`draft_required`** — the survey is live; let the agent start unpublished changes and edit those.
 - **`rate_limited`** — the agent is looping. Wait the seconds it names; the limits are 60 writes a
   minute per token and 300 tool calls per 10 minutes per session.

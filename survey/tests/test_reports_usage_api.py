@@ -8,7 +8,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from api.tests.helpers import V1Client, make_pro_org, make_v1_survey, mint
-from billing.tests.helpers import trial_used_elsewhere
+from billing.tests.helpers import pro_only
 from mcp.tests.helpers import McpClient, data_of, error_of
 from reports import usage
 from reports.models import Report, ReportBlock
@@ -236,7 +236,7 @@ class RestTest(_Fixture):
         """
         from unittest.mock import patch
         report = self.report(published=False)
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('reports'))
         with patch('reports.gate.covered', return_value=False):
             refused = self.api.post(f'/reports/{report.uuid}/blocks', {'type': 'heading'})
         self.assertEqual((refused.status_code, refused.json()['error']), (403, 'pro_required'))

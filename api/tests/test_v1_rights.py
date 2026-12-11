@@ -94,18 +94,29 @@ class V1RightsTest(TestCase):
                                   token=token)
         self.assertEqual(response.status_code, 200, response.content)
 
-    def test_free_workspace_is_pro_required(self):
+    def test_free_workspace_is_readable(self):
         """
-        GIVEN a survey in a Free workspace the caller owns, whose owners used their Pro trial
+        GIVEN a survey in a Free workspace the caller owns
+        WHEN the caller reads it
+        THEN 200: every plan includes the API (#823)
+        """
+        free, _ = make_free_org('Free', 'free_owner2')
+        Membership.objects.create(user=self.owner, organization=free, role='owner')
+        survey, _ = make_v1_survey(free, self.owner, 'free')
+        self.assertEqual(self.api.get(f'/surveys/{survey.uuid}').status_code, 200)
+
+    def test_plan_without_the_api_is_pro_required(self):
+        """
+        GIVEN a registry in which api is Pro-only and a survey in a Free workspace the caller owns
         WHEN the caller reads it
         THEN 403 pro_required with the workspace's upgrade link
         """
-        from billing.tests.helpers import trial_used_elsewhere
+        from billing.tests.helpers import pro_only
         free, _ = make_free_org('Free', 'free_owner2')
         Membership.objects.create(user=self.owner, organization=free, role='owner')
-        trial_used_elsewhere(free)
         survey, _ = make_v1_survey(free, self.owner, 'free')
-        response = self.api.get(f'/surveys/{survey.uuid}')
+        with pro_only('api'):
+            response = self.api.get(f'/surveys/{survey.uuid}')
         self.assertEqual(response.status_code, 403)
         self.assertEqual(response.json()['error'], 'pro_required')
         self.assertIn('/billing/', response.json()['upgrade_url'])

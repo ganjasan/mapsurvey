@@ -15732,3 +15732,28 @@ msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "e mais %(n)s inquérito"
 msgstr[1] "e mais %(n)s inquéritos"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Apoio completo da equipe Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Nosso apoio completo: criação da pesquisa, alcance dos respondentes e relatório final"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Seu espaço de trabalho conta com nosso apoio completo: criamos a pesquisa com você, ajudamos a alcançar seus respondentes e preparamos o relatório final quando ela for encerrada. Conte-nos do que o projeto precisa e voltaremos com um plano e, se for útil, um horário para conversar."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Um espaço de trabalho Pro conta com o apoio completo da equipe Mapsurvey: criamos a pesquisa com você, ajudamos a alcançar seus respondentes e preparamos o relatório final quando ela for encerrada."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Todos os outros recursos do Mapsurvey são gratuitos em todos os planos."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Um token permite que um script, uma ferramenta de SIG ou um agente de IA aja em seu nome, com as permissões que você escolher e nos espaços de trabalho que você permitir."

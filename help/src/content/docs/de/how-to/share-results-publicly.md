@@ -9,8 +9,6 @@ Am Ende haben Sie eine öffentliche Ergebnisseite unter `https://mapsurvey.org/r
 
 ## Bevor Sie beginnen
 
-Berichte gehören zu **Pro**. In einem Arbeitsbereich ohne Pro öffnet sich ein Bericht schreibgeschützt; Ihre erste Änderung startet eine 90-tägige Pro-Testphase, ohne Karte. Wenn eine Testphase oder ein Abonnement endet, bleiben veröffentlichte Berichte unter derselben Adresse online, mit den Zahlen jenes Tages („Datenstand …“). Sie können sie weiterhin exportieren und ihr PDF erstellen, und nichts wird gelöscht.
-
 - Die Umfrage ist **Veröffentlicht**. Die Ergebnisseite einer Umfrage im Entwurf lässt sich nicht veröffentlichen.
 - Entscheiden Sie, was die Öffentlichkeit sehen soll. Textantworten werden nie gezeigt; Fragen der Typen Auswahl, Bewertung, Zahl, Bereich und Daumen werden zu Diagrammen; Kartenfragen werden zu Karten; Fragen des Typs **Objects on the map** („Objekte auf der Karte“) werden zu Summen je Objekt.
 

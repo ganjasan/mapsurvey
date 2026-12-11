@@ -3,7 +3,7 @@
 `open_source(path, original_name)` returns a `Source` with two passes over the file: `profile()`
 (feature count, rows without a location, the coordinate system read, the field dictionary) and
 `features()` (GeoJSON Feature dicts in WGS 84, fed to `survey.layers.objects_from_features`). Two
-passes instead of a list in memory: a Pro dataset may hold 100,000 features.
+passes instead of a list in memory: a dataset may hold 100,000 features.
 
 GeoPackage, zipped shapefile, KML and GeoJSON are read with GDAL (`DataSource`); a file's own
 coordinate system is reprojected to EPSG:4326. CSV is read with `csv`: coordinate columns by name,

@@ -33,7 +33,7 @@ Am Ende haben Sie ein druckbares PDF Ihrer Umfrage: jede Frage mit Kästchen und
 
 ## Nach der Veranstaltung
 
-Holen Sie die ausgefüllten Formulare mit **Antwort erfassen** auf der Seite „Antworten“ herein; die Funktion ist Teil von Pro: Fotografieren oder scannen Sie sie und prüfen Sie, was gelesen wurde ([Papierformulare aus Fotos erfassen](/de/how-to/enter-paper-forms-from-photos/)), oder tippen Sie sie ein ([Antworten für andere erfassen](/de/how-to/enter-responses-for-others/)).
+Holen Sie die ausgefüllten Formulare mit **Antwort erfassen** auf der Seite „Antworten“ herein: Fotografieren oder scannen Sie sie und prüfen Sie, was gelesen wurde ([Papierformulare aus Fotos erfassen](/de/how-to/enter-paper-forms-from-photos/)), oder tippen Sie sie ein ([Antworten für andere erfassen](/de/how-to/enter-responses-for-others/)).
 
 ## Verwandte Themen
 

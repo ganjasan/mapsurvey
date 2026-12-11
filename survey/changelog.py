@@ -44,7 +44,7 @@ ID_PATTERN = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$')
 KINDS = ('new', 'fixed')
 TIERS = ('card', 'hero')
 # Plate styles the hero partial knows how to draw (`_whats_new_hero.html`).
-ARTS = ('agent', 'trial')
+ARTS = ('agent',)
 HERO_LIFETIME_DAYS = 30
 HERO_MIN_SPACING_DAYS = 14
 # Pairs of heroes the owner let stand closer than the budget, each with its reason.

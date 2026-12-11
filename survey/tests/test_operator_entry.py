@@ -10,7 +10,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from billing.models import STATUS_REFUNDED
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey.models import (
     Answer, Membership, Organization, Question, SurveyCollaborator, SurveyEvent, SurveyHeader, SurveySection,
     SurveySession,
@@ -99,23 +99,21 @@ class EntryGateTest(_EntryFixture):
 
     def test_free_workspace_sees_the_lock(self):
         """
-        GIVEN a workspace without Pro whose owner already used their Pro trial
+        GIVEN a registry in which operator entry is Pro-only, and a workspace without Pro
         WHEN an owner opens Responses and then the entry header
-        THEN Responses shows the locked button with the locked Pro mark and the header answers the feature refusal
+        THEN Responses shows the locked button and the header answers the feature refusal
         """
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('operator_entry'))
         page = self.client.get(reverse('editor_survey_analytics', args=[self.survey.uuid]))
         self.assertContains(page, 'rv2-enter-response--locked')
-        self.assertContains(page, 'data-pro-state="locked"')
         self.assertEqual(self.client.get(self.header_url).status_code, 403)
 
-    def test_first_sheet_of_a_startable_workspace_starts_the_trial(self):
+    def test_editor_of_a_free_workspace_enters_a_sheet(self):
         """
-        GIVEN a Free workspace that never had a trial, and an editor of it
+        GIVEN a Free workspace and an editor of it (every plan has operator entry since #823)
         WHEN the editor opens Responses, then submits the entry header and walks the sheet
-        THEN the button is live with "free to try"; the owner's trial exists started by the editor with
-             operator_entry, the allowance reads 1 used with no limit, and the sections open
+        THEN the button is live, the sections open, and no grant is written
         """
         from billing.models import EntitlementGrant
         self.sub.delete()
@@ -125,16 +123,10 @@ class EntryGateTest(_EntryFixture):
         self.login(editor)
         page = self.client.get(reverse('editor_survey_analytics', args=[self.survey.uuid]))
         self.assertNotContains(page, 'rv2-enter-response--locked')
-        self.assertContains(page, 'data-pro-state="startable"')
+        self.assertContains(page, 'rv2-enter-response')
         response, session = self.start()
-        grant = EntitlementGrant.objects.get(organization=self.org)
-        self.assertEqual((grant.claimed_by, grant.started_by, grant.trigger), (self.owner, editor, 'operator_entry'))
-        allowance = grant.allowances.get(feature='operator_entry')
-        self.assertEqual((allowance.used, allowance.limit), (1, None))
         self.assertEqual(self.client.get(self.section_url(session, self.s1)).status_code, 200)
-        self.start()
-        allowance.refresh_from_db()
-        self.assertEqual(allowance.used, 2)
+        self.assertFalse(EntitlementGrant.objects.exists())
 
     def test_pro_workspace_sees_the_button(self):
         """
@@ -155,7 +147,7 @@ class EntryGateTest(_EntryFixture):
         _, session = self.start()
         self.sub.status = STATUS_REFUNDED
         self.sub.save()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('operator_entry'))
         self.assertTrue(SurveySession.objects.filter(pk=session.pk).exists())
         self.assertEqual(self.client.get(self.header_url).status_code, 403)
         self.assertEqual(self.client.get(self.section_url(session, self.s1)).status_code, 403)
@@ -554,12 +546,12 @@ class EditLinksTest(_EditFixture):
 
     def test_lapsed_workspace_sees_none(self):
         """
-        GIVEN the subscription is gone and the owner already used a trial elsewhere
+        GIVEN the subscription is gone and operator entry is Pro-only in the registry
         WHEN the owner opens the paper sheet's drawer
         THEN no entry-form link is rendered
         """
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('operator_entry'))
         self.assertNotContains(self.detail(), 'session-edit-entry')
 
     def test_trashed_response_shows_none(self):

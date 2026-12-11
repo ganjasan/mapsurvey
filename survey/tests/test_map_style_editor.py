@@ -10,7 +10,7 @@ from django.contrib.auth.models import User
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey import basemaps as basemap_registry
 from survey.map_styles import controls, preview
 from survey.map_styles import tasks as style_tasks
@@ -384,15 +384,15 @@ class SaveTest(_EditorFixture):
         self.assertIn('water', response.json()['errors'])
         self.assertEqual(self.style.versions.count(), 1)
 
-    def test_free_workspace_with_spent_trial(self):
+    def test_refused_when_the_feature_is_pro_only(self):
         """
-        GIVEN a Free workspace whose map_styles trial allowance is spent
+        GIVEN a Free workspace and a registry in which map_styles is Pro-only
         WHEN a save is posted
         THEN the Pro-required page answers and no version is created
         """
         from billing.models import Subscription
         Subscription.objects.filter(organization=self.org).delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('map_styles'))
         response = self.post_json(self.save_url, {'settings': self.values()})
         self.assertEqual(response.status_code, 403)
         self.assertEqual(self.style.versions.count(), 1)

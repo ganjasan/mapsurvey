@@ -128,45 +128,40 @@ class ToolsTest(TestCase):
             'survey': str(live.uuid), 'question_id': q.pk, 'input_type': 'number'}))
         self.assertEqual(again['draft'], draft['uuid'])
 
-    def test_free_workspace_is_pro_required_and_get_me_says_so(self):
+    def test_free_workspace_works_and_get_me_says_so(self):
         """
-        GIVEN a survey in a Free workspace the caller owns, whose owners used their Pro trial
-        WHEN get_survey is called, and get_me
-        THEN pro_required with that workspace's upgrade_url; get_me lists it with plan free and api false
+        GIVEN a survey in a Free workspace the caller owns
+        WHEN get_survey is called twice in one JSON-RPC batch, and get_me
+        THEN both calls succeed, no grant is written; get_me lists it with plan free and api true
         """
-        from billing.tests.helpers import trial_used_elsewhere
+        from billing.models import EntitlementGrant
+        from .helpers import rpc
         free, free_owner = make_free_org()
         Membership.objects.create(user=self.owner, organization=free, role='owner')
-        trial_used_elsewhere(free)
         survey, _ = make_v1_survey(free, self.owner, 'free_survey')
-        envelope = error_of(self.mcp.call('get_survey', {'survey': str(survey.uuid)}))
+        args = {'name': 'get_survey', 'arguments': {'survey': str(survey.uuid)}}
+        response = self.mcp.post([rpc('tools/call', args, id=2), rpc('tools/call', args, id=3)])
+        self.assertEqual([bool(r['result'].get('isError')) for r in response.json()], [False, False])
+        self.assertFalse(EntitlementGrant.objects.exists())
+        workspaces = {w['slug']: w for w in data_of(self.mcp.call('get_me'))['workspaces']}
+        self.assertEqual(workspaces[free.slug]['plan'], 'free')
+        self.assertTrue(workspaces[free.slug]['api'])
+
+    def test_plan_without_the_api_is_pro_required(self):
+        """
+        GIVEN a registry in which api is Pro-only and a survey in a Free workspace the caller owns
+        WHEN get_survey is called
+        THEN pro_required with that workspace's upgrade_url
+        """
+        from billing.tests.helpers import pro_only
+        free, free_owner = make_free_org()
+        Membership.objects.create(user=self.owner, organization=free, role='owner')
+        survey, _ = make_v1_survey(free, self.owner, 'free_survey')
+        with pro_only('api'):
+            envelope = error_of(self.mcp.call('get_survey', {'survey': str(survey.uuid)}))
         self.assertEqual(envelope['error'], 'pro_required')
         self.assertEqual(envelope['organization'], free.slug)
         self.assertIn('/billing', envelope['upgrade_url'])
-        workspaces = {w['slug']: w for w in data_of(self.mcp.call('get_me'))['workspaces']}
-        self.assertEqual(workspaces[free.slug]['plan'], 'free')
-        self.assertFalse(workspaces[free.slug]['api'])
-
-    def test_trial_counts_each_tool_call(self):
-        """
-        GIVEN a Free workspace with a live Pro trial, and its survey
-        WHEN get_survey is called once, then twice in one JSON-RPC batch
-        THEN the calls succeed and the API allowance drops by one, then by two more
-        """
-        from billing import trial
-        from .helpers import rpc
-        free, _ = make_free_org()
-        Membership.objects.create(user=self.owner, organization=free, role='owner')
-        survey, _ = make_v1_survey(free, self.owner, 'trial_survey')
-        allowance = trial.claim(free, self.owner).allowances.get(feature='api')
-        data_of(self.mcp.call('get_survey', {'survey': str(survey.uuid)}))
-        allowance.refresh_from_db()
-        self.assertEqual(allowance.used, 1)
-        args = {'name': 'get_survey', 'arguments': {'survey': str(survey.uuid)}}
-        response = self.mcp.post([rpc('tools/call', args, id=2), rpc('tools/call', args, id=3)])
-        self.assertEqual(len(response.json()), 2)
-        allowance.refresh_from_db()
-        self.assertEqual(allowance.used, 3)
 
     def test_subtext_is_sanitised_like_the_editor(self):
         """

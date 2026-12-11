@@ -22,7 +22,7 @@ from django.urls import reverse
 from django.utils import timezone
 from PIL import Image
 
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey.ai.client import ProviderError
 from survey.models import (
     AIGenerationEvent, Answer, Membership, Organization, PaperPage, PaperSheet, PaperUpload, PrintedForm, Question,
@@ -209,13 +209,12 @@ class PaperPagesGateTest(_PaperFixture):
 
     def test_free_workspace_sees_the_refusal(self):
         """
-        GIVEN a workspace without Pro whose owner already used their Pro trial (a Free workspace that never
-              had one starts it on the first Pro use, change pro-trial-auto)
+        GIVEN a workspace without Pro and a registry in which operator entry is Pro-only
         WHEN an owner requests Paper responses
         THEN the response is the feature refusal
         """
         self.sub.delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('operator_entry'))
         response = self.client.get(self.url('paper_home'))
         self.assertEqual(response.status_code, 403)
         self.assertTemplateUsed(response, 'billing/feature_required.html')

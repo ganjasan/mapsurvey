@@ -9,7 +9,6 @@ Am Ende stehen Papierbögen, Interviewnotizen oder Beobachtungen vor Ort in den 
 
 ## Bevor Sie beginnen
 
-- Ihre Organisation nutzt **Pro**. Ohne Pro zeigt die Schaltfläche **Antwort erfassen** ein Schloss.
 - Sie haben in der Umfrage mindestens die Rolle **Bearbeiter**.
 - Sie wissen, aus welcher Version der Umfrage das Papierformular gedruckt wurde, falls Sie die Umfrage seitdem geändert haben.
 
@@ -47,4 +46,3 @@ Teilnehmende sehen sie nie, und im Erfassungsformular verhält sie sich wie jede
 - [Papierformular drucken](/de/how-to/print-a-paper-form/)
 - [Antworten exportieren](/de/how-to/export-responses/)
 - [Veröffentlichte Umfrage bearbeiten](/de/how-to/edit-a-published-survey/)
-- [Auf Pro umsteigen](/de/how-to/upgrade-to-pro/)

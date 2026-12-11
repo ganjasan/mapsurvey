@@ -13,7 +13,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 
 from . import site_translations as st
 from . import sites
@@ -26,7 +26,7 @@ from .site_views import _can_act, _site
 
 
 def _may_edit(site, membership):
-    return _can_act(membership) and billing_trial.may(site.organization, sites.FEATURE)
+    return _can_act(membership) and has_feature(site.organization, sites.FEATURE)
 
 
 def _pick(request, site):

@@ -45,17 +45,25 @@ class PricingPageTest(TestCase):
         self.assertIn('/accounts/register/', free)
         self.assertIn('/accounts/register/', pro)
 
-    def test_pro_bullets_follow_the_feature_registry(self):
+    def test_bullets_follow_the_feature_registry(self):
         """
-        GIVEN the Pro features declared in billing/features.py
+        GIVEN the features declared in billing/features.py
         WHEN /pricing/ is rendered
-        THEN every Pro feature label is a bullet on the Pro card
+        THEN every Pro-only label is on the Pro card and not the Free one, every every-plan label is on
+             the Free card and not the Pro one, and neither card mentions a trial
         """
-        pro = _card(Client().get('/pricing/').content.decode(), 'pricing-plans-pro')
-        labels = [str(f.label) for f in FEATURES.values() if PLAN_PRO in f.plans]
-        self.assertTrue(labels)
-        for label in labels:
+        page = Client().get('/pricing/').content.decode()
+        free, pro = _card(page, 'pricing-plans-free'), _card(page, 'pricing-plans-pro')
+        pro_only = [str(f.label) for f in FEATURES.values() if f.plans == frozenset({PLAN_PRO})]
+        every_plan = [str(f.label) for f in FEATURES.values() if len(f.plans) > 1]
+        self.assertEqual(sorted(FEATURES[k].label for k in ('unbranded', 'pro_help')), sorted(pro_only))
+        for label in pro_only:
             self.assertIn(label.replace('"', '&quot;'), pro)
+            self.assertNotIn(label.replace('"', '&quot;'), free)
+        for label in every_plan:
+            self.assertIn(label, free)
+            self.assertNotIn(label, pro)
+        self.assertNotIn('trial', (free + pro).lower().replace('not a trial', ''))
 
     def test_period_switch_needs_no_script(self):
         """

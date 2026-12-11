@@ -2984,8 +2984,7 @@ def _upload_entry_session(request, survey):
 	role = get_effective_survey_role(request.user, survey)
 	if SURVEY_ROLE_RANK.get(role, -1) < SURVEY_ROLE_RANK['editor']:
 		return None
-	# In force by plan or by a live trial (change pro-trial-auto): uploads of a
-	# sheet already counted at its header are never counted again.
+	# The feature in force for the workspace (plan); uploads count nothing.
 	if not for_organization(survey.organization).covers('operator_entry'):
 		return None
 	try:

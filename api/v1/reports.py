@@ -200,10 +200,10 @@ def _may_edit(principal, report):
 
 
 def require_reports(principal, organization):
-    """The Reports feature for a write: by plan, a live trial, or starting the trial — else 403."""
+    """The Reports feature for a write, by the workspace's plan — else 403."""
     from reports import gate
     if not gate.use(organization, principal.user):
-        raise ApiError(403, PRO_REQUIRED, 'Reports are part of Pro; this workspace\'s reports are read-only on its plan.',
+        raise ApiError(403, PRO_REQUIRED, 'This workspace\'s plan does not include Reports; its reports are read-only.',
                        organization=organization.slug, upgrade_url=gates.upgrade_url(organization))
 
 

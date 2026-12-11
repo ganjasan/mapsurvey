@@ -7,7 +7,7 @@ sidebar:
 
 Die REST-API erledigt über HTTP, was Sie im Editor tun: eine Umfrage erstellen, Abschnitte und Fragen hinzufügen, sie veröffentlichen und ihre Antworten lesen oder exportieren. Nutzen Sie sie aus einem Skript, einer Berichts-Pipeline, einem QGIS-Workflow oder Ihrer eigenen App.
 
-**Die API ist eine Pro-Funktion.** Aufrufe für eine Umfrage setzen voraus, dass der Arbeitsbereich, dem sie gehört, Pro nutzt; überall sonst antworten sie mit `pro_required`. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/). Jeder Endpunkt und jedes Feld ist in der [REST-API-Referenz](/de/reference/api/) aufgeführt.
+Die API ist in jedem Tarif enthalten, auch in Free. Jeder Endpunkt und jedes Feld ist in der [REST-API-Referenz](/de/reference/api/) aufgeführt.
 
 ## Bevor Sie beginnen
 
@@ -87,7 +87,6 @@ Teilnehmende behalten die Live-Umfrage, bis Sie veröffentlichen. Was als Strukt
 
 Jeder Fehler hat die Form `{"error": "<code>", "detail": "<text>"}`. Verzweigen Sie anhand von `error`, nie anhand von `detail`. Die Fehler, denen Sie zuerst begegnen:
 
-- `pro_required` – der Arbeitsbereich der Umfrage nutzt nicht Pro; `upgrade_url` ist seine Abrechnungsseite.
 - `scope_missing` – dem Token fehlt eine Berechtigung; erstellen Sie eines, das sie hat.
 - `validation` – `fields` nennt, welches Feld falsch ist und warum. Ein Feld, das die API nicht kennt, wird namentlich abgelehnt, sodass ein Tippfehler nie unbemerkt durchgeht.
 - `answers_at_risk` – ein Löschvorgang würde Antworten entfernen; wiederholen Sie ihn mit `acknowledge_answer_loss=true`, sobald Sie es wirklich so meinen.

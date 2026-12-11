@@ -19,7 +19,6 @@ Es gibt drei Arten zu fragen:
 
 - Ein Budget für eine Gruppe braucht Kartenfragen in einem Kartenabschnitt. Die beiden anderen funktionieren in jedem Abschnitt.
 - Projekte können auch die Objekte einer Referenzebene sein, sodass jedes Projekt dort auf der Karte liegt, wo es gebaut würde. Legen Sie zuvor für jedes Objekt eine numerische Eigenschaft wie `cost` an; siehe [Referenzebene hinzufügen](/de/how-to/add-a-reference-layer/).
-- Alles hier ist kostenlos, außer Projekten aus einer Referenzebene; das ist Teil von Pro.
 
 ## Budget aufteilen
 

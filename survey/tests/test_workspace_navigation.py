@@ -143,33 +143,22 @@ class SidebarContentsTest(_SidebarFixture):
         side = html[html.index(SIDEBAR):]
         return side[side.index('class="app-nav"'):side.index('app-side-foot')]
 
-    def test_no_pro_label_where_the_workspace_can_use_the_features(self):
+    def test_no_pro_mark_in_the_sidebar(self):
         """
-        GIVEN the same workspace startable for the trial, then in a live trial, then on Pro
+        GIVEN the same workspace on Free, with a live grant of the retired trial, then on Pro
         WHEN the dashboard renders
-        THEN no sidebar item carries a Pro mark of any state (change onboarding-friction, #638)
+        THEN no sidebar item carries a Pro mark or a lock (change open-features-drop-trial)
         """
-        from billing.trial import claim
-        self.assertNotIn('data-pro-state', self._nav_html())
-        claim(self.org, self.owner)
+        from billing.tests.helpers import live_grant
+        nav = self._nav_html()
+        self.assertNotIn('data-pro-state', nav)
+        self.assertNotIn('pro-nav-lock', nav)
+        live_grant(self.org, 'api')
         self.assertNotIn('data-pro-state', self._nav_html())
         make_sub(self.org)
         nav = self._nav_html()
         self.assertNotIn('data-pro-state', nav)
         self.assertNotIn('pro-badge', nav)
-
-    def test_lock_where_the_feature_is_out_of_reach(self):
-        """
-        GIVEN a Free workspace whose owner used their trial elsewhere
-        WHEN the dashboard renders
-        THEN Sites, API, MCP and Map styles each carry a lock and no "Pro" text
-        """
-        from billing.tests.helpers import trial_used_elsewhere
-        trial_used_elsewhere(self.org)
-        nav = self._nav_html()
-        self.assertEqual(nav.count('class="pro-nav-lock" data-pro-state="locked"'), 4)
-        self.assertNotIn('pro-badge', nav)
-        self.assertNotIn('>Pro<', nav)
 
     def test_active_item_follows_the_page(self):
         """
@@ -219,15 +208,18 @@ class SidebarContentsTest(_SidebarFixture):
         make_sub(self.org)
         self.assertIn('<span class="app-ws-plan">PRO</span>', self.html(url))
 
-    def test_plan_chip_for_a_live_trial(self):
+    def test_plan_chip_is_pro_or_nothing(self):
         """
-        GIVEN a Free workspace whose owner claimed the Pro trial
+        GIVEN a Free workspace holding a live grant of the retired trial, then on Pro
         WHEN plan_chip is asked
-        THEN it answers 'trial'
+        THEN it answers None, then 'pro'
         """
-        from billing import trial
-        trial.claim(self.org, self.owner)
-        self.assertEqual(app_nav.plan_chip(self.org, self.owner), 'trial')
+        from billing.tests.helpers import live_grant
+        live_grant(self.org, 'api')
+        self.assertIsNone(app_nav.plan_chip(self.org, self.owner))
+        make_sub(self.org)
+        self.org._entitlements = None
+        self.assertEqual(app_nav.plan_chip(self.org, self.owner), 'pro')
 
     def test_whats_new_dot_in_the_footer(self):
         """

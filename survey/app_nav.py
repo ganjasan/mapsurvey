@@ -28,8 +28,6 @@ class NavItem:
     roles: tuple = None
     # Query string appended to the URL (no leading "?").
     query: str = ''
-    # The Pro feature whose mark the row carries ('' = none).
-    feature: str = ''
     # A module still in beta: the row carries a "β" (change sidebar-beta-marks).
     beta: bool = False
 
@@ -37,7 +35,7 @@ class NavItem:
 MODULES = (
     NavItem('surveys', _('Surveys'), 'editor', 'fas fa-map-marked-alt', query='dashboard=1'),
     # Sites (change landing-core, #576): a workspace's public pages for engagements.
-    NavItem('sites', _('Sites'), 'editor_sites', 'far fa-window-maximize', feature='sites'),
+    NavItem('sites', _('Sites'), 'editor_sites', 'far fa-window-maximize'),
     # Data (change data-catalogue, epic #676): every place dataset of the workspace.
     NavItem('data', _('Data'), 'editor_data', 'fas fa-database', beta=True),
     # Reports (change reports-object, epic #712): what the workspace publishes from its data.
@@ -114,15 +112,11 @@ def active_item(request):
 
 
 def plan_chip(organization, user=None):
-    """'pro' | 'trial' | None for the workspace row: the plan Plan & billing shows."""
+    """'pro' | None for the workspace row: the plan Plan & billing shows."""
     if organization is None:
         return None
-    from billing import entitlements, trial
-    if entitlements.for_organization(organization).is_pro:
-        return 'pro'
-    if trial.state_for(organization, user).state == trial.STATE_LIVE:
-        return 'trial'
-    return None
+    from billing import entitlements
+    return 'pro' if entitlements.for_organization(organization).is_pro else None
 
 
 def items_for(org_role, items=WORKSPACE):

@@ -33,7 +33,7 @@ You end up with a printable PDF of your survey: every question with boxes and li
 
 ## After the event
 
-Bring the filled forms back with **Enter a response** on the Responses page, which is part of Pro: photograph or scan them and check what was read ([Enter paper forms from photos](/how-to/enter-paper-forms-from-photos/)), or type them in ([Enter responses for others](/how-to/enter-responses-for-others/)).
+Bring the filled forms back with **Enter a response** on the Responses page: photograph or scan them and check what was read ([Enter paper forms from photos](/how-to/enter-paper-forms-from-photos/)), or type them in ([Enter responses for others](/how-to/enter-responses-for-others/)).
 
 ## Related
 

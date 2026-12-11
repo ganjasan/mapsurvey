@@ -19852,3 +19852,40 @@ msgstr "<strong>Das Antwortlimit im kostenlosen Tarif.</strong> Ab dem 12. Janua
 #: survey/vendors.py
 msgid "Free plan, unlimited surveys, no time limit; from 12 January 2027 it shows the first 50 responses of each survey"
 msgstr "Kostenloser Tarif, unbegrenzt viele Umfragen, keine zeitliche Begrenzung; ab dem 12. Januar 2027 zeigt er die ersten 50 Antworten jeder Umfrage"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Umfassende Unterstützung durch das Mapsurvey-Team"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Unsere umfassende Unterstützung: Aufbau der Umfrage, Erreichen der Befragten und der Abschlussbericht"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Ihr Arbeitsbereich erhält unsere umfassende Unterstützung: Wir bauen die Umfrage mit Ihnen auf, helfen Ihnen, Ihre Befragten zu erreichen, und erstellen den Abschlussbericht, wenn sie endet. Beschreiben Sie, was das Projekt braucht, und wir melden uns mit einem Plan und, falls sinnvoll, einem Gesprächstermin."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Ein Pro-Arbeitsbereich erhält die umfassende Unterstützung des Mapsurvey-Teams: Wir bauen die Umfrage mit Ihnen auf, helfen Ihnen, Ihre Befragten zu erreichen, und erstellen den Abschlussbericht, wenn sie endet."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Alle anderen Funktionen von Mapsurvey sind in jedem Tarif kostenlos."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Mit einem Token handelt ein Skript, ein GIS-Werkzeug oder ein KI-Agent in Ihrem Namen – mit den Berechtigungen, die Sie wählen, und in den Arbeitsbereichen, die Sie zulassen."
+
+#: survey/templates/pricing.html
+msgid "Every Mapsurvey feature is free, with no limit on surveys; from 12 January 2027 the free plan shows 50 responses per survey. Pro adds every response, an unbranded survey and our full support, from building the survey to the final report, per workspace."
+msgstr "Jede Funktion von Mapsurvey ist kostenlos, ohne Begrenzung bei Umfragen; ab dem 12. Januar 2027 zeigt der kostenlose Tarif 50 Antworten pro Umfrage. Pro ergänzt alle Antworten, eine Umfrage ohne Branding und unsere umfassende Unterstützung vom Aufbau der Umfrage bis zum Abschlussbericht, pro Arbeitsbereich."
+
+#: survey/templates/pricing.html
+msgid "Every feature is free — question types, maps, exports, the API and MCP server, Sites and Reports — with no limit on surveys or members. From 12 January 2027 the free plan shows and exports the first 50 responses of each survey; Pro shows all of them and adds our full support. Pro is per workspace. If you would rather not run the survey yourself, we run it for you."
+msgstr "Jede Funktion ist kostenlos – Fragetypen, Karten, Exporte, die API und der MCP-Server, Websites und Berichte –, ohne Begrenzung bei Umfragen oder Mitgliedern. Ab dem 12. Januar 2027 zeigt und exportiert der kostenlose Tarif die ersten 50 Antworten jeder Umfrage; Pro zeigt alle und ergänzt unsere umfassende Unterstützung. Pro gilt pro Arbeitsbereich. Wenn Sie die Umfrage lieber nicht selbst durchführen möchten, übernehmen wir das für Sie."
+
+#: survey/templates/pricing.html
+msgid "No. Free has every feature, no time limit and no cap on surveys or members; from 12 January 2027 it shows the first 50 responses of each survey. The code is open source (AGPLv3) if you want to host it yourself."
+msgstr "Nein. Der kostenlose Tarif enthält jede Funktion, hat keine zeitliche Begrenzung und keine Obergrenze bei Umfragen oder Mitgliedern; ab dem 12. Januar 2027 zeigt er die ersten 50 Antworten jeder Umfrage. Der Code ist Open Source (AGPLv3), falls Sie ihn selbst hosten möchten."

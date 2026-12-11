@@ -301,21 +301,21 @@ class ConsentTest(_Flow):
         token = exchange(self.client, self.app, query(response['Location'])['code'], verifier).json()
         self.assertEqual(token['scope'], 'surveys:read')
 
-    def test_free_workspace_note_and_pro_required_after(self):
+    def test_free_workspace_connects_with_the_api(self):
         """
         GIVEN a user whose only workspace is Free
         WHEN they allow
-        THEN the page carried the note, the code is issued and /api/v1/me reports api false
+        THEN the page carries no pro_required note, the code is issued and /api/v1/me reports api true
         """
         org, user = make_free_org()
         self.client.force_login(user)
         _, challenge = pkce()
         html = self.client.get(AUTHORIZE, authorize_params(self.app, challenge)).content.decode()
-        self.assertIn('pro_required', html)
+        self.assertNotIn('pro_required', html)
         self.assertIn('Free', html)
         token = grant(self.client, self.app)
         me = self.client.get(ME, **bearer(token['access_token'])).json()
-        self.assertEqual([w['api'] for w in me['workspaces']], [False])
+        self.assertEqual([w['api'] for w in me['workspaces']], [True])
 
     def test_page_lists_workspaces_with_plans(self):
         """

@@ -44,7 +44,7 @@ CAPABILITIES = {'tools': {'listChanged': False}}
 INSTRUCTIONS = (
     'Mapsurvey builds map-based surveys: questions where respondents place points, lines or areas on a '
     'map, plus ordinary questions. Call get_me first: it tells you the user\'s workspaces, which of them '
-    'include the API (a Pro feature), and the tools this token can use. get_survey returns a whole survey '
+    'include the API, and the tools this token can use. get_survey returns a whole survey '
     'in one call; ids from it feed the editing tools. On a published survey, wording changes apply in '
     'place but structural changes answer draft_required: call start_unpublished_changes and edit the '
     'returned uuid. Tools that cannot be undone take confirm: true -- ask the user before setting it. '
@@ -148,9 +148,6 @@ def error_result(err):
 
 def call_tool(request, params, session_key):
     principal = request.principal
-    # A batch shares one principal; each tool call is its own Pro-trial use
-    # (api.gates.require_pro_api memoises per principal), so start fresh.
-    principal.__dict__.pop('_trial_counted', None)
     name = params.get('name')
     tool = tools.get(name) if isinstance(name, str) else None
     if tool is None:

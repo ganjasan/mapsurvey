@@ -12,7 +12,7 @@ from .registry import Args, tool
     title='Who am I',
     description=(
         'Call this first. Returns the user behind the token, their workspaces with plan and whether '
-        'the API is included (the MCP server is a Pro feature: tools on a survey of a Free workspace '
+        'the API is included (every plan includes it today; a workspace whose plan did not would '
         'answer pro_required with an upgrade URL), the token\'s permissions, and the tools this token '
         'can use.'
     ),

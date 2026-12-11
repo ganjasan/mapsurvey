@@ -15706,3 +15706,28 @@ msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "en nog %(n)s enquête"
 msgstr[1] "en nog %(n)s enquêtes"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Volledige ondersteuning van het Mapsurvey-team"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Onze volledige ondersteuning: de enquête opzetten, respondenten bereiken en het eindrapport"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Uw werkruimte krijgt onze volledige ondersteuning: we zetten de enquête samen met u op, helpen u uw respondenten te bereiken en maken het eindrapport wanneer de enquête sluit. Vertel ons wat het project nodig heeft en we komen terug met een plan en, als dat helpt, een moment om te praten."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Een Pro-werkruimte krijgt de volledige ondersteuning van het Mapsurvey-team: we zetten de enquête samen met u op, helpen u uw respondenten te bereiken en maken het eindrapport wanneer de enquête sluit."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Alle andere functies van Mapsurvey zijn gratis in elk abonnement."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Met een token handelt een script, een GIS-tool of een AI-agent namens u, binnen de rechten die u kiest en in de werkruimtes die u toestaat."

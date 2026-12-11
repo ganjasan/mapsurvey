@@ -173,22 +173,15 @@ class ConnectionsPageTest(TestCase):
         self.assertIn('Stale', html)
         self.assertIn('Expired', html)
 
-    def test_free_note(self):
+    def test_no_plan_note_on_free(self):
         """
-        GIVEN only Free workspaces, first one that can still start its Pro trial, then one that cannot
+        GIVEN only Free workspaces (every plan includes the API since #823)
         WHEN the page renders
-        THEN the first says the first call starts the trial, the second shows the pro_required note;
-             on a Pro workspace neither shows
+        THEN it says nothing about Pro, a trial or pro_required
         """
-        from billing.tests.helpers import trial_used_elsewhere
         page = self.client.get(PAGE).content.decode()
-        self.assertIn('starts it', page)
-        self.assertNotIn('pro_required', page)
-        trial_used_elsewhere(self.org)
-        self.assertIn('pro_required', self.client.get(PAGE).content.decode())
-        pro, pro_owner = make_pro_org()
-        self.client.login(username=pro_owner.username, password='pass')
-        self.assertNotIn('pro_required', self.client.get(PAGE).content.decode())
+        for word in ('pro_required', 'trial', 'pro-nav-lock'):
+            self.assertNotIn(word, page)
 
     def test_anonymous_is_sent_to_login(self):
         """

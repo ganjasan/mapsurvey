@@ -52,7 +52,7 @@ help: mcp
 chips: Summarise the responses to {survey}|Give me the QR code for {survey}
 show_if: has_surveys,no_mcp_connection
 note_if: free_plan
-note: Part of Pro · connecting is free
+note: One line for workspaces not on Pro
 ---
 <p>One short paragraph. The title carries the benefit; the button carries the action.</p>
 ```
@@ -64,9 +64,8 @@ note: Part of Pro · connecting is free
 - `chips` — example prompts separated by `|`; `{survey}` becomes one of the creator's own survey
   names (published first, newest first), so the banner is about their work. Optional.
 - `show_if` — predicate names from `survey/changelog_audience.py`, all must hold (`has_surveys`,
-  `no_mcp_connection`, `free_plan`, `trial_available` — the viewer owns the active workspace
-  and can start the Pro trial there).
-- `art` plates the partial draws: `agent` (the assistant) and `trial` (the Pro trial). `note_if` + `note` — a line under the buttons when the
+  `no_mcp_connection`, `free_plan` — the active workspace is not on Pro).
+- `art` plates the partial draws: `agent` (the assistant). `note_if` + `note` — a line under the buttons when the
   predicate holds. An unknown name fails the loader.
 
 Rules the code enforces, so you do not have to remember them: a hero is *pending* for a

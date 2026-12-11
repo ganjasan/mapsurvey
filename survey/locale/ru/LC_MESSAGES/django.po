@@ -10913,3 +10913,28 @@ msgid_plural "and %(n)s more surveys"
 msgstr[0] "и ещё %(n)s опрос"
 msgstr[1] "и ещё %(n)s опроса"
 msgstr[2] "и ещё %(n)s опросов"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Полная поддержка команды Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Наша полная поддержка: создание опроса, охват респондентов и итоговый отчёт"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "У вашего рабочего пространства есть наша полная поддержка: мы создаём опрос вместе с вами, помогаем охватить респондентов и готовим итоговый отчёт после закрытия опроса. Расскажите, что нужно проекту, — мы вернёмся с планом и, если нужно, предложим время для разговора."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Рабочее пространство Pro получает полную поддержку команды Mapsurvey: мы создаём опрос вместе с вами, помогаем охватить респондентов и готовим итоговый отчёт после закрытия опроса."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Все остальные функции Mapsurvey бесплатны на любом тарифе."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Токен позволяет скрипту, ГИС-инструменту или ИИ-агенту действовать от вашего имени — с выбранными вами правами и в разрешённых вами рабочих пространствах."

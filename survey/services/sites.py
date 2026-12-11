@@ -8,15 +8,15 @@ audit trail is written. The module conventions of `survey/services/` hold: an `A
 plain values in (a block's posted fields arrive as a QueryDict-like `fields` with
 `get`/`getlist` — what the panel form posts and what an API body is turned into), refusals
 out as `errors.ServiceError` subclasses. Who may act (role) and whether the workspace may
-make a NEW Pro use are checked by the caller (`site_views._refusal`), except where the write
-itself is the use: creating and duplicating a site count the trial use here.
+use the feature are checked by the caller (`site_views._refusal`), except where the write
+itself is the use: creating and duplicating a site check the plan here.
 """
 from django.core.files.storage import default_storage
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 
 from .. import product_events, sites
 from ..audit import record as audit_record
@@ -34,7 +34,7 @@ CONTENT_LANGUAGES = (
 
 
 class SitesFeatureRequired(ServiceError):
-    """The workspace may not make a new Sites use (no plan, trial used up)."""
+    """The workspace's plan does not include Sites."""
     code = 'pro_required'
 
 
@@ -52,10 +52,10 @@ def _errors(fields):
 # ─── sites ────────────────────────────────────────────────────────────────────
 
 def create_site(actor, org, *, title='', language='en'):
-    """A new draft site. Counts the Sites use (plan or trial) and raises when there is none.
+    """A new draft site. Raises when the workspace's plan lacks Sites.
     An empty title gives the placeholder title and address (one-click New site)."""
     given = sites.clean_title(title)
-    if not billing_trial.use(org, sites.FEATURE, actor=actor.user):
+    if not has_feature(org, sites.FEATURE):
         raise SitesFeatureRequired()
     site = Site.objects.create(
         organization=org, title=given or _('Untitled site'), created_by=actor.user,
@@ -70,7 +70,7 @@ def duplicate_site(actor, site):
     """An unpublished copy to start the next engagement from (change site-duplicate). A new site,
     so it counts a Sites use like `create_site`."""
     org = site.organization
-    if not billing_trial.use(org, sites.FEATURE, actor=actor.user):
+    if not has_feature(org, sites.FEATURE):
         raise SitesFeatureRequired()
     title = sites.clean_title(_('%(title)s (copy)') % {'title': site.title})
     copy = sites.duplicate_site(site, actor.user, title)
@@ -581,7 +581,7 @@ def create_from_template(actor, org, *, starter=None, template=None, language='e
     if template is not None:
         if template.organization_id != org.pk or not template.is_template:
             raise ValidationFailed.single('template', _('Pick one of this workspace’s templates.'))
-        if not billing_trial.use(org, sites.FEATURE, actor=actor.user):
+        if not has_feature(org, sites.FEATURE):
             raise SitesFeatureRequired()
         site = sites.duplicate_site(template, actor.user, template.title)
         site.is_template = False

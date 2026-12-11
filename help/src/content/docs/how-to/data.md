@@ -31,7 +31,7 @@ The file is read in the background — you can leave the page. When it is ready,
 
 Columns that look like email addresses, phone numbers or people's names are kept **private** — they never leave the dataset. A new upload is private as a whole until you decide otherwise.
 
-Limits: 10 MB and 5,000 objects per file on Free; 50 MB and 100,000 objects on Pro.
+Limits: 50 MB and 100,000 objects per file, on every plan.
 
 ## Describe a dataset
 

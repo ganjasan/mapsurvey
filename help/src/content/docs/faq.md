@@ -146,7 +146,7 @@ Publish a public results page with aggregated maps and charts, so participants s
 <!-- source: landing /community-engagement-platform/, /citizen-engagement-platform/, /public-consultation-software/, /civic-engagement/, /participatory-budgeting/ -->
 ### What does Pro cost, and what does it add?
 
-Pro is $49 a month or $490 a year per workspace, with any number of users, surveys and responses. It removes the "Made with Mapsurvey" badge from your surveys and adds direct support from the developer, including consulting, analysis and reports. See [Plans and billing](/reference/plans-and-billing/) and [Upgrade to Pro](/how-to/upgrade-to-pro/).
+Pro is $49 a month or $490 a year per workspace, with any number of users, surveys and responses. It shows every response of every survey (the free plan shows the first 50 from 12 January 2027), removes the "Made with Mapsurvey" badge from your surveys, and adds our full support: building the survey, reaching respondents and the final report; every other feature is on the free plan too. See [Plans and billing](/reference/plans-and-billing/) and [Upgrade to Pro](/how-to/upgrade-to-pro/).
 <!-- TODO verify: the pricing section on mapsurvey.org lists "Public results pages" under Pro, but billing/features.py gates only 'unbranded' and 'pro_help'; the public results editor is not feature-gated in code. Confirm which is intended before adding it here. -->
 
 <!-- source: landing /for-consultants/, /citizen-engagement-platform/ -->

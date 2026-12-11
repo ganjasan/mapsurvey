@@ -19,7 +19,7 @@ and runs through the same rules as the editor. For setup, see
 |---|---|
 | Server URL | `https://mapsurvey.org/mcp` (Streamable HTTP; one request per call, no streams) |
 | Authentication | Sign in through the client (OAuth) — or a [personal token](/how-to/personal-tokens/) made for the **MCP server**, sent as `Authorization: Bearer msk_…` |
-| Plan | The workspace that owns a survey must be on [Pro](/reference/plans-and-billing/); otherwise tools on it answer `pro_required` |
+| Plan | Every plan, Free included (see [Plans and billing](/reference/plans-and-billing/)) |
 | Scope | Only surveys you own or collaborate on, within the permissions the token or the Allow page granted |
 | Limits | 600 reads and 60 writes a minute and 5,000 calls a day per token; 300 tool calls per 10 minutes per session |
 
@@ -47,7 +47,7 @@ refused by name rather than ignored.
 
 ### `get_me`
 
-Call this first. Returns the user behind the token, their workspaces with plan and whether the API is included (the MCP server is a Pro feature: tools on a survey of a Free workspace answer pro_required with an upgrade URL), the token's permissions, and the tools this token can use.
+Call this first. Returns the user behind the token, their workspaces with plan and whether the API is included (every plan includes it today; a workspace whose plan did not would answer pro_required with an upgrade URL), the token's permissions, and the tools this token can use.
 
 Any permission · read-only
 
@@ -1129,7 +1129,7 @@ Permission `surveys:read` · role **workspace member** · read-only
 
 ### `create_report`
 
-A new report, never published on creation. With `template` (summary, council, update, yousaid) it is drafted from the survey's answers by rules: who took part, a block per answered question, and candidate quotes as a hidden block for a person to pick from. Without it the report is empty. Reports are part of Pro.
+A new report, never published on creation. With `template` (summary, council, update, yousaid) it is drafted from the survey's answers by rules: who took part, a block per answered question, and candidate quotes as a hidden block for a person to pick from. Without it the report is empty.
 
 Permission `surveys:write` · role **editor**
 
@@ -1307,7 +1307,7 @@ A refused call comes back as a tool error carrying the same envelope as the REST
 | Code | Meaning |
 |---|---|
 | `scope_missing` | The connection lacks the permission this tool needs (`scope` names it). |
-| `pro_required` | The survey's workspace is not on Pro (`upgrade_url` links to its billing page). |
+| `pro_required` | The survey's workspace plan does not include this (`upgrade_url` links to its billing page). |
 | `forbidden_role` | You can see the survey but your role on it is too low (`role` names the one needed). |
 | `not_found` | Nothing there — or nothing you may see. The two are deliberately the same answer. |
 | `validation` | An argument is invalid for this survey; `fields` lists what and why. |

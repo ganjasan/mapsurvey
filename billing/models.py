@@ -212,15 +212,11 @@ GRANT_KIND_CHOICES = ((GRANT_KIND_TRIAL, _('Pro trial')),)
 
 
 class EntitlementGrant(models.Model):
-    """The second entitlement source, next to `Subscription` (change
-    pro-trial-allowances, #471; the academic programme #322 adds a kind).
-
-    The paywall's "one grant path" rule is about `Subscription`: only the
-    webhook writes it, and that stays true. A grant is a different row with a
-    different writer -- the owner's "Try Pro" click for a trial -- and gives
-    counted uses of features (`GrantAllowance`), never a plan. Access is a
-    comparison on every read (`starts_at <= now < expires_at`, not revoked);
-    nothing flips state on a schedule.
+    """A grant of the retired Pro trial (change pro-trial-allowances, #471;
+    retired by change open-features-drop-trial, #823). Nothing creates one any
+    more; a live grant only keeps a state set under it in force
+    (`Entitlements.covers`): a badge switched off stays off until `expires_at`.
+    Kept read-only for one release; a follow-up drops the table.
     """
     organization = models.ForeignKey('survey.Organization', on_delete=models.CASCADE, related_name='grants')
     kind = models.CharField(max_length=16, choices=GRANT_KIND_CHOICES)
@@ -239,7 +235,7 @@ class EntitlementGrant(models.Model):
     starts_at = models.DateTimeField()
     expires_at = models.DateTimeField()
     revoked_at = models.DateTimeField(null=True, blank=True)
-    # The "ends in 7 days" mail went out (billing.tasks.notify_trials_ending).
+    # The "ends in 7 days" mail went out (the retired notify_trials_ending run).
     ending_notified_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -260,10 +256,8 @@ class EntitlementGrant(models.Model):
 
 
 class GrantAllowance(models.Model):
-    """How many uses of one feature a grant gives and how many are spent.
-    `used` is only ever changed by `billing.trial.consume`, one atomic UPDATE.
-    A null `limit` is a feature in the trial without a cap (change
-    pro-trial-auto): counted, never refused while the grant is live."""
+    """A feature a grant of the retired Pro trial held, with what was used of it
+    while the trial counted. Read only for `Entitlements.covers`."""
     grant = models.ForeignKey(EntitlementGrant, on_delete=models.CASCADE, related_name='allowances')
     feature = models.CharField(max_length=32)
     limit = models.PositiveIntegerField(null=True, blank=True)

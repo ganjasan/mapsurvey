@@ -660,7 +660,6 @@
                         <label class="lo-seg__opt"><input type="radio" name="vs_budget_source" value="list"{% if not bs.source or bs.source == 'list' %} checked{% endif %}><span><i class="fas fa-list"></i> {% trans "Type a list" %}</span></label>
                         <label class="lo-seg__opt"><input type="radio" name="vs_budget_source" value="layer"{% if bs.source == 'layer' %} checked{% endif %}><span><i class="fas fa-layer-group"></i> {% trans "Objects of a layer" %}</span></label>
                     </div>
-                    {% pro_badge survey.organization "budget_map" link=False %}
                 </div>
                 <div id="budget-layer-fields" style="display:none;margin-top:8px;">
                     <div class="lo-row" style="flex-wrap:wrap;gap:10px;align-items:flex-end;">

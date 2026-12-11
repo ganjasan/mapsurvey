@@ -7,8 +7,6 @@ sidebar:
 
 A public engagement is longer than one survey: a pilot, the main survey, a round of feedback on the proposal, open-house events. A **site** is the one address residents need for all of it. Put it on flyers, posters and QR codes; it stays the same while the surveys behind it open and close.
 
-Sites are part of **Pro**. A workspace on the Pro trial can create one.
-
 ## Create a site
 
 1. Open **Sites** in the sidebar and press **New site**. The site opens in the builder as a draft, with its title selected.
@@ -89,6 +87,6 @@ Until you publish, only members of your workspace can open the site; they see a 
 
 To show the draft to a client before it goes live, copy the link under **Share for review** in the Publish panel. Anyone with it sees the draft read-only for 14 days, without an account; event registration stays closed. **New link** stops every link you sent before.
 
-## If your Pro plan ends
+## How long a site stays online
 
-A published site stays online, so the QR codes you printed keep working. You can still unpublish or delete it, but not edit it, until the workspace is on Pro again.
+A published site stays online until you unpublish or delete it, so the QR codes you printed keep working.

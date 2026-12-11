@@ -29,23 +29,31 @@ def make_org(name='Billing Org', owner_username='bill_owner'):
     return org, owner
 
 
-def trial_used_elsewhere(*orgs):
-    """Make each workspace NOT startable (change pro-trial-auto): every owner has
-    already used their trial in a throwaway workspace, expired. Tests of what a
-    Free workspace without a trial is refused call this; otherwise the first
-    Pro use would start the owner's trial."""
+def pro_only(*keys):
+    """Patch the registry so `keys` are Pro-only again (change open-features-drop-trial
+    opened them on every plan). Keeps the refusal path of a gate under test: the gates
+    stay as the one seam a future plan rule changes."""
+    from unittest import mock
+
+    from ..features import FEATURES, PLAN_PRO, Feature
+    return mock.patch.dict(FEATURES, {
+        k: Feature(k, frozenset({PLAN_PRO}), FEATURES[k].label) for k in keys})
+
+
+def live_grant(org, *features, days=30):
+    """A live grant of the retired Pro trial holding `features` -- the one state a
+    grant still matters for (`Entitlements.covers`)."""
     from django.utils import timezone
 
-    from ..models import GRANT_KIND_TRIAL, EntitlementGrant
+    from ..models import GRANT_KIND_TRIAL, EntitlementGrant, GrantAllowance
 
-    past = timezone.now() - timedelta(days=200)
-    for org in orgs:
-        for m in Membership.objects.filter(organization=org, role='owner').select_related('user'):
-            if EntitlementGrant.objects.filter(kind=GRANT_KIND_TRIAL, claimed_by=m.user).exists():
-                continue
-            spare = Organization.objects.create(name=f'Spent {m.user.username}', slug=f'spent-{m.user.pk}')
-            EntitlementGrant.objects.create(organization=spare, kind=GRANT_KIND_TRIAL, claimed_by=m.user,
-                                            starts_at=past, expires_at=past + timedelta(days=90))
+    now = timezone.now()
+    grant = EntitlementGrant.objects.create(organization=org, kind=GRANT_KIND_TRIAL,
+                                            starts_at=now - timedelta(days=1),
+                                            expires_at=now + timedelta(days=days))
+    for f in features:
+        GrantAllowance.objects.create(grant=grant, feature=f, limit=1, used=1)
+    return grant
 
 
 def iso(dt):

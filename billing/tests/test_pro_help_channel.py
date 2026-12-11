@@ -24,7 +24,7 @@ from ..models import (
     STATUS_SUSPENDED, STATUS_TERMINATED, BillingEvent, CheckoutIntent, ProHelpRequest, Subscription,
 )
 from ..tasks import notify_lapsed
-from .helpers import PPG_IP, PPG_SETTINGS, make_org, make_sub as _sub, payload, post_ipn, sign, trial_used_elsewhere
+from .helpers import PPG_IP, PPG_SETTINGS, make_org, make_sub as _sub, payload, post_ipn, sign
 
 
 @override_settings(**PPG_SETTINGS)
@@ -37,60 +37,19 @@ class ProHelpTest(TestCase):
 
     def test_free_sees_offer_and_cannot_post(self):
         """
-        GIVEN the owner of a Free organisation who already used their Pro trial in another workspace
+        GIVEN the owner of a Free organisation, even one holding a live grant with pro_help
         WHEN they open the help page and then POST to it
-        THEN the page describes the service with no form, and the POST is 403
+        THEN the page describes the full support with no form and no word about a trial, and the POST is 403
         """
-        trial_used_elsewhere(self.org)
+        from .helpers import live_grant
+        live_grant(self.org, 'pro_help')
         self.client.login(username='bill_owner', password='pass')
         r = self.client.get(self.url)
         self.assertNotContains(r, 'Send request')
-        self.assertNotContains(r, f'/org/{self.org.slug}/billing/trial/')
+        self.assertContains(r, 'Full support from the Mapsurvey team')
+        self.assertNotContains(r, 'trial')
         self.assertEqual(self.client.post(self.url, {'kind': 'report', 'message': 'x', 'contact_email': 'a@b.c'}).status_code, 403)
         self.assertFalse(ProHelpRequest.objects.exists())
-
-    def test_startable_member_sees_the_form_and_the_first_request_starts_the_trial(self):
-        """
-        GIVEN a Free organisation that never had a trial, and an editor of it
-        WHEN the editor opens the help page and then sends a valid request
-        THEN the form renders with "starts your workspace's free Pro trial" and no grant exists yet; after the POST
-             the request is stored and the owner's trial exists, started by the editor with pro_help used 1
-        """
-        from ..models import EntitlementGrant
-        editor = User.objects.create_user(username='help_editor', password='pass')
-        Membership.objects.create(user=editor, organization=self.org, role='editor')
-        self.client.login(username='help_editor', password='pass')
-        r = self.client.get(self.url)
-        self.assertContains(r, 'Send request')
-        self.assertContains(r, 'starts your workspace')
-        self.assertFalse(EntitlementGrant.objects.exists())
-        self.client.post(self.url, {'kind': 'report', 'message': 'x', 'contact_email': 'ed@example.test'})
-        self.assertTrue(ProHelpRequest.objects.exists())
-        grant = EntitlementGrant.objects.get(organization=self.org)
-        self.assertEqual((grant.claimed_by, grant.started_by, grant.trigger), (self.owner, editor, 'pro_help'))
-        self.assertEqual(grant.allowances.get(feature='pro_help').used, 1)
-
-    def test_trial_member_submits_and_the_form_closes(self):
-        """
-        GIVEN a Free organisation whose live Pro trial has one pro_help request left
-        WHEN an editor submits a valid request
-        THEN the request is stored, the allowance reads 0 left, and the page shows the receipt and the
-             "trial used" sentence instead of the form
-        """
-        from ..trial import claim
-        claim(self.org, self.owner)
-        self.client.login(username='bill_editor', password='pass')
-        self.assertContains(self.client.get(self.url), 'Send request')
-        r = self.client.post(self.url, {'kind': 'report', 'message': 'Need a report', 'contact_email': 'ed@example.test'})
-        self.assertEqual(r.status_code, 200)
-        self.assertEqual(ProHelpRequest.objects.count(), 1)
-        self.assertEqual(self.org.grants.get().allowances.get(feature='pro_help').used, 1)
-        self.assertContains(r, 'Received.')
-        self.assertContains(r, 'data-trial-state="feature_used"')
-        self.assertNotContains(r, 'Send request')
-        self.assertEqual(self.client.post(self.url, {'kind': 'report', 'message': 'again',
-                                                     'contact_email': 'ed@example.test'}).status_code, 403)
-        self.assertEqual(ProHelpRequest.objects.count(), 1)
 
     def test_pro_member_submits_and_mails(self):
         """

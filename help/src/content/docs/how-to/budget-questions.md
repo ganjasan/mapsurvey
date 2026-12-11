@@ -19,7 +19,6 @@ There are three ways to ask:
 
 - A budget on a group needs map questions in a map section. The other two work in any section.
 - Projects can also be the objects of a reference layer, so each project sits on the map where it would be built. Set a numeric property such as `cost` on every object first; see [Add a reference layer](/how-to/add-a-reference-layer/).
-- Everything here is free except projects taken from a reference layer, which is part of Pro.
 
 ## Split a budget
 

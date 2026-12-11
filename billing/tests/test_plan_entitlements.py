@@ -35,11 +35,12 @@ class EntitlementsTest(TestCase):
         """
         GIVEN an organisation without any subscription
         WHEN entitlements are computed
-        THEN the plan is free with no features
+        THEN the plan is free with the features every plan has, and neither unbranded nor pro_help
         """
         e = ents.for_organization(self.org)
         self.assertEqual((e.plan, e.state, e.until), ('free', 'none', None))
-        self.assertEqual(e.features, frozenset())
+        self.assertTrue(e.has('api'))
+        self.assertFalse(e.has('unbranded') or e.has('pro_help'))
 
     def test_active_pro_has_both_features(self):
         """
@@ -134,56 +135,58 @@ class EntitlementsTest(TestCase):
         self.assertEqual(t.render(Context({'org': self.org})), 'True')
         self.assertEqual(t.render(Context({'org': free_org})), 'False')
 
-    def test_no_grant_means_nothing_from_the_trial(self):
+    def test_opened_features_are_on_the_free_plan(self):
         """
-        GIVEN an organisation with no subscription and no grant
-        WHEN its entitlements are read
-        THEN trial is None and may/covers are false for every Pro feature
+        GIVEN the feature registry
+        WHEN the free plan's features are read
+        THEN the six opened features are in it and unbranded and pro_help are not
         """
-        e = ents.for_organization(self.org)
-        self.assertIsNone(e.trial)
-        self.assertFalse(any(e.may(k) or e.covers(k) for k in ('api', 'unbranded', 'pro_help')))
+        from ..features import PLAN_FREE, features_for_plan
+        self.assertEqual(features_for_plan(PLAN_FREE), frozenset(
+            {'api', 'operator_entry', 'map_styles', 'sites', 'budget_map', 'reports'}))
 
-    def test_trial_may_covers_and_has(self):
+    def test_a_live_grant_only_covers_what_it_holds(self):
         """
-        GIVEN a Free organisation with a live trial whose unbranded allowance is spent
-        WHEN has / may / covers are read, and has_feature in a template
-        THEN has is false, may is false (no new switch-off), covers and the tag are true (the badge stays off)
+        GIVEN a Free organisation with a live grant of the retired trial holding unbranded
+        WHEN has / covers are read, and has_feature in a template; then after the grant expires
+        THEN has is false, covers and the tag are true (the badge stays off); after expiry covers is false
         """
-        from ..models import GrantAllowance
-        from ..trial import claim
-        grant = claim(self.org, self.owner)
-        GrantAllowance.objects.filter(grant=grant, feature='unbranded').update(used=1)
+        from ..models import EntitlementGrant
+        from .helpers import live_grant
+        grant = live_grant(self.org, 'unbranded')
         ents.forget(self.org)
         e = ents.for_organization(self.org)
         self.assertFalse(e.has('unbranded'))
-        self.assertFalse(e.may('unbranded'))
         self.assertTrue(e.covers('unbranded'))
-        self.assertTrue(e.may('api'))
+        self.assertFalse(e.covers('pro_help'))
         t = Template('{% load billing_tags %}{% has_feature org "unbranded" as u %}{{ u }}')
         self.assertEqual(t.render(Context({'org': self.org})), 'True')
+        EntitlementGrant.objects.filter(pk=grant.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
+        ents.forget(self.org)
+        self.assertFalse(ents.for_organization(self.org).covers('unbranded'))
 
-    def test_decorator_admits_a_live_trial(self):
+    def test_decorator_refuses_a_pro_only_feature_and_admits_an_opened_one(self):
         """
-        GIVEN a view decorated with require_feature("pro_help")
-        WHEN a member of a Free organisation calls it while its trial can start, while it is live, and after it ended
-        THEN the first call runs the view without starting anything, the second runs it, the third is 403
+        GIVEN views decorated with require_feature("pro_help") and require_feature("operator_entry")
+        WHEN a member of a Free organisation calls them, even with a live grant holding pro_help
+        THEN the first is 403 without a word about a trial, the second runs, and no grant is created
         """
         from django.http import HttpResponse
         from django.test import RequestFactory
         from ..gates import require_feature
         from ..models import EntitlementGrant
-        from ..trial import claim
-        view = require_feature('pro_help', lambda request: self.org)(lambda request: HttpResponse('ran'))
+        from .helpers import live_grant
+        ran = lambda request: HttpResponse('ran')  # noqa: E731
         request = RequestFactory().get('/x/')
         request.user = self.owner
-        self.assertEqual(view(request).content, b'ran')
+        refused = require_feature('pro_help', lambda request: self.org)(ran)(request)
+        self.assertEqual(refused.status_code, 403)
+        self.assertNotIn(b'trial', refused.content.lower())
+        self.assertEqual(require_feature('operator_entry', lambda request: self.org)(ran)(request).content, b'ran')
         self.assertFalse(EntitlementGrant.objects.exists())
-        grant = claim(self.org, self.owner)
-        self.assertEqual(view(request).content, b'ran')
-        EntitlementGrant.objects.filter(pk=grant.pk).update(expires_at=grant.starts_at)
+        live_grant(self.org, 'pro_help')
         ents.forget(self.org)
-        self.assertEqual(view(request).status_code, 403)
+        self.assertEqual(require_feature('pro_help', lambda request: self.org)(ran)(request).status_code, 403)
 
 
 class NotifyLapsedTest(TestCase):
@@ -207,7 +210,7 @@ class NotifyLapsedTest(TestCase):
 
 
 class ProBadgeTest(TestCase):
-    """The one Pro mark (change pro-trial-auto)."""
+    """The one Pro mark: two states, only on Pro-only features (change open-features-drop-trial)."""
 
     def setUp(self):
         self.org, self.owner = make_org()
@@ -215,90 +218,37 @@ class ProBadgeTest(TestCase):
     def _render(self, key, **ctx):
         t = Template('{% load billing_tags %}{% pro_badge org key %}')
         ents.forget(self.org)
-        if hasattr(self.org, '_trial_startable'):
-            del self.org._trial_startable
         return t.render(Context({'org': self.org, 'key': key, **ctx}))
 
-    def test_four_states(self):
+    def test_two_states(self):
         """
-        GIVEN the api feature on a startable Free workspace, then with a live trial at 20 of 500, then after
-              the trial expired, then on Pro
+        GIVEN the unbranded feature on a Free workspace, then on Pro
         WHEN the tag renders
-        THEN it reads "free to try", "Pro trial · 480 left", a locked Pro linking to Plan & billing, and "Pro"
+        THEN it reads a locked Pro linking to Plan & billing, then a quiet "Pro"
         """
-        from ..models import EntitlementGrant, GrantAllowance
-        from ..trial import claim
-        html = self._render('api')
-        self.assertIn('data-pro-state="startable"', html)
-        self.assertIn('free to try', html)
-        grant = claim(self.org, self.owner)
-        GrantAllowance.objects.filter(grant=grant, feature='api').update(used=20)
-        html = self._render('api')
-        self.assertIn('data-pro-state="trial"', html)
-        self.assertIn('480 left', html)
-        EntitlementGrant.objects.filter(pk=grant.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
-        html = self._render('api')
+        html = self._render('unbranded')
         self.assertIn('data-pro-state="locked"', html)
         self.assertIn(f'/org/{self.org.slug}/billing/', html)
         _sub(self.org)
-        html = self._render('api')
-        self.assertIn('data-pro-state="plan"', html)
+        self.assertIn('data-pro-state="plan"', self._render('unbranded'))
 
-    def test_nav_mark_is_silent_unless_locked(self):
+    def test_no_mark_on_a_feature_of_the_free_plan(self):
         """
-        GIVEN the api feature on a startable Free workspace, then with a live trial, then on Pro,
-              and on a workspace whose owner used their trial elsewhere
-        WHEN {% pro_nav_mark %} renders
-        THEN it renders nothing three times, then a lock with no "Pro" text
+        GIVEN the api feature, which every plan has
+        WHEN the tag renders on a Free and on a Pro workspace
+        THEN it renders nothing
         """
-        from ..trial import claim
-        from .helpers import trial_used_elsewhere
-
-        def nav():
-            ents.forget(self.org)
-            if hasattr(self.org, '_trial_startable'):
-                del self.org._trial_startable
-            return Template('{% load billing_tags %}{% pro_nav_mark org "api" %}').render(
-                Context({'org': self.org})).strip()
-
-        self.assertEqual(nav(), '')
-        claim(self.org, self.owner)
-        self.assertEqual(nav(), '')
+        self.assertEqual(self._render('api').strip(), '')
         _sub(self.org)
-        self.assertEqual(nav(), '')
-
-        other = make_org('Nav Locked', owner_username='nav_locked_owner')[0]
-        trial_used_elsewhere(other)
-        html = Template('{% load billing_tags %}{% pro_nav_mark org "api" %}').render(Context({'org': other}))
-        self.assertIn('data-pro-state="locked"', html)
-        self.assertIn('<svg', html)
-        self.assertNotIn('Pro<', html)
-
-    def test_uncapped_feature_shows_the_end_date(self):
-        """
-        GIVEN a live trial ending on a known day
-        WHEN the tag renders for operator_entry (uncapped)
-        THEN it reads "Pro trial · until <day>" with no count
-        """
-        from ..models import EntitlementGrant
-        from ..trial import claim
-        grant = claim(self.org, self.owner)
-        end = timezone.now() + timedelta(days=10)
-        EntitlementGrant.objects.filter(pk=grant.pk).update(expires_at=end)
-        html = self._render('operator_entry')
-        self.assertIn('data-pro-state="trial"', html)
-        self.assertIn('until', html)
-        self.assertNotIn('left', html)
+        self.assertEqual(self._render('api').strip(), '')
 
     def test_locked_inside_a_link_is_a_span(self):
         """
-        GIVEN a workspace whose owner used their trial elsewhere
-        WHEN the tag renders with link=False
+        GIVEN a Free workspace
+        WHEN the tag renders for unbranded with link=False
         THEN the locked mark is a span, not a nested link
         """
-        from .helpers import trial_used_elsewhere
-        trial_used_elsewhere(self.org)
-        t = Template('{% load billing_tags %}{% pro_badge org "api" link=False %}')
+        t = Template('{% load billing_tags %}{% pro_badge org "unbranded" link=False %}')
         html = t.render(Context({'org': self.org}))
         self.assertIn('<span class="pro-badge pro-badge--locked"', html)
         self.assertNotIn('<a ', html)
@@ -343,17 +293,17 @@ class HelpEntriesTest(TestCase):
 
     def test_idea_is_free_and_comes_first(self):
         """
-        GIVEN a startable Free workspace with the support chat configured
+        GIVEN a Free workspace with the support chat configured
         WHEN the entries render
         THEN "Suggest an idea or report a bug" comes first with no Pro mark and opens the chat with the topic,
-             then "Advice on your survey and results" with the "free to try" mark
+             then "Full support from the Mapsurvey team" with the locked Pro mark
         """
         html = self._render(SUPPORT_CHAT=True)
-        idea, advice = html.index('Suggest an idea or report a bug'), html.index('Advice on your survey and results')
-        self.assertLess(idea, advice)
-        self.assertNotIn('data-pro-state', html[:advice])
+        idea, support = html.index('Suggest an idea or report a bug'), html.index('Full support from the Mapsurvey team')
+        self.assertLess(idea, support)
+        self.assertNotIn('data-pro-state', html[:support])
         self.assertIn("topic: 'feature_request'", html)
-        self.assertIn('data-pro-state="startable"', html[advice:])
+        self.assertIn('data-pro-state="locked"', html[support:])
 
     def test_mail_fallback_without_chat(self):
         """
@@ -368,7 +318,8 @@ class HelpEntriesTest(TestCase):
         """
         GIVEN the feature registry
         WHEN the pro_help label is read
-        THEN it is "Advice on your survey and results" -- no "reports" promised
+        THEN it names the full support the owner gives (change open-features-drop-trial)
         """
         from ..features import FEATURES
-        self.assertEqual(str(FEATURES['pro_help'].label), 'Advice on your survey and results')
+        self.assertEqual(str(FEATURES['pro_help'].label),
+                         'Our full support: building the survey, reaching respondents and the final report')

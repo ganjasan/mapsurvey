@@ -15648,3 +15648,28 @@ msgstr "Setiap jawaban dari setiap survei untuk dilihat dan diekspor"
 msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "dan %(n)s survei lainnya"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Dukungan penuh dari tim Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Dukungan penuh kami: menyusun survei, menjangkau responden, dan laporan akhir"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Ruang kerja Anda mendapat dukungan penuh kami: kami menyusun survei bersama Anda, membantu menjangkau responden, dan menyiapkan laporan akhir saat survei ditutup. Ceritakan apa yang dibutuhkan proyek Anda dan kami akan kembali dengan rencana serta, bila berguna, waktu untuk berbicara."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Ruang kerja Pro mendapat dukungan penuh dari tim Mapsurvey: kami menyusun survei bersama Anda, membantu menjangkau responden, dan menyiapkan laporan akhir saat survei ditutup."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Semua fitur Mapsurvey lainnya gratis di setiap paket."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Token memungkinkan skrip, alat GIS, atau agen AI bertindak atas nama Anda — dengan izin yang Anda pilih dan di ruang kerja yang Anda izinkan."

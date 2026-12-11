@@ -235,7 +235,7 @@ def geojson(request, uuid: UUID, question_id: int, version: Optional[str] = None
 @router.post('/surveys/{uuid}/export-link', response=ExportLinkOut, auth=READ, openapi_extra=errors(400))
 def export_link(request, uuid: UUID, body: ExportLinkIn):
     """A link to the export file, valid 15 minutes, for a person to open. Opening
-    it checks again that you may read the survey and that its workspace is on Pro."""
+    it checks again that you may read the survey and that its workspace's plan includes the API."""
     survey = deps.survey(request, uuid)
     refusal = data_export.check_format(body.format)
     if refusal:

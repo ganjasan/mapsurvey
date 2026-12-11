@@ -11,7 +11,7 @@ BASELINE = Path(__file__).with_name('colour_baseline.json')
 
 CREATOR_CSS = (
     'app_sidebar', 'comments', 'editor-mobile', 'loading-feedback', 'map_style_editor', 'paper_inbox',
-    'paper_review', 'plan_cards', 'pro_badge', 'pro_trial', 'report_builder', 'responses-v2',
+    'paper_review', 'plan_cards', 'pro_badge', 'report_builder', 'responses-v2',
     'site_builder', 'translation_table', 'whats-new',
 )
 CREATOR_TEMPLATE_ROOTS = (

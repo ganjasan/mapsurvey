@@ -9,7 +9,7 @@ from django.contrib.auth.models import User
 from django.http import QueryDict
 from django.test import TestCase
 
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey import budget, budget_stats
 from survey.models import (
     Answer, Membership, Question, QuestionGroup, SurveyHeader, SurveySection, SurveySession,
@@ -374,16 +374,16 @@ class BudgetGroupTest(_BudgetFixture):
 
     def test_a_group_budget_is_free_on_every_plan(self):
         """
-        GIVEN a Free workspace whose owner used their trial elsewhere
+        GIVEN a Free workspace and a registry in which budget_map is Pro-only
         WHEN a budget is set on a group
-        THEN it saves, with no Pro refusal and no trial started
+        THEN it saves, with no Pro refusal and no grant written
         """
         from billing.models import EntitlementGrant
         from survey.services import groups as svc_groups
         self.survey.status = 'draft'
         self.survey.save()
         group = QuestionGroup.objects.create(survey_section=self.section, title='Park', order_number=1)
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('budget_map'))
         group = svc_groups.update(self.actor, group, {'budget_present': '1', 'budget_total': '60000',
                                                       'budget_unit': 'currency', 'budget_symbol': '£'})
         self.assertEqual(group.budget['total'], 60000)
@@ -465,12 +465,12 @@ class BudgetServiceTest(_BudgetFixture):
 
     def test_a_layer_sourced_budget_needs_pro(self):
         """
-        GIVEN a Free workspace whose owner used their trial elsewhere
+        GIVEN a Free workspace and a registry in which budget_map is Pro-only
         WHEN a budget whose items are a layer's objects is saved
         THEN the service refuses with pro_required
         """
         from survey.tests.helpers import _objects_layer
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('budget_map'))
         layer = _objects_layer(self.survey)
         data = self._data(vs_budget_source='layer', vs_budget_cost_property='cost', layer=str(layer.pk), choices_json='')
         with self.assertRaises(ProRequired):

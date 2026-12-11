@@ -9,7 +9,7 @@ Am Ende ist jedes ausgefüllte Formular als Papierantwort gespeichert – aus ei
 
 ## Bevor Sie beginnen
 
-- Ihre Organisation nutzt **Pro**, und Sie haben in der Umfrage mindestens die Rolle **Bearbeiter**.
+- Sie haben in der Umfrage mindestens die Rolle **Bearbeiter**.
 - Die Formulare wurden mit **[Papierformular drucken](/de/how-to/print-a-paper-form/)** gedruckt. Jede Seite trägt einen Code; über ihn findet ein Foto seine Umfrage, seine Version und seine Seite. Ein anders gedrucktes Formular lässt sich nicht lesen.
 - Am besten haben Sie **Nummerierte Exemplare** gedruckt. Jedes Exemplar trägt auf jeder Seite seine eigene Nummer, sodass sich Fotos und Scans eines ganzen Stapels von selbst sortieren, in beliebiger Reihenfolge. Bei **Ein Exemplar zum Kopieren** sieht jede Fotokopie gleich aus; dann teilen Sie Mapsurvey mit, welche Fotos zusammengehören (siehe unten).
 - Sie haben die Formulare als Fotos (jedes Handy genügt) oder als Scans (Flachbettscanner, Bürokopierer, PDF).

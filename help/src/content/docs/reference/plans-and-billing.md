@@ -9,20 +9,25 @@ Plans are per organisation (your workspace). The organisation owner sees them un
 
 ## Free and Pro
 
+Every feature of Mapsurvey is on the free plan. Pro adds every response of every survey once the free plan's limit starts, surveys without the badge, and our full support.
+
 | | Free | Pro |
 |---|---|---|
 | Surveys and members | Unlimited | Unlimited |
 | Responses collected | Unlimited | Unlimited |
 | Responses you see and export | All until 12 January 2027; from then the first 50 of each survey — see [The free plan's response limit](/reference/free-plan-limit/) | All |
 | Question types, map questions, reference layers, exports, public results, embedding, translations | All | All |
+| [REST API](/how-to/use-the-rest-api/), [MCP server](/how-to/use-the-mcp-server/) and [personal access tokens](/how-to/personal-tokens/) | Yes | Yes |
+| Entering responses for others: [typed in](/how-to/enter-responses-for-others/) or [read from photos of paper forms](/how-to/enter-paper-forms-from-photos/) | Yes | Yes |
+| Your own [map styles](/how-to/map-styles/): create, edit, import, export | Yes | Yes |
+| [Sites for your engagements](/how-to/sites/) | Yes | Yes |
+| [Budget questions](/how-to/budget-questions/) over a reference layer | Yes | Yes |
+| [Reports](/how-to/share-results-publicly/) | Yes | Yes |
+| [Data](/how-to/data/) uploads | 50 MB and 100,000 objects per file | 50 MB and 100,000 objects per file |
 | **Remove "Made with Mapsurvey" from your surveys** | — | Yes: the **Show the "Made with Mapsurvey" badge** switch in survey settings becomes editable |
-| **Advice on your survey and results** | — | Yes: the request form in the account menu and the "?" menu |
-| **REST API, MCP server and personal access tokens** | Tokens can be created; calls answer `pro_required` | Yes: calls on the workspace's surveys work — see [Create a personal access token](/how-to/personal-tokens/) |
-| **Sites for your engagements** | One site with the Pro trial | Yes: build and publish [sites](/how-to/sites/); a published site stays online if the plan ends |
+| **Full support from the Mapsurvey team**: building the survey, reaching respondents and the final report | — | Yes: the request form in the account menu and the "?" menu |
 
-Everything else that is free today stays free. Pro gives your team advice from the Mapsurvey team on your survey and its results, a clean, unbranded survey, paper response entry and the API. Hands-on work — building a survey for you, an analysis kit, a written report — is quoted separately. Every Free organisation gets a free Pro trial that starts by itself with the first Pro use; Pro controls carry a violet **Pro** mark.
-
-A Free organisation that opens a Pro-only page sees "This is a Pro feature" with a link to the plans.
+If you want us to run the whole survey for you instead, **Done for you** on **Plan & billing** is a separate service, quoted per project after a call.
 
 ## Price
 
@@ -34,8 +39,8 @@ PayPro Global is the merchant of record: checkout, cards, tax, invoices, refunds
 
 | | Monthly | Yearly |
 |---|---|---|
-| Starts with | **Upgrade — monthly** | **Upgrade — yearly** or **Get a quote** |
-| Payment methods | Credit or debit card, PayPal | Card, PayPal, bank transfer or purchase order. **Get a quote** opens the same checkout in quote mode and produces a PDF you can put through procurement |
+| Starts with | **Monthly**, then **Upgrade to Pro** | **Yearly**, then **Upgrade to Pro**; or **Get a quote for the yearly plan** |
+| Payment methods | Credit or debit card, PayPal | Card, PayPal, bank transfer or purchase order. **Get a quote for the yearly plan** opens the same checkout in quote mode and produces a PDF you can put through procurement |
 | Renewal | Automatic each month | Automatic each year, or — after a bank transfer or purchase order — by invoice: PayPro Global emails a payment link before the renewal date |
 
 Only the organisation owner can start a checkout; other members see "Only the organisation owner can upgrade."
@@ -70,11 +75,11 @@ The switch, cancel and resubscribe controls are not yet active on mapsurvey.org:
 
 ## Cancelling and refunds
 
-You can cancel at any time. The organisation keeps Pro until the end of the period already paid for, then returns to Free — every survey, response and setting stays where it is; only the Pro extras switch off. If a payment is refunded or charged back, the organisation returns to Free immediately. Refund requests go to PayPro Global.
+You can cancel at any time. The organisation keeps Pro until the end of the period already paid for, then returns to Free — every survey, response and setting stays where it is; the badge comes back, the support form closes and, from 12 January 2027, the free plan's response limit applies. If a payment is refunded or charged back, the organisation returns to Free immediately. Refund requests go to PayPro Global.
 
 ## Related
 
 - [Upgrade to Pro](/how-to/upgrade-to-pro/)
-- [Create a personal access token](/how-to/personal-tokens/) — the API is a Pro feature
+- [Create a personal access token](/how-to/personal-tokens/)
 - [Survey settings](/reference/survey-settings/) — the badge switch
 - [Sharing and access](/reference/sharing-and-access/) — organisation roles

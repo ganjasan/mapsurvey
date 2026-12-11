@@ -15,7 +15,7 @@ Der Server spricht das **Model Context Protocol (MCP)**, über das Claude, ChatG
 https://mapsurvey.org/mcp
 ```
 
-**Der MCP-Server ist eine Pro-Funktion.** Verbinden können Sie sich in jedem Tarif; Tools für eine Umfrage antworten mit `pro_required`, bis der Arbeitsbereich, dem sie gehört, Pro nutzt. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+Der MCP-Server ist in jedem Tarif enthalten, auch in Free.
 
 ## Zwei Wege, sich zu verbinden
 
@@ -198,7 +198,6 @@ Ein Agent, der Umfrageinhalte liest, kann von ihnen beeinflusst werden. Jede Ant
 ## Fehlerbehebung
 
 - **Der Client meldet „could not connect“ oder fordert Sie auf, sich erneut zu authentifizieren** – das Token wurde widerrufen oder ist abgelaufen, oder die Freigabe der App wurde getrennt. Erstellen Sie ein Token oder verbinden Sie sich erneut.
-- **Jedes Tool antwortet mit `pro_required`** – der Arbeitsbereich der Umfrage nutzt Free. Führen Sie ein Upgrade durch oder bitten Sie den Agenten, in einem Pro-Arbeitsbereich zu arbeiten (`get_me` listet sie auf).
 - **`draft_required`** – die Umfrage ist live; lassen Sie den Agenten unveröffentlichte Änderungen beginnen und diese bearbeiten.
 - **`rate_limited`** – der Agent hängt in einer Schleife. Warten Sie die genannten Sekunden ab; die Limits liegen bei 60 Schreibvorgängen pro Minute je Token und 300 Tool-Aufrufen pro 10 Minuten je Sitzung.
 - **Der Agent hat etwas getan, worum Sie nicht gebeten haben** – trennen Sie ihn (API & Verbindungen → Trennen, oder widerrufen Sie das Token) und prüfen Sie das Änderungsprotokoll der Umfrage im Editor.

@@ -15668,3 +15668,28 @@ msgid "and %(n)s more survey"
 msgid_plural "and %(n)s more surveys"
 msgstr[0] "ja %(n)s muu kysely"
 msgstr[1] "ja %(n)s muuta kyselyä"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Mapsurvey-tiimin täysi tuki"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Täysi tukemme: kyselyn laatiminen, vastaajien tavoittaminen ja loppuraportti"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Työtilasi saa täyden tukemme: laadimme kyselyn kanssasi, autamme tavoittamaan vastaajat ja teemme loppuraportin kyselyn päätyttyä. Kerro, mitä projekti tarvitsee, niin palaamme suunnitelman kanssa ja tarvittaessa ehdotamme aikaa keskustelulle."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Pro-työtila saa Mapsurvey-tiimin täyden tuen: laadimme kyselyn kanssasi, autamme tavoittamaan vastaajat ja teemme loppuraportin kyselyn päätyttyä."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Kaikki muut Mapsurveyn ominaisuudet ovat maksuttomia jokaisessa paketissa."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Tunnuksella komentosarja, GIS-työkalu tai tekoälyagentti voi toimia puolestasi — valitsemillasi oikeuksilla ja sallimissasi työtiloissa."

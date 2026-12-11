@@ -15807,3 +15807,28 @@ msgid_plural "and %(n)s more surveys"
 msgstr[0] "i jeszcze %(n)s ankieta"
 msgstr[1] "i jeszcze %(n)s ankiety"
 msgstr[2] "i jeszcze %(n)s ankiet"
+
+#: billing/templates/billing/_help_entries.html
+#: billing/templates/billing/org_help.html
+msgid "Full support from the Mapsurvey team"
+msgstr "Pełne wsparcie zespołu Mapsurvey"
+
+#: billing/features.py
+msgid "Our full support: building the survey, reaching respondents and the final report"
+msgstr "Nasze pełne wsparcie: przygotowanie ankiety, dotarcie do respondentów i raport końcowy"
+
+#: billing/templates/billing/org_help.html
+msgid "Your workspace has our full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes. Tell us what the project needs and we will come back with a plan and, if useful, a time to talk."
+msgstr "Twój obszar roboczy ma nasze pełne wsparcie: przygotowujemy ankietę razem z Tobą, pomagamy dotrzeć do respondentów i opracowujemy raport końcowy po jej zamknięciu. Opisz, czego potrzebuje projekt, a wrócimy z planem i, jeśli to przydatne, terminem rozmowy."
+
+#: billing/templates/billing/org_help.html
+msgid "A Pro workspace gets the Mapsurvey team's full support: we build the survey with you, help you reach your respondents and prepare the final report when it closes."
+msgstr "Obszar roboczy Pro ma pełne wsparcie zespołu Mapsurvey: przygotowujemy ankietę razem z Tobą, pomagamy dotrzeć do respondentów i opracowujemy raport końcowy po jej zamknięciu."
+
+#: billing/templates/billing/org_help.html
+msgid "Every other feature of Mapsurvey is free on every plan."
+msgstr "Wszystkie pozostałe funkcje Mapsurvey są bezpłatne w każdym planie."
+
+#: api/templates/api/connections.html
+msgid "A token lets a script, a GIS tool or an AI agent act as you — within the permissions you pick and on the workspaces you allow."
+msgstr "Token pozwala skryptowi, narzędziu GIS lub agentowi AI działać w Twoim imieniu — z wybranymi przez Ciebie uprawnieniami i w obszarach roboczych, na które zezwolisz."

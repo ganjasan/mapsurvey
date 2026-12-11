@@ -9,20 +9,25 @@ Tarife gelten pro Organisation (Ihrem Arbeitsbereich). Der Eigentümer der Organ
 
 ## Free und Pro
 
+Jede Funktion von Mapsurvey ist im kostenlosen Tarif enthalten. Pro bietet zusätzlich jede Antwort jeder Umfrage, sobald das Limit des kostenlosen Tarifs gilt, Umfragen ohne das Abzeichen und unsere umfassende Unterstützung.
+
 | | Free | Pro |
 |---|---|---|
 | Umfragen und Mitglieder | Unbegrenzt | Unbegrenzt |
 | Gesammelte Antworten | Unbegrenzt | Unbegrenzt |
 | Antworten, die Sie sehen und exportieren | Alle bis zum 12. Januar 2027; danach die ersten 50 jeder Umfrage – siehe [Das Antwortlimit im kostenlosen Tarif](/de/reference/free-plan-limit/) | Alle |
 | Fragetypen, Kartenfragen, Referenzebenen, Exporte, öffentliche Ergebnisse, Einbettung, Übersetzungen | Alle | Alle |
+| [REST-API](/de/how-to/use-the-rest-api/), [MCP-Server](/de/how-to/use-the-mcp-server/) und [persönliche Zugriffstoken](/de/how-to/personal-tokens/) | Ja | Ja |
+| Antworten für andere erfassen: [eingetippt](/de/how-to/enter-responses-for-others/) oder [aus Fotos von Papierformularen gelesen](/de/how-to/enter-paper-forms-from-photos/) | Ja | Ja |
+| [Eigene Kartenstile](/de/how-to/map-styles/): anlegen, bearbeiten, importieren, exportieren | Ja | Ja |
+| [Websites für Ihre Beteiligungsverfahren](/de/how-to/sites/) | Ja | Ja |
+| [Budgetfragen](/de/how-to/budget-questions/) über eine Referenzebene | Ja | Ja |
+| [Berichte](/de/how-to/share-results-publicly/) | Ja | Ja |
+| [Daten](/de/how-to/data/)-Uploads | 50 MB und 100.000 Objekte je Datei | 50 MB und 100.000 Objekte je Datei |
 | **Remove "Made with Mapsurvey" from your surveys** („Made with Mapsurvey“ aus Ihren Umfragen entfernen) | – | Ja: Der Schalter **Show the "Made with Mapsurvey" badge** („Made with Mapsurvey“-Badge anzeigen) in den Umfrageeinstellungen wird bedienbar |
-| **Beratung zu Ihrer Umfrage und den Ergebnissen** | – | Ja: das Anfrageformular im Kontomenü und im „?“-Menü |
-| **REST-API, MCP-Server und persönliche Zugriffstoken** | Token lassen sich erstellen; Aufrufe antworten mit `pro_required` | Ja: Aufrufe zu den Umfragen des Arbeitsbereichs funktionieren – siehe [Ein persönliches Zugriffstoken erstellen](/de/how-to/personal-tokens/) |
-| **Websites für Ihre Beteiligungsverfahren** | Eine Website in der Pro-Testphase | Ja: [Websites](/de/how-to/sites/) erstellen und veröffentlichen; eine veröffentlichte Website bleibt online, wenn der Tarif endet |
+| **Full support from the Mapsurvey team** („Umfassende Unterstützung durch das Mapsurvey-Team“): Aufbau der Umfrage, Erreichen der Teilnehmenden und Abschlussbericht | – | Ja: das Anfrageformular im Kontomenü und im „?“-Menü |
 
-Alles andere, was heute kostenlos ist, bleibt kostenlos. Pro bietet Ihrem Team Beratung durch das Mapsurvey-Team zu Ihrer Umfrage und ihren Ergebnissen, eine aufgeräumte Umfrage ohne Branding, die Erfassung von Papierantworten und die API. Praktische Arbeit – eine Umfrage für Sie erstellen, ein Auswertungspaket, ein schriftlicher Bericht – wird gesondert angeboten. Jede Free-Organisation erhält eine kostenlose Pro-Testphase, die mit der ersten Pro-Nutzung von selbst beginnt; Pro-Bedienelemente tragen eine violette **Pro**-Markierung.
-
-Eine Free-Organisation, die eine Seite öffnet, die es nur in Pro gibt, sieht „This is a Pro feature“ („Dies ist eine Pro-Funktion“) mit einem Link zu den Tarifen.
+Wenn wir die ganze Umfrage für Sie durchführen sollen, gibt es unter **Tarif & Abrechnung** den **Komplettservice**: ein eigenes Angebot, das nach einem Gespräch pro Projekt kalkuliert wird.
 
 ## Preis
 
@@ -34,8 +39,8 @@ PayPro Global ist der Merchant of Record: Checkout, Karten, Steuern, Rechnungen,
 
 | | Monatlich | Jährlich |
 |---|---|---|
-| Beginnt mit | **Upgrade — monthly** („Upgrade – monatlich“) | **Upgrade — yearly** („Upgrade – jährlich“) oder **Get a quote** („Angebot anfordern“) |
-| Zahlungsarten | Kredit- oder Debitkarte, PayPal | Karte, PayPal, Banküberweisung oder Bestellung (Purchase Order). **Get a quote** öffnet denselben Checkout im Angebotsmodus und erzeugt ein PDF, das Sie durch Ihre Beschaffung geben können |
+| Beginnt mit | **Monatlich**, dann **Auf Pro upgraden** | **Jährlich**, dann **Auf Pro upgraden**; oder **Angebot für den Jahrestarif anfordern** |
+| Zahlungsarten | Kredit- oder Debitkarte, PayPal | Karte, PayPal, Banküberweisung oder Bestellung (Purchase Order). **Angebot für den Jahrestarif anfordern** öffnet denselben Checkout im Angebotsmodus und erzeugt ein PDF, das Sie durch Ihre Beschaffung geben können |
 | Verlängerung | Automatisch jeden Monat | Automatisch jedes Jahr oder – nach einer Banküberweisung oder Bestellung – per Rechnung: PayPro Global sendet vor dem Verlängerungsdatum einen Zahlungslink per E-Mail |
 
 Nur der Eigentümer der Organisation kann einen Checkout starten; andere Mitglieder sehen „Only the organisation owner can upgrade.“ („Nur der Eigentümer der Organisation kann upgraden.“)
@@ -70,11 +75,11 @@ Die Bedienelemente zum Umstellen, Kündigen und erneuten Abonnieren sind auf map
 
 ## Kündigung und Erstattungen
 
-Sie können jederzeit kündigen. Die Organisation behält Pro bis zum Ende des bereits bezahlten Zeitraums und kehrt dann zu Free zurück – jede Umfrage, jede Antwort und jede Einstellung bleibt, wo sie ist; nur die Pro-Extras werden abgeschaltet. Wird eine Zahlung erstattet oder zurückgebucht, kehrt die Organisation sofort zu Free zurück. Erstattungsanfragen gehen an PayPro Global.
+Sie können jederzeit kündigen. Die Organisation behält Pro bis zum Ende des bereits bezahlten Zeitraums und kehrt dann zu Free zurück – jede Umfrage, jede Antwort und jede Einstellung bleibt, wo sie ist; das Abzeichen kehrt zurück, das Anfrageformular schließt sich, und ab dem 12. Januar 2027 gilt das Antwortlimit des kostenlosen Tarifs. Wird eine Zahlung erstattet oder zurückgebucht, kehrt die Organisation sofort zu Free zurück. Erstattungsanfragen gehen an PayPro Global.
 
 ## Verwandte Themen
 
 - [Auf Pro umsteigen](/de/how-to/upgrade-to-pro/)
-- [Ein persönliches Zugriffstoken erstellen](/de/how-to/personal-tokens/) – die API ist eine Pro-Funktion
+- [Ein persönliches Zugriffstoken erstellen](/de/how-to/personal-tokens/)
 - [Umfrageeinstellungen](/de/reference/survey-settings/) – der Badge-Schalter
 - [Teilen und Zugriff](/de/reference/sharing-and-access/) – Organisationsrollen

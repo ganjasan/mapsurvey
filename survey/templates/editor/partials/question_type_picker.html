@@ -22,7 +22,7 @@ select keeps working. Rendered by the question_type_picker tag.
              {% if t.action %}data-qtp-action="{{ t.action }}"{% else %}data-qtp-value="{{ t.value }}"{% endif %} data-qtp-hint="{{ t.hint }}"
              role="button" tabindex="0" title="{{ t.hint }}">
             <div class="qtp-icon"><i class="fas {{ t.icon }}"></i></div>
-            <div class="qtp-name">{{ t.label }}{% if t.pro and organization %} {% pro_badge organization t.pro link=False %}{% endif %}</div>
+            <div class="qtp-name">{{ t.label }}</div>
         </div>
         {% endif %}
         {% endfor %}

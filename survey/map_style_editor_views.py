@@ -18,7 +18,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 from billing.gates import feature_required
 
 from . import basemaps, product_events
@@ -115,7 +115,7 @@ def org_map_style_edit(request, slug, uuid):
     return render(request, 'org/map_style_editor.html', {
         'org': org, 'style': style, 'state': state,
         'controls': state['controls'], 'values': values, 'usage': usage,
-        'can_save': billing_trial.may(org, 'map_styles'),
+        'can_save': has_feature(org, 'map_styles'),
         'pending': bool(latest and latest.status == MapStyleVersion.PENDING),
     })
 
@@ -145,9 +145,8 @@ def org_map_style_save(request, slug, uuid):
     if refusal is not None:
         return refusal
     org, style = found
-    # Editing is Pro like creating (vision FE-8); a Save spends no allowance — the
-    # trial counts styles, not versions.
-    if not billing_trial.may(org, 'map_styles'):
+    # Editing needs the feature like creating (vision FE-8).
+    if not has_feature(org, 'map_styles'):
         return feature_required(request, org, 'map_styles')
     try:
         payload = json.loads(request.body or b'{}') if request.content_type == 'application/json' else request.POST

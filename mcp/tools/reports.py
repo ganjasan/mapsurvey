@@ -81,8 +81,7 @@ def get_report(request, args):
     description=(
         'A new report, never published on creation. With `template` (summary, council, update, yousaid) it is '
         'drafted from the survey\'s answers by rules: who took part, a block per answered question, and '
-        'candidate quotes as a hidden block for a person to pick from. Without it the report is empty. Reports '
-        'are part of Pro.'
+        'candidate quotes as a hidden block for a person to pick from. Without it the report is empty.'
     ),
     scope=scopes.SURVEYS_WRITE, role='editor',
     args=args_model('CreateReportArgs', v1.ReportCreateIn),

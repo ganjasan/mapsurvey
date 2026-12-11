@@ -6,8 +6,8 @@ creator of such a workspace is told: a one-time modal, a strip on every editor p
 notice on Responses of a survey already above the limit. Who is told, until when, and the
 counts the notices quote are decided HERE; templates and views never test a date or a plan.
 
-The audience is the PLAN (``Entitlements.is_pro``), not ``covers``/``may``: the Pro trial
-lifts nothing, so a trial workspace must hear about the limit too.
+The audience is the PLAN (``Entitlements.is_pro``), not ``covers``: a grant of the retired
+Pro trial lifts nothing, so such a workspace must hear about the limit too.
 """
 from django.conf import settings
 from django.db.models import Count

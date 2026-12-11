@@ -143,11 +143,11 @@ Each block: the rules you must not break. Detail → the linked file.
 **Sites** → [`.claude/architecture/sites.md`](.claude/architecture/sites.md) — closed set of blocks; every write
 through `survey/services/sites.py`; never name a context variable `block` in an extending template.
 
-**Billing and trial** → [`.claude/architecture/billing.md`](.claude/architecture/billing.md)
+**Billing and plans** → [`.claude/architecture/billing.md`](.claude/architecture/billing.md)
 - PayPro URLs built only in `billing/checkout.py`; only the webhook writes `Subscription` state.
-- Gate with `require_feature` / `{% has_feature %}` / `billing.trial.may|use`, never a column or
-  `consume` directly. `has` / `may` / `covers` mean different things. Every Pro control carries
-  `{% pro_badge %}`; sidebar items `{% pro_nav_mark %}`.
+- Gate with `require_feature` / `Entitlements.has` / `{% has_feature %}`, never a column. Only
+  `unbranded` and `pro_help` are Pro-only; there is no trial (#823). A Pro-only control carries
+  `{% pro_badge %}`; the sidebar carries no Pro marks.
 
 **Data module** → [`.claude/architecture/data.md`](.claude/architecture/data.md)
 - `data/services.py` is the one write path; datasets are LINKED, never copied; a survey edits the

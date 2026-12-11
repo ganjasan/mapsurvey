@@ -15,7 +15,7 @@ from django.core.exceptions import ValidationError
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from billing.tests.helpers import make_sub, trial_used_elsewhere
+from billing.tests.helpers import make_sub, pro_only
 from survey import basemaps as basemap_registry
 from survey.map_styles import tasks as style_tasks
 from survey.map_styles.generator import MapboxApiError
@@ -336,15 +336,15 @@ class NewStyleTest(_LibraryFixture):
         self.assertNotIn('id="map-style-new"', self.client.get(reverse('org_map_styles', args=[self.org.slug])).content.decode())
         self.assertEqual(self.client.post(self.new_url, {'base': 'streets'}).status_code, 403)
 
-    def test_spent_trial(self):
+    def test_refused_when_the_feature_is_pro_only(self):
         """
-        GIVEN a Free workspace whose map_styles allowance is spent
+        GIVEN a Free workspace and a registry in which map_styles is Pro-only
         WHEN it chooses New style
         THEN the Pro-required page answers and nothing is created
         """
         from billing.models import Subscription
         Subscription.objects.filter(organization=self.org).delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('map_styles'))
         self.assertEqual(self.client.post(self.new_url, {'base': 'streets'}).status_code, 403)
         self.assertFalse(MapStyle.objects.filter(organization=self.org).exists())
 
@@ -457,15 +457,15 @@ class LibraryActionsTest(_LibraryFixture):
         self.assertEqual(MapStyle.objects.filter(organization=self.org).count(), 1)
         self.assertEqual(self.client.get(reverse('org_map_styles', args=[self.org.slug])).status_code, 200)
 
-    def test_free_workspace_with_spent_trial_is_refused(self):
+    def test_refused_when_the_feature_is_pro_only(self):
         """
-        GIVEN a Free workspace whose owner's trial is spent
+        GIVEN a Free workspace and a registry in which the feature is Pro-only
         WHEN a duplicate is posted
         THEN the Pro-required page answers and no row is created
         """
         from billing.models import Subscription
         Subscription.objects.filter(organization=self.org).delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('map_styles'))
         response = self.client.post(reverse('org_map_style_duplicate', args=[self.org.slug, self.paper.uuid]))
         self.assertEqual(response.status_code, 403)
         self.assertFalse(MapStyle.objects.filter(organization=self.org).exists())
@@ -478,7 +478,7 @@ class LibraryActionsTest(_LibraryFixture):
         """
         from billing.models import Subscription
         Subscription.objects.filter(organization=self.org).delete()
-        trial_used_elsewhere(self.org)
+        self.enterContext(pro_only('map_styles'))
         style = ready_style(self.org, mapbox_id='artemkonuchov/keepme01')
         self.survey.basemaps = [style.basemap_key]
         self.survey.default_basemap = style.basemap_key

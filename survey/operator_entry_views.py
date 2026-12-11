@@ -1,6 +1,6 @@
 """The operator entry form (change operator-entry, #355; spec operator-entry).
 
-A workspace member (editor role and up, Pro feature `operator_entry`) enters a
+A workspace member (editor role and up, plan feature `operator_entry`) enters a
 survey's answers on someone's behalf: a paper sheet after an event, an assisted
 interview, a field observation. The result is an ordinary `SurveySession` with
 `source` != `online` and `entered_by` set, stored by the SAME section writer the
@@ -28,7 +28,7 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
-from billing import trial as billing_trial
+from billing.entitlements import has_feature
 from billing.entitlements import for_organization
 from billing.gates import feature_required, require_feature
 
@@ -49,18 +49,15 @@ def _survey_org(request, *args, **kwargs):
 
 
 def entry_gate(view):
-    """Editor role on the survey, then the Pro feature on its organisation —
-    checked on every request, so a lapsed subscription stops new entries. A
-    workspace whose first sheet would start its Pro trial is admitted too
-    (change pro-trial-auto); the header POST starts and counts it."""
+    """Editor role on the survey, then the plan feature on its organisation —
+    checked on every request (every plan has it since change open-features-drop-trial)."""
     return survey_permission_required('editor')(
         require_feature('operator_entry', _survey_org)(view))
 
 
 def sheet_gate(view):
     """For the pages of a sheet already created: editor role, and the feature
-    still in force (`covers`) — a trial allowance spent by this very sheet must
-    not strand it half-entered. Nothing is counted here."""
+    still in force (`covers`). Nothing is counted here."""
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         org = request.survey.organization
@@ -229,12 +226,9 @@ def entry_header(request, survey_uuid):
         form = EntryHeaderForm(request.POST, survey=survey)
         if form.is_valid():
             header = form.chosen_header()
-            # One sheet is one use of `operator_entry`; the first one of a
-            # workspace that never had a trial starts it (change pro-trial-auto).
             org = survey.organization
-            if not billing_trial.use(org, 'operator_entry', actor=request.user):
+            if not has_feature(org, 'operator_entry'):
                 return feature_required(request, org, 'operator_entry')
-            billing_trial.flash_started(request, org)
             session = SurveySession.objects.create(
                 survey=header,
                 language=form.cleaned_data.get('language') or None,

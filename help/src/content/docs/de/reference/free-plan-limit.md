@@ -11,13 +11,12 @@ Ab dem **12. Januar 2027** sieht und exportiert eine Organisation (Arbeitsbereic
 
 - Unter Responses (Antworten), in Exporten, Berichten, öffentlichen Ergebnissen, der REST-API und dem MCP-Server erhält eine kostenlose Organisation die ersten 50 Antworten jeder Umfrage – die 50, die zuerst eingegangen sind.
 - Das gilt für jede Umfrage, auch für Umfragen, die vor dem Stichtag erstellt wurden, und für bereits geschlossene Umfragen.
-- Die Pro-Testphase hebt das Limit nicht auf.
 
 ## Was bleibt
 
 - **Die Erhebung läuft weiter.** Eine Umfrage nimmt auch nach der 50. Antwort Antworten an, und die Teilnehmenden merken keinen Unterschied.
 - **Nichts wird gelöscht.** Jede Antwort wird gespeichert. Wechselt die Organisation zu Pro, sind alle wieder sichtbar und exportierbar, auch die, die im kostenlosen Tarif eingegangen sind.
-- Alles andere im kostenlosen Tarif bleibt, wie es ist: alle Fragetypen, Karten, Übersetzungen, Einbettung, unbegrenzt viele Umfragen und Mitglieder.
+- Alles andere im kostenlosen Tarif bleibt, wie es ist: jede Funktion, darunter Karten, Übersetzungen, Einbettung, Websites, Berichte und die API, und unbegrenzt viele Umfragen und Mitglieder.
 
 ## Vor dem 12. Januar 2027
 
@@ -25,7 +24,7 @@ Bis zum Stichtag ist der Export nicht begrenzt. Hat eine Umfrage mehr als 50 Ant
 
 ## Ihre Möglichkeiten
 
-- **Pro** – alle Antworten und dazu die Pro-Funktionen. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
+- **Pro** – alle Antworten, kein Abzeichen „Made with Mapsurvey“ und unsere umfassende Unterstützung: Aufbau der Umfrage, Erreichen der Teilnehmenden und Abschlussbericht. Siehe [Tarife und Abrechnung](/de/reference/plans-and-billing/).
 - **Wissenschaftliche oder gemeinnützige Arbeit** – schreiben Sie dem Gründer persönlich über den Chat (**?**-Menü → **Help & support**) oder an konuchovartem@mapsurvey.org und beschreiben Sie kurz Ihr Projekt.
 - **Agenturen und Planungsbüros**, die Projekte für Auftraggeber durchführen – für Sie gibt es ein eigenes Angebot. Fragen Sie über den Chat oder per E-Mail.
 
