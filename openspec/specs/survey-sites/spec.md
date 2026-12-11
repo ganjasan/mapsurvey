@@ -113,15 +113,18 @@ A survey card SHALL be drawn from the linked survey at request time: a published
 - **THEN** the response contains no PostHog snippet
 
 ### Requirement: Sites are a Pro feature that survives a lapse
-Creating, editing and publishing a site SHALL need the `sites` feature (Pro plan, or a Pro trial with its allowance of one site created); refused requests SHALL get the feature-required page with status 403. Creating a site SHALL count one trial use. Unpublishing SHALL always be allowed. A site published while the workspace held the feature SHALL stay online after the subscription lapses; its builder SHALL open read-only with an upgrade banner.
+Creating, editing and publishing a site SHALL need the `sites` feature, which every plan includes;
+nothing SHALL be counted. A request from a workspace whose plan lacks it SHALL get the
+feature-required page with status 403. Unpublishing SHALL always be allowed. A published site SHALL
+stay online whatever the plan.
 
-#### Scenario: Free workspace refused
-- **WHEN** an editor of a Free workspace whose trial is used elsewhere posts to create a site
-- **THEN** the response is 403 with the feature-required page and no site exists
+#### Scenario: Free workspace creates a site
+- **WHEN** an editor of a Free workspace posts to create a site
+- **THEN** the site exists and no grant or counter is written
 
-#### Scenario: Lapsed workspace keeps its page
-- **WHEN** a site was published under Pro and the subscription has ended
-- **THEN** `/p/<slug>/` still renders it, a builder save is refused with 403 and unpublish succeeds
+#### Scenario: A published page never checks the plan
+- **WHEN** a published site's workspace is on any plan
+- **THEN** `/p/<slug>/` renders it
 
 ### Requirement: Site text is screened like survey text
 Publishing a site, and saving any part of a published site, SHALL run content screening over the site's title, summary, block titles, text, FAQ, phases, captions, button labels and links. A score at or above the hold threshold SHALL open a pending `ContentReview` for the site and mail the moderator; while it is pending the public page SHALL answer the 404 page to everyone outside the workspace. Screening SHALL fail open. A visitor SHALL be able to report a site at `/p/<slug>/report/` with the same reasons and rate limit as a survey report; a report SHALL hold nothing.

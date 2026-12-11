@@ -4,13 +4,14 @@
 What the site says the plans are and cost: the Free / Pro / Done-for-you cards from one partial,
 the public `/pricing/` page, the marketing nav entry, and the same cards with the checkout on
 Plan & billing (change `pricing-page`, #433).
-
 ## Requirements
 ### Requirement: Three plan cards from one partial
 The site SHALL describe its plans with ONE template, `partials/_plan_cards.html`, rendering three
 cards in this order: **Free**, **Pro** and **Done for you**. It SHALL be the only template in
-`survey/templates` and `billing/templates` that states the Pro price. The Pro card's capability
-bullets SHALL be the labels of the Pro features in `billing/features.py`.
+`survey/templates` and `billing/templates` that states the Pro price. The Free card SHALL list,
+after its hand-written bullets, the labels of the registry features on the free plan; the Pro card
+SHALL list "Everything in Free", every response of every survey, and the labels of the registry
+features only the Pro plan has. No card SHALL mention a trial.
 
 #### Scenario: Cards and figures
 - **WHEN** the partial is rendered
@@ -18,9 +19,10 @@ bullets SHALL be the labels of the Pro features in `billing/features.py`.
 - **AND** the Pro card SHALL show `$49` a month and `$490` a year, per workspace
 - **AND** the Done-for-you card SHALL show no figure and say it is quoted after a call
 
-#### Scenario: Pro bullets follow the registry
-- **WHEN** a feature is added to `billing/features.py` for the Pro plan
-- **THEN** its label SHALL appear on the Pro card without editing the partial's bullet list
+#### Scenario: Bullets follow the registry
+- **WHEN** the partial is rendered
+- **THEN** the Free card lists "REST API, MCP server and personal access tokens" and "Reports: tell what a survey found, as a page, a PDF or an embed"
+- **AND** the Pro card lists the `unbranded` and `pro_help` labels and not the `api` label
 
 #### Scenario: The figure lives in one template
 - **WHEN** the templates are read from disk
