@@ -7,8 +7,9 @@ Plan & billing (change `pricing-page`, #433).
 ## Requirements
 ### Requirement: Three plan cards from one partial
 The site SHALL describe its plans with ONE template, `partials/_plan_cards.html`, rendering three
-cards in this order: **Free**, **Pro** and **Project**. It SHALL be the only template in
-`survey/templates` and `billing/templates` that states a price figure. The Free card SHALL NOT
+cards in this order: **Free**, **Pro** and **Project**. The price figures SHALL be defined once, in
+`survey/plans.py`, and rendered into the partial by a template tag; no template in
+`survey/templates` or `billing/templates` SHALL state a price figure itself. The Free card SHALL NOT
 list features: it SHALL say in a short text who it is for and what it achieves (win the project:
 show the client a live engagement before the contract is signed), state its terms in one line
 (every feature, no limit on surveys or members, the first 50 responses of each survey to see and
@@ -39,10 +40,10 @@ Pro card SHALL be.
 - **WHEN** the partial is rendered
 - **THEN** no card contains "January" or "2027"
 
-#### Scenario: The figures live in one template
-- **WHEN** the templates are read from disk
-- **THEN** `$49` and `$1,500` SHALL appear in `partials/_plan_cards.html` and in no other template
-  under `survey/templates` or `billing/templates`
+#### Scenario: The figures live in one module
+- **WHEN** the templates under `survey/templates` and `billing/templates` are read from disk
+- **THEN** none of them contains `$49` or `$1,500`
+- **AND** `survey/plans.py` defines the Pro monthly, Pro yearly and Project figures
 
 #### Scenario: Monthly or yearly
 - **WHEN** the visitor switches the period from monthly to yearly
