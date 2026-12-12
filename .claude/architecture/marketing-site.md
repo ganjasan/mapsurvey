@@ -25,9 +25,9 @@ planners / government / researchers pages (change `german-landing-and-help`);
 one section order on all four (hero → definition → four screenshot steps → feature grid → comparison
 table vs two incumbents + "when they fit better" → use cases → pricing → siblings → From the field →
 FAQ), styled from the "Category landings" block of `landing.css`, not per-template `<style>`. The Pro
-price ($49 a month / $490 a year per workspace) lives in `partials/_landing_pricing.html` and
-NOWHERE else on the site, including meta descriptions (`SeoCategoryLandingContractTest` fails if a
-template names it): taking the price off the site is one edit. `partials/_landing_siblings.html`
+price lives in `survey/plans.py` and NOWHERE else, including meta descriptions
+(`SeoCategoryLandingContractTest` fails if a template names a figure); the plan cards, the JSON-LD,
+`/llms.txt` and `/pricing.md` read it (change ai-readability, #837): changing the price is one edit. `partials/_landing_siblings.html`
 links the four pages to each other (`current`, `audience`). Every comparison cell comes from the
 vendor's published pages, dated in the note under the table; "not published" is a valid cell, and
 the tables follow the vendors' pages over our older dossiers (Go Vocal draws lines and polygons and

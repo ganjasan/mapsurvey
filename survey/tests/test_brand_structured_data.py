@@ -72,6 +72,34 @@ class BrandEntityStructuredDataTest(TestCase):
         self.assertNotIn("Linux", app["operatingSystem"])
         self.assertNotIn("Docker", app["operatingSystem"])
 
+    def test_software_lists_the_three_plans_as_offers(self):
+        """
+        GIVEN the plan prices in survey/plans.py (change ai-readability, #837)
+        WHEN the SoftwareApplication node is read from /pricing/
+        THEN it offers Free at 0, Pro at 49 a month and 490 a year, and Project from 1500, in USD
+        """
+        from survey import plans
+        app = self._one(self._nodes("/pricing/"), "SoftwareApplication")
+        offers = {o["name"]: o for o in app["offers"]}
+        self.assertEqual(list(offers), ["Free", "Pro", "Project"])
+        self.assertEqual(offers["Free"]["price"], "0")
+        units = {u["unitCode"]: u["price"] for u in offers["Pro"]["priceSpecification"]}
+        self.assertEqual(units, {"MON": str(plans.PRO_MONTHLY), "ANN": str(plans.PRO_YEARLY)})
+        self.assertEqual(offers["Project"]["priceSpecification"]["minPrice"], str(plans.PROJECT_FROM))
+        self.assertTrue(all(o["priceCurrency"] == "USD" for o in offers.values()))
+        self.assertTrue(app["isAccessibleForFree"])
+
+    def test_offers_follow_the_plans_module(self):
+        """
+        GIVEN the Pro monthly figure changes in survey/plans.py
+        WHEN the SoftwareApplication node is built
+        THEN the Pro offer carries the new figure with no template edit
+        """
+        from survey import brand
+        with mock.patch("survey.plans.PRO_MONTHLY", 59):
+            pro = [o for o in brand.software()["offers"] if o["name"] == "Pro"][0]
+        self.assertEqual(pro["price"], "59")
+
     def test_homepage_pair_names_the_site(self):
         """
         GIVEN the English and the Russian homepage

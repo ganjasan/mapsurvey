@@ -427,5 +427,7 @@ urlpatterns = [
     path('oembed/', views.oembed, name='oembed'),
     path('embed.js', views.embed_js, name='embed_js'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
+    path('llms.txt', views.llms_txt, name='llms_txt'),
+    path('pricing.md', views.pricing_md, name='pricing_md'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
 ]

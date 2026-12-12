@@ -24,6 +24,9 @@ the pin a German browser would get German chrome around an English page that say
     <meta name="description" content="{% block meta_description %}{% trans "Create map-based surveys where people mark places, draw routes, and outline areas. Free to start, open source, self-hostable. The open-source alternative to Maptionnaire." %}{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}PPGIS, participatory mapping, open source GIS, map survey, spatial data collection, urban planning tool, community engagement, Maptionnaire alternative{% endblock %}">
     <link rel="canonical" href="{% block canonical_url %}https://mapsurvey.org/{% endblock %}">
+    {% block meta_robots %}{% endblock %}
+    {# Plain-text facts for AI agents (change ai-readability, #837). #}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
     {% comment %}
     Language alternates (survey/marketing_locales.py, via the marketing_page context processor):
     every version of this page plus x-default (the English one); an English-only page declares

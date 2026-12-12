@@ -270,6 +270,27 @@ class SurveyIndexingMiddleware:
         return response
 
 
+class PreviewNoindexMiddleware:
+    """`X-Robots-Tag: noindex, nofollow` on every response of a pull-request preview
+    (change ai-readability, #837).
+
+    A preview is a public `*.onrender.com` host serving the marketing site. One removed preview,
+    still indexed, was where Claude read 10 of its 12 claims about Mapsurvey in the 2026-11-12 AI
+    panel. The header goes on everything (pages, redirects, 404s, JSON) because a preview's URLs
+    outlive it in an index; `robots_txt` also disallows the whole host there. Placed outermost so
+    it overrides `SurveyIndexingMiddleware`'s weaker `noindex`.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if settings.IS_PREVIEW:
+            response['X-Robots-Tag'] = 'noindex, nofollow'
+        return response
+
+
 class LastActivityMiddleware:
     """Record the last time an authenticated user touched the app.
 

@@ -4,6 +4,9 @@
 {% block title %}{% trans "Pro — early access | Mapsurvey" %}{% endblock %}
 {% block meta_description %}{% trans "We are deciding what a paid Mapsurvey tier should do. Tell us which capabilities would matter on a real project — your own domain, moderated public results, EU hosting, reports. Everything free today stays free." %}{% endblock %}
 {% block meta_keywords %}{% trans "map survey pro, participatory mapping features, public consultation software, white label mapping survey, EU hosting survey tool" %}{% endblock %}
+{% comment %}Pro is described on /pricing/; this questionnaire stays reachable from there but out of the
+index, so engines read Pro's terms from the pricing page (change ai-readability, #837).{% endcomment %}
+{% block meta_robots %}<meta name="robots" content="noindex, follow">{% endblock %}
 {% block canonical_url %}https://mapsurvey.org{{ page_prefix }}/pro/{% endblock %}
 {% block og_url %}https://mapsurvey.org{{ page_prefix }}/pro/{% endblock %}
 {% block og_title %}{% trans "Mapsurvey Pro — tell us what it has to do" %}{% endblock %}

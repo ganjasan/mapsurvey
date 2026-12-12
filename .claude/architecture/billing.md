@@ -45,7 +45,8 @@ is sold after a conversation and is NOT a plan code: the workspace gets Pro by h
 `/org/<slug>/help/` ("Run a project with us", `ProHelpRequest`, event `pro_help_requested` kept)
 is open to every member of every workspace and sits in every menu below a free "Suggest an idea
 or report a bug" (`billing/_help_entries.html`), with no Pro mark. Every price figure (Pro and
-Project) lives in `partials/_plan_cards.html` only. The cards, `/pricing/`, landings and help pages
+Project) lives in `survey/plans.py` only (change ai-readability, #837): the cards render it with
+`{% plan_price %}`, and the JSON-LD, `/llms.txt` and `/pricing.md` read the same module. The cards, `/pricing/`, landings and help pages
 describe Free with no date; the 12 January 2027 date stays in the announcement, Terms and the
 free-plan-limit help page. Academic work: Pro free under the programme; non-profits: Pro at a price by agreement, from $0.
 The webhook still owns `Subscription`. **Two questions on `Entitlements`**: `has(key)` = the PLAN
