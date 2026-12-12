@@ -89,6 +89,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # Previews: noindex on every response, over any X-Robots-Tag set below (change ai-readability).
+    'survey.middleware.PreviewNoindexMiddleware',
     # /oauth/*: no-store, DENY, frame-ancestors 'none' -- whatever any view or
     # the embed middleware below does (change oauth-server, D7).
     'api.middleware.OAuthResponseHeadersMiddleware',
@@ -844,6 +846,9 @@ from api import scopes as _api_scopes  # noqa: E402 -- no models, safe at settin
 # from SITE_URL would send ChatGPT to production's token endpoint with a code
 # production never issued (change oauth-server, D2).
 _is_preview = os.environ.get('IS_PULL_REQUEST', '').lower() == 'true'
+# Public name for the same flag: a preview is never indexed (PreviewNoindexMiddleware, robots.txt;
+# change ai-readability, #837).
+IS_PREVIEW = _is_preview
 OAUTH_ISSUER = (
     f'https://{RENDER_EXTERNAL_HOSTNAME}' if _is_preview and RENDER_EXTERNAL_HOSTNAME else SITE_URL
 ).rstrip('/')

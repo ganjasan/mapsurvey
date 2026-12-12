@@ -12,6 +12,8 @@ tells search engines the two pages are the same entity.
 from django.conf import settings
 from django.templatetags.static import static
 
+from . import plans
+
 SITE_URL = "https://mapsurvey.org/"
 ORGANIZATION_ID = SITE_URL + "#organization"
 SOFTWARE_ID = SITE_URL + "#software"
@@ -53,6 +55,36 @@ def organization():
     }
 
 
+def offers():
+    """Free, Pro and Project as schema.org offers, from `survey/plans.py` (change ai-readability).
+
+    Pro is one offer with two billing periods, so engines read one product, not two.
+    """
+    cur = plans.CURRENCY
+    pricing = SITE_URL + "pricing/"
+
+    def unit(price, code):
+        return {"@type": "UnitPriceSpecification", "price": str(price), "priceCurrency": cur,
+                "unitCode": code, "referenceQuantity": {"@type": "QuantitativeValue", "value": 1,
+                                                        "unitCode": code}}
+
+    return [
+        {"@type": "Offer", "name": "Free", "price": str(plans.FREE), "priceCurrency": cur,
+         "url": pricing,
+         "description": "Every feature, unlimited surveys and members; the first "
+                        f"{settings.FREE_RESPONSE_LIMIT} responses of each survey to see and "
+                        "export. Free to self-host under the AGPL."},
+        {"@type": "Offer", "name": "Pro", "price": str(plans.PRO_MONTHLY), "priceCurrency": cur,
+         "url": pricing,
+         "priceSpecification": [unit(plans.PRO_MONTHLY, "MON"), unit(plans.PRO_YEARLY, "ANN")],
+         "description": "Per workspace, any number of members: every response of every survey."},
+        {"@type": "Offer", "name": "Project", "priceCurrency": cur, "url": pricing,
+         "priceSpecification": {"@type": "PriceSpecification", "minPrice": str(plans.PROJECT_FROM),
+                                "priceCurrency": cur},
+         "description": "A project run with the Mapsurvey team, priced per project."},
+    ]
+
+
 def software():
     node = {
         "@type": "SoftwareApplication",
@@ -64,12 +96,7 @@ def software():
         "operatingSystem": "Any (web browser)",
         "description": DESCRIPTION,
         "isAccessibleForFree": True,
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free plan on mapsurvey.org; free to self-host under the AGPL",
-        },
+        "offers": offers(),
         "license": "https://www.gnu.org/licenses/agpl-3.0.html",
         "publisher": {"@id": ORGANIZATION_ID},
         "author": {"@id": ORGANIZATION_ID},

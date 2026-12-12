@@ -83,9 +83,9 @@ _A_ACCOUNT = (
     "login required. Only survey creators need an account."
 )
 _A_EXPORT = (
-    "Every response — including map geometry — exports as GeoJSON plus a CSV for "
-    "non-spatial answers, so results drop straight into QGIS, ArcGIS, or a "
-    "spreadsheet. You own the data."
+    "Every response — including map geometry — exports as GeoJSON, CSV, Excel, "
+    "GeoPackage, Shapefile or KML, so results drop straight into QGIS, ArcGIS, "
+    "Google Earth or a spreadsheet. You own the data."
 )
 _A_GEO = (
     "Respondents mark places, draw routes and outline areas directly on the "

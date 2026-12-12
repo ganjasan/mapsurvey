@@ -69,3 +69,13 @@ def plan_feature_labels(plan_code, only=False):
 def feature_label(feature_key):
     f = FEATURES.get(feature_key)
     return f.label if f else feature_key
+
+
+@register.simple_tag
+def plan_price(key):
+    """A plan's price as the cards print it ("$49"), from `survey.plans` (change ai-readability).
+
+    An unknown key raises: a typo in the partial must fail the page's tests, not print nothing.
+    """
+    from survey import plans
+    return plans.usd(plans.FIGURES[key])

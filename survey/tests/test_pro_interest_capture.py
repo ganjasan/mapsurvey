@@ -210,8 +210,9 @@ class ProEarlyAccessPageTest(TestCase):
         """
         GIVEN /services/ was live for weeks with no internal link to it
         WHEN a landing page, robots.txt and sitemap.xml are fetched
-        THEN nav and footer link pricing and services, and /pricing/, /pro/ and /services/
-             are crawlable (change pricing-page: /pro/ is linked from /pricing/)
+        THEN nav and footer link pricing and services, and /pricing/ and /services/ are crawlable
+             (change pricing-page: /pro/ is linked from /pricing/; change ai-readability: /pro/
+             itself is noindex and out of the sitemap, see ProQuestionnaireOutOfIndexTest)
         """
         c = Client()
         landing = c.get("/")
@@ -219,9 +220,35 @@ class ProEarlyAccessPageTest(TestCase):
         self.assertContains(landing, 'href="/services/"')
         self.assertContains(c.get("/pricing/"), 'href="/pro/"')
         robots = c.get("/robots.txt")
-        self.assertContains(robots, "Allow: /pro/")
         self.assertContains(robots, "Allow: /pricing/")
         sitemap = c.get("/sitemap.xml")
-        self.assertContains(sitemap, "/pro/")
         self.assertContains(sitemap, "/pricing/")
         self.assertContains(sitemap, "/services/")
+
+
+class ProQuestionnaireOutOfIndexTest(TestCase):
+    """Change ai-readability (#837): Pro is described on /pricing/; /pro/ stays reachable from there
+    but out of the index."""
+
+    def test_reachable_from_pricing(self):
+        """
+        GIVEN the public pricing page
+        WHEN it is rendered
+        THEN it links the questionnaire
+        """
+        self.assertContains(Client().get("/pricing/"), 'href="/pro/"')
+
+    def test_questionnaire_is_not_indexed(self):
+        """
+        GIVEN /pro/
+        WHEN it, the sitemap and robots.txt are fetched
+        THEN /pro/ carries noindex, follow; the sitemap lists /services/ but not /pro/;
+             robots.txt does not disallow it (a crawler must fetch it to see the noindex)
+        """
+        c = Client()
+        self.assertContains(c.get("/pro/"), '<meta name="robots" content="noindex, follow">')
+        sitemap = c.get("/sitemap.xml").content.decode()
+        self.assertNotIn("/pro/</loc>", sitemap)
+        self.assertIn("/services/</loc>", sitemap)
+        robots = c.get("/robots.txt").content.decode()
+        self.assertNotIn("Disallow: /pro", robots)

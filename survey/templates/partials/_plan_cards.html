@@ -1,10 +1,10 @@
 {% load static i18n billing_tags %}
 {% comment %}
 Plan cards (change pricing-page, #433; change free-pro-project-plans, #827): Free, Pro, Project.
-The ONLY template that names a price figure ($49 a month / $490 a year per workspace, the prices on
-file with PayPro Global; Project from $1,500) -- /pricing/, the category landings (via
-_landing_pricing.html) and Plan & billing all render this file, so changing a price is one edit
-here. Free is described as it works from 12 January 2027, with no date (owner, 2026-12-11); the
+The figures (Pro a month / a year per workspace, the prices on file with PayPro Global; Project
+"from") come from survey/plans.py through {% plan_price %} (change ai-readability, #837), which the
+JSON-LD, /llms.txt and /pricing.md read too -- so changing a price is one edit there. /pricing/,
+the category landings (via _landing_pricing.html) and Plan & billing all render this file. Free is described as it works from 12 January 2027, with no date (owner, 2026-12-11); the
 date lives only in the announcement, Terms and the free-plan-limit help page.
 Project is sold after a conversation (no checkout); it is the featured card on public pages, Pro
 is on Plan & billing, the one thing that page can buy.
@@ -29,7 +29,7 @@ the offer to send a tender. The Pro card lists the features only Pro has, from b
       {% if surface == 'billing' and not entitlements.is_pro %}<span class="plan-card__badge plan-card__badge--current">{% trans "Current plan" %}</span>{% endif %}
       <h3 class="plan-card__name" id="{{ p }}-free">{% trans "Free" %}</h3>
       <p class="plan-card__lead">{% trans "Win the project." %}</p>
-      <div class="plan-price"><span class="plan-price__figure">$0</span><span class="plan-price__unit">{% trans "forever" %}</span></div>
+      <div class="plan-price"><span class="plan-price__figure">{% plan_price "free" %}</span><span class="plan-price__unit">{% trans "forever" %}</span></div>
       <p class="plan-card__terms">{% trans "Every feature, no limit on surveys or members, and collection never stops. You see and export the first 50 responses of each survey." %}</p>
       <p class="plan-card__pitch">{% trans "For consultancies, cities and researchers preparing a proposal, a pilot or a first survey. Build the engagement your client will see — map questions, a site, a report — and show it live before the contract is signed." %}</p>
       <div class="plan-card__offer">
@@ -57,8 +57,8 @@ the offer to send a tender. The Pro card lists the features only Pro has, from b
         <label class="plan-period__opt plan-period__opt--monthly" for="{{ p }}-monthly">{% trans "Monthly" %}</label>
         <label class="plan-period__opt plan-period__opt--yearly" for="{{ p }}-yearly">{% trans "Yearly" %}<span class="plan-period__save">{% trans "2 months free" %}</span></label>
       </div>
-      <div class="plan-price plan-price--monthly"><span class="plan-price__figure">$49</span><span class="plan-price__unit">{% trans "per month" %}</span></div>
-      <div class="plan-price plan-price--yearly"><span class="plan-price__figure">$490</span><span class="plan-price__unit">{% trans "per year" %}</span></div>
+      <div class="plan-price plan-price--monthly"><span class="plan-price__figure">{% plan_price "pro_monthly" %}</span><span class="plan-price__unit">{% trans "per month" %}</span></div>
+      <div class="plan-price plan-price--yearly"><span class="plan-price__figure">{% plan_price "pro_yearly" %}</span><span class="plan-price__unit">{% trans "per year" %}</span></div>
       <p class="plan-card__terms">{% trans "Per workspace, any number of members. No per-seat or per-response fees." %}</p>
       <ul class="plan-card__features">
         <li class="plan-card__features-base">{% trans "Everything in Free" %}</li>
@@ -101,7 +101,7 @@ the offer to send a tender. The Pro card lists the features only Pro has, from b
     <section class="plan-card{% if surface != 'billing' %} plan-card--featured{% endif %}" aria-labelledby="{{ p }}-project">
       <h3 class="plan-card__name" id="{{ p }}-project">{% trans "Project" %}</h3>
       <p class="plan-card__lead">{% trans "Run the project with us: we win it with you, deliver it with you and hand it to your client." %}</p>
-      <div class="plan-price"><span class="plan-price__unit">{% trans "from" %}</span><span class="plan-price__figure">$1,500</span><span class="plan-price__unit">{% trans "per project" %}</span></div>
+      <div class="plan-price"><span class="plan-price__unit">{% trans "from" %}</span><span class="plan-price__figure">{% plan_price "project_from" %}</span><span class="plan-price__unit">{% trans "per project" %}</span></div>
       <p class="plan-card__terms">{% trans "One project, one workspace. The invoice names the project, so it fits a grant budget line." %}</p>
       <ul class="plan-card__features">
         <li class="plan-card__features-base">{% trans "Everything in Pro" %}</li>

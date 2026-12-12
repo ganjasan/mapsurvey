@@ -5,8 +5,8 @@
     Open source geospatial survey platform for cities and communities
     <br /><br />
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPLv3-blue.svg" alt="License"></a>
-    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-green.svg" alt="Python"></a>
-    <a href="https://www.djangoproject.com/"><img src="https://img.shields.io/badge/django-4.2-green.svg" alt="Django"></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.12+-green.svg" alt="Python"></a>
+    <a href="https://www.djangoproject.com/"><img src="https://img.shields.io/badge/django-5.2-green.svg" alt="Django"></a>
     <a href="https://postgis.net/"><img src="https://img.shields.io/badge/PostGIS-enabled-blue.svg" alt="PostGIS"></a>
     <br /><br />
     <a href="https://mapsurvey.org"><strong>Cloud version &rarr;</strong></a>
@@ -23,7 +23,7 @@
 
 Mapsurvey is a self-hostable platform for creating location-based surveys with interactive maps. Collect points, lines, and polygons from respondents alongside traditional survey questions. Built for urban planners, researchers, and civic tech teams who need spatial data from communities.
 
-**Don't want to self-host?** Use [mapsurvey.org](https://mapsurvey.org) — the managed cloud version with zero setup.
+**Don't want to self-host?** Use [mapsurvey.org](https://mapsurvey.org) — the hosted service, with a Free plan that has every feature. [Pricing](https://mapsurvey.org/pricing/) · [Facts for AI agents](https://mapsurvey.org/llms.txt)
 
 ## Features
 
@@ -32,7 +32,7 @@ Mapsurvey is a self-hostable platform for creating location-based surveys with i
 - **Visual survey editor** — WYSIWYG drag-and-drop editor with live preview (HTMX + SortableJS, no SPA)
 - **Multi-language surveys** — full i18n support for questions, sections, choices, and thank-you pages
 - **Conditional sub-questions** — hierarchical questions with parent-child relationships
-- **Data export** — download responses as GeoJSON + CSV in a ZIP archive
+- **Data export** — GeoJSON, CSV, Excel, GeoPackage, Shapefile or KML, with uploaded files as a ZIP
 - **Survey import/export** — share survey structure between instances via JSON
 - **Mobile-friendly** — responsive forms with crosshair mode for touch-friendly point placement
 - **Session tracking** — progress indicator, back-navigation with answer preservation
@@ -55,7 +55,7 @@ Open [http://localhost:8000](http://localhost:8000). An admin user is created au
 
 ### Local development
 
-Requires Python 3.9+, PostgreSQL with PostGIS, and GDAL/PROJ system libraries.
+Requires Python 3.12+, PostgreSQL with PostGIS, and GDAL/PROJ system libraries.
 
 ```bash
 git clone https://github.com/ganjasan/mapsurvey.git
@@ -77,10 +77,10 @@ This will:
 ## Architecture
 
 ```
-Django 4.2 + GeoDjango + PostGIS
+Django 5.2 + GeoDjango + PostGIS
 ├── Survey engine      — dynamic form generation, session management
 ├── Visual editor      — HTMX + SortableJS, 3-column layout
-├── Data export        — GeoJSON + CSV via pandas
+├── Data export        — GeoJSON, CSV, Excel, GeoPackage, Shapefile, KML
 ├── Import/export      — survey structure as JSON (ZIP)
 └── Leaflet widgets    — custom draw tools for point/line/polygon input
 ```
@@ -155,28 +155,24 @@ docker compose up -d db
 
 ## Comparison
 
-| | **Mapsurvey** | **Maptionnaire** |
-|---|---|---|
-| Source code | Open (AGPLv3) | Proprietary |
-| Self-hosting | Yes, free | No |
-| Pricing | Free self-hosted, paid cloud | From ~$3,000/year |
-| Map providers | Mapbox, OSM | Limited |
-| Data export | GeoJSON + CSV | Vendor-dependent |
-| Geo input | Point, line, polygon | Point, area |
-| API/CLI | Import/export commands | Closed API |
+How Mapsurvey compares with Maptionnaire, Social Pinpoint, MetroQuest and other participatory
+mapping tools, on published and dated facts: the
+[participatory mapping tools market guide](https://mapsurvey.org/participatory-mapping-tools/).
 
 ## Cloud
 
 ![Mapsurvey Landing Page](docs/images/landing.png)
 
-For teams that don't want to manage infrastructure, [mapsurvey.org](https://mapsurvey.org) offers:
+For teams that don't want to manage infrastructure, [mapsurvey.org](https://mapsurvey.org) runs the
+same code as a hosted service:
 
-- Zero-setup deployment
-- Automatic updates
-- Managed backups
-- Priority support
+- **Free** — every feature, no limit on surveys or members; the first 50 responses of each survey
+  to see and export
+- **Pro** — every response, per workspace, any number of members
+- **Project** — an engagement run together with the Mapsurvey team, priced per project
 
-See [mapsurvey.org](https://mapsurvey.org) for plans and pricing.
+Prices: [mapsurvey.org/pricing](https://mapsurvey.org/pricing/). The hosted service runs in the
+United States (Render, Oregon); for EU data residency, self-host this repository.
 
 ## Connect Claude, ChatGPT and other assistants
 

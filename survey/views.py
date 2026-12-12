@@ -2876,13 +2876,18 @@ _public_base_url = public_base_url
 
 
 def robots_txt(request):
+	if conf_settings.IS_PREVIEW:
+		# A pull-request preview is never indexed (change ai-readability, #837); every response
+		# also carries X-Robots-Tag from PreviewNoindexMiddleware.
+		return HttpResponse("User-agent: *\nDisallow: /\n", content_type="text/plain")
 	lines = [
 		"User-agent: *",
 		"Allow: /surveys/",
 		"Allow: /stories/",
 		"Allow: /services/",
 		"Allow: /pricing/",
-		"Allow: /pro/",
+		"Allow: /llms.txt",
+		"Allow: /pricing.md",
 		"Allow: /r/",
 	]
 	# Translated homepages (survey.marketing_locales.py).
@@ -2899,6 +2904,18 @@ def robots_txt(request):
 		f"Sitemap: {_public_base_url(request)}/sitemap.xml",
 	]
 	return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+def llms_txt(request):
+	"""`/llms.txt`: the facts an AI agent needs, as plain text (change ai-readability, #837)."""
+	from .llms import llms_txt as build
+	return HttpResponse(build(_public_base_url(request)), content_type="text/plain; charset=utf-8")
+
+
+def pricing_md(request):
+	"""`/pricing.md`: the three plans as Markdown, from survey/plans.py (change ai-readability)."""
+	from .llms import pricing_md as build
+	return HttpResponse(build(_public_base_url(request)), content_type="text/markdown; charset=utf-8")
 
 
 def sitemap_xml(request):
@@ -2921,7 +2938,7 @@ def sitemap_xml(request):
 	urls = versions(DEFAULT_HOME.path, 'index')
 	urls += versions('/services/', 'services')
 	urls += versions('/pricing/', 'pricing')
-	urls += versions('/pro/', 'pro_early_access')
+	# /pro/ is the noindex questionnaire behind /pricing/, not a page to list (change ai-readability).
 	# SEO landing pages with crawl hints — from the single-source registry.
 	for landing in SEO_LANDINGS:
 		urls += versions(

@@ -17733,8 +17733,8 @@ msgstr "Teilnehmende markieren Orte, zeichnen Wege und umreißen Flächen direkt
 msgid "Can I export results into QGIS or ArcGIS?"
 msgstr "Kann ich die Ergebnisse nach QGIS oder ArcGIS exportieren?"
 
-msgid "Every response — including map geometry — exports as GeoJSON plus a CSV for non-spatial answers, so results drop straight into QGIS, ArcGIS, or a spreadsheet. You own the data."
-msgstr "Jede Antwort – einschließlich der Kartengeometrie – lässt sich als GeoJSON exportieren, dazu eine CSV-Datei für die nicht räumlichen Antworten. So landen die Ergebnisse direkt in QGIS, ArcGIS oder einer Tabellenkalkulation. Die Daten gehören Ihnen."
+msgid "Every response — including map geometry — exports as GeoJSON, CSV, Excel, GeoPackage, Shapefile or KML, so results drop straight into QGIS, ArcGIS, Google Earth or a spreadsheet. You own the data."
+msgstr "Jede Antwort – einschließlich der Kartengeometrie – lässt sich als GeoJSON, CSV, Excel, GeoPackage, Shapefile oder KML exportieren. So landen die Ergebnisse direkt in QGIS, ArcGIS, Google Earth oder einer Tabellenkalkulation. Die Daten gehören Ihnen."
 
 msgid "Do residents need to create an account to take part?"
 msgstr "Müssen Anwohnende ein Konto anlegen, um teilzunehmen?"

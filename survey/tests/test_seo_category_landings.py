@@ -89,31 +89,29 @@ class SeoCategoryLandingContractTest(TestCase):
                     "/participatory-budgeting/", "/citizen-engagement-platform/", "/for-planners/"):
             self._in(f'href="{sib}"', block, "")
 
-    def test_price_lives_in_the_partial_only(self):
+    def test_price_lives_in_the_plans_module_only(self):
         """
-        GIVEN the Pro price must be editable in one place (change pricing-page moved it to the
-              shared plan cards)
+        GIVEN the plan prices must be editable in one place, which the plan cards, the JSON-LD and
+              /llms.txt all read (change ai-readability moved them from the plan-cards partial to
+              survey/plans.py)
         WHEN every template of the survey and billing apps is read from disk
-        THEN only partials/_plan_cards.html contains the figure
+        THEN none contains a plan figure, and survey/plans.py defines them
         """
         import os
         from django.conf import settings
-        holder = os.path.join(settings.BASE_DIR, "survey", "templates", "partials", "_plan_cards.html")
+        from survey import plans
         for app in ("survey", "billing"):
             for root, _dirs, files in os.walk(os.path.join(settings.BASE_DIR, app, "templates")):
                 for name in files:
                     path = os.path.join(root, name)
-                    if path == holder or not name.endswith((".html", ".txt")):
+                    if not name.endswith((".html", ".txt")):
                         continue
                     with open(path) as fh:
                         text = fh.read()
-                    # The Project figure too (change free-pro-project-plans, #827).
                     for figure in ("$49", "$1,500"):
-                        self.assertFalse(figure in text, f"{path}: {figure} belongs in _plan_cards.html only")
-        with open(holder) as fh:
-            text = fh.read()
-        self.assertIn("$49", text)
-        self.assertIn("$1,500", text)
+                        self.assertFalse(figure in text, f"{path}: {figure} belongs in survey/plans.py only")
+        self.assertEqual(plans.usd(plans.PRO_MONTHLY), "$49")
+        self.assertEqual(plans.usd(plans.PROJECT_FROM), "$1,500")
 
     def test_no_eu_hosting_claims_on_category_pages(self):
         """

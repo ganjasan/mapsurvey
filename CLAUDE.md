@@ -150,7 +150,8 @@ through `survey/services/sites.py`; never name a context variable `block` in an 
   `unbranded` is Pro-only; there is no trial (#823). A Pro-only control carries `{% pro_badge %}`;
   the sidebar carries no Pro marks.
 - Plans are Free / Pro / Project (#827). Project is sold after a conversation, never a plan code or
-  a checkout; every price figure lives only in `partials/_plan_cards.html`.
+  a checkout; every price figure lives only in `survey/plans.py` (cards via `{% plan_price %}`,
+  JSON-LD, `/llms.txt`, `/pricing.md`; change ai-readability, #837).
 
 **Data module** → [`.claude/architecture/data.md`](.claude/architecture/data.md)
 - `data/services.py` is the one write path; datasets are LINKED, never copied; a survey edits the
@@ -186,7 +187,9 @@ through `survey/services/sites.py`; never name a context variable `block` in an 
 
 **Marketing site** → [`.claude/architecture/marketing-site.md`](.claude/architecture/marketing-site.md)
 - Every competitor claim is a sourced `Fact` in `survey/vendors.py`; no competitor price figures;
-  Pro price only in `partials/_landing_pricing.html`. No EU-hosting claims (hosted in the US).
+  prices only in `survey/plans.py`. No EU-hosting claims (hosted in the US). `/llms.txt` and
+  `/pricing.md` (`survey/llms.py`) are built from the registries; PR previews are never indexed
+  (`PreviewNoindexMiddleware`); `/pro/` is a noindex questionnaire behind `/pricing/`.
 - Blog articles are files in `survey/blog/`; stories come from `survey/story_data/` via
   `seed_story` — an unapproved story is never committed. Topics from `survey/topics.py` only.
 - Translated pages: one registry `survey/marketing_locales.py` + one route `translated_page` — never
