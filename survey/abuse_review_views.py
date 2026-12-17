@@ -6,6 +6,7 @@ confirm a token exists) and both decisions are CSRF-protected POSTs. See
 openspec/changes/phishing-content-review/design.md (D6, D8).
 """
 import logging
+import re
 
 from django import forms
 from django.conf import settings
@@ -16,11 +17,16 @@ from django.views.decorators.http import require_http_methods
 from django_ratelimit.core import get_usage, is_ratelimited
 
 from . import content_screening as cs
+from .abuse import HONEYPOT_FIELD_NAME, log_abuse_event
 from .access_control import check_survey_access
 
 logger = logging.getLogger(__name__)
 
 REPORT_LIMIT = '3/h'
+
+# A respondent reporting a survey has no reason to paste a link; comment-spam
+# bots always do (change report-form-spam, #857).
+_LINK_RE = re.compile(r'https?://|www\.|<a[\s>]', re.IGNORECASE)
 
 
 @require_http_methods(['GET', 'POST'])
@@ -53,6 +59,26 @@ class ReportForm(forms.Form):
     reason = forms.ChoiceField(choices=cs.REPORT_REASONS, widget=forms.RadioSelect)
     message = forms.CharField(required=False, max_length=500, widget=forms.Textarea(attrs={'rows': 3}),
                               label=_('Anything else we should know? (optional)'))
+    # Honeypot: rendered off-screen by the template; the views read it from the
+    # raw POST before validation, like registration does.
+    website = forms.CharField(required=False, label='', widget=forms.TextInput(attrs={
+        'tabindex': '-1', 'autocomplete': 'off', 'aria-hidden': 'true'}))
+
+
+def _drop_reason(request):
+    """'honeypot' / 'link' when the POST looks like a bot, else None."""
+    if request.POST.get(HONEYPOT_FIELD_NAME, '').strip():
+        return 'honeypot'
+    if _LINK_RE.search(request.POST.get('message', '')):
+        return 'link'
+    return None
+
+
+def _drop(request, why, subject, context):
+    """Answer a bot exactly like a real reporter, but store and mail nothing."""
+    _report_count(request)
+    log_abuse_event('honeypot', request, f'report dropped {subject} why={why}')
+    return render(request, 'abuse/report_done.html', context)
 
 
 @require_http_methods(['GET', 'POST'])
@@ -72,6 +98,9 @@ def survey_report(request, survey_slug):
         if _report_limited(request):
             return HttpResponse(_('Too many reports from this connection. Please try again later.'),
                                 status=429, headers={'Retry-After': '3600'})
+        why = _drop_reason(request)
+        if why:
+            return _drop(request, why, f'survey={survey.id}', {'survey': survey})
         form = ReportForm(request.POST)
         if form.is_valid():
             _report_count(request)
@@ -105,6 +134,9 @@ def site_report(request, slug):
         if _report_limited(request):
             return HttpResponse(_('Too many reports from this connection. Please try again later.'),
                                 status=429, headers={'Retry-After': '3600'})
+        why = _drop_reason(request)
+        if why:
+            return _drop(request, why, f'site={site.id}', {'site': site})
         form = ReportForm(request.POST)
         if form.is_valid():
             _report_count(request)

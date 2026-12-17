@@ -23,6 +23,11 @@
             {{ form.message }}
             {% if form.message.errors %}<div class="text-danger small">{{ form.message.errors.0 }}</div>{% endif %}
         </div>
+        {# Honeypot — hidden from humans, present in the DOM for naive bots (#857). #}
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+            <label for="{{ form.website.id_for_label }}">Website</label>
+            {{ form.website }}
+        </div>
         <button type="submit" class="btn btn-primary">{% trans "Send report" %}</button>
         <a href="{% if site %}{% url 'site_public' site.slug %}{% else %}{% url 'survey' survey.uuid %}{% endif %}" class="btn btn-link">{% trans "Cancel" %}</a>
     </form>

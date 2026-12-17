@@ -1,6 +1,7 @@
 """Sites (spec `survey-sites`, change landing-core, #576; epic #348) and the
 site half of `abuse-review` (one review table for surveys and sites)."""
 import json
+import uuid
 from datetime import timedelta
 from io import BytesIO
 
@@ -525,6 +526,21 @@ class SiteScreeningTest(SiteTestBase):
         review = ContentReview.objects.get(site=self.site)
         self.assertEqual(review.status, 'reported')
         self.assertEqual(self.client.get('/p/riverside-park-plan/').status_code, 200)
+
+    def test_report_with_link_is_dropped(self):
+        """GIVEN a published site
+        WHEN a visitor's report message carries a link
+        THEN the thank-you page answers, no review exists and no mail is sent (#857)"""
+        from django.core import mail
+        self.login(self.editor)
+        self.client.post(self.url('editor_site_publish'), {'action': 'publish'})
+        self.client.logout()
+        mail.outbox.clear()
+        r = self.client.post('/p/riverside-park-plan/report/', {'reason': 'phishing', 'message': 'see www.spam.example'},
+                             REMOTE_ADDR='10.%d.%d.%d' % tuple(uuid.uuid4().bytes[:3]))
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(ContentReview.objects.filter(site=self.site).exists())
+        self.assertEqual(len(mail.outbox), 0)
 
     def test_review_names_one_subject(self):
         """GIVEN a review row
