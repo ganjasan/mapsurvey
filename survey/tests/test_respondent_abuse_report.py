@@ -136,3 +136,98 @@ class ReportReasonsAndEscalationTest(_ContentScreeningBase):
         self.assertEqual(review.report_count, 3)
         self.assertEqual(len(_cs_mail.outbox), 2)
         self.assertTrue(_cs_mail.outbox[1].subject.startswith('[URGENT]'))
+
+
+class BotReportDropTest(_ContentScreeningBase):
+    """Bot-shaped reports are dropped silently (change report-form-spam, #857)."""
+
+    def setUp(self):
+        super().setUp()
+        self._publish()
+        self.report_url = f'/surveys/{self.survey.uuid}/report/'
+
+    def _ip(self):
+        # The rate-limit counter lives in Redis and outlives the test database.
+        return '10.%d.%d.%d' % tuple(uuid.uuid4().bytes[:3])
+
+    def _assert_dropped(self, response, why):
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Thank you')
+        self.assertFalse(ContentReview.objects.filter(survey=self.survey).exists())
+        self.assertEqual(len(_cs_mail.outbox), 0)
+        self.assertTrue(AbuseEvent.objects.filter(
+            defense='honeypot', detail__startswith=f'report dropped survey={self.survey.id} why={why}').exists())
+
+    def test_form_renders_hidden_honeypot(self):
+        """
+        GIVEN a published survey
+        WHEN a visitor opens its report page
+        THEN the form carries the off-screen `website` field, out of the tab order
+        """
+        html = self._anon().get(self.report_url).content.decode()
+        self.assertIn('name="website"', html)
+        self.assertIn('tabindex="-1"', html)
+        self.assertIn('left:-9999px', html)
+
+    def test_filled_honeypot_is_dropped(self):
+        """
+        GIVEN a published survey
+        WHEN a POST fills the honeypot
+        THEN it gets the thank-you page, no review, no mail, and one honeypot AbuseEvent
+        """
+        with _eager_notice():
+            response = self._anon().post(self.report_url, {'reason': 'phishing', 'website': 'http://spam.example'},
+                                         REMOTE_ADDR=self._ip())
+        self._assert_dropped(response, 'honeypot')
+
+    def test_link_in_message_is_dropped(self):
+        """
+        GIVEN a published survey
+        WHEN a phishing report's message carries a link, in any of the shapes the spam uses
+        THEN each gets the thank-you page and nothing is stored or mailed
+        """
+        messages = (
+            'Good points there (<a href="https://spam.example/">https://spam.example/</a>)',
+            'see HTTP://spam.example',
+            'visit www.spam.example',
+        )
+        with _eager_notice():
+            for message in messages:
+                response = self._anon().post(self.report_url, {'reason': 'phishing', 'message': message},
+                                             REMOTE_ADDR=self._ip())
+                self._assert_dropped(response, 'link')
+
+    def test_honeypot_with_invalid_reason_still_gets_thanks(self):
+        """
+        GIVEN a published survey
+        WHEN a POST fills the honeypot and sends no valid reason
+        THEN it gets the thank-you page, not the form with errors
+        """
+        response = self._anon().post(self.report_url, {'website': 'x'}, REMOTE_ADDR=self._ip())
+        self._assert_dropped(response, 'honeypot')
+
+    def test_dropped_posts_use_the_rate_budget(self):
+        """
+        GIVEN three dropped posts from one IP within an hour
+        WHEN a fourth report arrives from that IP
+        THEN it answers 429
+        """
+        ip = self._ip()
+        for _ in range(3):
+            self.assertEqual(self._anon().post(self.report_url, {'reason': 'scam', 'website': 'x'},
+                                               REMOTE_ADDR=ip).status_code, 200)
+        self.assertEqual(self._anon().post(self.report_url, {'reason': 'scam'}, REMOTE_ADDR=ip).status_code, 429)
+
+    def test_plain_report_still_opens_a_review(self):
+        """
+        GIVEN a published survey
+        WHEN a report arrives with a blank honeypot and a message that names a domain without a scheme
+        THEN it opens a reported review and mails once, as before
+        """
+        with _eager_notice():
+            self._anon().post(self.report_url, {'reason': 'phishing', 'website': '  ',
+                                                'message': 'asks for my bank.com password'},
+                              REMOTE_ADDR=self._ip())
+        self.assertEqual(ContentReview.objects.get(survey=self.survey).status, 'reported')
+        self.assertEqual(len(_cs_mail.outbox), 1)
+        self.assertFalse(AbuseEvent.objects.filter(defense='honeypot').exists())
