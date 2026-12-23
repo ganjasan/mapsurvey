@@ -35,6 +35,17 @@ Every respondent page SHALL declare the language it is rendered in and that lang
 - **WHEN** a respondent page renders in Arabic, Persian, Urdu or Hebrew
 - **THEN** it MUST link a font covering that script, and a left-to-right page MUST NOT load it
 
+### Requirement: A language picked for another survey does not carry over
+A section of a survey SHALL render in the language picked in this browser session only when the survey offers that language. Otherwise a single-language survey SHALL use its own language and a multilingual survey SHALL ask again.
+
+#### Scenario: Section link of a single-language survey after another survey
+- **WHEN** a respondent who picked German for one survey opens a section link of an Arabic-only survey
+- **THEN** the section MUST render in Arabic, right-to-left
+
+#### Scenario: Section link of a multilingual survey after another survey
+- **WHEN** the same respondent opens a section link of a survey offering English and Hebrew
+- **THEN** they MUST be sent to that survey's language screen
+
 ## MODIFIED Requirements
 
 ### Requirement: Language selection screen displays all available languages

@@ -542,6 +542,25 @@ class RespondentTextDirectionTest(TestCase):
                 self.assertEqual('panel-right' in body, on_right)
                 self.assertContains(response, 'data-panel-side="%s"' % ('right' if on_right else 'left'))
 
+    def test_a_language_picked_for_another_survey_does_not_leak_through_a_section_link(self):
+        """
+        GIVEN a respondent who picked German for another survey
+        WHEN they open a section link of an Arabic-only survey and of an English/Hebrew survey
+        THEN the Arabic one renders in Arabic, right-to-left, and the bilingual one asks
+             for the language again, since German is not offered there
+        """
+        session = self.client.session
+        session['survey_language'] = 'de'
+        session.save()
+        arabic = self._survey(['ar'])
+        bilingual = self._survey(['en', 'he'], name='dir-en-he')
+
+        response = self.client.get(f'/surveys/{arabic.uuid}/s1/', HTTP_ACCEPT_LANGUAGE='en')
+        redirect = self.client.get(f'/surveys/{bilingual.uuid}/s1/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertEqual(self._html_tag(response), '<html lang="ar" dir="rtl">')
+        self.assertRedirects(redirect, f'/surveys/{bilingual.uuid}/language/', fetch_redirect_response=False)
+
     def test_arabic_script_font_is_linked_only_on_right_to_left_pages(self):
         """
         GIVEN an Arabic survey and a German survey

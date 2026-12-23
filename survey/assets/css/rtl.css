@@ -23,12 +23,14 @@ html[dir="rtl"] body > :not(#map) {
    its own, often thin and small next to the Latin. The Noto families are
    linked only on right-to-left pages (the three respondent bases). DM Sans
    stays first, so Latin words — brand names, numbers — keep their look. */
-html[lang|="ar"] body,
-html[lang|="fa"] body,
-html[lang|="ur"] body {
+/* .leaflet-container: Leaflet sets its own Helvetica/Arial stack on the map,
+   so pop-up questions would fall back to the thin system Arabic again. */
+html[lang|="ar"] body, html[lang|="ar"] .leaflet-container,
+html[lang|="fa"] body, html[lang|="fa"] .leaflet-container,
+html[lang|="ur"] body, html[lang|="ur"] .leaflet-container {
   font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
 }
-html[lang|="he"] body {
+html[lang|="he"] body, html[lang|="he"] .leaflet-container {
   font-family: 'DM Sans', 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
 }
 
@@ -51,8 +53,40 @@ html[dir="rtl"] .dir-arrow {
 /* The panel's close arrow sits in the top-right corner whatever the language;
    a title that now starts on the right keeps clear of it. The form layout has
    no arrow. */
-html[dir="rtl"] body:not(.survey-form-layout) #info_page .header {
+html[dir="rtl"] body:not(.survey-form-layout):not(.survey-image-layout) #info_page .header {
   padding-right: 56px;
+}
+
+/* On a phone the panel is an 88% overlay with a strip of map beside it, on the
+   left in main.css whatever the creator's side. Right-to-left mirrors it: the
+   panel at the right edge, the strip on the left, sliding away to the right
+   (which an ltr <body> would turn into sideways scroll, hence overflow-x). */
+@media only screen and (max-width: 768px) {
+  html[dir="rtl"] body {
+    overflow-x: hidden;
+  }
+  html[dir="rtl"] body:not(.survey-form-layout):not(.survey-image-layout) #info_page {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid var(--panel-border);
+  }
+  html[dir="rtl"] body:not(.survey-form-layout):not(.survey-image-layout) #info_page.hidden {
+    transform: translateX(100%);
+  }
+  html[dir="rtl"] #showButton {
+    left: auto;
+    right: 12px;
+  }
+  html[dir="rtl"] #showButton i,
+  html[dir="rtl"] #closeButton {
+    transform: scaleX(-1);
+  }
+  /* The reopen arrow now holds the top-right corner, where mapCorner put the
+     address search: the search clears it, as the top-left one does in ltr. */
+  html[dir="rtl"] body.sidebar-hidden .leaflet-top.leaflet-right {
+    right: 56px;
+  }
 }
 
 /* Map controls take the mirrored corners (mapCorner), and the panel the

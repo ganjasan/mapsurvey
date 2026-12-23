@@ -1805,13 +1805,22 @@ def survey_section(request, survey_slug, section_name):
 	if access_response is not None:
 		return access_response
 
+	# `session['survey_language']` is one site-wide value: a pick made for
+	# another survey survives a direct section link (only the entry view clears
+	# it), and an Arabic-only survey then rendered in English, left-to-right
+	# (#865). It counts only when this survey offers it; surveys that name no
+	# languages keep honouring it, as before.
+	selected_language = request.session.get('survey_language')
+	offered = survey.available_languages or []
+	if offered and selected_language not in offered:
+		selected_language = None
+
 	# For multilingual surveys, redirect to language selection if no language chosen
-	if survey.is_multilingual() and not request.session.get('survey_language'):
+	if survey.is_multilingual() and not selected_language:
 		return redirect('survey_language_select', survey_slug=str(survey.uuid))
 
-	# Get selected language. A single-language survey never shows the language
-	# picker, so default to its one language (otherwise content would fall back).
-	selected_language = request.session.get('survey_language')
+	# A single-language survey never shows the language picker, so default to
+	# its one language (otherwise content would fall back).
 	if not selected_language and survey.available_languages:
 		selected_language = survey.available_languages[0]
 		request.session['survey_language'] = selected_language
