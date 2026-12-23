@@ -44,6 +44,8 @@ Mapsurvey is a self-hostable platform for creating location-based surveys with i
 
 ### Docker (production)
 
+Check the [minimum VPS requirements](#minimum-vps-requirements) before you start.
+
 ```bash
 git clone https://github.com/ganjasan/mapsurvey.git
 cd mapsurvey
@@ -52,6 +54,19 @@ docker compose up --build
 ```
 
 Open [http://localhost:8000](http://localhost:8000). An admin user is created automatically from the env vars (`admin` / `adminadmin` by default).
+
+### Minimum VPS requirements
+
+These figures are for one machine that runs the Compose stack in `docker-compose.yml`: PostGIS, the web app, Redis, and the Celery worker. They are recommendations drawn from this repository, not measured VPS benchmarks.
+
+| Resource | Recommendation |
+|----------|----------------|
+| CPU | 2 vCPU |
+| RAM | 8 GB |
+| Disk | 20 GB free, plus room for survey uploads and database growth |
+| Software | Git, Docker Engine, and Docker Compose (`docker compose`) |
+
+Python, PostGIS, Redis, and GDAL come from the container images. With `USE_S3` unset, uploads stay on the server disk.
 
 ### Local development
 

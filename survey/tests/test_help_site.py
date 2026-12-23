@@ -2,7 +2,7 @@
 
 Moved from survey/tests.py by #273; classes are unchanged.
 """
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.contrib.auth.models import User
 from django.urls import reverse
 import json
@@ -221,3 +221,31 @@ class CitationTest(TestCase):
         self.assertIn('@software{', page)
         self.assertIn('/blob/master/CITATION.cff', page)
         self.assertIn('## Academic Pro', page)
+
+
+class SelfHostFaqTest(SimpleTestCase):
+    """Spec: help-site / Requirement: Self-host FAQ points at README VPS requirements."""
+
+    def _read(self, *parts):
+        with open(os.path.join(settings.BASE_DIR, *parts), encoding='utf-8') as handle:
+            return handle.read()
+
+    def test_english_self_host_faq_mentions_readme_vps_requirements(self):
+        """
+        GIVEN the English help FAQ
+        WHEN the self-host answer is read
+        THEN it mentions the README minimum VPS requirements
+        """
+        faq = self._read('help', 'src', 'content', 'docs', 'faq.md')
+        self.assertIn('Can we self-host Mapsurvey?', faq)
+        self.assertIn('minimum VPS requirements', faq)
+
+    def test_german_self_host_faq_mentions_readme_vps_requirements(self):
+        """
+        GIVEN the German help FAQ
+        WHEN the self-host answer is read
+        THEN it mentions the README minimum VPS requirements
+        """
+        faq = self._read('help', 'src', 'content', 'docs', 'de', 'faq.md')
+        self.assertIn('Können wir Mapsurvey selbst hosten?', faq)
+        self.assertIn('Mindest-VPS-Anforderungen', faq)

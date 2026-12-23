@@ -161,7 +161,7 @@ SPECS_WITHOUT_SURVEY_TESTS = {
                     'billing/tests'),
     **dict.fromkeys(['abuse-event-log', 'analytics-transport', 'crosshair-marker-edit', 'deploy-startup',
                      'geo-field-validation', 'map-place-search', 'marker-popup-isolation',
-                     'mobile-point-crosshair', 'project-governance-docs', 'responses-coverage-contrast',
+                     'mobile-point-crosshair', 'responses-coverage-contrast',
                      'session-geo-map', 'session-replay'], 'no module yet'),
 }
 
