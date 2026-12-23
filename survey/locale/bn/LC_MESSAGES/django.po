@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "সরান"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "স্থান {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "সরানো হয়েছে: {item}"
+
+msgid "Answers"
+msgstr "উত্তরসমূহ"
+
+msgid "Average: {v}"
+msgstr "গড়: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "সেলের আকার: {m} মি"
+
+msgid "Data as of"
+msgstr "তথ্যের তারিখ"
+
+msgid "File is too large."
+msgstr "ফাইলটি খুব বড়।"
+
+msgid "Incorrect password"
+msgstr "ভুল পাসওয়ার্ড"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "এটি হয়তো এখনও প্রকাশিত হয়নি, অথবা বন্ধ বা সরিয়ে ফেলা হয়েছে। আয়োজকের কাছ থেকে লিংক পেয়ে থাকলে তাঁদের সঙ্গে যোগাযোগ করুন।"
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "এটি %(when)s (%(zone)s) তারিখে খুলবে।"
+
+msgid "Layers"
+msgstr "স্তর"
+
+msgid "Link copied!"
+msgstr "লিংক কপি হয়েছে!"
+
+msgid "Locate me"
+msgstr "আমার অবস্থান দেখান"
+
+msgid "No results to show yet."
+msgstr "দেখানোর মতো কোনো ফলাফল এখনও নেই।"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "কাগজ A"
+
+msgid "Paper B"
+msgstr "কাগজ B"
+
+msgid "Please add a file."
+msgstr "অনুগ্রহ করে একটি ফাইল যোগ করুন।"
+
+msgid "Preview — only editors of this report see this page."
+msgstr "প্রিভিউ — শুধু এই রিপোর্টের সম্পাদকরা এই পৃষ্ঠা দেখতে পান।"
+
+msgid "Remove file"
+msgstr "ফাইল সরান"
+
+msgid "Report this page"
+msgstr "এই পৃষ্ঠাটি রিপোর্ট করুন"
+
+msgid "Respondents: {n}"
+msgstr "উত্তরদাতা: {n}"
+
+msgid "Satellite"
+msgstr "স্যাটেলাইট"
+
+msgid "See the results"
+msgstr "ফলাফল দেখুন"
+
+msgid "Share this survey"
+msgstr "এই জরিপটি শেয়ার করুন"
+
+msgid "Streets"
+msgstr "রাস্তা"
+
+msgid "Survey opens soon"
+msgstr "জরিপ শীঘ্রই খুলবে"
+
+msgid "Survey results"
+msgstr "জরিপের ফলাফল"
+
+msgid "Survey unavailable"
+msgstr "জরিপ উপলব্ধ নয়"
+
+msgid "Take the survey"
+msgstr "জরিপে অংশ নিন"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s”-এ কী সমস্যা তা আমাদের জানান। প্রতিটি রিপোর্ট একজন মানুষ পর্যালোচনা করেন।"
+
+msgid "Thank you"
+msgstr "ধন্যবাদ"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "জরিপের মালিককে এই স্ন্যাপশটটি হালনাগাদ করতে হবে।"
+
+msgid "This survey is not open yet."
+msgstr "এই জরিপ এখনও খোলা হয়নি।"
+
+msgid "This survey isn’t available"
+msgstr "এই জরিপটি উপলব্ধ নেই"
+
+msgid "Topo"
+msgstr "ভূসংস্থান"
+
+msgid "Type to search…"
+msgstr "খুঁজতে টাইপ করুন…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "তালিকাভুক্ত নয় — শুধু সরাসরি লিংকে দেখা যায়, ইনডেক্স করা হয় না।"
+
+msgid "Upload failed."
+msgstr "আপলোড ব্যর্থ হয়েছে।"
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "শুধু ওয়ার্কস্পেস — এই ওয়ার্কস্পেসের সদস্যরা সাইন ইন করার পরে এই রিপোর্ট দেখতে পান।"
+
+msgid "Your report has been received. A person will look at it."
+msgstr "আপনার রিপোর্ট পাওয়া গেছে। একজন মানুষ এটি দেখবেন।"
+
+msgid "Zoom in"
+msgstr "জুম ইন"
+
+msgid "Zoom out"
+msgstr "জুম আউট"
+
+msgid "responses"
+msgstr "উত্তর"

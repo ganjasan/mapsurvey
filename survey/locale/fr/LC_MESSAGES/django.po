@@ -15894,3 +15894,45 @@ msgstr "Vous avez un appel d'offres ou un cahier des charges ? Envoyez-le-nous e
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Envoyer votre appel d'offres"
+
+msgid "Average: {v}"
+msgstr "Moyenne : {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Taille des cellules : {m} m"
+
+msgid "File is too large."
+msgstr "Le fichier est trop volumineux."
+
+msgid "Incorrect password"
+msgstr "Mot de passe incorrect"
+
+msgid "Link copied!"
+msgstr "Lien copié !"
+
+msgid "Locate me"
+msgstr "Me localiser"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Veuillez ajouter un fichier."
+
+msgid "Respondents: {n}"
+msgstr "Participants : {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Dites-nous ce qui ne va pas avec « %(name)s ». Chaque signalement est examiné par une personne."
+
+msgid "Thank you"
+msgstr "Merci"
+
+msgid "Type to search…"
+msgstr "Tapez pour rechercher…"
+
+msgid "Upload failed."
+msgstr "Échec de l’envoi."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Votre signalement a bien été reçu. Une personne va l’examiner."

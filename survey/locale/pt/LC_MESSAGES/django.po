@@ -15873,3 +15873,45 @@ msgstr "Tem um concurso ou um caderno de encargos? Envie-no e construímos a sua
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Enviar o seu concurso"
+
+msgid "Average: {v}"
+msgstr "Média: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Tamanho da célula: {m} m"
+
+msgid "File is too large."
+msgstr "O arquivo é muito grande."
+
+msgid "Incorrect password"
+msgstr "Senha incorreta"
+
+msgid "Link copied!"
+msgstr "Link copiado!"
+
+msgid "Locate me"
+msgstr "Minha localização"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Adicione um arquivo."
+
+msgid "Respondents: {n}"
+msgstr "Participantes: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Conte-nos o que há de errado com “%(name)s”. Uma pessoa analisa cada denúncia."
+
+msgid "Thank you"
+msgstr "Obrigado"
+
+msgid "Type to search…"
+msgstr "Digite para pesquisar…"
+
+msgid "Upload failed."
+msgstr "Falha no envio."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Sua denúncia foi recebida. Uma pessoa vai analisá-la."

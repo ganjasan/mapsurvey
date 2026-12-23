@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Hiq"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Vendi {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "U hoq: {item}"
+
+msgid "Answers"
+msgstr "Përgjigjet"
+
+msgid "Average: {v}"
+msgstr "Mesatarja: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Madhësia e qelizës: {m} m"
+
+msgid "Data as of"
+msgstr "Të dhënat deri më"
+
+msgid "File is too large."
+msgstr "Skedari është shumë i madh."
+
+msgid "Incorrect password"
+msgstr "Fjalëkalim i pasaktë"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Mund të mos jetë publikuar ende, ose mund të jetë mbyllur apo hequr. Nëse keni një lidhje nga një organizator, pyesni atë."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Hapet më %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Shtresat"
+
+msgid "Link copied!"
+msgstr "Lidhja u kopjua!"
+
+msgid "Locate me"
+msgstr "Gjej vendndodhjen time"
+
+msgid "No results to show yet."
+msgstr "Ende nuk ka rezultate për të shfaqur."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Letër A"
+
+msgid "Paper B"
+msgstr "Letër B"
+
+msgid "Please add a file."
+msgstr "Ju lutemi shtoni një skedar."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Pamje paraprake — këtë faqe e shohin vetëm redaktorët e këtij raporti."
+
+msgid "Remove file"
+msgstr "Hiq skedarin"
+
+msgid "Report this page"
+msgstr "Raporto këtë faqe"
+
+msgid "Respondents: {n}"
+msgstr "Të anketuar: {n}"
+
+msgid "Satellite"
+msgstr "Satelit"
+
+msgid "See the results"
+msgstr "Shiko rezultatet"
+
+msgid "Share this survey"
+msgstr "Ndaje këtë anketë"
+
+msgid "Streets"
+msgstr "Rrugë"
+
+msgid "Survey opens soon"
+msgstr "Anketa hapet së shpejti"
+
+msgid "Survey results"
+msgstr "Rezultatet e anketës"
+
+msgid "Survey unavailable"
+msgstr "Anketa nuk ofrohet"
+
+msgid "Take the survey"
+msgstr "Plotëso anketën"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Na tregoni çfarë nuk shkon me “%(name)s”. Çdo raport shqyrtohet nga një person."
+
+msgid "Thank you"
+msgstr "Faleminderit"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Kjo pamje duhet të rifreskohet nga pronari i anketës."
+
+msgid "This survey is not open yet."
+msgstr "Kjo anketë nuk është hapur ende."
+
+msgid "This survey isn’t available"
+msgstr "Kjo anketë nuk është e disponueshme"
+
+msgid "Topo"
+msgstr "Topografike"
+
+msgid "Type to search…"
+msgstr "Shkruani për të kërkuar…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "E palistuar — shihet vetëm me lidhje të drejtpërdrejtë, nuk indeksohet."
+
+msgid "Upload failed."
+msgstr "Ngarkimi dështoi."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Vetëm hapësira e punës — anëtarët e kësaj hapësire e shohin këtë raport pasi të hyjnë."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Raporti juaj u mor. Një person do ta shqyrtojë."
+
+msgid "Zoom in"
+msgstr "Zmadho"
+
+msgid "Zoom out"
+msgstr "Zvogëlo"
+
+msgid "responses"
+msgstr "përgjigje"

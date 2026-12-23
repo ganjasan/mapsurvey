@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Elimină"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1423,3 +1423,129 @@ msgstr "Locul {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Eliminat: {item}"
+
+msgid "Answers"
+msgstr "Răspunsuri"
+
+msgid "Average: {v}"
+msgstr "Medie: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Dimensiunea celulei: {m} m"
+
+msgid "Data as of"
+msgstr "Date la"
+
+msgid "File is too large."
+msgstr "Fișierul este prea mare."
+
+msgid "Incorrect password"
+msgstr "Parolă incorectă"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Este posibil să nu fi fost publicat încă sau să fi fost închis ori eliminat. Dacă ai primit un link de la un organizator, verifică împreună cu acesta."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Se deschide pe %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Straturi"
+
+msgid "Link copied!"
+msgstr "Link copiat!"
+
+msgid "Locate me"
+msgstr "Locația mea"
+
+msgid "No results to show yet."
+msgstr "Încă nu există rezultate de afișat."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Hârtie A"
+
+msgid "Paper B"
+msgstr "Hârtie B"
+
+msgid "Please add a file."
+msgstr "Adaugă un fișier."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Previzualizare — doar editorii acestui raport văd această pagină."
+
+msgid "Remove file"
+msgstr "Elimină fișierul"
+
+msgid "Report this page"
+msgstr "Raportează această pagină"
+
+msgid "Respondents: {n}"
+msgstr "Respondenți: {n}"
+
+msgid "Satellite"
+msgstr "Satelit"
+
+msgid "See the results"
+msgstr "Vezi rezultatele"
+
+msgid "Share this survey"
+msgstr "Distribuie acest sondaj"
+
+msgid "Streets"
+msgstr "Străzi"
+
+msgid "Survey opens soon"
+msgstr "Sondajul se deschide în curând"
+
+msgid "Survey results"
+msgstr "Rezultatele sondajului"
+
+msgid "Survey unavailable"
+msgstr "Sondaj indisponibil"
+
+msgid "Take the survey"
+msgstr "Completează sondajul"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Spune-ne ce nu este în regulă cu „%(name)s”. Fiecare raport este verificat de o persoană."
+
+msgid "Thank you"
+msgstr "Mulțumim"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Acest instantaneu trebuie actualizat de proprietarul sondajului."
+
+msgid "This survey is not open yet."
+msgstr "Acest sondaj nu este încă deschis."
+
+msgid "This survey isn’t available"
+msgstr "Acest sondaj nu este disponibil"
+
+msgid "Topo"
+msgstr "Topografic"
+
+msgid "Type to search…"
+msgstr "Tastează pentru a căuta…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Nelistat — vizibil doar prin link direct, neindexat."
+
+msgid "Upload failed."
+msgstr "Încărcarea a eșuat."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Doar spațiul de lucru — membrii acestui spațiu de lucru văd raportul după autentificare."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Raportul tău a fost primit. O persoană îl va analiza."
+
+msgid "Zoom in"
+msgstr "Mărește"
+
+msgid "Zoom out"
+msgstr "Micșorează"
+
+msgid "responses"
+msgstr "răspunsuri"

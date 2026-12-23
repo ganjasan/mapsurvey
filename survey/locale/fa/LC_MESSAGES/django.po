@@ -682,7 +682,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "برداشتن"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -861,15 +861,15 @@ msgstr ""
 
 #: survey/templates/survey_closed.html:4
 msgid "Survey Closed"
-msgstr ""
+msgstr "نظرسنجی بسته شده است"
 
 #: survey/templates/survey_closed.html:10
 msgid "This survey is no longer accepting responses."
-msgstr ""
+msgstr "این نظرسنجی دیگر پاسخ نمی‌پذیرد."
 
 #: survey/templates/survey_closed.html:11
 msgid "Back to Home"
-msgstr ""
+msgstr "بازگشت به صفحهٔ اصلی"
 
 #: survey/templates/survey_header.html:21
 msgid "Start"
@@ -905,19 +905,19 @@ msgstr "زبان خود را انتخاب کنید"
 
 #: survey/templates/survey_password.html:4
 msgid "Password Required"
-msgstr ""
+msgstr "رمز عبور لازم است"
 
 #: survey/templates/survey_password.html:13
 msgid "This survey requires a password to access."
-msgstr ""
+msgstr "برای دسترسی به این نظرسنجی رمز عبور لازم است."
 
 #: survey/templates/survey_password.html:23
 msgid "Enter password"
-msgstr ""
+msgstr "رمز عبور را وارد کنید"
 
 #: survey/templates/survey_password.html:25
 msgid "Continue"
-msgstr ""
+msgstr "ادامه"
 
 #: survey/templates/survey_thanks.html:21
 msgid "Thank you!"
@@ -1420,3 +1420,129 @@ msgstr "رتبه {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "حذف شد: {item}"
+
+msgid "Answers"
+msgstr "پاسخ‌ها"
+
+msgid "Average: {v}"
+msgstr "میانگین: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "اندازهٔ خانه: {m} متر"
+
+msgid "Data as of"
+msgstr "داده‌ها تا تاریخ"
+
+msgid "File is too large."
+msgstr "فایل بیش از حد بزرگ است."
+
+msgid "Incorrect password"
+msgstr "رمز عبور نادرست است"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ممکن است هنوز منتشر نشده باشد یا بسته یا حذف شده باشد. اگر پیوند را از برگزارکننده گرفته‌اید، با او تماس بگیرید."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "در %(when)s (%(zone)s) باز می‌شود."
+
+msgid "Layers"
+msgstr "لایه‌ها"
+
+msgid "Link copied!"
+msgstr "پیوند کپی شد!"
+
+msgid "Locate me"
+msgstr "مکان من"
+
+msgid "No results to show yet."
+msgstr "هنوز نتیجه‌ای برای نمایش وجود ندارد."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "کاغذی A"
+
+msgid "Paper B"
+msgstr "کاغذی B"
+
+msgid "Please add a file."
+msgstr "لطفاً یک فایل اضافه کنید."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "پیش‌نمایش — فقط ویرایشگران این گزارش این صفحه را می‌بینند."
+
+msgid "Remove file"
+msgstr "حذف فایل"
+
+msgid "Report this page"
+msgstr "گزارش این صفحه"
+
+msgid "Respondents: {n}"
+msgstr "پاسخ‌دهندگان: {n}"
+
+msgid "Satellite"
+msgstr "ماهواره‌ای"
+
+msgid "See the results"
+msgstr "مشاهدهٔ نتایج"
+
+msgid "Share this survey"
+msgstr "اشتراک‌گذاری این نظرسنجی"
+
+msgid "Streets"
+msgstr "خیابان‌ها"
+
+msgid "Survey opens soon"
+msgstr "نظرسنجی به‌زودی باز می‌شود"
+
+msgid "Survey results"
+msgstr "نتایج نظرسنجی"
+
+msgid "Survey unavailable"
+msgstr "نظرسنجی در دسترس نیست"
+
+msgid "Take the survey"
+msgstr "شرکت در نظرسنجی"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "به ما بگویید «%(name)s» چه مشکلی دارد. هر گزارش را یک انسان بررسی می‌کند."
+
+msgid "Thank you"
+msgstr "سپاسگزاریم"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "این نمای ثبت‌شده باید توسط مالک نظرسنجی به‌روز شود."
+
+msgid "This survey is not open yet."
+msgstr "این نظرسنجی هنوز باز نشده است."
+
+msgid "This survey isn’t available"
+msgstr "این نظرسنجی در دسترس نیست"
+
+msgid "Topo"
+msgstr "توپوگرافی"
+
+msgid "Type to search…"
+msgstr "برای جستجو تایپ کنید…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "فهرست‌نشده — فقط با پیوند مستقیم قابل مشاهده است و نمایه نمی‌شود."
+
+msgid "Upload failed."
+msgstr "بارگذاری ناموفق بود."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "فقط فضای کاری — اعضای این فضای کاری پس از ورود این گزارش را می‌بینند."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "گزارش شما دریافت شد. یک انسان آن را بررسی خواهد کرد."
+
+msgid "Zoom in"
+msgstr "بزرگ‌نمایی"
+
+msgid "Zoom out"
+msgstr "کوچک‌نمایی"
+
+msgid "responses"
+msgstr "پاسخ ثبت‌شده"

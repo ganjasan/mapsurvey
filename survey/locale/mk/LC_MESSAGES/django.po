@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Отстрани"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Место {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Отстрането: {item}"
+
+msgid "Answers"
+msgstr "Одговори"
+
+msgid "Average: {v}"
+msgstr "Просек: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Големина на ќелија: {m} m"
+
+msgid "Data as of"
+msgstr "Податоци заклучно со"
+
+msgid "File is too large."
+msgstr "Датотеката е преголема."
+
+msgid "Incorrect password"
+msgstr "Неточна лозинка"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Можеби сè уште не е објавена или е затворена или отстранета. Ако имате линк од организатор, проверете кај него."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Се отвора на %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Слоеви"
+
+msgid "Link copied!"
+msgstr "Линкот е копиран!"
+
+msgid "Locate me"
+msgstr "Најди ме"
+
+msgid "No results to show yet."
+msgstr "Сè уште нема резултати за прикажување."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Хартија A"
+
+msgid "Paper B"
+msgstr "Хартија B"
+
+msgid "Please add a file."
+msgstr "Ве молиме додајте датотека."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Преглед — само уредниците на овој извештај ја гледаат оваа страница."
+
+msgid "Remove file"
+msgstr "Отстрани датотека"
+
+msgid "Report this page"
+msgstr "Пријави ја оваа страница"
+
+msgid "Respondents: {n}"
+msgstr "Испитаници: {n}"
+
+msgid "Satellite"
+msgstr "Сателит"
+
+msgid "See the results"
+msgstr "Видете ги резултатите"
+
+msgid "Share this survey"
+msgstr "Сподели ја оваа анкета"
+
+msgid "Streets"
+msgstr "Улици"
+
+msgid "Survey opens soon"
+msgstr "Анкетата наскоро ќе се отвори"
+
+msgid "Survey results"
+msgstr "Резултати од анкетата"
+
+msgid "Survey unavailable"
+msgstr "Анкетата не е достапна"
+
+msgid "Take the survey"
+msgstr "Пополни ја анкетата"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Кажете ни што не е во ред со „%(name)s“. Секоја пријава ја прегледува човек."
+
+msgid "Thank you"
+msgstr "Ви благодариме"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Сопственикот на анкетата треба да ја освежи оваа снимка."
+
+msgid "This survey is not open yet."
+msgstr "Оваа анкета сè уште не е отворена."
+
+msgid "This survey isn’t available"
+msgstr "Оваа анкета не е достапна"
+
+msgid "Topo"
+msgstr "Топографска"
+
+msgid "Type to search…"
+msgstr "Пишувајте за пребарување…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Ненаведено — достапно само преку директен линк, не се индексира."
+
+msgid "Upload failed."
+msgstr "Прикачувањето не успеа."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Само за работниот простор — членовите на овој простор го гледаат извештајот откако ќе се најават."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Вашата пријава е примена. Ќе ја прегледа човек."
+
+msgid "Zoom in"
+msgstr "Зумирај"
+
+msgid "Zoom out"
+msgstr "Одзумирај"
+
+msgid "responses"
+msgstr "одговори"

@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Kaldır"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Sıra {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Kaldırıldı: {item}"
+
+msgid "Answers"
+msgstr "Yanıtlar"
+
+msgid "Average: {v}"
+msgstr "Ortalama: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Hücre boyutu: {m} m"
+
+msgid "Data as of"
+msgstr "Veri tarihi:"
+
+msgid "File is too large."
+msgstr "Dosya çok büyük."
+
+msgid "Incorrect password"
+msgstr "Yanlış şifre"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Henüz yayımlanmamış ya da kapatılmış veya kaldırılmış olabilir. Bağlantıyı bir düzenleyiciden aldıysanız onlara danışın."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "%(when)s (%(zone)s) tarihinde açılacak."
+
+msgid "Layers"
+msgstr "Katmanlar"
+
+msgid "Link copied!"
+msgstr "Bağlantı kopyalandı!"
+
+msgid "Locate me"
+msgstr "Konumumu bul"
+
+msgid "No results to show yet."
+msgstr "Henüz gösterilecek sonuç yok."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Kâğıt A"
+
+msgid "Paper B"
+msgstr "Kâğıt B"
+
+msgid "Please add a file."
+msgstr "Lütfen bir dosya ekleyin."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Önizleme — bu sayfayı yalnızca bu raporun editörleri görür."
+
+msgid "Remove file"
+msgstr "Dosyayı kaldır"
+
+msgid "Report this page"
+msgstr "Bu sayfayı bildir"
+
+msgid "Respondents: {n}"
+msgstr "Katılımcılar: {n}"
+
+msgid "Satellite"
+msgstr "Uydu"
+
+msgid "See the results"
+msgstr "Sonuçları gör"
+
+msgid "Share this survey"
+msgstr "Bu anketi paylaş"
+
+msgid "Streets"
+msgstr "Sokaklar"
+
+msgid "Survey opens soon"
+msgstr "Anket yakında açılacak"
+
+msgid "Survey results"
+msgstr "Anket sonuçları"
+
+msgid "Survey unavailable"
+msgstr "Anket erişilemez"
+
+msgid "Take the survey"
+msgstr "Ankete katıl"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” ile ilgili sorunu bize anlatın. Her bildirimi bir kişi inceler."
+
+msgid "Thank you"
+msgstr "Teşekkürler"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Bu anlık görüntünün anket sahibi tarafından yenilenmesi gerekiyor."
+
+msgid "This survey is not open yet."
+msgstr "Bu anket henüz açılmadı."
+
+msgid "This survey isn’t available"
+msgstr "Bu ankete erişilemiyor"
+
+msgid "Topo"
+msgstr "Topoğrafik"
+
+msgid "Type to search…"
+msgstr "Aramak için yazın…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Liste dışı — yalnızca doğrudan bağlantıyla görüntülenebilir, dizine eklenmez."
+
+msgid "Upload failed."
+msgstr "Yükleme başarısız oldu."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Yalnızca çalışma alanı — bu çalışma alanının üyeleri giriş yaptıktan sonra bu raporu görür."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Bildiriminiz alındı. Bir kişi inceleyecek."
+
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+msgid "responses"
+msgstr "yanıt"

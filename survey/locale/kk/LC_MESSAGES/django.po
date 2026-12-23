@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Алып тастау"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Орын {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Алынды: {item}"
+
+msgid "Answers"
+msgstr "Жауаптар"
+
+msgid "Average: {v}"
+msgstr "Орташа: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Ұяшық өлшемі: {m} м"
+
+msgid "Data as of"
+msgstr "Деректер күні"
+
+msgid "File is too large."
+msgstr "Файл тым үлкен."
+
+msgid "Incorrect password"
+msgstr "Құпиясөз қате"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Ол әлі жарияланбаған болуы мүмкін немесе жабылған не жойылған. Сілтемені ұйымдастырушыдан алсаңыз, соған хабарласыңыз."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Ол %(when)s (%(zone)s) ашылады."
+
+msgid "Layers"
+msgstr "Қабаттар"
+
+msgid "Link copied!"
+msgstr "Сілтеме көшірілді!"
+
+msgid "Locate me"
+msgstr "Мені табу"
+
+msgid "No results to show yet."
+msgstr "Көрсететін нәтижелер әзірге жоқ."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Қағаз A"
+
+msgid "Paper B"
+msgstr "Қағаз B"
+
+msgid "Please add a file."
+msgstr "Файл қосыңыз."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Алдын ала қарау — бұл бетті тек осы есептің редакторлары көреді."
+
+msgid "Remove file"
+msgstr "Файлды алып тастау"
+
+msgid "Report this page"
+msgstr "Бұл бет туралы шағымдану"
+
+msgid "Respondents: {n}"
+msgstr "Респонденттер: {n}"
+
+msgid "Satellite"
+msgstr "Спутник"
+
+msgid "See the results"
+msgstr "Нәтижелерді көру"
+
+msgid "Share this survey"
+msgstr "Сауалнаманы бөлісу"
+
+msgid "Streets"
+msgstr "Көшелер"
+
+msgid "Survey opens soon"
+msgstr "Сауалнама жақында ашылады"
+
+msgid "Survey results"
+msgstr "Сауалнама нәтижелері"
+
+msgid "Survey unavailable"
+msgstr "Сауалнама қолжетімсіз"
+
+msgid "Take the survey"
+msgstr "Сауалнамаға қатысу"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "«%(name)s» сауалнамасында не дұрыс емес екенін айтыңыз. Әр шағымды адам қарайды."
+
+msgid "Thank you"
+msgstr "Рақмет"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Бұл суретті сауалнама иесі жаңартуы керек."
+
+msgid "This survey is not open yet."
+msgstr "Бұл сауалнама әлі ашылған жоқ."
+
+msgid "This survey isn’t available"
+msgstr "Бұл сауалнама қолжетімді емес"
+
+msgid "Topo"
+msgstr "Топография"
+
+msgid "Type to search…"
+msgstr "Іздеу үшін теріңіз…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Тізімде жоқ — тек тікелей сілтеме арқылы көруге болады, индекстелмейді."
+
+msgid "Upload failed."
+msgstr "Жүктеп салу сәтсіз аяқталды."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Тек жұмыс кеңістігі — осы кеңістік мүшелері кіргеннен кейін бұл есепті көреді."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Шағымыңыз қабылданды. Оны адам қарап шығады."
+
+msgid "Zoom in"
+msgstr "Үлкейту"
+
+msgid "Zoom out"
+msgstr "Кішірейту"
+
+msgid "responses"
+msgstr "жауап"

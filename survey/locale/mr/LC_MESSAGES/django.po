@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "काढा"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "स्थान {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "काढले: {item}"
+
+msgid "Answers"
+msgstr "उत्तरे"
+
+msgid "Average: {v}"
+msgstr "सरासरी: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "सेलचा आकार: {m} मी"
+
+msgid "Data as of"
+msgstr "डेटा या तारखेनुसार"
+
+msgid "File is too large."
+msgstr "फाइल खूप मोठी आहे."
+
+msgid "Incorrect password"
+msgstr "चुकीचा पासवर्ड"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ते अजून प्रकाशित झालेले नसेल, किंवा बंद केले किंवा काढून टाकले गेले असेल. तुम्हाला आयोजकाकडून लिंक मिळाली असल्यास त्यांच्याकडे चौकशी करा."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "ते %(when)s (%(zone)s) रोजी सुरू होईल."
+
+msgid "Layers"
+msgstr "स्तर"
+
+msgid "Link copied!"
+msgstr "लिंक कॉपी केली!"
+
+msgid "Locate me"
+msgstr "माझे स्थान शोधा"
+
+msgid "No results to show yet."
+msgstr "दाखवण्यासाठी अजून कोणतेही निकाल नाहीत."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "कागद A"
+
+msgid "Paper B"
+msgstr "कागद B"
+
+msgid "Please add a file."
+msgstr "कृपया एक फाइल जोडा."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "पूर्वावलोकन — हे पान फक्त या अहवालाचे संपादक पाहतात."
+
+msgid "Remove file"
+msgstr "फाइल काढा"
+
+msgid "Report this page"
+msgstr "या पानाची तक्रार करा"
+
+msgid "Respondents: {n}"
+msgstr "उत्तरदाते: {n}"
+
+msgid "Satellite"
+msgstr "उपग्रह"
+
+msgid "See the results"
+msgstr "निकाल पहा"
+
+msgid "Share this survey"
+msgstr "हे सर्वेक्षण शेअर करा"
+
+msgid "Streets"
+msgstr "रस्ते"
+
+msgid "Survey opens soon"
+msgstr "सर्वेक्षण लवकरच सुरू होईल"
+
+msgid "Survey results"
+msgstr "सर्वेक्षणाचे निकाल"
+
+msgid "Survey unavailable"
+msgstr "सर्वेक्षण उपलब्ध नाही"
+
+msgid "Take the survey"
+msgstr "सर्वेक्षणात सहभागी व्हा"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” मध्ये काय चुकीचे आहे ते आम्हाला सांगा. प्रत्येक तक्रार एक व्यक्ती तपासते."
+
+msgid "Thank you"
+msgstr "धन्यवाद"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "सर्वेक्षणाच्या मालकाने हा स्नॅपशॉट रीफ्रेश करणे आवश्यक आहे."
+
+msgid "This survey is not open yet."
+msgstr "हे सर्वेक्षण अद्याप सुरू झालेले नाही."
+
+msgid "This survey isn’t available"
+msgstr "हे सर्वेक्षण उपलब्ध नाही"
+
+msgid "Topo"
+msgstr "भूरचना"
+
+msgid "Type to search…"
+msgstr "शोधण्यासाठी टाइप करा…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "सूचीबद्ध नाही — केवळ थेट लिंकद्वारे पाहता येते, अनुक्रमित केलेले नाही."
+
+msgid "Upload failed."
+msgstr "अपलोड अयशस्वी झाले."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "फक्त वर्कस्पेस — या वर्कस्पेसचे सदस्य साइन इन केल्यानंतर हा अहवाल पाहतात."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "तुमची तक्रार मिळाली आहे. एक व्यक्ती ती तपासेल."
+
+msgid "Zoom in"
+msgstr "झूम इन करा"
+
+msgid "Zoom out"
+msgstr "झूम आउट करा"
+
+msgid "responses"
+msgstr "प्रतिसाद"

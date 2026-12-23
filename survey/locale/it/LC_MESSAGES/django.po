@@ -15855,3 +15855,45 @@ msgstr "Hai una gara o un capitolato? Inviacelo e costruiamo la tua demo, gratis
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Invia la tua gara"
+
+msgid "Average: {v}"
+msgstr "Media: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Dimensione cella: {m} m"
+
+msgid "File is too large."
+msgstr "Il file è troppo grande."
+
+msgid "Incorrect password"
+msgstr "Password errata"
+
+msgid "Link copied!"
+msgstr "Link copiato!"
+
+msgid "Locate me"
+msgstr "Trova la mia posizione"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Aggiungi un file."
+
+msgid "Respondents: {n}"
+msgstr "Partecipanti: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Dicci cosa non va in “%(name)s”. Ogni segnalazione viene esaminata da una persona."
+
+msgid "Thank you"
+msgstr "Grazie"
+
+msgid "Type to search…"
+msgstr "Digita per cercare…"
+
+msgid "Upload failed."
+msgstr "Caricamento non riuscito."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "La tua segnalazione è stata ricevuta. Una persona la esaminerà."

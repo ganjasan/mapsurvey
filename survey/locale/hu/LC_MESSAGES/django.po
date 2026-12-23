@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Eltávolítás"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "{n}. hely: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Eltávolítva: {item}"
+
+msgid "Answers"
+msgstr "Válaszok"
+
+msgid "Average: {v}"
+msgstr "Átlag: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Cellaméret: {m} m"
+
+msgid "Data as of"
+msgstr "Adatok állapota:"
+
+msgid "File is too large."
+msgstr "A fájl túl nagy."
+
+msgid "Incorrect password"
+msgstr "Helytelen jelszó"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Lehet, hogy még nem tették közzé, vagy lezárták, illetve eltávolították. Ha egy szervezőtől kapta a linket, érdeklődjön nála."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Megnyílik: %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Rétegek"
+
+msgid "Link copied!"
+msgstr "Link másolva!"
+
+msgid "Locate me"
+msgstr "Saját hely"
+
+msgid "No results to show yet."
+msgstr "Még nincs megjeleníthető eredmény."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papír A"
+
+msgid "Paper B"
+msgstr "Papír B"
+
+msgid "Please add a file."
+msgstr "Kérjük, adjon hozzá egy fájlt."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Előnézet — ezt az oldalt csak a jelentés szerkesztői látják."
+
+msgid "Remove file"
+msgstr "Fájl eltávolítása"
+
+msgid "Report this page"
+msgstr "Oldal jelentése"
+
+msgid "Respondents: {n}"
+msgstr "Válaszadók: {n}"
+
+msgid "Satellite"
+msgstr "Műhold"
+
+msgid "See the results"
+msgstr "Eredmények megtekintése"
+
+msgid "Share this survey"
+msgstr "Kérdőív megosztása"
+
+msgid "Streets"
+msgstr "Utcák"
+
+msgid "Survey opens soon"
+msgstr "A felmérés hamarosan megnyílik"
+
+msgid "Survey results"
+msgstr "A kérdőív eredményei"
+
+msgid "Survey unavailable"
+msgstr "A kérdőív nem érhető el"
+
+msgid "Take the survey"
+msgstr "Kérdőív kitöltése"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Írja meg, mi a probléma ezzel: „%(name)s”. Minden bejelentést egy ember tekint át."
+
+msgid "Thank you"
+msgstr "Köszönjük"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Ezt a pillanatképet a kérdőív tulajdonosának frissítenie kell."
+
+msgid "This survey is not open yet."
+msgstr "Ez a felmérés még nem nyílt meg."
+
+msgid "This survey isn’t available"
+msgstr "Ez a kérdőív nem érhető el"
+
+msgid "Topo"
+msgstr "Domborzat"
+
+msgid "Type to search…"
+msgstr "Gépeljen a kereséshez…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Nem listázott — csak közvetlen linkkel érhető el, nincs indexelve."
+
+msgid "Upload failed."
+msgstr "A feltöltés sikertelen."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Csak munkaterület — a munkaterület tagjai bejelentkezés után látják ezt a jelentést."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Bejelentését megkaptuk. Egy ember meg fogja vizsgálni."
+
+msgid "Zoom in"
+msgstr "Nagyítás"
+
+msgid "Zoom out"
+msgstr "Kicsinyítés"
+
+msgid "responses"
+msgstr "válasz"

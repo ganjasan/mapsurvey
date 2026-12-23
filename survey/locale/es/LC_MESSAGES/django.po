@@ -15873,3 +15873,45 @@ msgstr "¿Tiene una licitación o un pliego de condiciones? Envíenoslo y constr
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Enviar su licitación"
+
+msgid "Average: {v}"
+msgstr "Promedio: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Tamaño de celda: {m} m"
+
+msgid "File is too large."
+msgstr "El archivo es demasiado grande."
+
+msgid "Incorrect password"
+msgstr "Contraseña incorrecta"
+
+msgid "Link copied!"
+msgstr "¡Enlace copiado!"
+
+msgid "Locate me"
+msgstr "Mostrar mi ubicación"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Añade un archivo."
+
+msgid "Respondents: {n}"
+msgstr "Participantes: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Cuéntanos qué problema tiene «%(name)s». Una persona revisa cada denuncia."
+
+msgid "Thank you"
+msgstr "Gracias"
+
+msgid "Type to search…"
+msgstr "Escribe para buscar…"
+
+msgid "Upload failed."
+msgstr "Error al subir el archivo."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Hemos recibido tu denuncia. Una persona la revisará."

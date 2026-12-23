@@ -15789,3 +15789,45 @@ msgstr "Punya dokumen tender atau RFP? Kirimkan kepada kami dan kami buatkan dem
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Kirim dokumen tender"
+
+msgid "Average: {v}"
+msgstr "Rata-rata: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Ukuran sel: {m} m"
+
+msgid "File is too large."
+msgstr "File terlalu besar."
+
+msgid "Incorrect password"
+msgstr "Kata sandi salah"
+
+msgid "Link copied!"
+msgstr "Tautan disalin!"
+
+msgid "Locate me"
+msgstr "Temukan lokasi saya"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Silakan tambahkan file."
+
+msgid "Respondents: {n}"
+msgstr "Responden: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Beri tahu kami apa yang salah dengan “%(name)s”. Setiap laporan ditinjau oleh manusia."
+
+msgid "Thank you"
+msgstr "Terima kasih"
+
+msgid "Type to search…"
+msgstr "Ketik untuk mencari…"
+
+msgid "Upload failed."
+msgstr "Unggahan gagal."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Laporan Anda telah diterima. Seseorang akan meninjaunya."

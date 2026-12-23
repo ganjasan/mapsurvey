@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Ondoa"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Nafasi {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Imeondolewa: {item}"
+
+msgid "Answers"
+msgstr "Majibu"
+
+msgid "Average: {v}"
+msgstr "Wastani: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Ukubwa wa seli: {m} m"
+
+msgid "Data as of"
+msgstr "Data hadi"
+
+msgid "File is too large."
+msgstr "Faili ni kubwa mno."
+
+msgid "Incorrect password"
+msgstr "Nenosiri si sahihi"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Huenda bado haijachapishwa, au imefungwa au imeondolewa. Ikiwa una kiungo kutoka kwa mratibu, wasiliana naye."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Utafunguliwa tarehe %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Tabaka"
+
+msgid "Link copied!"
+msgstr "Kiungo kimenakiliwa!"
+
+msgid "Locate me"
+msgstr "Nionyeshe nilipo"
+
+msgid "No results to show yet."
+msgstr "Bado hakuna matokeo ya kuonyesha."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Karatasi A"
+
+msgid "Paper B"
+msgstr "Karatasi B"
+
+msgid "Please add a file."
+msgstr "Tafadhali ongeza faili."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Onyesho la awali — wahariri wa ripoti hii pekee ndio wanaona ukurasa huu."
+
+msgid "Remove file"
+msgstr "Ondoa faili"
+
+msgid "Report this page"
+msgstr "Ripoti ukurasa huu"
+
+msgid "Respondents: {n}"
+msgstr "Wahojiwa: {n}"
+
+msgid "Satellite"
+msgstr "Setilaiti"
+
+msgid "See the results"
+msgstr "Tazama matokeo"
+
+msgid "Share this survey"
+msgstr "Shiriki utafiti huu"
+
+msgid "Streets"
+msgstr "Mitaa"
+
+msgid "Survey opens soon"
+msgstr "Utafiti utafunguliwa hivi karibuni"
+
+msgid "Survey results"
+msgstr "Matokeo ya utafiti"
+
+msgid "Survey unavailable"
+msgstr "Utafiti haupatikani"
+
+msgid "Take the survey"
+msgstr "Shiriki katika utafiti"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Tuambie kuna tatizo gani na “%(name)s”. Mtu hukagua kila ripoti."
+
+msgid "Thank you"
+msgstr "Asante"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Picha hii ya data inahitaji kusasishwa na mmiliki wa utafiti."
+
+msgid "This survey is not open yet."
+msgstr "Utafiti huu bado haujafunguliwa."
+
+msgid "This survey isn’t available"
+msgstr "Utafiti huu haupatikani kwa sasa"
+
+msgid "Topo"
+msgstr "Topografia"
+
+msgid "Type to search…"
+msgstr "Andika ili kutafuta…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Haijaorodheshwa — inaonekana kupitia kiungo cha moja kwa moja tu, haijaorodheshwa kwenye injini za utafutaji."
+
+msgid "Upload failed."
+msgstr "Kupakia kumeshindikana."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Eneo la kazi pekee — wanachama wa eneo hili la kazi wanaona ripoti hii baada ya kuingia."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Ripoti yako imepokelewa. Mtu ataiangalia."
+
+msgid "Zoom in"
+msgstr "Kuza"
+
+msgid "Zoom out"
+msgstr "Punguza"
+
+msgid "responses"
+msgstr "majibu yaliyowasilishwa"

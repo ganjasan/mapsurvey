@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "제거"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "{n}위: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "제거됨: {item}"
+
+msgid "Answers"
+msgstr "답변"
+
+msgid "Average: {v}"
+msgstr "평균: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "셀 크기: {m} m"
+
+msgid "Data as of"
+msgstr "데이터 기준 시점"
+
+msgid "File is too large."
+msgstr "파일이 너무 큽니다."
+
+msgid "Incorrect password"
+msgstr "비밀번호가 올바르지 않습니다"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "아직 게시되지 않았거나 종료 또는 삭제되었을 수 있습니다. 주최자에게 받은 링크라면 주최자에게 문의하세요."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "%(when)s (%(zone)s)에 시작됩니다."
+
+msgid "Layers"
+msgstr "레이어"
+
+msgid "Link copied!"
+msgstr "링크가 복사되었습니다!"
+
+msgid "Locate me"
+msgstr "내 위치 찾기"
+
+msgid "No results to show yet."
+msgstr "아직 표시할 결과가 없습니다."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "종이 A"
+
+msgid "Paper B"
+msgstr "종이 B"
+
+msgid "Please add a file."
+msgstr "파일을 추가하세요."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "미리보기 — 이 보고서의 편집자만 이 페이지를 볼 수 있습니다."
+
+msgid "Remove file"
+msgstr "파일 제거"
+
+msgid "Report this page"
+msgstr "이 페이지 신고"
+
+msgid "Respondents: {n}"
+msgstr "응답자: {n}"
+
+msgid "Satellite"
+msgstr "위성"
+
+msgid "See the results"
+msgstr "결과 보기"
+
+msgid "Share this survey"
+msgstr "이 설문 공유하기"
+
+msgid "Streets"
+msgstr "거리"
+
+msgid "Survey opens soon"
+msgstr "설문이 곧 시작됩니다"
+
+msgid "Survey results"
+msgstr "설문 결과"
+
+msgid "Survey unavailable"
+msgstr "설문을 사용할 수 없음"
+
+msgid "Take the survey"
+msgstr "설문 참여하기"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s”에 어떤 문제가 있는지 알려 주세요. 모든 신고는 사람이 직접 검토합니다."
+
+msgid "Thank you"
+msgstr "감사합니다"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "설문 소유자가 이 스냅샷을 새로 고쳐야 합니다."
+
+msgid "This survey is not open yet."
+msgstr "이 설문은 아직 시작되지 않았습니다."
+
+msgid "This survey isn’t available"
+msgstr "이 설문은 사용할 수 없습니다"
+
+msgid "Topo"
+msgstr "지형"
+
+msgid "Type to search…"
+msgstr "입력하여 검색…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "비공개 목록 — 직접 링크로만 볼 수 있으며 검색에 노출되지 않습니다."
+
+msgid "Upload failed."
+msgstr "업로드에 실패했습니다."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "워크스페이스 전용 — 이 워크스페이스의 구성원은 로그인한 후 이 보고서를 볼 수 있습니다."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "신고가 접수되었습니다. 담당자가 직접 확인합니다."
+
+msgid "Zoom in"
+msgstr "확대"
+
+msgid "Zoom out"
+msgstr "축소"
+
+msgid "responses"
+msgstr "응답 수"

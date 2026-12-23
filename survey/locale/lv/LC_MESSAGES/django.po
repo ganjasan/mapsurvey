@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Noņemt"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1423,3 +1423,129 @@ msgstr "Vieta {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Noņemts: {item}"
+
+msgid "Answers"
+msgstr "Atbildes"
+
+msgid "Average: {v}"
+msgstr "Vidēji: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Šūnas izmērs: {m} m"
+
+msgid "Data as of"
+msgstr "Dati uz"
+
+msgid "File is too large."
+msgstr "Fails ir pārāk liels."
+
+msgid "Incorrect password"
+msgstr "Nepareiza parole"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Iespējams, tā vēl nav publicēta vai ir slēgta vai noņemta. Ja saiti saņēmāt no organizatora, sazinieties ar viņu."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Tā tiks atvērta %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Slāņi"
+
+msgid "Link copied!"
+msgstr "Saite nokopēta!"
+
+msgid "Locate me"
+msgstr "Noteikt manu atrašanās vietu"
+
+msgid "No results to show yet."
+msgstr "Pagaidām nav rezultātu, ko parādīt."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papīrs A"
+
+msgid "Paper B"
+msgstr "Papīrs B"
+
+msgid "Please add a file."
+msgstr "Lūdzu, pievienojiet failu."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Priekšskatījums — šo lapu redz tikai šī pārskata redaktori."
+
+msgid "Remove file"
+msgstr "Noņemt failu"
+
+msgid "Report this page"
+msgstr "Ziņot par šo lapu"
+
+msgid "Respondents: {n}"
+msgstr "Respondenti: {n}"
+
+msgid "Satellite"
+msgstr "Satelīts"
+
+msgid "See the results"
+msgstr "Skatīt rezultātus"
+
+msgid "Share this survey"
+msgstr "Kopīgot šo aptauju"
+
+msgid "Streets"
+msgstr "Ielas"
+
+msgid "Survey opens soon"
+msgstr "Aptauja drīzumā tiks atvērta"
+
+msgid "Survey results"
+msgstr "Aptaujas rezultāti"
+
+msgid "Survey unavailable"
+msgstr "Aptauja nav pieejama"
+
+msgid "Take the survey"
+msgstr "Aizpildīt aptauju"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Pastāstiet, kas nav kārtībā ar “%(name)s”. Katru ziņojumu pārskata cilvēks."
+
+msgid "Thank you"
+msgstr "Paldies"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Aptaujas īpašniekam ir jāatjauno šis momentuzņēmums."
+
+msgid "This survey is not open yet."
+msgstr "Šī aptauja vēl nav atvērta."
+
+msgid "This survey isn’t available"
+msgstr "Šī aptauja nav pieejama"
+
+msgid "Topo"
+msgstr "Topogrāfiskā"
+
+msgid "Type to search…"
+msgstr "Rakstiet, lai meklētu…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Nav publiski uzskaitīta — skatāma tikai ar tiešo saiti, netiek indeksēta."
+
+msgid "Upload failed."
+msgstr "Augšupielāde neizdevās."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Tikai darbvietai — šīs darbvietas dalībnieki redz šo pārskatu pēc pierakstīšanās."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Jūsu ziņojums ir saņemts. To izskatīs cilvēks."
+
+msgid "Zoom in"
+msgstr "Tuvināt"
+
+msgid "Zoom out"
+msgstr "Tālināt"
+
+msgid "responses"
+msgstr "atbilžu"

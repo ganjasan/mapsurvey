@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "அகற்று"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "இடம் {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "அகற்றப்பட்டது: {item}"
+
+msgid "Answers"
+msgstr "பதில்கள்"
+
+msgid "Average: {v}"
+msgstr "சராசரி: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "கட்ட அளவு: {m} மீ"
+
+msgid "Data as of"
+msgstr "தரவு தேதி"
+
+msgid "File is too large."
+msgstr "கோப்பு மிகப் பெரியது."
+
+msgid "Incorrect password"
+msgstr "தவறான கடவுச்சொல்"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "இது இன்னும் வெளியிடப்படாமல் இருக்கலாம், அல்லது மூடப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம். ஏற்பாட்டாளரிடமிருந்து இணைப்பு பெற்றிருந்தால், அவர்களிடம் கேட்கவும்."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "இது %(when)s (%(zone)s) அன்று திறக்கும்."
+
+msgid "Layers"
+msgstr "அடுக்குகள்"
+
+msgid "Link copied!"
+msgstr "இணைப்பு நகலெடுக்கப்பட்டது!"
+
+msgid "Locate me"
+msgstr "என் இருப்பிடம்"
+
+msgid "No results to show yet."
+msgstr "காட்ட இன்னும் முடிவுகள் இல்லை."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "காகிதம் A"
+
+msgid "Paper B"
+msgstr "காகிதம் B"
+
+msgid "Please add a file."
+msgstr "தயவுசெய்து ஒரு கோப்பைச் சேர்க்கவும்."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "முன்னோட்டம் — இந்த அறிக்கையின் தொகுப்பாளர்கள் மட்டுமே இந்தப் பக்கத்தைப் பார்க்கிறார்கள்."
+
+msgid "Remove file"
+msgstr "கோப்பை அகற்று"
+
+msgid "Report this page"
+msgstr "இந்தப் பக்கத்தைப் புகாரளிக்கவும்"
+
+msgid "Respondents: {n}"
+msgstr "பதிலளித்தவர்கள்: {n}"
+
+msgid "Satellite"
+msgstr "செயற்கைக்கோள்"
+
+msgid "See the results"
+msgstr "முடிவுகளைப் பார்"
+
+msgid "Share this survey"
+msgstr "இந்தக் கருத்துக்கணிப்பைப் பகிர்"
+
+msgid "Streets"
+msgstr "தெருக்கள்"
+
+msgid "Survey opens soon"
+msgstr "கணக்கெடுப்பு விரைவில் திறக்கும்"
+
+msgid "Survey results"
+msgstr "கருத்துக்கணிப்பு முடிவுகள்"
+
+msgid "Survey unavailable"
+msgstr "கருத்துக்கணிப்பு கிடைக்கவில்லை"
+
+msgid "Take the survey"
+msgstr "கருத்துக்கணிப்பில் பங்கேற்கவும்"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” இல் என்ன தவறு என்று எங்களிடம் கூறுங்கள். ஒவ்வொரு புகாரையும் ஒரு நபர் பரிசீலிக்கிறார்."
+
+msgid "Thank you"
+msgstr "நன்றி"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "இந்தத் தரவுப் படத்தைக் கருத்துக்கணிப்பின் உரிமையாளர் புதுப்பிக்க வேண்டும்."
+
+msgid "This survey is not open yet."
+msgstr "இந்தக் கணக்கெடுப்பு இன்னும் திறக்கப்படவில்லை."
+
+msgid "This survey isn’t available"
+msgstr "இந்தக் கருத்துக்கணிப்பு கிடைக்காது"
+
+msgid "Topo"
+msgstr "நிலப்பரப்பு"
+
+msgid "Type to search…"
+msgstr "தேட தட்டச்சு செய்யவும்…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "பட்டியலிடப்படாதது — நேரடி இணைப்பு மூலம் மட்டுமே பார்க்கலாம், அட்டவணைப்படுத்தப்படாது."
+
+msgid "Upload failed."
+msgstr "பதிவேற்றம் தோல்வியடைந்தது."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "பணியிடத்துக்கு மட்டும் — இந்தப் பணியிடத்தின் உறுப்பினர்கள் உள்நுழைந்த பின் இந்த அறிக்கையைப் பார்க்கலாம்."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "உங்கள் புகார் பெறப்பட்டது. ஒரு நபர் அதைப் பார்ப்பார்."
+
+msgid "Zoom in"
+msgstr "பெரிதாக்கு"
+
+msgid "Zoom out"
+msgstr "சிறிதாக்கு"
+
+msgid "responses"
+msgstr "பதில்கள் பெறப்பட்டன"

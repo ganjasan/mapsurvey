@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Gỡ bỏ"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "Hạng {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Đã bỏ: {item}"
+
+msgid "Answers"
+msgstr "Câu trả lời"
+
+msgid "Average: {v}"
+msgstr "Trung bình: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Kích thước ô: {m} m"
+
+msgid "Data as of"
+msgstr "Dữ liệu tính đến"
+
+msgid "File is too large."
+msgstr "Tệp quá lớn."
+
+msgid "Incorrect password"
+msgstr "Sai mật khẩu"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Khảo sát có thể chưa được công bố, hoặc đã đóng hay bị gỡ bỏ. Nếu bạn nhận được liên kết từ người tổ chức, hãy hỏi lại họ."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Khảo sát mở vào %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Lớp bản đồ"
+
+msgid "Link copied!"
+msgstr "Đã sao chép liên kết!"
+
+msgid "Locate me"
+msgstr "Định vị tôi"
+
+msgid "No results to show yet."
+msgstr "Chưa có kết quả để hiển thị."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Giấy A"
+
+msgid "Paper B"
+msgstr "Giấy B"
+
+msgid "Please add a file."
+msgstr "Vui lòng thêm một tệp."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Xem trước — chỉ biên tập viên của báo cáo này thấy trang này."
+
+msgid "Remove file"
+msgstr "Gỡ tệp"
+
+msgid "Report this page"
+msgstr "Báo cáo trang này"
+
+msgid "Respondents: {n}"
+msgstr "Người trả lời: {n}"
+
+msgid "Satellite"
+msgstr "Vệ tinh"
+
+msgid "See the results"
+msgstr "Xem kết quả"
+
+msgid "Share this survey"
+msgstr "Chia sẻ khảo sát này"
+
+msgid "Streets"
+msgstr "Đường phố"
+
+msgid "Survey opens soon"
+msgstr "Khảo sát sắp mở"
+
+msgid "Survey results"
+msgstr "Kết quả khảo sát"
+
+msgid "Survey unavailable"
+msgstr "Khảo sát không khả dụng"
+
+msgid "Take the survey"
+msgstr "Tham gia khảo sát"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Hãy cho chúng tôi biết “%(name)s” có vấn đề gì. Mọi báo cáo đều được người thật xem xét."
+
+msgid "Thank you"
+msgstr "Cảm ơn bạn"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Ảnh chụp dữ liệu này cần được chủ khảo sát làm mới."
+
+msgid "This survey is not open yet."
+msgstr "Khảo sát này chưa mở."
+
+msgid "This survey isn’t available"
+msgstr "Khảo sát này hiện không truy cập được"
+
+msgid "Topo"
+msgstr "Địa hình"
+
+msgid "Type to search…"
+msgstr "Nhập để tìm kiếm…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Không công khai — chỉ xem được qua liên kết trực tiếp, không được lập chỉ mục."
+
+msgid "Upload failed."
+msgstr "Tải lên thất bại."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Chỉ trong không gian làm việc — thành viên của không gian làm việc này xem báo cáo sau khi đăng nhập."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Chúng tôi đã nhận được báo cáo của bạn. Một người sẽ xem xét."
+
+msgid "Zoom in"
+msgstr "Phóng to"
+
+msgid "Zoom out"
+msgstr "Thu nhỏ"
+
+msgid "responses"
+msgstr "câu trả lời"

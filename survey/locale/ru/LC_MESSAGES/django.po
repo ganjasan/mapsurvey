@@ -213,15 +213,15 @@ msgstr "В архиве"
 
 #: survey/models.py:84
 msgid "Streets"
-msgstr ""
+msgstr "Улицы"
 
 #: survey/models.py:85
 msgid "Satellite"
-msgstr ""
+msgstr "Спутник"
 
 #: survey/models.py:86
 msgid "Topo"
-msgstr ""
+msgstr "Рельеф"
 
 #: survey/models.py:102
 msgid "Private"
@@ -722,7 +722,7 @@ msgstr ""
 
 #: survey/templates/404.html:65 survey/templates/survey_unavailable.html:20
 msgid "This survey isn’t available"
-msgstr ""
+msgstr "Этот опрос недоступен"
 
 #: survey/templates/404.html:66
 msgid ""
@@ -2328,7 +2328,7 @@ msgstr ""
 #: survey/templates/editor/partials/analytics_overview_pane.html:24
 #: survey/templates/public_results.html:83
 msgid "responses"
-msgstr ""
+msgstr "ответов"
 
 #: survey/templates/editor/partials/analytics_overview_pane.html:27
 msgid "completion"
@@ -2547,7 +2547,7 @@ msgstr ""
 
 #: survey/templates/editor/partials/analytics_question_stats.html:89
 msgid "Answers"
-msgstr ""
+msgstr "Ответы"
 
 #: survey/templates/editor/partials/analytics_question_stats.html:93
 msgid "Average"
@@ -3291,7 +3291,7 @@ msgstr ""
 
 #: survey/templates/editor/partials/thanks_panel.html:50
 msgid "Share this survey"
-msgstr ""
+msgstr "Поделиться опросом"
 
 #: survey/templates/editor/public_results.html:53
 msgid "Page"
@@ -4038,7 +4038,7 @@ msgstr ""
 
 #: survey/templates/file_upload.html:55
 msgid "Remove file"
-msgstr ""
+msgstr "Убрать файл"
 
 #: survey/templates/file_upload.html:70
 msgid "Take photo"
@@ -6031,27 +6031,27 @@ msgstr ""
 #: survey/templates/public_results.html:7
 #: survey/templates/public_results.html:77
 msgid "Survey results"
-msgstr ""
+msgstr "Результаты опроса"
 
 #: survey/templates/public_results.html:72
 msgid "Unlisted — viewable by direct link only, not indexed."
-msgstr ""
+msgstr "Не в списке — доступно только по прямой ссылке, не индексируется."
 
 #: survey/templates/public_results.html:86
 msgid "Take the survey"
-msgstr ""
+msgstr "Пройти опрос"
 
 #: survey/templates/public_results.html:90
 msgid "Data as of"
-msgstr ""
+msgstr "Данные на"
 
 #: survey/templates/public_results.html:95
 msgid "This snapshot needs to be refreshed by the survey owner."
-msgstr ""
+msgstr "Владельцу опроса нужно обновить этот снимок данных."
 
 #: survey/templates/public_results.html:97
 msgid "No results to show yet."
-msgstr ""
+msgstr "Результатов пока нет."
 
 #: survey/templates/public_results.html:111
 msgid "Small groups are masked to protect privacy."
@@ -6588,13 +6588,13 @@ msgstr "Посмотреть результаты"
 
 #: survey/templates/survey_unavailable.html:11
 msgid "Survey unavailable"
-msgstr ""
+msgstr "Опрос недоступен"
 
 #: survey/templates/survey_unavailable.html:21
 msgid ""
 "It may not be published yet, or it may have been closed or removed. If you "
 "have a link from an organizer, check with them."
-msgstr ""
+msgstr "Возможно, он ещё не опубликован, закрыт или удалён. Если вы получили ссылку от организатора, уточните у него."
 
 #: survey/templatetags/i18n_extras.py:17
 msgid "Start drawing"
@@ -11063,3 +11063,66 @@ msgstr "Рекомендация для каждого сценария, а за
 #: survey/templates/landing.html
 msgid "Open the comparison"
 msgstr "Открыть сравнение"
+
+msgid "Average: {v}"
+msgstr "Среднее: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Размер ячейки: {m} м"
+
+msgid "File is too large."
+msgstr "Файл слишком большой."
+
+msgid "Incorrect password"
+msgstr "Неверный пароль"
+
+msgid "Layers"
+msgstr "Слои"
+
+msgid "Link copied!"
+msgstr "Ссылка скопирована!"
+
+msgid "Locate me"
+msgstr "Моё местоположение"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Бумага A"
+
+msgid "Paper B"
+msgstr "Бумага B"
+
+msgid "Please add a file."
+msgstr "Пожалуйста, добавьте файл."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Предпросмотр — эту страницу видят только редакторы отчёта."
+
+msgid "Respondents: {n}"
+msgstr "Участников: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Расскажите, что не так с «%(name)s». Каждую жалобу проверяет человек."
+
+msgid "Thank you"
+msgstr "Спасибо"
+
+msgid "Type to search…"
+msgstr "Введите для поиска…"
+
+msgid "Upload failed."
+msgstr "Не удалось загрузить."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Только для рабочего пространства — участники этого пространства видят отчёт после входа."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Ваша жалоба получена. Её рассмотрит человек."
+
+msgid "Zoom in"
+msgstr "Приблизить"
+
+msgid "Zoom out"
+msgstr "Отдалить"

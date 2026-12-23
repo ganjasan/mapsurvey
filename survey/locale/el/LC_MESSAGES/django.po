@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Αφαίρεση"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1423,3 +1423,129 @@ msgstr "Θέση {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Αφαιρέθηκε: {item}"
+
+msgid "Answers"
+msgstr "Απαντήσεις"
+
+msgid "Average: {v}"
+msgstr "Μέσος όρος: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Μέγεθος κελιού: {m} m"
+
+msgid "Data as of"
+msgstr "Δεδομένα έως"
+
+msgid "File is too large."
+msgstr "Το αρχείο είναι πολύ μεγάλο."
+
+msgid "Incorrect password"
+msgstr "Λανθασμένος κωδικός πρόσβασης"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Ίσως δεν έχει δημοσιευτεί ακόμη ή έχει κλείσει ή αφαιρεθεί. Αν έχετε σύνδεσμο από διοργανωτή, επικοινωνήστε μαζί του."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Ανοίγει στις %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Επίπεδα"
+
+msgid "Link copied!"
+msgstr "Ο σύνδεσμος αντιγράφηκε!"
+
+msgid "Locate me"
+msgstr "Εντοπισμός θέσης μου"
+
+msgid "No results to show yet."
+msgstr "Δεν υπάρχουν ακόμη αποτελέσματα."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Χαρτί A"
+
+msgid "Paper B"
+msgstr "Χαρτί B"
+
+msgid "Please add a file."
+msgstr "Προσθέστε ένα αρχείο."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Προεπισκόπηση — μόνο οι συντάκτες αυτής της αναφοράς βλέπουν αυτή τη σελίδα."
+
+msgid "Remove file"
+msgstr "Αφαίρεση αρχείου"
+
+msgid "Report this page"
+msgstr "Αναφορά αυτής της σελίδας"
+
+msgid "Respondents: {n}"
+msgstr "Συμμετέχοντες: {n}"
+
+msgid "Satellite"
+msgstr "Δορυφόρος"
+
+msgid "See the results"
+msgstr "Δείτε τα αποτελέσματα"
+
+msgid "Share this survey"
+msgstr "Κοινοποίηση αυτής της έρευνας"
+
+msgid "Streets"
+msgstr "Οδοί"
+
+msgid "Survey opens soon"
+msgstr "Η έρευνα ανοίγει σύντομα"
+
+msgid "Survey results"
+msgstr "Αποτελέσματα έρευνας"
+
+msgid "Survey unavailable"
+msgstr "Μη διαθέσιμη έρευνα"
+
+msgid "Take the survey"
+msgstr "Συμμετοχή στην έρευνα"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Πείτε μας τι δεν πάει καλά με το «%(name)s». Κάθε αναφορά ελέγχεται από άνθρωπο."
+
+msgid "Thank you"
+msgstr "Ευχαριστούμε"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Αυτό το στιγμιότυπο πρέπει να ανανεωθεί από τον κάτοχο της έρευνας."
+
+msgid "This survey is not open yet."
+msgstr "Αυτή η έρευνα δεν είναι ακόμη ανοιχτή."
+
+msgid "This survey isn’t available"
+msgstr "Αυτή η έρευνα δεν είναι διαθέσιμη"
+
+msgid "Topo"
+msgstr "Τοπογραφικός"
+
+msgid "Type to search…"
+msgstr "Πληκτρολογήστε για αναζήτηση…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Μη καταχωρισμένη — προβάλλεται μόνο μέσω άμεσου συνδέσμου, χωρίς ευρετηρίαση."
+
+msgid "Upload failed."
+msgstr "Η μεταφόρτωση απέτυχε."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Μόνο για τον χώρο εργασίας — τα μέλη αυτού του χώρου εργασίας βλέπουν την αναφορά μετά τη σύνδεση."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Η αναφορά σας παραλήφθηκε. Θα την εξετάσει ένας άνθρωπος."
+
+msgid "Zoom in"
+msgstr "Μεγέθυνση"
+
+msgid "Zoom out"
+msgstr "Σμίκρυνση"
+
+msgid "responses"
+msgstr "υποβολές"

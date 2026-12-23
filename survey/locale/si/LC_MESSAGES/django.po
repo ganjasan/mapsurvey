@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "ඉවත් කරන්න"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "ස්ථානය {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "ඉවත් කළා: {item}"
+
+msgid "Answers"
+msgstr "පිළිතුරු"
+
+msgid "Average: {v}"
+msgstr "සාමාන්‍යය: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "කොටුවේ ප්‍රමාණය: මී. {m}"
+
+msgid "Data as of"
+msgstr "දත්ත දිනය"
+
+msgid "File is too large."
+msgstr "ගොනුව ඉතා විශාලය."
+
+msgid "Incorrect password"
+msgstr "මුරපදය වැරදියි"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "එය තවමත් ප්‍රකාශයට පත් කර නොතිබිය හැක, නැතහොත් වසා දමා හෝ ඉවත් කර තිබිය හැක. ඔබට සංවිධායකයෙකුගෙන් සබැඳියක් ලැබී ඇත්නම්, ඔවුන්ගෙන් විමසන්න."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "එය %(when)s (%(zone)s) දින විවෘත වේ."
+
+msgid "Layers"
+msgstr "ස්තර"
+
+msgid "Link copied!"
+msgstr "සබැඳිය පිටපත් කළා!"
+
+msgid "Locate me"
+msgstr "මගේ ස්ථානය"
+
+msgid "No results to show yet."
+msgstr "පෙන්වීමට තවමත් ප්‍රතිඵල නැත."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "කඩදාසි A"
+
+msgid "Paper B"
+msgstr "කඩදාසි B"
+
+msgid "Please add a file."
+msgstr "කරුණාකර ගොනුවක් එක් කරන්න."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "පෙරදසුන — මෙම පිටුව දකින්නේ මෙම වාර්තාවේ සංස්කාරකවරුන් පමණි."
+
+msgid "Remove file"
+msgstr "ගොනුව ඉවත් කරන්න"
+
+msgid "Report this page"
+msgstr "මෙම පිටුව වාර්තා කරන්න"
+
+msgid "Respondents: {n}"
+msgstr "ප්‍රතිචාරකයින්: {n}"
+
+msgid "Satellite"
+msgstr "චන්ද්‍රිකා"
+
+msgid "See the results"
+msgstr "ප්‍රතිඵල බලන්න"
+
+msgid "Share this survey"
+msgstr "මෙම සමීක්ෂණය බෙදාගන්න"
+
+msgid "Streets"
+msgstr "වීදි"
+
+msgid "Survey opens soon"
+msgstr "සමීක්ෂණය ඉක්මනින් විවෘත වේ"
+
+msgid "Survey results"
+msgstr "සමීක්ෂණ ප්‍රතිඵල"
+
+msgid "Survey unavailable"
+msgstr "සමීක්ෂණය නොමැත"
+
+msgid "Take the survey"
+msgstr "සමීක්ෂණයට සහභාගී වන්න"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” හි ඇති වරද අපට කියන්න. සෑම වාර්තාවක්ම මිනිසෙකු විසින් සමාලෝචනය කරයි."
+
+msgid "Thank you"
+msgstr "ස්තූතියි"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "මෙම දත්ත සටහන සමීක්ෂණයේ හිමිකරු විසින් යාවත්කාලීන කළ යුතුය."
+
+msgid "This survey is not open yet."
+msgstr "මෙම සමීක්ෂණය තවම විවෘත කර නැත."
+
+msgid "This survey isn’t available"
+msgstr "මෙම සමීක්ෂණය ලබා ගත නොහැක"
+
+msgid "Topo"
+msgstr "භූ ලක්ෂණ"
+
+msgid "Type to search…"
+msgstr "සෙවීමට ටයිප් කරන්න…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "ලැයිස්තුගත නොකළ — සෘජු සබැඳියෙන් පමණක් බැලිය හැක, සුචිගත නොකෙරේ."
+
+msgid "Upload failed."
+msgstr "උඩුගත කිරීම අසාර්ථක විය."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "වැඩබිම සඳහා පමණි — මෙම වැඩබිමේ සාමාජිකයින් පුරනය වූ පසු මෙම වාර්තාව දකිති."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "ඔබේ වාර්තාව ලැබුණි. මිනිසෙකු එය පරීක්ෂා කරනු ඇත."
+
+msgid "Zoom in"
+msgstr "විශාලනය කරන්න"
+
+msgid "Zoom out"
+msgstr "කුඩා කරන්න"
+
+msgid "responses"
+msgstr "ප්‍රතිචාර"

@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Ta bort"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Plats {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Borttaget: {item}"
+
+msgid "Answers"
+msgstr "Svar"
+
+msgid "Average: {v}"
+msgstr "Medelvärde: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Cellstorlek: {m} m"
+
+msgid "Data as of"
+msgstr "Data per"
+
+msgid "File is too large."
+msgstr "Filen är för stor."
+
+msgid "Incorrect password"
+msgstr "Fel lösenord"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Den kanske inte är publicerad än, eller så har den stängts eller tagits bort. Om du har fått en länk från en arrangör, kontakta dem."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Den öppnar %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Lager"
+
+msgid "Link copied!"
+msgstr "Länken har kopierats!"
+
+msgid "Locate me"
+msgstr "Hitta min position"
+
+msgid "No results to show yet."
+msgstr "Inga resultat att visa än."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papper A"
+
+msgid "Paper B"
+msgstr "Papper B"
+
+msgid "Please add a file."
+msgstr "Lägg till en fil."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Förhandsgranskning — bara redaktörer för den här rapporten ser den här sidan."
+
+msgid "Remove file"
+msgstr "Ta bort fil"
+
+msgid "Report this page"
+msgstr "Anmäl den här sidan"
+
+msgid "Respondents: {n}"
+msgstr "Svarande: {n}"
+
+msgid "Satellite"
+msgstr "Satellit"
+
+msgid "See the results"
+msgstr "Se resultaten"
+
+msgid "Share this survey"
+msgstr "Dela den här enkäten"
+
+msgid "Streets"
+msgstr "Gator"
+
+msgid "Survey opens soon"
+msgstr "Enkäten öppnar snart"
+
+msgid "Survey results"
+msgstr "Enkätresultat"
+
+msgid "Survey unavailable"
+msgstr "Enkäten är inte tillgänglig"
+
+msgid "Take the survey"
+msgstr "Svara på enkäten"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Berätta vad som är fel med ”%(name)s”. En person granskar varje anmälan."
+
+msgid "Thank you"
+msgstr "Tack"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Den här ögonblicksbilden behöver uppdateras av enkätens ägare."
+
+msgid "This survey is not open yet."
+msgstr "Den här enkäten är inte öppen än."
+
+msgid "This survey isn’t available"
+msgstr "Den här enkäten är inte tillgänglig"
+
+msgid "Topo"
+msgstr "Topografisk"
+
+msgid "Type to search…"
+msgstr "Skriv för att söka…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Olistad — kan bara visas via direktlänk, indexeras inte."
+
+msgid "Upload failed."
+msgstr "Uppladdningen misslyckades."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Endast arbetsyta — medlemmar i den här arbetsytan ser rapporten efter inloggning."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Din anmälan har tagits emot. En person kommer att titta på den."
+
+msgid "Zoom in"
+msgstr "Zooma in"
+
+msgid "Zoom out"
+msgstr "Zooma ut"
+
+msgid "responses"
+msgstr "svar"

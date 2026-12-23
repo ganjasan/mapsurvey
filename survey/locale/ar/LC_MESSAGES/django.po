@@ -683,7 +683,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "إزالة"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -862,15 +862,15 @@ msgstr ""
 
 #: survey/templates/survey_closed.html:4
 msgid "Survey Closed"
-msgstr ""
+msgstr "الاستبيان مغلق"
 
 #: survey/templates/survey_closed.html:10
 msgid "This survey is no longer accepting responses."
-msgstr ""
+msgstr "لم يعد هذا الاستبيان يقبل ردودًا."
 
 #: survey/templates/survey_closed.html:11
 msgid "Back to Home"
-msgstr ""
+msgstr "العودة إلى الصفحة الرئيسية"
 
 #: survey/templates/survey_header.html:21
 msgid "Start"
@@ -906,19 +906,19 @@ msgstr "اختر لغتك"
 
 #: survey/templates/survey_password.html:4
 msgid "Password Required"
-msgstr ""
+msgstr "كلمة المرور مطلوبة"
 
 #: survey/templates/survey_password.html:13
 msgid "This survey requires a password to access."
-msgstr ""
+msgstr "يتطلب الوصول إلى هذا الاستبيان كلمة مرور."
 
 #: survey/templates/survey_password.html:23
 msgid "Enter password"
-msgstr ""
+msgstr "أدخل كلمة المرور"
 
 #: survey/templates/survey_password.html:25
 msgid "Continue"
-msgstr ""
+msgstr "متابعة"
 
 #: survey/templates/survey_thanks.html:21
 msgid "Thank you!"
@@ -1425,3 +1425,129 @@ msgstr "المرتبة {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "أُزيل: {item}"
+
+msgid "Answers"
+msgstr "الإجابات"
+
+msgid "Average: {v}"
+msgstr "المتوسط: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "حجم الخلية: {m} م"
+
+msgid "Data as of"
+msgstr "البيانات حتى تاريخ"
+
+msgid "File is too large."
+msgstr "الملف كبير جدًا."
+
+msgid "Incorrect password"
+msgstr "كلمة المرور غير صحيحة"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ربما لم يُنشر بعد، أو ربما أُغلق أو أُزيل. إذا كان لديك رابط من أحد المنظمين، فتواصل معهم."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "يُفتح في %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "الطبقات"
+
+msgid "Link copied!"
+msgstr "تم نسخ الرابط!"
+
+msgid "Locate me"
+msgstr "حدد موقعي"
+
+msgid "No results to show yet."
+msgstr "لا توجد نتائج لعرضها بعد."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "ورقي A"
+
+msgid "Paper B"
+msgstr "ورقي B"
+
+msgid "Please add a file."
+msgstr "يرجى إضافة ملف."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "معاينة — لا يرى هذه الصفحة إلا محررو هذا التقرير."
+
+msgid "Remove file"
+msgstr "إزالة الملف"
+
+msgid "Report this page"
+msgstr "الإبلاغ عن هذه الصفحة"
+
+msgid "Respondents: {n}"
+msgstr "المشاركون: {n}"
+
+msgid "Satellite"
+msgstr "قمر صناعي"
+
+msgid "See the results"
+msgstr "عرض النتائج"
+
+msgid "Share this survey"
+msgstr "شارك هذا الاستبيان"
+
+msgid "Streets"
+msgstr "شوارع"
+
+msgid "Survey opens soon"
+msgstr "سيُفتح الاستبيان قريبًا"
+
+msgid "Survey results"
+msgstr "نتائج الاستبيان"
+
+msgid "Survey unavailable"
+msgstr "الاستبيان غير متاح"
+
+msgid "Take the survey"
+msgstr "شارك في الاستبيان"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "أخبرنا بما هو خاطئ في “%(name)s”. يراجع شخص حقيقي كل بلاغ."
+
+msgid "Thank you"
+msgstr "شكرًا لك"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "يجب على مالك الاستبيان تحديث هذه اللقطة."
+
+msgid "This survey is not open yet."
+msgstr "هذا الاستبيان غير مفتوح بعد."
+
+msgid "This survey isn’t available"
+msgstr "هذا الاستبيان غير متوفر"
+
+msgid "Topo"
+msgstr "طبوغرافية"
+
+msgid "Type to search…"
+msgstr "اكتب للبحث…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "غير مُدرج — يمكن عرضه عبر الرابط المباشر فقط، ولا تتم فهرسته."
+
+msgid "Upload failed."
+msgstr "فشل الرفع."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "مساحة العمل فقط — يرى أعضاء مساحة العمل هذه التقرير بعد تسجيل الدخول."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "تم استلام بلاغك. سيطّلع عليه شخص حقيقي."
+
+msgid "Zoom in"
+msgstr "تكبير"
+
+msgid "Zoom out"
+msgstr "تصغير"
+
+msgid "responses"
+msgstr "ردود"

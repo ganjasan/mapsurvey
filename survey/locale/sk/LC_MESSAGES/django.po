@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Odstrániť"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1424,3 +1424,129 @@ msgstr "Miesto {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Odstránené: {item}"
+
+msgid "Answers"
+msgstr "Odpovede"
+
+msgid "Average: {v}"
+msgstr "Priemer: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Veľkosť bunky: {m} m"
+
+msgid "Data as of"
+msgstr "Údaje k"
+
+msgid "File is too large."
+msgstr "Súbor je príliš veľký."
+
+msgid "Incorrect password"
+msgstr "Nesprávne heslo"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Možno ešte nebol zverejnený alebo bol uzavretý či odstránený. Ak máte odkaz od organizátora, overte si to u neho."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Otvorí sa %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Vrstvy"
+
+msgid "Link copied!"
+msgstr "Odkaz skopírovaný!"
+
+msgid "Locate me"
+msgstr "Moja poloha"
+
+msgid "No results to show yet."
+msgstr "Zatiaľ nie sú žiadne výsledky."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papier A"
+
+msgid "Paper B"
+msgstr "Papier B"
+
+msgid "Please add a file."
+msgstr "Pridajte, prosím, súbor."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Ukážka — túto stránku vidia len editori tejto správy."
+
+msgid "Remove file"
+msgstr "Odstrániť súbor"
+
+msgid "Report this page"
+msgstr "Nahlásiť túto stránku"
+
+msgid "Respondents: {n}"
+msgstr "Respondenti: {n}"
+
+msgid "Satellite"
+msgstr "Satelit"
+
+msgid "See the results"
+msgstr "Pozrieť výsledky"
+
+msgid "Share this survey"
+msgstr "Zdieľať tento prieskum"
+
+msgid "Streets"
+msgstr "Ulice"
+
+msgid "Survey opens soon"
+msgstr "Prieskum sa čoskoro otvorí"
+
+msgid "Survey results"
+msgstr "Výsledky prieskumu"
+
+msgid "Survey unavailable"
+msgstr "Prieskum nie je k dispozícii"
+
+msgid "Take the survey"
+msgstr "Vyplniť prieskum"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Povedzte nám, čo je zlé na „%(name)s“. Každé hlásenie posúdi človek."
+
+msgid "Thank you"
+msgstr "Ďakujeme"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Tento snímok musí aktualizovať vlastník prieskumu."
+
+msgid "This survey is not open yet."
+msgstr "Tento prieskum ešte nie je otvorený."
+
+msgid "This survey isn’t available"
+msgstr "Tento prieskum nie je dostupný"
+
+msgid "Topo"
+msgstr "Topografická"
+
+msgid "Type to search…"
+msgstr "Začnite písať na vyhľadávanie…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Neuvedené — dostupné len cez priamy odkaz, neindexované."
+
+msgid "Upload failed."
+msgstr "Nahrávanie zlyhalo."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Len pracovný priestor — členovia tohto pracovného priestoru vidia túto správu po prihlásení."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Vaše hlásenie sme prijali. Pozrie sa naň človek."
+
+msgid "Zoom in"
+msgstr "Priblížiť"
+
+msgid "Zoom out"
+msgstr "Oddialiť"
+
+msgid "responses"
+msgstr "odpovedí"

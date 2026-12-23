@@ -16,13 +16,14 @@ from dataclasses import dataclass
 
 from django.conf import settings
 
-from .models import (MAPBOX_ATTRIBUTION, PRESET_BASEMAP_KEYS, STYLE_KEY_PREFIX, MapStyle,
+from .models import (BASEMAP_CHOICES, MAPBOX_ATTRIBUTION, PRESET_BASEMAP_KEYS, STYLE_KEY_PREFIX, MapStyle,
                      MapStyleVersion, SurveyHeader, SurveySection)
 
 ESRI_WORLD_IMAGERY_URL = ('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/'
                           'MapServer/tile/{z}/{y}/{x}')
 ESRI_ATTRIBUTION = '&copy; Esri'
 FALLBACK_KEY = 'streets'
+_PRESET_LABELS = dict(BASEMAP_CHOICES)
 
 
 @dataclass(frozen=True)
@@ -121,8 +122,17 @@ def available_for(org, pins=None):
 
 
 def table_for(org, pins=None):
-    """`{key: leaflet entry}` for the templates, in picker order."""
-    return {b.key: b.leaflet() for b in available_for(org, pins)}
+    """`{key: leaflet entry}` for the templates, in picker order.
+
+    A preset's name is the translated `BASEMAP_CHOICES` label in the active language
+    (the respondent's on a survey page), not the English name of its seeded row."""
+    table = {}
+    for b in available_for(org, pins):
+        entry = b.leaflet()
+        if b.kind == 'preset' and b.key in _PRESET_LABELS:
+            entry['name'] = str(_PRESET_LABELS[b.key])
+        table[b.key] = entry
+    return table
 
 
 def choices_for(org):

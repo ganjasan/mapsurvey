@@ -101,6 +101,14 @@
   <script id="blocks-data" type="application/json">{{ blocks_json|safe }}</script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/leaflet@1.4.0/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script>
+    window.PR_I18N = {
+      answers: '{% filter escapejs %}{% trans "Answers" %}{% endfilter %}',
+      respondents: '{% filter escapejs %}{% trans "Respondents: {n}" %}{% endfilter %}',
+      cellSize: '{% filter escapejs %}{% trans "Cell size: {m} m" %}{% endfilter %}',
+      average: '{% filter escapejs %}{% trans "Average: {v}" %}{% endfilter %}'
+    };
+  </script>
   <script src="{% static 'js/public_results_render.js' %}"></script>
   <script>
   (function(){
