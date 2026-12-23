@@ -1,0 +1,3 @@
+{% load i18n_extras %}{% comment %}Arabic-script and Hebrew fonts, linked only on a right-to-left page (#865);
+rtl.css names them after DM Sans. `lang` defaults to the active language.{% endcomment %}{% text_dir lang as page_dir %}{% if page_dir == 'rtl' %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap">{% endif %}

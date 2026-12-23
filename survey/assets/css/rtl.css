@@ -1,0 +1,82 @@
+/* Right-to-left respondent pages (change respondent-rtl, #865).
+
+   <html dir> comes from respondent_language.text_direction(); this file only
+   holds what logical properties in main.css cannot express: Bootstrap 4's
+   physical defaults, and the map, which keeps its left-to-right layout. */
+
+/* The document keeps a left-to-right scroll origin; what is inside <body> is
+   right-to-left. The viewport takes its direction from <body>, and a
+   right-to-left viewport scrolls toward the left: the panel sliding off the
+   left edge would become scrollable overflow, a horizontal scrollbar under the
+   map with the page shifted by the panel's width. `dir` on <html> still tells
+   assistive technology and the browser the language's direction.
+   Bootstrap 4 reboot sets `body { text-align: left }`; the children override it. */
+html[dir="rtl"] body {
+  direction: ltr;
+}
+html[dir="rtl"] body > :not(#map) {
+  direction: rtl;
+  text-align: right;
+}
+
+/* DM Sans has no Arabic or Hebrew: without a named fallback each device picks
+   its own, often thin and small next to the Latin. The Noto families are
+   linked only on right-to-left pages (the three respondent bases). DM Sans
+   stays first, so Latin words — brand names, numbers — keep their look. */
+html[lang|="ar"] body,
+html[lang|="fa"] body,
+html[lang|="ur"] body {
+  font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+html[lang|="he"] body {
+  font-family: 'DM Sans', 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
+}
+
+/* Bootstrap 4 spacing utilities are physical; an icon before a label keeps its
+   gap on the side that faces the label. */
+html[dir="rtl"] .mr-1 { margin-right: 0 !important; margin-left: .25rem !important; }
+html[dir="rtl"] .mr-2 { margin-right: 0 !important; margin-left: .5rem !important; }
+html[dir="rtl"] .mr-3 { margin-right: 0 !important; margin-left: 1rem !important; }
+html[dir="rtl"] .ml-1 { margin-left: 0 !important; margin-right: .25rem !important; }
+html[dir="rtl"] .ml-2 { margin-left: 0 !important; margin-right: .5rem !important; }
+html[dir="rtl"] .ml-3 { margin-left: 0 !important; margin-right: 1rem !important; }
+
+/* Text arrows (→) are not mirrored by the bidi algorithm; one that means
+   "onward" points along the line. */
+html[dir="rtl"] .dir-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* The panel's close arrow sits in the top-right corner whatever the language;
+   a title that now starts on the right keeps clear of it. The form layout has
+   no arrow. */
+html[dir="rtl"] body:not(.survey-form-layout) #info_page .header {
+  padding-right: 56px;
+}
+
+/* Map controls take the mirrored corners (mapCorner), and the panel the
+   mirrored side (SurveySection.effective_panel_side), so main.css's panel-right
+   rules already move the corner next to the panel. The one corner they never
+   needed: bottom-left (zoom and "Locate me" here) beside a panel on the left. */
+@media only screen and (min-width: 769px) {
+  html[dir="rtl"] body:not(.panel-right) .leaflet-bottom.leaflet-left {
+    left: var(--panel-w, 420px);
+    transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  html[dir="rtl"] body.sidebar-hidden:not(.panel-right) .leaflet-bottom.leaflet-left {
+    left: 0;
+  }
+}
+
+/* The map stays left-to-right (it inherits <body>'s ltr above): Leaflet
+   positions its controls, attribution and pop-up tips physically. What a
+   respondent reads inside the map (pop-up questions, drawing hints) follows
+   the page. */
+html[dir="rtl"] #map .map-search,
+html[dir="rtl"] #map .leaflet-popup-content,
+html[dir="rtl"] #map .leaflet-tooltip,
+html[dir="rtl"] #map .leaflet-draw-tooltip {
+  direction: rtl;
+  text-align: right;
+}

@@ -49,7 +49,8 @@ window._titleLayersToggle = function(control) {
     // the control exists when there is anything to switch (bases OR overlays).
     window._layersControl = null;
     if (Object.keys(_baseMaps).length > 1) {
-        window._layersControl = L.control.layers(_baseMaps, null, { position: 'topright', collapsed: true }).addTo(map);
+        {# mapCorner exists on the respondent page only (#865); editor maps keep the corner. #}
+        window._layersControl = L.control.layers(_baseMaps, null, { position: window.mapCorner ? mapCorner('topright') : 'topright', collapsed: true }).addTo(map);
         window._titleLayersToggle(window._layersControl);
     }
 })();

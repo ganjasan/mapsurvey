@@ -996,7 +996,7 @@ LANGUAGE_NAMES = {
 	'vi': 'Tiếng Việt',
 	'az': 'Azərbaycanca',
 	'ka': 'ქართული',
-	'hy': 'Հայերdelays',
+	'hy': 'Հայերեն',
 	'mn': 'Монгол',
 }
 

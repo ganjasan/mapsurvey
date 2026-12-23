@@ -1173,6 +1173,19 @@ class SurveySection(models.Model):
     def has_map(self):
         return self.layout not in MAPLESS_LAYOUTS
 
+    def effective_panel_side(self):
+        """The screen side the panel takes in the active language (#865).
+
+        `panel_side` is the creator's choice for a left-to-right page: the
+        panel at the start of the line ('left') or at its end ('right'). A
+        right-to-left language starts on the right, so the side mirrors, like
+        the map controls (mapCorner in base_survey_template.html)."""
+        from .respondent_language import text_direction
+        side = self.panel_side if self.panel_side in ('left', 'right') else 'left'
+        if text_direction() == 'rtl':
+            return 'left' if side == 'right' else 'right'
+        return side
+
     def layout_classes(self):
         """The `<body>` classes that put this section's stage, panel side and
         panel width on the respondent page (the HTMX swap derives the same set
@@ -1181,7 +1194,7 @@ class SurveySection(models.Model):
         if self.layout == 'form':
             return 'survey-form-layout'
         classes = ['survey-image-layout'] if self.layout == 'image' else []
-        if self.panel_side == 'right':
+        if self.effective_panel_side() == 'right':
             classes.append('panel-right')
         if self.panel_width in ('third', 'half'):
             classes.append('panel-w-' + self.panel_width)

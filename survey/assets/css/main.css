@@ -44,7 +44,7 @@ body {
 }
 
 label {
-  margin-right: 12px;
+  margin-inline-end: 12px;
 }
 
 textarea {
@@ -62,7 +62,7 @@ textarea {
 
 ul {
   list-style: none;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 /* ---- Map ---- */
@@ -76,6 +76,10 @@ ul {
 #info_page {
   font-size: 1em;
   position: absolute;
+  /* Explicit: without it the static position follows the page direction and a
+     right-to-left survey would put the panel on the right (#865). The panel's
+     side is the creator's choice (panel-right below), not the language's. */
+  left: 0;
   box-sizing: border-box;
   max-width: 460px;
   width: var(--panel-w, 420px);
@@ -117,7 +121,7 @@ ul {
   visibility: hidden;
   padding: 0;
   margin: 0;
-  float: right;
+  float: inline-end;
 }
 
 /* ---- Header ---- */
@@ -147,7 +151,7 @@ ul {
 }
 
 #section_title {
-  margin-left: 10px;
+  margin-inline-start: 10px;
 }
 
 /* ---- Show/hide toggle ---- */
@@ -297,10 +301,10 @@ ul {
    extremes rather than centring on them — a centred first label would start
    outside the card. */
 .range-labels span:first-child {
-  text-align: left;
+  text-align: start;
 }
 .range-labels span:last-child {
-  text-align: right;
+  text-align: end;
 }
 
 .question-card input[type="range"]::-webkit-slider-thumb {
@@ -499,7 +503,8 @@ ul {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 12px 6px 40px;
+  padding-block: 6px;
+  padding-inline: 40px 12px;
   cursor: pointer;
   position: relative;
   margin: 0 -4px;
@@ -526,7 +531,7 @@ ul {
 .question-card label:has(input[type="radio"])::before {
   content: '';
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   top: 50%;
   transform: translateY(-50%);
   width: 20px;
@@ -540,7 +545,7 @@ ul {
 .question-card label:has(input[type="radio"])::after {
   content: '';
   position: absolute;
-  left: 13px;
+  inset-inline-start: 13px;
   top: 50%;
   transform: translateY(-50%) scale(0);
   width: 10px;
@@ -563,7 +568,7 @@ ul {
 .question-card label:has(input[type="checkbox"])::before {
   content: '';
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   top: 50%;
   transform: translateY(-50%);
   width: 20px;
@@ -577,7 +582,7 @@ ul {
 .question-card label:has(input[type="checkbox"])::after {
   content: '';
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: 50%;
   width: 12px;
   height: 7px;
@@ -629,7 +634,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 14px;
-  text-align: left;
+  text-align: start;
 }
 
 .geo-question-icon {
@@ -703,7 +708,7 @@ ul {
   color: var(--text-secondary);
 }
 .geo-tap-hint .fa-hand-pointer {
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 .drawbutton:disabled + .geo-tap-hint {
   display: none;
@@ -716,7 +721,7 @@ ul {
   margin: 6px 0 0;
   font-size: 0.78em;
   color: var(--text-secondary);
-  text-align: left;
+  text-align: start;
 }
 .geo-progress.visible {
   display: block;
@@ -809,8 +814,8 @@ ul {
 /* Plain: no frame, but a line along the left edge of the whole run, so the
    respondent sees where the group ends (owner decision 2026-10-21). */
 .question-group--plain {
-  border-left: 3px solid rgba(79, 70, 229, 0.35);
-  padding-left: 12px;
+  border-inline-start: 3px solid rgba(79, 70, 229, 0.35);
+  padding-inline-start: 12px;
 }
 .question-group--plain > .question-group__head {
   padding: 2px 2px 10px;
@@ -870,7 +875,7 @@ ul {
   border: 0;
   font: inherit;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .question-group__toggle .question-group__title { flex: 0 1 auto; }
@@ -907,7 +912,7 @@ ul {
   margin-top: 12px;
 }
 .leaflet-popup-content .question-group--plain {
-  padding-left: 10px;
+  padding-inline-start: 10px;
 }
 .leaflet-popup-content .question-group--card,
 .leaflet-popup-content .question-group--collapsible {
@@ -927,11 +932,11 @@ ul {
    Navigation buttons
    ============================================ */
 .next_button {
-  float: right;
+  float: inline-end;
 }
 
 .prev_button {
-  float: left;
+  float: inline-start;
 }
 
 .navig_buttons {
@@ -1071,7 +1076,7 @@ ul {
 .spray-size-group {
   display: inline-flex;
   gap: 2px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 #spray-tools .spray-size {
@@ -1232,7 +1237,7 @@ svg.marker-icon-svg-glyph {
 
 .map-search i {
   position: absolute;
-  left: 0.65rem;
+  inset-inline-start: 0.65rem;
   top: 19px;
   transform: translateY(-50%);
   color: var(--text-tertiary);
@@ -1243,7 +1248,8 @@ svg.marker-icon-svg-glyph {
 .map-search input {
   width: 100%;
   height: 38px;
-  padding: 0 0.6rem 0 2rem;
+  padding-block: 0;
+  padding-inline: 2rem 0.6rem;
   border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
   background: var(--input-bg);
@@ -1302,7 +1308,7 @@ svg.marker-icon-svg-glyph {
    sharing a name can be told apart before one is picked. */
 .map-search-category {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border-radius: 9px;
   background: var(--card-bg);
@@ -1473,7 +1479,7 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
 .lo-chip { font-size:.75rem; padding:3px 9px; border-radius:999px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--text-secondary); cursor:pointer; }
 .lo-chip.is-on { background:var(--accent-light); border-color:var(--accent); color:var(--accent); font-weight:600; }
 .layer-objects__list { max-height:320px; overflow:auto; }
-.lo-row { display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--card-border); border-left:4px solid var(--accent); background:var(--card-bg); border-radius:var(--radius-sm); margin-bottom:5px; cursor:pointer; font-size:.9rem; transition:background var(--transition); }
+.lo-row { display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--card-border); border-inline-start:4px solid var(--accent); background:var(--card-bg); border-radius:var(--radius-sm); margin-bottom:5px; cursor:pointer; font-size:.9rem; transition:background var(--transition); }
 .lo-row:hover { background:var(--card-hover); }
 .lo-row.is-open { border-color:var(--accent); background:var(--accent-light); }
 .lo-row.is-answered { opacity:.65; }
@@ -1482,16 +1488,16 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
 .lo-row__title { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .lo-row__tick { color:var(--success); font-size:.8rem; }
 .lo-row__cat { font-size:.72rem; color:var(--text-tertiary); white-space:nowrap; }
-.lo-row__tally { margin-left:auto; font-size:.75rem; color:var(--text-secondary); white-space:nowrap; }
+.lo-row__tally { margin-inline-start:auto; font-size:.75rem; color:var(--text-secondary); white-space:nowrap; }
 .lo-card__tallies { font-size:.85rem; color:var(--text-secondary); margin:2px 0 6px; }
 .lo-card__comments { margin:0 0 8px; }
-.lo-card__comment { font-size:.8rem; color:var(--text-secondary); border-left:3px solid var(--card-border); padding:2px 8px; margin:0 0 4px; }
+.lo-card__comment { font-size:.8rem; color:var(--text-secondary); border-inline-start:3px solid var(--card-border); padding:2px 8px; margin:0 0 4px; }
 .layer-objects__hint { font-size:.78rem; color:var(--text-tertiary); margin:6px 0 0; }
 .layer-objects--legend { margin:2px 0 10px; }
 .layer-objects__legend { display:flex; align-items:center; gap:8px; margin:0; padding:7px 10px; border:1px solid var(--card-border); border-radius:var(--radius-sm); background:var(--card-bg); cursor:pointer; font-size:.9rem; }
 .layer-objects__legend input { margin:0; }
 .layer-objects__swatch { width:12px; height:12px; border-radius:3px; flex:none; }
-.layer-objects__count { margin-left:auto; font-size:.78rem; color:var(--text-secondary); }
+.layer-objects__count { margin-inline-start:auto; font-size:.78rem; color:var(--text-secondary); }
 /* "On this map" (change map-layers-study-area): the section's placed layers in the panel. */
 .on-this-map { margin:0 0 12px; display:flex; flex-direction:column; gap:6px; }
 .on-this-map__title { font-size:.78rem; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.03em; }
@@ -1712,7 +1718,7 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
   background: #fff;
   border: 1px solid #dee2e6;
   border-radius: 8px;
-  text-align: left;
+  text-align: start;
   font: inherit;
   cursor: pointer;
   user-select: none;
@@ -1836,7 +1842,7 @@ body.sidebar-hidden .leaflet-top.leaflet-left {
   background: #f8f9fa;
 }
 
-.ranking__empty i { margin-right: 6px; color: #adb5bd; }
+.ranking__empty i { margin-inline-end: 6px; color: #adb5bd; }
 
 /* Searchable dropdown for choice questions (display_style = "dropdown") */
 .choice-dropdown { position: relative; }
@@ -2194,7 +2200,7 @@ body.survey-form-layout #info_page {
 .budget__spread { border: 0; background: none; color: var(--accent); font-size: 0.82rem; padding: 4px 0; }
 .budget__spread:disabled { color: var(--text-tertiary); }
 
-.budget-item { border: 1px solid var(--card-border); border-left: 4px solid var(--item-color, var(--accent)); border-radius: var(--radius-sm); padding: 8px 10px; margin-bottom: 6px; background: var(--input-bg); }
+.budget-item { border: 1px solid var(--card-border); border-inline-start: 4px solid var(--item-color, var(--accent)); border-radius: var(--radius-sm); padding: 8px 10px; margin-bottom: 6px; background: var(--input-bg); }
 .budget-item__top { display: flex; align-items: center; gap: 8px; }
 .budget-item__ic { width: 26px; height: 26px; border-radius: 6px; background: var(--item-color, var(--accent)); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #fff; flex: none; }
 .budget-item__ic:empty { width: 12px; height: 12px; border-radius: 50%; margin: 0 7px; }
@@ -2209,7 +2215,7 @@ body.survey-form-layout #info_page {
 .budget-slider { flex: 1; min-width: 60px; accent-color: var(--item-color, var(--accent)); }
 .budget-item__pct { min-width: 36px; text-align: right; color: var(--text-secondary); font-size: 0.75rem; }
 
-.budget-proj { border: 1px solid var(--card-border); border-left: 4px solid var(--item-color, var(--accent)); border-radius: var(--radius-sm); margin-bottom: 6px; background: var(--input-bg); }
+.budget-proj { border: 1px solid var(--card-border); border-inline-start: 4px solid var(--item-color, var(--accent)); border-radius: var(--radius-sm); margin-bottom: 6px; background: var(--input-bg); }
 .budget-proj.is-in { background: color-mix(in srgb, var(--item-color, var(--accent)) 10%, #fff); }
 .budget-proj.is-cant { opacity: 0.55; }
 .budget-proj__row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin: 0; cursor: pointer; font-weight: 400; }

@@ -5,7 +5,17 @@ closed, unavailable and report pages used to render in whatever LocaleMiddleware
 resolved from the browser, so a respondent with an English browser finished a
 Polish survey on an English page.
 """
+from django.conf import settings
 from django.utils import translation
+
+
+def text_direction(lang=None):
+    """'rtl' or 'ltr' for `lang` (default: the active language) -- the one place
+    that decides it (#865). Reads Django's `LANGUAGES_BIDI`, the list
+    `get_language_bidi()` uses, so no second list of right-to-left codes exists.
+    """
+    lang = lang or translation.get_language() or settings.LANGUAGE_CODE
+    return 'rtl' if lang.split('-')[0] in settings.LANGUAGES_BIDI else 'ltr'
 
 
 def survey_language(request, survey):
