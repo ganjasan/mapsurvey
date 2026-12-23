@@ -39,6 +39,9 @@ ACCENT = colors.HexColor('#4f46e5')
 MUTED = colors.HexColor('#5f6368')
 GROUND = colors.HexColor('#f5f6f8')
 MAP_W, MAP_H = 900, 520
+TOP_MARGIN, BOTTOM_MARGIN = 16 * mm, 18 * mm
+# What one page holds: the frame between the margins, less its 6 pt padding top and bottom.
+FRAME_H = A4[1] - TOP_MARGIN - BOTTOM_MARGIN - 12
 
 
 def _styles():
@@ -502,6 +505,18 @@ def build_pdf(report, base_url='', lang='en'):
             table = Table([cells], colWidths=[half + gap / 2, half + gap / 2], hAlign='LEFT')
             table.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (0, -1), 0),
                                        ('RIGHTPADDING', (-1, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
+            if table.wrap(WIDTH, FRAME_H)[1] > FRAME_H:
+                # A table row never splits across pages, so a pair taller than a page cannot be
+                # laid out at all (#863: a half-width cross-tab of 1383 pt failed the whole PDF).
+                # Such a pair reads one block after the other at full width, where it can split.
+                for payload in row:
+                    flowables = _block(payload, blocks.get(payload.get('id')), styles, WIDTH, survey)
+                    if flowables:
+                        # Not kept together: a block taller than a page would first leave the
+                        # rest of the current page empty.
+                        story += pending + flowables + [Spacer(1, 4 * mm)]
+                        pending = []
+                continue
             story += [KeepTogether(pending + [table]), Spacer(1, 5 * mm)]
             pending = []
             continue
@@ -513,7 +528,7 @@ def build_pdf(report, base_url='', lang='en'):
             pending = []
     story += pending
     buffer = io.BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=16 * mm,
-                            bottomMargin=18 * mm, title=context['intro_title'], author='Mapsurvey')
+    doc = SimpleDocTemplate(buffer, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=TOP_MARGIN,
+                            bottomMargin=BOTTOM_MARGIN, title=context['intro_title'], author='Mapsurvey')
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buffer.getvalue()
