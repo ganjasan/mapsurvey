@@ -1,8 +1,9 @@
 {% load static i18n i18n_extras l10n embed_tags %}
 {% comment %}lang reflects the survey content language the respondent chose
 (survey-page-metadata spec); single-language surveys fall back to the UI
-locale.{% endcomment %}
-<html lang="{% if selected_language %}{{ selected_language }}{% else %}{{ LANGUAGE_CODE|default:'en' }}{% endif %}">
+locale. dir follows the same language (#865); the map keeps ltr in main.css.{% endcomment %}
+{% firstof selected_language LANGUAGE_CODE 'en' as page_lang %}
+<html lang="{{ page_lang }}" dir="{% text_dir page_lang %}">
 <head>
     <title>{% block page_title %}{% if survey %}{{ survey.name }} — {% endif %}Mapsurvey{% endblock %}</title>
     {% include "partials/_analytics.html" %}
@@ -38,6 +39,8 @@ locale.{% endcomment %}
 
     <!-- bootstrap -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/rtl.css' %}">
+    {% include "partials/_rtl_fonts.html" with lang=page_lang %}
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
@@ -294,7 +297,15 @@ effective area as #section-data[data-study-area] (config only, the outline comes
         return true;
     }
 
-    L.control.zoom({position: 'bottomright', zoomInTitle: i18n.zoomIn, zoomOutTitle: i18n.zoomOut}).addTo(map);
+    // A right-to-left survey mirrors the map's controls with the panel (#865):
+    // every respondent control asks here for its corner. <html dir> is the one
+    // decision (respondent_language.text_direction); this only reads it.
+    window.mapCorner = function (corner) {
+        if (document.documentElement.dir !== 'rtl') return corner;
+        return corner.replace(/left|right/, function (side) { return side === 'left' ? 'right' : 'left'; });
+    };
+
+    L.control.zoom({position: mapCorner('bottomright'), zoomInTitle: i18n.zoomIn, zoomOutTitle: i18n.zoomOut}).addTo(map);
 
     // Basemap layers — also populates window._basemapLayers
     {% include "partials/basemap_layers.html" %}
@@ -336,7 +347,7 @@ effective area as #section-data[data-study-area] (config only, the outline comes
 
     // Locate me button (added once, persists)
     var LocateControl = L.Control.extend({
-        options: { position: 'bottomright' },
+        options: { position: mapCorner('bottomright') },
         onAdd: function() {
             var container = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
             var link = L.DomUtil.create('a', '', container);
@@ -361,6 +372,7 @@ effective area as #section-data[data-study-area] (config only, the outline comes
     MapPlaceSearch.attach(map, {
         accessToken: mapboxAccessToken,
         language: '{{ CURRENT_LANGUAGE }}',
+        position: mapCorner('topleft'),
         labels: {
             placeholder: i18n.searchAddress,
             ariaLabel: i18n.searchAddress,
@@ -439,7 +451,7 @@ effective area as #section-data[data-study-area] (config only, the outline comes
     map.addLayer(editableLayers);
 
     var drawPluginOptions = {
-          position: 'topright',
+          position: mapCorner('topright'),
           draw: { polygon: false, marker:false, polyline:false, circlemarker: false, circle:false, rectangle: false },
           edit: { featureGroup: editableLayers, remove: false, edit:false },
         };

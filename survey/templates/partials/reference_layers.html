@@ -25,7 +25,7 @@ which must be included before this partial.
     map.getPane('refLayersPane').style.zIndex = 350;
 
     if (!window._layersControl) {
-        window._layersControl = L.control.layers(null, null, { position: 'topright', collapsed: true }).addTo(map);
+        window._layersControl = L.control.layers(null, null, { position: window.mapCorner ? mapCorner('topright') : 'topright', collapsed: true }).addTo(map);
         window._titleLayersToggle(window._layersControl);
     }
 

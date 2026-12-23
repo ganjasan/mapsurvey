@@ -70,3 +70,17 @@ creators deleted real answers because of them; do not bring per-session "issues"
 `SurveyHeader.validation_settings` is an unused column. Number questions' `min_value`/`max_value`
 are enforced (input `min`/`max`, `views.number_value` drops an out-of-range POST; spec
 `number-question-bounds`).
+
+**Survey language and writing direction (#285, #865)**: every respondent page activates the survey
+language through `respondent_language.activate_survey_language` (never the language cookie).
+Direction has ONE decider, `respondent_language.text_direction()` over `settings.LANGUAGES_BIDI`
+(`{% text_dir %}` in templates). The three respondent bases (`base_survey_template.html`,
+`base.html`, `survey_language_select.html`) put it on `<html dir>`. `rtl.css` keeps `<body>`
+left-to-right and its children right-to-left, because a right-to-left viewport turns the panel sliding
+off the left edge into a horizontal scrollbar; the map inherits ltr, pop-ups and address search are
+rtl. The layout around the map MIRRORS in rtl (as Google Maps / OSM / GovMap do): the panel side is
+`SurveySection.effective_panel_side()` (`panel_side` read as start/end), and every respondent Leaflet
+control takes its corner from `mapCorner()` — a new control must too. Panel CSS uses logical
+properties (`padding-inline`, `inset-inline-start`, `text-align: start`), never `left`/`right`,
+except where it places the panel or map corners (those follow `panel-right`). Noto Sans Arabic /
+Hebrew are linked on rtl pages only (`partials/_rtl_fonts.html`).

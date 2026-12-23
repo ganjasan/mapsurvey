@@ -1,6 +1,7 @@
-{% load static i18n embed_tags %}
+{% load static i18n i18n_extras embed_tags %}
 <!DOCTYPE html>
-<html>
+{% comment %}Shown before a language is picked: the page follows the browser, each option its own language (#865).{% endcomment %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% text_dir %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/rtl.css' %}">
 
     <style>
         body {
@@ -63,7 +65,7 @@
             {% csrf_token %}
             {% embed_session_field %}
             {% for lang in languages %}
-                <button type="submit" name="language" value="{{ lang.code }}" class="language-btn">
+                <button type="submit" name="language" value="{{ lang.code }}" class="language-btn" lang="{{ lang.code }}" dir="{% text_dir lang.code %}">
                     {{ lang.name }}
                 </button>
             {% endfor %}

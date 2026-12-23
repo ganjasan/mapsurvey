@@ -2,6 +2,7 @@
 
 Moved from survey/tests.py by #273; classes are unchanged.
 """
+import re
 from datetime import timedelta
 
 from django.conf import settings as dj_settings
@@ -411,3 +412,163 @@ class RespondentPageLanguageTest(TestCase):
 
         self.assertEqual(response.headers['Content-Language'], 'en')
         self.assertNotIn(dj_settings.LANGUAGE_COOKIE_NAME, response.cookies)
+
+
+class RespondentTextDirectionTest(TestCase):
+    """Change respondent-rtl (#865): respondent pages carry the writing direction
+    of the survey language; the map and the creator pages stay left-to-right."""
+
+    def setUp(self):
+        self.org = _make_org('DirOrg')
+        self.user = User.objects.create_user('dir_owner', password='pw')
+        Membership.objects.create(user=self.user, organization=self.org, role='owner')
+
+    def _survey(self, languages, name=None, **kwargs):
+        survey = SurveyHeader.objects.create(
+            name=name or f'dir-{"-".join(languages)}', organization=self.org, created_by=self.user,
+            status=kwargs.pop('status', 'published'), visibility='public',
+            available_languages=languages, redirect_url='#', **kwargs)
+        SurveySection.objects.create(survey_header=survey, name='s1', code='S1', is_head=True)
+        return survey
+
+    def _html_tag(self, response):
+        self.assertEqual(response.status_code, 200)
+        match = re.search(r'<html[^>]*>', response.content.decode())
+        self.assertIsNotNone(match)
+        return match.group(0)
+
+    def test_section_page_of_an_arabic_survey_is_right_to_left(self):
+        """
+        GIVEN a survey whose only language is Arabic
+        WHEN a respondent with an English browser opens its first section
+        THEN the page is <html lang="ar" dir="rtl">
+        """
+        survey = self._survey(['ar'])
+
+        response = self.client.get(f'/surveys/{survey.uuid}/', HTTP_ACCEPT_LANGUAGE='en', follow=True)
+
+        self.assertEqual(self._html_tag(response), '<html lang="ar" dir="rtl">')
+
+    def test_section_page_of_a_german_survey_stays_left_to_right(self):
+        """
+        GIVEN a survey whose only language is German
+        WHEN a respondent opens its first section
+        THEN the page is <html lang="de" dir="ltr">
+        """
+        survey = self._survey(['de'])
+
+        response = self.client.get(f'/surveys/{survey.uuid}/', HTTP_ACCEPT_LANGUAGE='en', follow=True)
+
+        self.assertEqual(self._html_tag(response), '<html lang="de" dir="ltr">')
+
+    def test_pages_around_a_hebrew_survey_are_right_to_left(self):
+        """
+        GIVEN Hebrew surveys: one taken to the end, one behind a password, one closed
+        WHEN a respondent with an English browser sees the thanks page, the password
+             gate, the closed page and the report form
+        THEN every one of them is dir="rtl"
+        """
+        taken = self._survey(['he'])
+        locked = self._survey(['he'], name='dir-he-locked')
+        locked.set_password('right')
+        locked.save()
+        closed = self._survey(['he'], name='dir-he-closed', status='closed')
+        session = self.client.session
+        session['survey_language'] = 'he'
+        session.save()
+
+        pages = {
+            'thanks': self.client.get(f'/surveys/{taken.uuid}/thanks/', HTTP_ACCEPT_LANGUAGE='en'),
+            'password': self.client.get(f'/surveys/{locked.uuid}/password/', HTTP_ACCEPT_LANGUAGE='en'),
+            'closed': self.client.get(f'/surveys/{closed.uuid}/', HTTP_ACCEPT_LANGUAGE='en', follow=True),
+            'report': self.client.get(f'/surveys/{taken.uuid}/report/', HTTP_ACCEPT_LANGUAGE='en'),
+        }
+
+        for page, response in pages.items():
+            with self.subTest(page=page):
+                self.assertIn('dir="rtl"', self._html_tag(response))
+
+    def test_editor_stays_left_to_right_after_an_arabic_survey(self):
+        """
+        GIVEN a creator who has just finished a survey in Arabic in the same browser
+        WHEN they open the editor
+        THEN the editor page is dir="ltr"
+        """
+        survey = self._survey(['ar'])
+        self.client.force_login(self.user)
+        session = self.client.session
+        session['survey_language'] = 'ar'
+        session.save()
+        self.client.get(f'/surveys/{survey.uuid}/thanks/', HTTP_ACCEPT_LANGUAGE='en')
+
+        response = self.client.get('/editor/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertIn('dir="ltr"', self._html_tag(response))
+
+    def test_language_screen_writes_each_option_in_its_own_direction(self):
+        """
+        GIVEN a survey offering English, Arabic and Armenian
+        WHEN a respondent with an English browser opens the language screen
+        THEN the page is left-to-right, the Arabic option is lang="ar" dir="rtl",
+             and Armenian shows its native name
+        """
+        survey = self._survey(['en', 'ar', 'hy'])
+
+        response = self.client.get(f'/surveys/{survey.uuid}/language/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertIn('dir="ltr"', self._html_tag(response))
+        self.assertContains(response, 'value="ar" class="language-btn" lang="ar" dir="rtl"')
+        self.assertContains(response, 'Հայերեն')
+
+    def _section_page(self, languages, panel_side='left'):
+        survey = self._survey(languages)
+        survey.surveysection_set.update(panel_side=panel_side)
+        response = self.client.get(f'/surveys/{survey.uuid}/', HTTP_ACCEPT_LANGUAGE='en', follow=True)
+        self.assertEqual(response.status_code, 200)
+        return response, re.search(r'<body[^>]*>', response.content.decode()).group(0)
+
+    def test_panel_takes_the_mirrored_side_in_a_right_to_left_survey(self):
+        """
+        GIVEN map sections with the panel at the start of the line (the default) and at its end
+        WHEN they render in Arabic and in German
+        THEN Arabic puts the default panel on the right and the end-of-line panel on the
+             left; German keeps the creator's sides
+        """
+        cases = [(['ar'], 'left', True), (['ar'], 'right', False),
+                 (['de'], 'left', False), (['de'], 'right', True)]
+        for languages, side, on_right in cases:
+            with self.subTest(languages=languages, side=side):
+                response, body = self._section_page(languages, side)
+                self.assertEqual('panel-right' in body, on_right)
+                self.assertContains(response, 'data-panel-side="%s"' % ('right' if on_right else 'left'))
+
+    def test_a_language_picked_for_another_survey_does_not_leak_through_a_section_link(self):
+        """
+        GIVEN a respondent who picked German for another survey
+        WHEN they open a section link of an Arabic-only survey and of an English/Hebrew survey
+        THEN the Arabic one renders in Arabic, right-to-left, and the bilingual one asks
+             for the language again, since German is not offered there
+        """
+        session = self.client.session
+        session['survey_language'] = 'de'
+        session.save()
+        arabic = self._survey(['ar'])
+        bilingual = self._survey(['en', 'he'], name='dir-en-he')
+
+        response = self.client.get(f'/surveys/{arabic.uuid}/s1/', HTTP_ACCEPT_LANGUAGE='en')
+        redirect = self.client.get(f'/surveys/{bilingual.uuid}/s1/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertEqual(self._html_tag(response), '<html lang="ar" dir="rtl">')
+        self.assertRedirects(redirect, f'/surveys/{bilingual.uuid}/language/', fetch_redirect_response=False)
+
+    def test_arabic_script_font_is_linked_only_on_right_to_left_pages(self):
+        """
+        GIVEN an Arabic survey and a German survey
+        WHEN their sections render
+        THEN only the Arabic page links the Arabic-script and Hebrew fonts
+        """
+        arabic, _ = self._section_page(['ar'])
+        german, _ = self._section_page(['de'])
+
+        self.assertContains(arabic, 'family=Noto+Sans+Arabic')
+        self.assertNotContains(german, 'family=Noto+Sans+Arabic')

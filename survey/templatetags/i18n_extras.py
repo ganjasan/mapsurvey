@@ -3,7 +3,15 @@ from django import template
 from django.utils.translation import gettext as _
 from django.utils.safestring import mark_safe
 
+from survey.respondent_language import text_direction
+
 register = template.Library()
+
+
+@register.simple_tag
+def text_dir(lang=None):
+    """`dir` value for `lang`, or for the active language: `<html dir="{% text_dir %}">`."""
+    return text_direction(lang)
 
 
 @register.simple_tag

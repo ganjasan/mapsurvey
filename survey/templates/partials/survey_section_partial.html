@@ -5,7 +5,7 @@
      data-map-lng="{{ section.start_map_postion.x|default:''|unlocalize }}"
      data-map-zoom="{{ section.start_map_zoom|default:''|unlocalize }}"
      data-layout="{% if paper_map_mode %}form{% else %}{{ section.layout }}{% endif %}"{# a map page of a paper check is photo + its own map, half and half (change paper-photo-entry, item 4) #}
-     data-panel-side="{% if paper_review %}right{% else %}{{ section.panel_side }}{% endif %}"
+     data-panel-side="{% if paper_review %}right{% else %}{{ section.effective_panel_side }}{% endif %}"
      data-panel-width="{{ section.panel_width }}"
      data-content-width="{{ section.content_width }}"
      data-content-valign="{{ section.content_valign }}"
