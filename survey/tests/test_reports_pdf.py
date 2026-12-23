@@ -138,6 +138,28 @@ class DocumentTest(_Pdf):
         self.assertIn('Shown.', text)
         self.assertNotIn('Not for readers.', text)
 
+    def test_a_pair_taller_than_a_page(self):
+        """
+        GIVEN a half-width cross-tab of 90 rows next to a half-width text block
+        WHEN the PDF is built
+        THEN it is produced, on more than one page, and holds both blocks (#863)
+        """
+        street = Question.objects.create(
+            survey_section=self.section, code='STREET', name='Street', input_type='choice',
+            choices=[{'code': i, 'name': 'Street %d' % i} for i in range(1, 91)])
+        for code in range(1, 91):
+            s = SurveySession.objects.create(survey=self.survey)
+            Answer.objects.create(survey_session=s, question=street, selected_choices=[code])
+            Answer.objects.create(survey_session=s, question=self.age, selected_choices=[1])
+        table = services.add_view_block(self.actor, self.report, 'crosstab', self.survey, rows='STREET', columns='AGE')
+        ReportBlock.objects.filter(pk=table.pk).update(width='half')
+        self.block('text', content={'en': '<p>Read beside the table.</p>'}, width='half')
+        data = build_pdf(self.report)
+        self.assertGreater(len(PdfReader(io.BytesIO(data)).pages), 1)
+        text = text_of(data)
+        self.assertIn('Street 90', text)
+        self.assertIn('Read beside the table.', text)
+
 
 class MapTest(_Pdf):
     """Requirement: A map is drawn without a browser."""
