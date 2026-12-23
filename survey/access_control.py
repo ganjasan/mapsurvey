@@ -1,6 +1,7 @@
 from django.http import Http404
 from django.shortcuts import redirect, render
 
+from .respondent_language import activate_survey_language
 from .permissions import get_effective_survey_role, SURVEY_ROLE_RANK
 from .embedding import frame_ancestors
 
@@ -73,6 +74,7 @@ def check_survey_access(request, survey):
         from .content_screening import is_held
         if is_held(survey):
             request.survey_noindex = True
+            activate_survey_language(request, survey)
             return render(request, 'survey_unavailable.html', status=404)
         mark_embeddable(request, survey)
         # The survey period (change survey-schedule): exact to the minute here,
@@ -81,6 +83,8 @@ def check_survey_access(request, survey):
         # `closed` survey gets. Neither view creates a session.
         from . import schedule
         current = schedule.phase(survey)
+        if current in ('before', 'after'):
+            activate_survey_language(request, survey)
         if current == 'before':
             request.survey_noindex = True
             owner = schedule._canonical(survey)
@@ -95,6 +99,7 @@ def check_survey_access(request, survey):
 
     if status in ('closed', 'archived'):
         mark_embeddable(request, survey)
+        activate_survey_language(request, survey)
         return render(request, 'survey_closed.html', {'survey': survey})
 
     mark_embeddable(request, survey)

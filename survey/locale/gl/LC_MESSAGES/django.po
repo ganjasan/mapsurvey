@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Quitar"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Posto {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Quitado: {item}"
+
+msgid "Answers"
+msgstr "Respostas"
+
+msgid "Average: {v}"
+msgstr "Media: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Tamaño da cela: {m} m"
+
+msgid "Data as of"
+msgstr "Datos a data de"
+
+msgid "File is too large."
+msgstr "O ficheiro é demasiado grande."
+
+msgid "Incorrect password"
+msgstr "Contrasinal incorrecto"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Pode que aínda non estea publicada, ou que se pechase ou eliminase. Se tes unha ligazón dun organizador, consúltao con el."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Ábrese o %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Capas"
+
+msgid "Link copied!"
+msgstr "Ligazón copiada!"
+
+msgid "Locate me"
+msgstr "Localizarme"
+
+msgid "No results to show yet."
+msgstr "Aínda non hai resultados que mostrar."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papel A"
+
+msgid "Paper B"
+msgstr "Papel B"
+
+msgid "Please add a file."
+msgstr "Engade un ficheiro."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Vista previa — só os editores deste informe ven esta páxina."
+
+msgid "Remove file"
+msgstr "Quitar ficheiro"
+
+msgid "Report this page"
+msgstr "Denunciar esta páxina"
+
+msgid "Respondents: {n}"
+msgstr "Participantes: {n}"
+
+msgid "Satellite"
+msgstr "Satélite"
+
+msgid "See the results"
+msgstr "Ver os resultados"
+
+msgid "Share this survey"
+msgstr "Compartir esta enquisa"
+
+msgid "Streets"
+msgstr "Rúas"
+
+msgid "Survey opens soon"
+msgstr "A enquisa abrirase pronto"
+
+msgid "Survey results"
+msgstr "Resultados da enquisa"
+
+msgid "Survey unavailable"
+msgstr "Enquisa non dispoñible"
+
+msgid "Take the survey"
+msgstr "Responder a enquisa"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Cóntanos que lle pasa a “%(name)s”. Unha persoa revisa cada denuncia."
+
+msgid "Thank you"
+msgstr "Grazas"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "O propietario da enquisa ten que actualizar esta instantánea."
+
+msgid "This survey is not open yet."
+msgstr "Esta enquisa aínda non está aberta."
+
+msgid "This survey isn’t available"
+msgstr "Esta enquisa non está dispoñible"
+
+msgid "Topo"
+msgstr "Topográfico"
+
+msgid "Type to search…"
+msgstr "Escribe para buscar…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Non listada — só visible mediante ligazón directa, non indexada."
+
+msgid "Upload failed."
+msgstr "Fallou a subida."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Só o espazo de traballo — os membros deste espazo ven este informe despois de iniciar sesión."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Recibimos a túa denuncia. Unha persoa revisaraa."
+
+msgid "Zoom in"
+msgstr "Achegar"
+
+msgid "Zoom out"
+msgstr "Afastar"
+
+msgid "responses"
+msgstr "respostas enviadas"

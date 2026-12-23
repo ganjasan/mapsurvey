@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Хасах"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Байр {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Хасагдсан: {item}"
+
+msgid "Answers"
+msgstr "Хариултууд"
+
+msgid "Average: {v}"
+msgstr "Дундаж: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Нүдний хэмжээ: {m} м"
+
+msgid "Data as of"
+msgstr "Мэдээллийн огноо"
+
+msgid "File is too large."
+msgstr "Файл хэт том байна."
+
+msgid "Incorrect password"
+msgstr "Нууц үг буруу байна"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Энэ нь хараахан нийтлэгдээгүй, эсвэл хаагдсан буюу устгагдсан байж магадгүй. Хэрэв зохион байгуулагчаас холбоос авсан бол тэднээс лавлана уу."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "%(when)s (%(zone)s)-нд нээгдэнэ."
+
+msgid "Layers"
+msgstr "Давхаргууд"
+
+msgid "Link copied!"
+msgstr "Холбоосыг хууллаа!"
+
+msgid "Locate me"
+msgstr "Миний байршлыг олох"
+
+msgid "No results to show yet."
+msgstr "Харуулах үр дүн одоогоор алга."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Цаас A"
+
+msgid "Paper B"
+msgstr "Цаас B"
+
+msgid "Please add a file."
+msgstr "Файл нэмнэ үү."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Урьдчилан харах — энэ хуудсыг зөвхөн энэ тайлангийн засварлагчид харна."
+
+msgid "Remove file"
+msgstr "Файл хасах"
+
+msgid "Report this page"
+msgstr "Энэ хуудсыг мэдээлэх"
+
+msgid "Respondents: {n}"
+msgstr "Оролцогчид: {n}"
+
+msgid "Satellite"
+msgstr "Хиймэл дагуул"
+
+msgid "See the results"
+msgstr "Үр дүнг харах"
+
+msgid "Share this survey"
+msgstr "Энэ судалгааг хуваалцах"
+
+msgid "Streets"
+msgstr "Гудамж"
+
+msgid "Survey opens soon"
+msgstr "Судалгаа удахгүй нээгдэнэ"
+
+msgid "Survey results"
+msgstr "Судалгааны үр дүн"
+
+msgid "Survey unavailable"
+msgstr "Судалгаа боломжгүй"
+
+msgid "Take the survey"
+msgstr "Судалгаанд оролцох"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s”-д ямар асуудал байгааг бидэнд хэлнэ үү. Мэдэгдэл бүрийг хүн хянадаг."
+
+msgid "Thank you"
+msgstr "Баярлалаа"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Судалгааны эзэмшигч энэ агшин зургийг шинэчлэх шаардлагатай."
+
+msgid "This survey is not open yet."
+msgstr "Энэ судалгаа хараахан нээгдээгүй байна."
+
+msgid "This survey isn’t available"
+msgstr "Энэ судалгаа боломжгүй байна"
+
+msgid "Topo"
+msgstr "Топограф"
+
+msgid "Type to search…"
+msgstr "Хайхын тулд бичнэ үү…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Жагсаалтад ороогүй — зөвхөн шууд холбоосоор харах боломжтой, индексжүүлэгдээгүй."
+
+msgid "Upload failed."
+msgstr "Байршуулж чадсангүй."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Зөвхөн ажлын орчин — энэ ажлын орчны гишүүд нэвтэрсний дараа энэ тайланг харна."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Таны мэдэгдлийг хүлээн авлаа. Үүнийг хүн хянах болно."
+
+msgid "Zoom in"
+msgstr "Томруулах"
+
+msgid "Zoom out"
+msgstr "Жижигрүүлэх"
+
+msgid "responses"
+msgstr "хариулт"

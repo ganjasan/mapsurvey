@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Treu"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Posició {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Tret: {item}"
+
+msgid "Answers"
+msgstr "Respostes"
+
+msgid "Average: {v}"
+msgstr "Mitjana: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Mida de cel·la: {m} m"
+
+msgid "Data as of"
+msgstr "Dades a data de"
+
+msgid "File is too large."
+msgstr "El fitxer és massa gran."
+
+msgid "Incorrect password"
+msgstr "Contrasenya incorrecta"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Potser encara no s'ha publicat, o s'ha tancat o eliminat. Si teniu un enllaç d'un organitzador, consulteu-ho amb ell."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "S'obre el %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Capes"
+
+msgid "Link copied!"
+msgstr "Enllaç copiat!"
+
+msgid "Locate me"
+msgstr "Localitza'm"
+
+msgid "No results to show yet."
+msgstr "Encara no hi ha resultats per mostrar."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Paper A"
+
+msgid "Paper B"
+msgstr "Paper B"
+
+msgid "Please add a file."
+msgstr "Afegiu un fitxer."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Previsualització — només els editors d'aquest informe veuen aquesta pàgina."
+
+msgid "Remove file"
+msgstr "Treu el fitxer"
+
+msgid "Report this page"
+msgstr "Denuncia aquesta pàgina"
+
+msgid "Respondents: {n}"
+msgstr "Participants: {n}"
+
+msgid "Satellite"
+msgstr "Satèl·lit"
+
+msgid "See the results"
+msgstr "Mostra els resultats"
+
+msgid "Share this survey"
+msgstr "Comparteix aquesta enquesta"
+
+msgid "Streets"
+msgstr "Carrers"
+
+msgid "Survey opens soon"
+msgstr "L'enquesta s'obrirà aviat"
+
+msgid "Survey results"
+msgstr "Resultats de l'enquesta"
+
+msgid "Survey unavailable"
+msgstr "Enquesta no disponible"
+
+msgid "Take the survey"
+msgstr "Respon l'enquesta"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Expliqueu-nos què passa amb «%(name)s». Una persona revisa cada denúncia."
+
+msgid "Thank you"
+msgstr "Gràcies"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "El propietari de l'enquesta ha d'actualitzar aquesta instantània."
+
+msgid "This survey is not open yet."
+msgstr "Aquesta enquesta encara no està oberta."
+
+msgid "This survey isn’t available"
+msgstr "Aquesta enquesta no està disponible"
+
+msgid "Topo"
+msgstr "Topogràfic"
+
+msgid "Type to search…"
+msgstr "Escriviu per cercar…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "No llistada — visible només amb l'enllaç directe, no indexada."
+
+msgid "Upload failed."
+msgstr "La pujada ha fallat."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Només l'espai de treball — els membres d'aquest espai veuen aquest informe després d'iniciar la sessió."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Hem rebut la vostra denúncia. Una persona la revisarà."
+
+msgid "Zoom in"
+msgstr "Apropa"
+
+msgid "Zoom out"
+msgstr "Allunya"
+
+msgid "responses"
+msgstr "respostes"

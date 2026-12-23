@@ -542,6 +542,83 @@ class RespondentCatalogTest(TestCase):
                 f'{m[:70]!r}: {len(l)} languages ({", ".join(l[:8])}…)'
                 for m, l in missing.items()))
 
+    #: Respondent pages the walk above does not reach: they need a password, a
+    #: closed or not-yet-open period, a held survey or a published results page
+    #: (change respondent-i18n-gaps, #285). Their msgids are read from the
+    #: template source instead of being recorded.
+    AROUND_THE_SURVEY = (
+        'survey_password.html', 'survey_closed.html', 'survey_not_yet_open.html',
+        'survey_unavailable.html', 'public_results.html', 'abuse/report_done.html',
+    )
+
+    @staticmethod
+    def _template_msgids(text):
+        """Msgids of a template, through Django's own `templatize` (what makemessages runs)."""
+        from django.utils.translation.template import templatize
+
+        def unquote(token):  # u'...' as templatize writes it
+            return token[2:-1].replace("\\'", "'").replace('\\\\', '\\')
+
+        call = re.compile(r"\b(n?p?gettext)\((u'(?:[^'\\]|\\.)*'(?:\s*,\s*u'(?:[^'\\]|\\.)*')*)")
+        literal = re.compile(r"u'(?:[^'\\]|\\.)*'")
+        msgids = set()
+        for match in call.finditer(templatize(text)):
+            args = [unquote(s) for s in literal.findall(match.group(2))]
+            contextual = match.group(1).startswith(('pgettext', 'npgettext'))
+            msgids.add(f'{args[0]}\x04{args[1]}' if contextual else args[0])
+        return msgids
+
+    def test_pages_around_the_survey_are_translated_in_every_catalog(self):
+        """
+        GIVEN the password gate, closed, not-yet-open and unavailable pages, the
+              public results page and the report confirmation
+        WHEN every {% trans %} msgid of their templates is looked up in the
+             compiled catalogs
+        THEN each is translated in all 75, so an Arabic or Hindi respondent who
+             meets one of these pages does not get it in English
+        """
+        import pathlib
+
+        templates = pathlib.Path(__file__).resolve().parent.parent / 'templates'
+        msgids = set()
+        for name in self.AROUND_THE_SURVEY:
+            msgids |= self._template_msgids((templates / name).read_text(encoding='utf-8'))
+        self.assertIn('Incorrect password', msgids)   # the extraction reached the gate
+        self.assertIn('Respondents: {n}', msgids)     # and the results captions
+
+        catalogs = self._catalogs()
+        missing = {}
+        for msgid in sorted(msgids):
+            langs = sorted(code for code, ids in catalogs.items() if code != 'en' and msgid not in ids)
+            if langs:
+                missing[msgid] = langs
+        self.assertEqual(
+            missing, {},
+            'Respondent string untranslated:\n  ' + '\n  '.join(
+                f'{m[:70]!r}: {len(l)} languages ({", ".join(l[:8])}…)'
+                for m, l in missing.items()))
+
+    def test_preset_basemap_names_follow_the_active_language(self):
+        """
+        GIVEN a workspace with the preset basemaps
+        WHEN the provider table the respondent map reads is built in Hindi
+        THEN the preset names are the Hindi translations, not the seeded English names
+        """
+        from survey import basemaps
+        from survey.models import BASEMAP_CHOICES
+
+        org = _make_org('Basemap i18n')
+        with translation.override('en'):
+            english = {key: str(label) for key, label in BASEMAP_CHOICES}
+        with translation.override('hi'):
+            table = basemaps.table_for(org)
+            hindi = {key: str(label) for key, label in BASEMAP_CHOICES}
+        presets = [key for key in english if key in table]
+        self.assertTrue(presets)
+        for key in presets:
+            self.assertNotEqual(hindi[key], english[key], key)
+            self.assertEqual(table[key]['name'], hindi[key])
+
 
 class ReportsCatalogTest(SimpleTestCase):
     """The Reports module is translated in every offered language (change reports-i18n).

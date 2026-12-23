@@ -683,7 +683,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "הסרה"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -862,15 +862,15 @@ msgstr ""
 
 #: survey/templates/survey_closed.html:4
 msgid "Survey Closed"
-msgstr ""
+msgstr "הסקר נסגר"
 
 #: survey/templates/survey_closed.html:10
 msgid "This survey is no longer accepting responses."
-msgstr ""
+msgstr "הסקר הזה כבר לא מקבל תשובות."
 
 #: survey/templates/survey_closed.html:11
 msgid "Back to Home"
-msgstr ""
+msgstr "חזרה לדף הבית"
 
 #: survey/templates/survey_header.html:21
 msgid "Start"
@@ -906,19 +906,19 @@ msgstr "בחרו את השפה שלכם"
 
 #: survey/templates/survey_password.html:4
 msgid "Password Required"
-msgstr ""
+msgstr "נדרשת סיסמה"
 
 #: survey/templates/survey_password.html:13
 msgid "This survey requires a password to access."
-msgstr ""
+msgstr "הגישה לסקר זה מחייבת סיסמה."
 
 #: survey/templates/survey_password.html:23
 msgid "Enter password"
-msgstr ""
+msgstr "הזנת סיסמה"
 
 #: survey/templates/survey_password.html:25
 msgid "Continue"
-msgstr ""
+msgstr "המשך"
 
 #: survey/templates/survey_thanks.html:21
 msgid "Thank you!"
@@ -1423,3 +1423,129 @@ msgstr "מקום {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "הוסר: {item}"
+
+msgid "Answers"
+msgstr "תשובות"
+
+msgid "Average: {v}"
+msgstr "ממוצע: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "גודל תא: {m} מ׳"
+
+msgid "Data as of"
+msgstr "נתונים נכון ל־"
+
+msgid "File is too large."
+msgstr "הקובץ גדול מדי."
+
+msgid "Incorrect password"
+msgstr "סיסמה שגויה"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ייתכן שהסקר עדיין לא פורסם, או שנסגר או הוסר. אם קיבלת קישור ממארגן, כדאי לבדוק איתו."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "הוא ייפתח ב־%(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "שכבות"
+
+msgid "Link copied!"
+msgstr "הקישור הועתק!"
+
+msgid "Locate me"
+msgstr "איתור המיקום שלי"
+
+msgid "No results to show yet."
+msgstr "אין עדיין תוצאות להצגה."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "נייר A"
+
+msgid "Paper B"
+msgstr "נייר B"
+
+msgid "Please add a file."
+msgstr "יש להוסיף קובץ."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "תצוגה מקדימה — רק עורכי הדוח הזה רואים את הדף הזה."
+
+msgid "Remove file"
+msgstr "הסרת הקובץ"
+
+msgid "Report this page"
+msgstr "דיווח על הדף הזה"
+
+msgid "Respondents: {n}"
+msgstr "משיבים: {n}"
+
+msgid "Satellite"
+msgstr "לוויין"
+
+msgid "See the results"
+msgstr "צפייה בתוצאות"
+
+msgid "Share this survey"
+msgstr "שיתוף הסקר"
+
+msgid "Streets"
+msgstr "רחובות"
+
+msgid "Survey opens soon"
+msgstr "הסקר ייפתח בקרוב"
+
+msgid "Survey results"
+msgstr "תוצאות הסקר"
+
+msgid "Survey unavailable"
+msgstr "הסקר לא זמין"
+
+msgid "Take the survey"
+msgstr "מילוי הסקר"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "ספרו לנו מה הבעיה ב“%(name)s”. כל דיווח נבדק על ידי אדם."
+
+msgid "Thank you"
+msgstr "תודה"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "בעל הסקר צריך לרענן את תמונת המצב הזו."
+
+msgid "This survey is not open yet."
+msgstr "הסקר הזה עדיין לא נפתח."
+
+msgid "This survey isn’t available"
+msgstr "הסקר הזה לא זמין"
+
+msgid "Topo"
+msgstr "טופוגרפית"
+
+msgid "Type to search…"
+msgstr "יש להקליד כדי לחפש…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "לא רשום — זמין לצפייה רק דרך קישור ישיר, לא מאונדקס."
+
+msgid "Upload failed."
+msgstr "ההעלאה נכשלה."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "סביבת העבודה בלבד — חברי סביבת העבודה הזו רואים את הדוח לאחר התחברות."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "הדיווח שלך התקבל. אדם יבדוק אותו."
+
+msgid "Zoom in"
+msgstr "התקרבות"
+
+msgid "Zoom out"
+msgstr "התרחקות"
+
+msgid "responses"
+msgstr "תגובות"

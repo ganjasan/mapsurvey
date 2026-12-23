@@ -1,4 +1,11 @@
-{% load basemap_tags %}
+{% load basemap_tags i18n %}// Leaflet 1.4 hard-codes the layers toggle title as "Layers" and has no option for it.
+window._titleLayersToggle = function(control) {
+    var toggle = control.getContainer().querySelector('.leaflet-control-layers-toggle');
+    if (!toggle) return;
+    var label = '{% filter escapejs %}{% trans "Layers" %}{% endfilter %}';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+};
 (function() {
     var _enabled = {{ survey.basemaps|safe }};
     if (!_enabled || !_enabled.length) _enabled = ['streets'];
@@ -43,5 +50,6 @@
     window._layersControl = null;
     if (Object.keys(_baseMaps).length > 1) {
         window._layersControl = L.control.layers(_baseMaps, null, { position: 'topright', collapsed: true }).addTo(map);
+        window._titleLayersToggle(window._layersControl);
     }
 })();

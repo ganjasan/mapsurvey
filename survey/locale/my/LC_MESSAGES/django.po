@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "ဖယ်ရှားရန်"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "အဆင့် {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "ဖယ်ရှားလိုက်သည်: {item}"
+
+msgid "Answers"
+msgstr "အဖြေများ"
+
+msgid "Average: {v}"
+msgstr "ပျမ်းမျှ - {v}"
+
+msgid "Cell size: {m} m"
+msgstr "ကွက် အရွယ်အစား- {m} မီတာ"
+
+msgid "Data as of"
+msgstr "ဒေတာ ရက်စွဲ"
+
+msgid "File is too large."
+msgstr "ဖိုင် အရွယ်အစား ကြီးလွန်းသည်။"
+
+msgid "Incorrect password"
+msgstr "စကားဝှက် မှားနေသည်"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "၎င်းကို မထုတ်ပြန်ရသေးခြင်း သို့မဟုတ် ပိတ်ထားခြင်း၊ ဖယ်ရှားထားခြင်း ဖြစ်နိုင်သည်။ စီစဉ်သူထံမှ လင့်ခ်ရရှိထားပါက ၎င်းတို့ထံ မေးမြန်းပါ။"
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "%(when)s (%(zone)s) တွင် ဖွင့်ပါမည်။"
+
+msgid "Layers"
+msgstr "အလွှာများ"
+
+msgid "Link copied!"
+msgstr "လင့်ခ် ကူးယူပြီးပါပြီ!"
+
+msgid "Locate me"
+msgstr "ကျွန်ုပ်၏ တည်နေရာ"
+
+msgid "No results to show yet."
+msgstr "ပြသရန် ရလဒ်များ မရှိသေးပါ။"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "စက္ကူ A"
+
+msgid "Paper B"
+msgstr "စက္ကူ B"
+
+msgid "Please add a file."
+msgstr "ကျေးဇူးပြု၍ ဖိုင်တစ်ခု ထည့်ပါ။"
+
+msgid "Preview — only editors of this report see this page."
+msgstr "အစမ်းကြည့်ရှုမှု — ဤစာမျက်နှာကို ဤအစီရင်ခံစာ၏ တည်းဖြတ်သူများသာ မြင်ရသည်။"
+
+msgid "Remove file"
+msgstr "ဖိုင် ဖယ်ရှားရန်"
+
+msgid "Report this page"
+msgstr "ဤစာမျက်နှာကို တိုင်ကြားရန်"
+
+msgid "Respondents: {n}"
+msgstr "ဖြေဆိုသူများ- {n}"
+
+msgid "Satellite"
+msgstr "ဂြိုဟ်တုဓာတ်ပုံ"
+
+msgid "See the results"
+msgstr "ရလဒ်များ ကြည့်ရန်"
+
+msgid "Share this survey"
+msgstr "ဤစစ်တမ်းကို မျှဝေရန်"
+
+msgid "Streets"
+msgstr "လမ်းများ"
+
+msgid "Survey opens soon"
+msgstr "စစ်တမ်း မကြာမီ ဖွင့်ပါမည်"
+
+msgid "Survey results"
+msgstr "စစ်တမ်း ရလဒ်များ"
+
+msgid "Survey unavailable"
+msgstr "စစ်တမ်း မရရှိနိုင်ပါ"
+
+msgid "Take the survey"
+msgstr "စစ်တမ်း ဖြေဆိုရန်"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” တွင် ဘာမှားနေသည်ကို ပြောပြပါ။ တိုင်ကြားချက်တိုင်းကို လူတစ်ဦးက စစ်ဆေးပါသည်။"
+
+msgid "Thank you"
+msgstr "ကျေးဇူးတင်ပါသည်"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "ဤလျှပ်တပြက်ဒေတာကို စစ်တမ်းပိုင်ရှင်က ပြန်လည်မွမ်းမံရန် လိုအပ်သည်။"
+
+msgid "This survey is not open yet."
+msgstr "ဤစစ်တမ်းကို မဖွင့်ရသေးပါ။"
+
+msgid "This survey isn’t available"
+msgstr "ဤစစ်တမ်းကို မရရှိနိုင်ပါ"
+
+msgid "Topo"
+msgstr "မြေမျက်နှာသွင်ပြင်"
+
+msgid "Type to search…"
+msgstr "ရှာရန် ရိုက်ထည့်ပါ…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "စာရင်းမသွင်းထား — တိုက်ရိုက်လင့်ခ်ဖြင့်သာ ကြည့်နိုင်ပြီး အညွှန်းမပြုလုပ်ထားပါ။"
+
+msgid "Upload failed."
+msgstr "အပ်လုဒ် မအောင်မြင်ပါ။"
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "လုပ်ငန်းခွင်အတွက်သာ — ဤလုပ်ငန်းခွင်အဖွဲ့ဝင်များသည် ဝင်ရောက်ပြီးနောက် ဤအစီရင်ခံစာကို မြင်ရသည်။"
+
+msgid "Your report has been received. A person will look at it."
+msgstr "သင့်တိုင်ကြားချက်ကို လက်ခံရရှိပါပြီ။ လူတစ်ဦးက စစ်ဆေးပါမည်။"
+
+msgid "Zoom in"
+msgstr "ချဲ့ရန်"
+
+msgid "Zoom out"
+msgstr "ချုံ့ရန်"
+
+msgid "responses"
+msgstr "တုံ့ပြန်မှုများ"

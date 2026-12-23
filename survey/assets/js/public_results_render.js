@@ -8,6 +8,15 @@ window.renderResultBlocks = function (blocks, BASEMAPS) {
   // Segment palette for pie/doughnut charts. Declared before the render loop
   // runs — a `var` assignment is not hoisted, so defining it later would leave
   // it undefined while the forEach below is already invoking the renderers.
+  // Captions in the page's language: a page that renders results sets window.PR_I18N
+  // (public_results.html does, from {% trans %}); others get the English below.
+  var T = Object.assign({
+    answers: 'Answers',
+    respondents: 'Respondents: {n}',
+    cellSize: 'Cell size: {m} m',
+    average: 'Average: {v}'
+  }, window.PR_I18N || {});
+
   var PALETTE = ['#4f46e5','#7c73f0','#22c55e','#f59e0b','#ef4444','#06b6d4','#ec4899','#8b5cf6','#10b981','#f97316'];
 
   // Objects on the map: a plain table via DOM methods (textContent escapes),
@@ -19,7 +28,7 @@ window.renderResultBlocks = function (blocks, BASEMAPS) {
     var table = document.createElement('table');
     table.className = 'objects-table';
     var thead = document.createElement('thead'), hr = document.createElement('tr');
-    ['', 'Answers'].concat((b.sub_questions || []).map(function(s){ return s.name; })).forEach(function(h){
+    ['', T.answers].concat((b.sub_questions || []).map(function(s){ return s.name; })).forEach(function(h){
       var th = document.createElement('th'); th.textContent = h; hr.appendChild(th);
     });
     thead.appendChild(hr); table.appendChild(thead);
@@ -343,15 +352,18 @@ window.renderResultBlocks = function (blocks, BASEMAPS) {
           name.textContent = f.name + ': ';
           row.appendChild(name);
           var text = (f.values || []).map(function(v){ return v.label + ' ' + v.display; }).join(', ');
-          if (f.mean != null) { text = 'average ' + f.mean; }
+          if (f.mean != null) { text = T.average.replace('{v}', f.mean); }
           row.appendChild(document.createTextNode(text));
           box.appendChild(row);
         });
         lyr.bindPopup(box);
       }
     });
-    captionOf(el, (b.respondents_total || 0) + ' respondents · ' + (b.cell_m ? Math.round(b.cell_m) + ' m cells' : '')
-      + (b.note ? ' · ' + b.note : ''));
+    // "Respondents: N" rather than "N respondents": no plural forms to get wrong.
+    var caption = [T.respondents.replace('{n}', b.respondents_total || 0)];
+    if (b.cell_m) caption.push(T.cellSize.replace('{m}', Math.round(b.cell_m)));
+    if (b.note) caption.push(b.note);
+    captionOf(el, caption.join(' · '));
     return layer;
   }
 

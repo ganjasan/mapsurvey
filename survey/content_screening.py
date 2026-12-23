@@ -29,6 +29,7 @@ from django.core import signing
 from django.db.models import Q
 from django.utils import timezone
 from django.utils.html import strip_tags
+from django.utils import translation
 
 logger = logging.getLogger(__name__)
 
@@ -504,6 +505,7 @@ def pending_review_for(survey):
 
 # --- respondent reports -------------------------------------------------------
 
+# Lazy: the respondent sees these on the report form in the survey's language.
 REPORT_REASONS = (
     ('phishing', _('Asks for a password, a login or a payment')),
     ('scam', _('Looks like a scam or impersonates a company')),
@@ -700,7 +702,7 @@ def notice_context(review) -> dict:
         'review_url': absolute_url(review_path(review)),
         'signals': review.signals or [],
         'account': account,
-        'reason_label': dict(REPORT_REASONS).get((review.note or '').split(':', 1)[0], ''),
+        'reason_label': _reason_label_en(review),
     }
 
 
@@ -729,6 +731,13 @@ def _subject_label(review):
 
 def is_urgent(review) -> bool:
     return (review.note or '').startswith(URGENT_REASON + ':') or (review.note or '') == URGENT_REASON
+
+
+def _reason_label_en(review) -> str:
+    # The notice goes to staff, but a report is mailed from the respondent's
+    # request, where the survey's language is active.
+    with translation.override('en'):
+        return str(dict(REPORT_REASONS).get((review.note or '').split(':', 1)[0], ''))
 
 
 def notice_subject(review) -> str:

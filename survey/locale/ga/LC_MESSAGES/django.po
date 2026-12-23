@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Bain"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1425,3 +1425,129 @@ msgstr "Áit {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Bainte: {item}"
+
+msgid "Answers"
+msgstr "Freagraí"
+
+msgid "Average: {v}"
+msgstr "Meán: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Méid na cille: {m} m"
+
+msgid "Data as of"
+msgstr "Sonraí amhail ó"
+
+msgid "File is too large."
+msgstr "Tá an comhad rómhór."
+
+msgid "Incorrect password"
+msgstr "Pasfhocal mícheart"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "B’fhéidir nach bhfuil sé foilsithe fós, nó gur dúnadh nó gur baineadh é. Má fuair tú nasc ó eagraí, déan seiceáil leo."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Osclóidh sé ar %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Sraitheanna"
+
+msgid "Link copied!"
+msgstr "Cóipeáladh an nasc!"
+
+msgid "Locate me"
+msgstr "Aimsigh mé"
+
+msgid "No results to show yet."
+msgstr "Níl aon torthaí le taispeáint fós."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Páipéar A"
+
+msgid "Paper B"
+msgstr "Páipéar B"
+
+msgid "Please add a file."
+msgstr "Cuir comhad leis, le do thoil."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Réamhamharc — ní fheiceann ach eagarthóirí na tuarascála seo an leathanach seo."
+
+msgid "Remove file"
+msgstr "Bain an comhad"
+
+msgid "Report this page"
+msgstr "Tuairiscigh an leathanach seo"
+
+msgid "Respondents: {n}"
+msgstr "Freagróirí: {n}"
+
+msgid "Satellite"
+msgstr "Satailít"
+
+msgid "See the results"
+msgstr "Féach ar na torthaí"
+
+msgid "Share this survey"
+msgstr "Roinn an suirbhé seo"
+
+msgid "Streets"
+msgstr "Sráideanna"
+
+msgid "Survey opens soon"
+msgstr "Osclóidh an suirbhé go luath"
+
+msgid "Survey results"
+msgstr "Torthaí an tsuirbhé"
+
+msgid "Survey unavailable"
+msgstr "Suirbhé nach bhfuil ar fáil"
+
+msgid "Take the survey"
+msgstr "Déan an suirbhé"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Inis dúinn cad atá cearr le “%(name)s”. Déanann duine athbhreithniú ar gach tuairisc."
+
+msgid "Thank you"
+msgstr "Go raibh maith agat"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Ní mór d’úinéir an tsuirbhé an léargas seo a athnuachan."
+
+msgid "This survey is not open yet."
+msgstr "Níl an suirbhé seo oscailte fós."
+
+msgid "This survey isn’t available"
+msgstr "Níl an suirbhé seo ar fáil"
+
+msgid "Topo"
+msgstr "Topagrafach"
+
+msgid "Type to search…"
+msgstr "Clóscríobh chun cuardach a dhéanamh…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Neamhliostaithe — le feiceáil trí nasc díreach amháin, gan innéacsú."
+
+msgid "Upload failed."
+msgstr "Theip ar an uaslódáil."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Spás oibre amháin — feiceann baill an spáis oibre seo an tuarascáil tar éis síniú isteach."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Fuarthas do thuairisc. Breathnóidh duine air."
+
+msgid "Zoom in"
+msgstr "Zúmáil isteach"
+
+msgid "Zoom out"
+msgstr "Zúmáil amach"
+
+msgid "responses"
+msgstr "freagraí"

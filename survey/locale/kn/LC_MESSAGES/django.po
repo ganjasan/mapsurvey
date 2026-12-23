@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "ತೆಗೆದುಹಾಕಿ"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "ಸ್ಥಾನ {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "ತೆಗೆದುಹಾಕಲಾಗಿದೆ: {item}"
+
+msgid "Answers"
+msgstr "ಉತ್ತರಗಳು"
+
+msgid "Average: {v}"
+msgstr "ಸರಾಸರಿ: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "ಕೋಶದ ಗಾತ್ರ: {m} ಮೀ"
+
+msgid "Data as of"
+msgstr "ದತ್ತಾಂಶ ದಿನಾಂಕ"
+
+msgid "File is too large."
+msgstr "ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ."
+
+msgid "Incorrect password"
+msgstr "ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ಇದು ಇನ್ನೂ ಪ್ರಕಟವಾಗದಿರಬಹುದು, ಅಥವಾ ಮುಚ್ಚಲಾಗಿರಬಹುದು ಇಲ್ಲವೇ ತೆಗೆದುಹಾಕಲಾಗಿರಬಹುದು. ಸಂಘಟಕರಿಂದ ಲಿಂಕ್ ಪಡೆದಿದ್ದರೆ, ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "ಇದು %(when)s (%(zone)s) ರಂದು ತೆರೆಯುತ್ತದೆ."
+
+msgid "Layers"
+msgstr "ಪದರಗಳು"
+
+msgid "Link copied!"
+msgstr "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ!"
+
+msgid "Locate me"
+msgstr "ನನ್ನ ಸ್ಥಳ ತೋರಿಸಿ"
+
+msgid "No results to show yet."
+msgstr "ತೋರಿಸಲು ಇನ್ನೂ ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "ಕಾಗದ A"
+
+msgid "Paper B"
+msgstr "ಕಾಗದ B"
+
+msgid "Please add a file."
+msgstr "ದಯವಿಟ್ಟು ಫೈಲ್ ಸೇರಿಸಿ."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "ಮುನ್ನೋಟ — ಈ ವರದಿಯ ಸಂಪಾದಕರು ಮಾತ್ರ ಈ ಪುಟವನ್ನು ನೋಡುತ್ತಾರೆ."
+
+msgid "Remove file"
+msgstr "ಫೈಲ್ ತೆಗೆದುಹಾಕಿ"
+
+msgid "Report this page"
+msgstr "ಈ ಪುಟವನ್ನು ವರದಿ ಮಾಡಿ"
+
+msgid "Respondents: {n}"
+msgstr "ಪ್ರತಿಕ್ರಿಯಿಸಿದವರು: {n}"
+
+msgid "Satellite"
+msgstr "ಉಪಗ್ರಹ"
+
+msgid "See the results"
+msgstr "ಫಲಿತಾಂಶಗಳನ್ನು ನೋಡಿ"
+
+msgid "Share this survey"
+msgstr "ಈ ಸಮೀಕ್ಷೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"
+
+msgid "Streets"
+msgstr "ರಸ್ತೆಗಳು"
+
+msgid "Survey opens soon"
+msgstr "ಸಮೀಕ್ಷೆ ಶೀಘ್ರದಲ್ಲೇ ತೆರೆಯುತ್ತದೆ"
+
+msgid "Survey results"
+msgstr "ಸಮೀಕ್ಷೆಯ ಫಲಿತಾಂಶಗಳು"
+
+msgid "Survey unavailable"
+msgstr "ಸಮೀಕ್ಷೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Take the survey"
+msgstr "ಸಮೀಕ್ಷೆಯಲ್ಲಿ ಭಾಗವಹಿಸಿ"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” ನಲ್ಲಿ ಏನು ತಪ್ಪಾಗಿದೆ ಎಂದು ನಮಗೆ ತಿಳಿಸಿ. ಪ್ರತಿಯೊಂದು ವರದಿಯನ್ನು ಒಬ್ಬ ವ್ಯಕ್ತಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ."
+
+msgid "Thank you"
+msgstr "ಧನ್ಯವಾದಗಳು"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "ಈ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಅನ್ನು ಸಮೀಕ್ಷೆಯ ಮಾಲೀಕರು ರಿಫ್ರೆಶ್ ಮಾಡಬೇಕಾಗಿದೆ."
+
+msgid "This survey is not open yet."
+msgstr "ಈ ಸಮೀಕ್ಷೆ ಇನ್ನೂ ತೆರೆದಿಲ್ಲ."
+
+msgid "This survey isn’t available"
+msgstr "ಈ ಸಮೀಕ್ಷೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Topo"
+msgstr "ಭೂಸ್ವರೂಪ"
+
+msgid "Type to search…"
+msgstr "ಹುಡುಕಲು ಟೈಪ್ ಮಾಡಿ…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "ಪಟ್ಟಿ ಮಾಡಲಾಗಿಲ್ಲ — ನೇರ ಲಿಂಕ್ ಮೂಲಕ ಮಾತ್ರ ನೋಡಬಹುದು, ಸೂಚ್ಯಂಕಿಸಲಾಗಿಲ್ಲ."
+
+msgid "Upload failed."
+msgstr "ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "ಕಾರ್ಯಕ್ಷೇತ್ರಕ್ಕೆ ಮಾತ್ರ — ಈ ಕಾರ್ಯಕ್ಷೇತ್ರದ ಸದಸ್ಯರು ಸೈನ್ ಇನ್ ಮಾಡಿದ ನಂತರ ಈ ವರದಿಯನ್ನು ನೋಡುತ್ತಾರೆ."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "ನಿಮ್ಮ ವರದಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ಒಬ್ಬ ವ್ಯಕ್ತಿ ಅದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ."
+
+msgid "Zoom in"
+msgstr "ಹಿಗ್ಗಿಸಿ"
+
+msgid "Zoom out"
+msgstr "ಕುಗ್ಗಿಸಿ"
+
+msgid "responses"
+msgstr "ಪ್ರತಿಕ್ರಿಯೆಗಳು"

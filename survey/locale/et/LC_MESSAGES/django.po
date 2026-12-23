@@ -15788,3 +15788,45 @@ msgstr "Kas teil on hange või lähteülesanne? Saatke see meile ja me ehitame t
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Saatke hange"
+
+msgid "Average: {v}"
+msgstr "Keskmine: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Lahtri suurus: {m} m"
+
+msgid "File is too large."
+msgstr "Fail on liiga suur."
+
+msgid "Incorrect password"
+msgstr "Vale parool"
+
+msgid "Link copied!"
+msgstr "Link kopeeritud!"
+
+msgid "Locate me"
+msgstr "Leia minu asukoht"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Palun lisage fail."
+
+msgid "Respondents: {n}"
+msgstr "Vastajaid: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Kirjeldage, mis on valesti küsitlusega „%(name)s“. Iga teate vaatab läbi inimene."
+
+msgid "Thank you"
+msgstr "Aitäh"
+
+msgid "Type to search…"
+msgstr "Otsimiseks tippige…"
+
+msgid "Upload failed."
+msgstr "Üleslaadimine ebaõnnestus."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Teie teade on kätte saadud. Inimene vaatab selle üle."

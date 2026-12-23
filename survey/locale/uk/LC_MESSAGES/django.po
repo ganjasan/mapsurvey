@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Прибрати"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1424,3 +1424,129 @@ msgstr "Місце {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Прибрано: {item}"
+
+msgid "Answers"
+msgstr "Відповіді"
+
+msgid "Average: {v}"
+msgstr "Середнє: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Розмір комірки: {m} м"
+
+msgid "Data as of"
+msgstr "Дані станом на"
+
+msgid "File is too large."
+msgstr "Файл завеликий."
+
+msgid "Incorrect password"
+msgstr "Неправильний пароль"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Можливо, його ще не опубліковано або його закрито чи видалено. Якщо ви отримали посилання від організатора, уточніть у нього."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Воно відкриється %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Шари"
+
+msgid "Link copied!"
+msgstr "Посилання скопійовано!"
+
+msgid "Locate me"
+msgstr "Знайти мене"
+
+msgid "No results to show yet."
+msgstr "Поки немає результатів для показу."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Папір A"
+
+msgid "Paper B"
+msgstr "Папір B"
+
+msgid "Please add a file."
+msgstr "Будь ласка, додайте файл."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Попередній перегляд — цю сторінку бачать лише редактори звіту."
+
+msgid "Remove file"
+msgstr "Видалити файл"
+
+msgid "Report this page"
+msgstr "Поскаржитися на сторінку"
+
+msgid "Respondents: {n}"
+msgstr "Респондентів: {n}"
+
+msgid "Satellite"
+msgstr "Супутник"
+
+msgid "See the results"
+msgstr "Переглянути результати"
+
+msgid "Share this survey"
+msgstr "Поділитися опитуванням"
+
+msgid "Streets"
+msgstr "Вулиці"
+
+msgid "Survey opens soon"
+msgstr "Опитування скоро відкриється"
+
+msgid "Survey results"
+msgstr "Результати опитування"
+
+msgid "Survey unavailable"
+msgstr "Опитування недоступне"
+
+msgid "Take the survey"
+msgstr "Пройти опитування"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Розкажіть, що не так з «%(name)s». Кожну скаргу розглядає людина."
+
+msgid "Thank you"
+msgstr "Дякуємо"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Цей знімок має оновити власник опитування."
+
+msgid "This survey is not open yet."
+msgstr "Це опитування ще не відкрито."
+
+msgid "This survey isn’t available"
+msgstr "Це опитування недоступне"
+
+msgid "Topo"
+msgstr "Рельєф"
+
+msgid "Type to search…"
+msgstr "Почніть вводити для пошуку…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Не в списку — доступне лише за прямим посиланням, не індексується."
+
+msgid "Upload failed."
+msgstr "Не вдалося завантажити."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Лише для робочого простору — учасники цього простору бачать звіт після входу."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Вашу скаргу отримано. Її перегляне людина."
+
+msgid "Zoom in"
+msgstr "Збільшити"
+
+msgid "Zoom out"
+msgstr "Зменшити"
+
+msgid "responses"
+msgstr "відповідей"

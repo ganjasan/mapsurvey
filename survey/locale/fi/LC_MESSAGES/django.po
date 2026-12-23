@@ -15809,3 +15809,45 @@ msgstr "Onko sinulla tarjouspyyntö? Lähetä se meille, niin rakennamme demosi 
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Lähetä tarjouspyyntö"
+
+msgid "Average: {v}"
+msgstr "Keskiarvo: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Ruudun koko: {m} m"
+
+msgid "File is too large."
+msgstr "Tiedosto on liian suuri."
+
+msgid "Incorrect password"
+msgstr "Väärä salasana"
+
+msgid "Link copied!"
+msgstr "Linkki kopioitu!"
+
+msgid "Locate me"
+msgstr "Paikanna minut"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Lisää tiedosto."
+
+msgid "Respondents: {n}"
+msgstr "Vastaajia: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Kerro, mikä kyselyssä ”%(name)s” on vialla. Ihminen käy läpi jokaisen ilmoituksen."
+
+msgid "Thank you"
+msgstr "Kiitos"
+
+msgid "Type to search…"
+msgstr "Kirjoita hakeaksesi…"
+
+msgid "Upload failed."
+msgstr "Lataus epäonnistui."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Ilmoituksesi on vastaanotettu. Ihminen tarkistaa sen."

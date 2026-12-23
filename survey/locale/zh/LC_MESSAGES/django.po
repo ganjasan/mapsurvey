@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "第 {n} 位：{item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "已移除：{item}"
+
+msgid "Answers"
+msgstr "回答"
+
+msgid "Average: {v}"
+msgstr "平均值：{v}"
+
+msgid "Cell size: {m} m"
+msgstr "网格大小：{m} 米"
+
+msgid "Data as of"
+msgstr "数据截至"
+
+msgid "File is too large."
+msgstr "文件太大。"
+
+msgid "Incorrect password"
+msgstr "密码错误"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "该问卷可能尚未发布，或已关闭或被删除。如果您是从组织者处获得的链接，请向其确认。"
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "将于 %(when)s（%(zone)s）开放。"
+
+msgid "Layers"
+msgstr "图层"
+
+msgid "Link copied!"
+msgstr "链接已复制！"
+
+msgid "Locate me"
+msgstr "定位我"
+
+msgid "No results to show yet."
+msgstr "暂无可显示的结果。"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "纸质 A"
+
+msgid "Paper B"
+msgstr "纸质 B"
+
+msgid "Please add a file."
+msgstr "请添加文件。"
+
+msgid "Preview — only editors of this report see this page."
+msgstr "预览 — 只有此报告的编辑者能看到此页面。"
+
+msgid "Remove file"
+msgstr "移除文件"
+
+msgid "Report this page"
+msgstr "举报此页面"
+
+msgid "Respondents: {n}"
+msgstr "受访者：{n}"
+
+msgid "Satellite"
+msgstr "卫星"
+
+msgid "See the results"
+msgstr "查看结果"
+
+msgid "Share this survey"
+msgstr "分享此问卷"
+
+msgid "Streets"
+msgstr "街道"
+
+msgid "Survey opens soon"
+msgstr "问卷即将开放"
+
+msgid "Survey results"
+msgstr "问卷结果"
+
+msgid "Survey unavailable"
+msgstr "问卷不可用"
+
+msgid "Take the survey"
+msgstr "参与问卷"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "请告诉我们“%(name)s”有什么问题。每份举报都会由人工审核。"
+
+msgid "Thank you"
+msgstr "谢谢"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "此快照需要由问卷所有者刷新。"
+
+msgid "This survey is not open yet."
+msgstr "此问卷尚未开放。"
+
+msgid "This survey isn’t available"
+msgstr "此问卷无法访问"
+
+msgid "Topo"
+msgstr "地形"
+
+msgid "Type to search…"
+msgstr "输入以搜索…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "未公开——仅可通过直接链接查看，不会被搜索引擎收录。"
+
+msgid "Upload failed."
+msgstr "上传失败。"
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "仅限工作区 — 此工作区的成员登录后可查看此报告。"
+
+msgid "Your report has been received. A person will look at it."
+msgstr "您的举报已收到，将由人工查看。"
+
+msgid "Zoom in"
+msgstr "放大"
+
+msgid "Zoom out"
+msgstr "缩小"
+
+msgid "responses"
+msgstr "份回答"

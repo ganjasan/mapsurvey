@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Tynnu"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1424,3 +1424,129 @@ msgstr "Safle {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Wedi'i dynnu: {item}"
+
+msgid "Answers"
+msgstr "Atebion"
+
+msgid "Average: {v}"
+msgstr "Cyfartaledd: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Maint y gell: {m} m"
+
+msgid "Data as of"
+msgstr "Data ar"
+
+msgid "File is too large."
+msgstr "Mae'r ffeil yn rhy fawr."
+
+msgid "Incorrect password"
+msgstr "Cyfrinair anghywir"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Efallai nad yw wedi'i gyhoeddi eto, neu ei fod wedi'i gau neu ei ddileu. Os cawsoch ddolen gan drefnydd, holwch nhw."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Mae'n agor ar %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Haenau"
+
+msgid "Link copied!"
+msgstr "Dolen wedi'i chopïo!"
+
+msgid "Locate me"
+msgstr "Dod o hyd i mi"
+
+msgid "No results to show yet."
+msgstr "Dim canlyniadau i'w dangos eto."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papur A"
+
+msgid "Paper B"
+msgstr "Papur B"
+
+msgid "Please add a file."
+msgstr "Ychwanegwch ffeil."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Rhagolwg — dim ond golygyddion yr adroddiad hwn sy'n gweld y dudalen hon."
+
+msgid "Remove file"
+msgstr "Tynnu ffeil"
+
+msgid "Report this page"
+msgstr "Rhoi gwybod am y dudalen hon"
+
+msgid "Respondents: {n}"
+msgstr "Ymatebwyr: {n}"
+
+msgid "Satellite"
+msgstr "Lloeren"
+
+msgid "See the results"
+msgstr "Gweld y canlyniadau"
+
+msgid "Share this survey"
+msgstr "Rhannu'r arolwg hwn"
+
+msgid "Streets"
+msgstr "Strydoedd"
+
+msgid "Survey opens soon"
+msgstr "Bydd yr arolwg yn agor cyn bo hir"
+
+msgid "Survey results"
+msgstr "Canlyniadau'r arolwg"
+
+msgid "Survey unavailable"
+msgstr "Arolwg ddim ar gael"
+
+msgid "Take the survey"
+msgstr "Cymryd rhan yn yr arolwg"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Dywedwch wrthym beth sydd o'i le ar “%(name)s”. Mae person yn adolygu pob adroddiad."
+
+msgid "Thank you"
+msgstr "Diolch"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Mae angen i berchennog yr arolwg ddiweddaru'r ciplun hwn."
+
+msgid "This survey is not open yet."
+msgstr "Nid yw'r arolwg hwn ar agor eto."
+
+msgid "This survey isn’t available"
+msgstr "Nid yw'r arolwg hwn ar gael"
+
+msgid "Topo"
+msgstr "Topograffig"
+
+msgid "Type to search…"
+msgstr "Teipiwch i chwilio…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Heb ei restru — dim ond drwy ddolen uniongyrchol y gellir ei weld, heb ei fynegeio."
+
+msgid "Upload failed."
+msgstr "Methodd yr uwchlwytho."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Gweithle yn unig — mae aelodau'r gweithle hwn yn gweld yr adroddiad hwn ar ôl mewngofnodi."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Mae eich adroddiad wedi dod i law. Bydd person yn edrych arno."
+
+msgid "Zoom in"
+msgstr "Chwyddo i mewn"
+
+msgid "Zoom out"
+msgstr "Chwyddo allan"
+
+msgid "responses"
+msgstr "ymatebion"

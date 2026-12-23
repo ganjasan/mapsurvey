@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "ដកចេញ"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "លំដាប់ {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "បានដកចេញ: {item}"
+
+msgid "Answers"
+msgstr "ចម្លើយ"
+
+msgid "Average: {v}"
+msgstr "មធ្យម៖ {v}"
+
+msgid "Cell size: {m} m"
+msgstr "ទំហំក្រឡា៖ {m} ម"
+
+msgid "Data as of"
+msgstr "ទិន្នន័យគិតត្រឹម"
+
+msgid "File is too large."
+msgstr "ឯកសារធំពេក។"
+
+msgid "Incorrect password"
+msgstr "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "វាប្រហែលជាមិនទាន់បានផ្សព្វផ្សាយ ឬត្រូវបានបិទ ឬដកចេញហើយ។ ប្រសិនបើអ្នកទទួលបានតំណពីអ្នករៀបចំ សូមសាកសួរពួកគេ។"
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "វានឹងបើកនៅ %(when)s (%(zone)s)។"
+
+msgid "Layers"
+msgstr "ស្រទាប់"
+
+msgid "Link copied!"
+msgstr "បានចម្លងតំណ!"
+
+msgid "Locate me"
+msgstr "កំណត់ទីតាំងខ្ញុំ"
+
+msgid "No results to show yet."
+msgstr "មិនទាន់មានលទ្ធផលដើម្បីបង្ហាញទេ។"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "ក្រដាស A"
+
+msgid "Paper B"
+msgstr "ក្រដាស B"
+
+msgid "Please add a file."
+msgstr "សូមបន្ថែមឯកសារ។"
+
+msgid "Preview — only editors of this report see this page."
+msgstr "មើលជាមុន — មានតែអ្នកកែសម្រួលរបាយការណ៍នេះទេដែលឃើញទំព័រនេះ។"
+
+msgid "Remove file"
+msgstr "ដកឯកសារចេញ"
+
+msgid "Report this page"
+msgstr "រាយការណ៍ទំព័រនេះ"
+
+msgid "Respondents: {n}"
+msgstr "អ្នកឆ្លើយ៖ {n}"
+
+msgid "Satellite"
+msgstr "ផ្កាយរណប"
+
+msgid "See the results"
+msgstr "មើលលទ្ធផល"
+
+msgid "Share this survey"
+msgstr "ចែករំលែកការស្ទង់មតិនេះ"
+
+msgid "Streets"
+msgstr "ផ្លូវ"
+
+msgid "Survey opens soon"
+msgstr "ការស្ទង់មតិនឹងបើកឆាប់ៗនេះ"
+
+msgid "Survey results"
+msgstr "លទ្ធផលការស្ទង់មតិ"
+
+msgid "Survey unavailable"
+msgstr "ការស្ទង់មតិមិនអាចប្រើបាន"
+
+msgid "Take the survey"
+msgstr "ចូលរួមការស្ទង់មតិ"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "សូមប្រាប់យើងថាមានបញ្ហាអ្វីជាមួយ “%(name)s”។ មនុស្សពិតនឹងពិនិត្យរបាយការណ៍នីមួយៗ។"
+
+msgid "Thank you"
+msgstr "សូមអរគុណ"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "រូបភាពចុងក្រោយនេះត្រូវការឲ្យម្ចាស់ការស្ទង់មតិធ្វើបច្ចុប្បន្នភាព។"
+
+msgid "This survey is not open yet."
+msgstr "ការស្ទង់មតិនេះមិនទាន់បើកនៅឡើយទេ។"
+
+msgid "This survey isn’t available"
+msgstr "ការស្ទង់មតិនេះមិនមានទេ"
+
+msgid "Topo"
+msgstr "សណ្ឋានដី"
+
+msgid "Type to search…"
+msgstr "វាយដើម្បីស្វែងរក…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "មិនបានចុះបញ្ជី — មើលបានតែតាមតំណផ្ទាល់ប៉ុណ្ណោះ មិនត្រូវបានធ្វើលិបិក្រម។"
+
+msgid "Upload failed."
+msgstr "ការផ្ទុកឡើងបរាជ័យ។"
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "តែកន្លែងធ្វើការប៉ុណ្ណោះ — សមាជិកនៃកន្លែងធ្វើការនេះឃើញរបាយការណ៍នេះបន្ទាប់ពីចូល។"
+
+msgid "Your report has been received. A person will look at it."
+msgstr "យើងបានទទួលរបាយការណ៍របស់អ្នកហើយ។ មនុស្សពិតនឹងពិនិត្យវា។"
+
+msgid "Zoom in"
+msgstr "ពង្រីក"
+
+msgid "Zoom out"
+msgstr "បង្រួម"
+
+msgid "responses"
+msgstr "ចម្លើយតប"

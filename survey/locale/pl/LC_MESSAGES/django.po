@@ -15948,3 +15948,45 @@ msgstr "Masz przetarg lub zapytanie ofertowe? Wyślij je nam, a bezpłatnie przy
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Wyślij przetarg"
+
+msgid "Average: {v}"
+msgstr "Średnia: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Rozmiar komórki: {m} m"
+
+msgid "File is too large."
+msgstr "Plik jest za duży."
+
+msgid "Incorrect password"
+msgstr "Nieprawidłowe hasło"
+
+msgid "Link copied!"
+msgstr "Link skopiowany!"
+
+msgid "Locate me"
+msgstr "Pokaż moją lokalizację"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Dodaj plik."
+
+msgid "Respondents: {n}"
+msgstr "Respondenci: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Napisz, co jest nie tak z „%(name)s”. Każde zgłoszenie sprawdza człowiek."
+
+msgid "Thank you"
+msgstr "Dziękujemy"
+
+msgid "Type to search…"
+msgstr "Wpisz, aby wyszukać…"
+
+msgid "Upload failed."
+msgstr "Przesyłanie nie powiodło się."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Otrzymaliśmy Twoje zgłoszenie. Sprawdzi je człowiek."

@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Aýyr"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Orun {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Aýryldy: {item}"
+
+msgid "Answers"
+msgstr "Jogaplar"
+
+msgid "Average: {v}"
+msgstr "Ortaça: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Öýjügiň ölçegi: {m} m"
+
+msgid "Data as of"
+msgstr "Maglumatlaryň senesi"
+
+msgid "File is too large."
+msgstr "Faýl gaty uly."
+
+msgid "Incorrect password"
+msgstr "Nädogry açarsöz"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Ol entek çap edilmedik ýa-da ýapylan ýa-da aýrylan bolmagy mümkin. Salgylanmany guramaçydan alan bolsaňyz, olardan soraň."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Ol %(when)s (%(zone)s) açylar."
+
+msgid "Layers"
+msgstr "Gatlaklar"
+
+msgid "Link copied!"
+msgstr "Salgylanma göçürildi!"
+
+msgid "Locate me"
+msgstr "Meni tap"
+
+msgid "No results to show yet."
+msgstr "Görkezer ýaly entek netije ýok."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Kagyz A"
+
+msgid "Paper B"
+msgstr "Kagyz B"
+
+msgid "Please add a file."
+msgstr "Faýl goşuň."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Deslapky syn — bu sahypany diňe bu hasabatyň redaktorlary görýär."
+
+msgid "Remove file"
+msgstr "Faýly aýyr"
+
+msgid "Report this page"
+msgstr "Bu sahypa barada habar ber"
+
+msgid "Respondents: {n}"
+msgstr "Gatnaşyjylar: {n}"
+
+msgid "Satellite"
+msgstr "Hemra"
+
+msgid "See the results"
+msgstr "Netijeleri gör"
+
+msgid "Share this survey"
+msgstr "Bu soragnamany paýlaş"
+
+msgid "Streets"
+msgstr "Köçeler"
+
+msgid "Survey opens soon"
+msgstr "Soraghama ýakyn wagtda açylar"
+
+msgid "Survey results"
+msgstr "Soragnamanyň netijeleri"
+
+msgid "Survey unavailable"
+msgstr "Soragnama elýeterli däl"
+
+msgid "Take the survey"
+msgstr "Soragnama gatnaş"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "«%(name)s» bilen näme mesele bardygyny bize aýdyň. Her habary adam gözden geçirýär."
+
+msgid "Thank you"
+msgstr "Sag boluň"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Bu suraty soragnamanyň eýesi täzelemeli."
+
+msgid "This survey is not open yet."
+msgstr "Bu soraghama heniz açylmady."
+
+msgid "This survey isn’t available"
+msgstr "Bu soragnama açyk däl"
+
+msgid "Topo"
+msgstr "Relýef"
+
+msgid "Type to search…"
+msgstr "Gözlemek üçin ýazyň…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Sanawda ýok — diňe göni salgylanma arkaly görüp bolýar, indekslenmeýär."
+
+msgid "Upload failed."
+msgstr "Ýüklemek şowsuz boldy."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Diňe iş giňişligi — bu giňişligiň agzalary girenden soň bu hasabaty görýärler."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Habaryňyz kabul edildi. Ony adam gözden geçirer."
+
+msgid "Zoom in"
+msgstr "Ulalt"
+
+msgid "Zoom out"
+msgstr "Kiçelt"
+
+msgid "responses"
+msgstr "jogap"

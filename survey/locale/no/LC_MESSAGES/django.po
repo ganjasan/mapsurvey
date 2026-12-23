@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Fjern"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Plass {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Fjernet: {item}"
+
+msgid "Answers"
+msgstr "Svar"
+
+msgid "Average: {v}"
+msgstr "Gjennomsnitt: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Cellestørrelse: {m} m"
+
+msgid "Data as of"
+msgstr "Data per"
+
+msgid "File is too large."
+msgstr "Filen er for stor."
+
+msgid "Incorrect password"
+msgstr "Feil passord"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Den er kanskje ikke publisert ennå, eller den kan være lukket eller fjernet. Hvis du har fått en lenke fra en arrangør, ta kontakt med dem."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Den åpner %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Lag"
+
+msgid "Link copied!"
+msgstr "Lenken er kopiert!"
+
+msgid "Locate me"
+msgstr "Finn meg"
+
+msgid "No results to show yet."
+msgstr "Ingen resultater å vise ennå."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papir A"
+
+msgid "Paper B"
+msgstr "Papir B"
+
+msgid "Please add a file."
+msgstr "Legg til en fil."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Forhåndsvisning — bare redaktører av denne rapporten ser denne siden."
+
+msgid "Remove file"
+msgstr "Fjern fil"
+
+msgid "Report this page"
+msgstr "Rapporter denne siden"
+
+msgid "Respondents: {n}"
+msgstr "Deltakere: {n}"
+
+msgid "Satellite"
+msgstr "Satellitt"
+
+msgid "See the results"
+msgstr "Se resultatene"
+
+msgid "Share this survey"
+msgstr "Del denne undersøkelsen"
+
+msgid "Streets"
+msgstr "Gater"
+
+msgid "Survey opens soon"
+msgstr "Undersøkelsen åpner snart"
+
+msgid "Survey results"
+msgstr "Resultater av undersøkelsen"
+
+msgid "Survey unavailable"
+msgstr "Undersøkelsen er utilgjengelig"
+
+msgid "Take the survey"
+msgstr "Svar på undersøkelsen"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Fortell oss hva som er galt med «%(name)s». Et menneske går gjennom hver rapport."
+
+msgid "Thank you"
+msgstr "Takk"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Dette øyeblikksbildet må oppdateres av eieren av undersøkelsen."
+
+msgid "This survey is not open yet."
+msgstr "Denne undersøkelsen er ikke åpen ennå."
+
+msgid "This survey isn’t available"
+msgstr "Denne undersøkelsen er ikke tilgjengelig"
+
+msgid "Topo"
+msgstr "Topografisk"
+
+msgid "Type to search…"
+msgstr "Skriv for å søke…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Ulistet — kan bare ses via direkte lenke, ikke indeksert."
+
+msgid "Upload failed."
+msgstr "Opplastingen mislyktes."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Bare arbeidsområde — medlemmer av dette arbeidsområdet ser rapporten etter innlogging."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Rapporten din er mottatt. Et menneske vil se på den."
+
+msgid "Zoom in"
+msgstr "Zoom inn"
+
+msgid "Zoom out"
+msgstr "Zoom ut"
+
+msgid "responses"
+msgstr "svar"

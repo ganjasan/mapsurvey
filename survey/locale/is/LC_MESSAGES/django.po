@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Fjarlægja"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Sæti {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Fjarlægt: {item}"
+
+msgid "Answers"
+msgstr "Svör"
+
+msgid "Average: {v}"
+msgstr "Meðaltal: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Reitastærð: {m} m"
+
+msgid "Data as of"
+msgstr "Gögn frá"
+
+msgid "File is too large."
+msgstr "Skráin er of stór."
+
+msgid "Incorrect password"
+msgstr "Rangt lykilorð"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Hún hefur ef til vill ekki verið birt enn, eða henni hefur verið lokað eða hún fjarlægð. Ef þú fékkst tengil frá skipuleggjanda skaltu hafa samband við hann."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Hún opnar %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Lög"
+
+msgid "Link copied!"
+msgstr "Tengill afritaður!"
+
+msgid "Locate me"
+msgstr "Finna mig"
+
+msgid "No results to show yet."
+msgstr "Engar niðurstöður til að sýna enn."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Pappír A"
+
+msgid "Paper B"
+msgstr "Pappír B"
+
+msgid "Please add a file."
+msgstr "Bættu við skrá."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Forskoðun — aðeins ritstjórar þessarar skýrslu sjá þessa síðu."
+
+msgid "Remove file"
+msgstr "Fjarlægja skrá"
+
+msgid "Report this page"
+msgstr "Tilkynna þessa síðu"
+
+msgid "Respondents: {n}"
+msgstr "Svarendur: {n}"
+
+msgid "Satellite"
+msgstr "Gervihnattamynd"
+
+msgid "See the results"
+msgstr "Sjá niðurstöður"
+
+msgid "Share this survey"
+msgstr "Deila þessari könnun"
+
+msgid "Streets"
+msgstr "Götukort"
+
+msgid "Survey opens soon"
+msgstr "Könnunin opnar bráðum"
+
+msgid "Survey results"
+msgstr "Niðurstöður könnunar"
+
+msgid "Survey unavailable"
+msgstr "Könnun ekki tiltæk"
+
+msgid "Take the survey"
+msgstr "Taka þátt í könnuninni"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Segðu okkur hvað er athugavert við „%(name)s“. Manneskja fer yfir hverja tilkynningu."
+
+msgid "Thank you"
+msgstr "Takk fyrir"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Eigandi könnunarinnar þarf að uppfæra þessa skyndimynd."
+
+msgid "This survey is not open yet."
+msgstr "Þessi könnun er ekki opin enn."
+
+msgid "This survey isn’t available"
+msgstr "Þessi könnun er ekki tiltæk"
+
+msgid "Topo"
+msgstr "Landslagskort"
+
+msgid "Type to search…"
+msgstr "Skrifaðu til að leita…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Óskráð — aðeins aðgengilegt með beinum tengli, ekki skráð í leitarvélar."
+
+msgid "Upload failed."
+msgstr "Upphleðsla mistókst."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Aðeins vinnusvæði — meðlimir þessa vinnusvæðis sjá skýrsluna eftir innskráningu."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Tilkynningin þín hefur borist. Manneskja mun skoða hana."
+
+msgid "Zoom in"
+msgstr "Þysja inn"
+
+msgid "Zoom out"
+msgstr "Þysja út"
+
+msgid "responses"
+msgstr "svör"

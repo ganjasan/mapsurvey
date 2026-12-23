@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Kendu"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "{n}. postua: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Kenduta: {item}"
+
+msgid "Answers"
+msgstr "Erantzunak"
+
+msgid "Average: {v}"
+msgstr "Batez bestekoa: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Gelaxkaren tamaina: {m} m"
+
+msgid "Data as of"
+msgstr "Datuen data:"
+
+msgid "File is too large."
+msgstr "Fitxategia handiegia da."
+
+msgid "Incorrect password"
+msgstr "Pasahitz okerra"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Baliteke oraindik argitaratu gabe egotea, edo itxita edo kenduta egotea. Antolatzaile batek esteka bat eman badizu, galdetu hari."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "%(when)s (%(zone)s) irekiko da."
+
+msgid "Layers"
+msgstr "Geruzak"
+
+msgid "Link copied!"
+msgstr "Esteka kopiatu da!"
+
+msgid "Locate me"
+msgstr "Kokatu nire posizioa"
+
+msgid "No results to show yet."
+msgstr "Oraindik ez dago emaitzarik erakusteko."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papera A"
+
+msgid "Paper B"
+msgstr "Papera B"
+
+msgid "Please add a file."
+msgstr "Gehitu fitxategi bat."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Aurrebista — txosten honen editoreek soilik ikusten dute orri hau."
+
+msgid "Remove file"
+msgstr "Kendu fitxategia"
+
+msgid "Report this page"
+msgstr "Salatu orri hau"
+
+msgid "Respondents: {n}"
+msgstr "Parte-hartzaileak: {n}"
+
+msgid "Satellite"
+msgstr "Satelitea"
+
+msgid "See the results"
+msgstr "Ikusi emaitzak"
+
+msgid "Share this survey"
+msgstr "Partekatu inkesta hau"
+
+msgid "Streets"
+msgstr "Kaleak"
+
+msgid "Survey opens soon"
+msgstr "Inkesta laster irekiko da"
+
+msgid "Survey results"
+msgstr "Inkestaren emaitzak"
+
+msgid "Survey unavailable"
+msgstr "Inkesta ez dago erabilgarri"
+
+msgid "Take the survey"
+msgstr "Bete inkesta"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Esan iezaguzu zer dagoen gaizki «%(name)s» inkestan. Pertsona batek berrikusten ditu salaketa guztiak."
+
+msgid "Thank you"
+msgstr "Eskerrik asko"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Inkestaren jabeak eguneratu behar du argazki hau."
+
+msgid "This survey is not open yet."
+msgstr "Inkesta hau ez dago irekita oraindik."
+
+msgid "This survey isn’t available"
+msgstr "Inkesta hau ez dago erabilgarri"
+
+msgid "Topo"
+msgstr "Topografikoa"
+
+msgid "Type to search…"
+msgstr "Idatzi bilatzeko…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Zerrendatu gabea — esteka zuzenaren bidez soilik ikus daiteke, ez dago indexatuta."
+
+msgid "Upload failed."
+msgstr "Ezin izan da igo."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Lan-eremua soilik — lan-eremu honetako kideek txosten hau ikusten dute saioa hasi ondoren."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Zure salaketa jaso dugu. Pertsona batek aztertuko du."
+
+msgid "Zoom in"
+msgstr "Handiagotu"
+
+msgid "Zoom out"
+msgstr "Txikiagotu"
+
+msgid "responses"
+msgstr "erantzun"

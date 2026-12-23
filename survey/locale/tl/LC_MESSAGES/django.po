@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Alisin"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1423,3 +1423,129 @@ msgstr "Ranggo {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Inalis: {item}"
+
+msgid "Answers"
+msgstr "Mga sagot"
+
+msgid "Average: {v}"
+msgstr "Average: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Laki ng cell: {m} m"
+
+msgid "Data as of"
+msgstr "Datos noong"
+
+msgid "File is too large."
+msgstr "Masyadong malaki ang file."
+
+msgid "Incorrect password"
+msgstr "Maling password"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Maaaring hindi pa ito nailalathala, o maaaring isinara o tinanggal na. Kung may link ka mula sa isang organizer, magtanong sa kanila."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Magbubukas ito sa %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Mga layer"
+
+msgid "Link copied!"
+msgstr "Nakopya ang link!"
+
+msgid "Locate me"
+msgstr "Hanapin ako"
+
+msgid "No results to show yet."
+msgstr "Wala pang resultang maipapakita."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papel A"
+
+msgid "Paper B"
+msgstr "Papel B"
+
+msgid "Please add a file."
+msgstr "Pakidagdag ng file."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Preview — ang mga editor lamang ng ulat na ito ang nakakakita ng pahinang ito."
+
+msgid "Remove file"
+msgstr "Alisin ang file"
+
+msgid "Report this page"
+msgstr "I-report ang pahinang ito"
+
+msgid "Respondents: {n}"
+msgstr "Mga sumagot: {n}"
+
+msgid "Satellite"
+msgstr "Satelayt"
+
+msgid "See the results"
+msgstr "Tingnan ang mga resulta"
+
+msgid "Share this survey"
+msgstr "Ibahagi ang survey na ito"
+
+msgid "Streets"
+msgstr "Mga kalye"
+
+msgid "Survey opens soon"
+msgstr "Magbubukas na ang survey sa lalong madaling panahon"
+
+msgid "Survey results"
+msgstr "Mga resulta ng survey"
+
+msgid "Survey unavailable"
+msgstr "Hindi available ang survey"
+
+msgid "Take the survey"
+msgstr "Sagutan ang survey"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Sabihin sa amin kung ano ang mali sa “%(name)s”. Isang tao ang sumusuri sa bawat report."
+
+msgid "Thank you"
+msgstr "Salamat"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Kailangang i-refresh ng may-ari ng survey ang snapshot na ito."
+
+msgid "This survey is not open yet."
+msgstr "Hindi pa bukas ang survey na ito."
+
+msgid "This survey isn’t available"
+msgstr "Hindi ma-access ang survey na ito"
+
+msgid "Topo"
+msgstr "Topograpiya"
+
+msgid "Type to search…"
+msgstr "Mag-type para maghanap…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Hindi nakalista — makikita lamang sa direktang link, hindi naka-index."
+
+msgid "Upload failed."
+msgstr "Nabigo ang pag-upload."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Workspace lamang — nakikita ng mga miyembro ng workspace na ito ang ulat pagkatapos mag-sign in."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Natanggap na ang iyong report. Isang tao ang titingin dito."
+
+msgid "Zoom in"
+msgstr "Mag-zoom in"
+
+msgid "Zoom out"
+msgstr "Mag-zoom out"
+
+msgid "responses"
+msgstr "mga tugon"

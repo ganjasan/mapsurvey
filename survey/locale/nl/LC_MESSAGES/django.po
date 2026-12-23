@@ -15847,3 +15847,45 @@ msgstr "Heeft u een aanbesteding of een programma van eisen? Stuur het ons en wi
 #: survey/templates/partials/_plan_cards.html
 msgid "Send your tender"
 msgstr "Stuur uw aanbesteding"
+
+msgid "Average: {v}"
+msgstr "Gemiddelde: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Celgrootte: {m} m"
+
+msgid "File is too large."
+msgstr "Bestand is te groot."
+
+msgid "Incorrect password"
+msgstr "Onjuist wachtwoord"
+
+msgid "Link copied!"
+msgstr "Link gekopieerd!"
+
+msgid "Locate me"
+msgstr "Toon mijn locatie"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Voeg een bestand toe."
+
+msgid "Respondents: {n}"
+msgstr "Deelnemers: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Vertel ons wat er mis is met “%(name)s”. Elke melding wordt door een mens beoordeeld."
+
+msgid "Thank you"
+msgstr "Bedankt"
+
+msgid "Type to search…"
+msgstr "Typ om te zoeken…"
+
+msgid "Upload failed."
+msgstr "Uploaden mislukt."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Je melding is ontvangen. Een medewerker zal ernaar kijken."

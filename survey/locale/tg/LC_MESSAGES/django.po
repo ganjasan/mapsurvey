@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Хориҷ кардан"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Ҷои {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Хориҷ шуд: {item}"
+
+msgid "Answers"
+msgstr "Ҷавобҳо"
+
+msgid "Average: {v}"
+msgstr "Миёна: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Андозаи катак: {m} м"
+
+msgid "Data as of"
+msgstr "Маълумот то санаи"
+
+msgid "File is too large."
+msgstr "Файл хеле калон аст."
+
+msgid "Incorrect password"
+msgstr "Пароли нодуруст"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Шояд он ҳанӯз нашр нашудааст ё баста ё нест карда шудааст. Агар пайвандро аз ташкилкунанда гирифта бошед, аз ӯ пурсед."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Он %(when)s (%(zone)s) кушода мешавад."
+
+msgid "Layers"
+msgstr "Қабатҳо"
+
+msgid "Link copied!"
+msgstr "Пайванд нусхабардорӣ шуд!"
+
+msgid "Locate me"
+msgstr "Ҷойи маро ёбед"
+
+msgid "No results to show yet."
+msgstr "Ҳанӯз натиҷае барои нишон додан нест."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Коғаз A"
+
+msgid "Paper B"
+msgstr "Коғаз B"
+
+msgid "Please add a file."
+msgstr "Лутфан файл илова кунед."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Пешнамоиш — ин саҳифаро танҳо муҳаррирони ин ҳисобот мебинанд."
+
+msgid "Remove file"
+msgstr "Хориҷ кардани файл"
+
+msgid "Report this page"
+msgstr "Дар бораи ин саҳифа шикоят кардан"
+
+msgid "Respondents: {n}"
+msgstr "Посухдиҳандагон: {n}"
+
+msgid "Satellite"
+msgstr "Моҳвора"
+
+msgid "See the results"
+msgstr "Дидани натиҷаҳо"
+
+msgid "Share this survey"
+msgstr "Мубодилаи ин пурсиш"
+
+msgid "Streets"
+msgstr "Кӯчаҳо"
+
+msgid "Survey opens soon"
+msgstr "Пурсиш ба зудӣ кушода мешавад"
+
+msgid "Survey results"
+msgstr "Натиҷаҳои пурсиш"
+
+msgid "Survey unavailable"
+msgstr "Пурсиш дастрас нест"
+
+msgid "Take the survey"
+msgstr "Иштирок дар пурсиш"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Ба мо гӯед, ки бо «%(name)s» чӣ мушкил аст. Ҳар як шикоятро инсон баррасӣ мекунад."
+
+msgid "Thank you"
+msgstr "Ташаккур"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Ин аксбардориро бояд соҳиби пурсиш навсозӣ кунад."
+
+msgid "This survey is not open yet."
+msgstr "Ин пурсиш ҳоло кушода нашудааст."
+
+msgid "This survey isn’t available"
+msgstr "Ин пурсиш дастнорас аст"
+
+msgid "Topo"
+msgstr "Релйеф"
+
+msgid "Type to search…"
+msgstr "Барои ҷустуҷӯ нависед…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Рӯйхатнашуда — танҳо тавассути пайванди мустақим дастрас аст, индексатсия намешавад."
+
+msgid "Upload failed."
+msgstr "Боргузорӣ ноком шуд."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Танҳо фазои корӣ — аъзоёни ин фазо пас аз воридшавӣ ин ҳисоботро мебинанд."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Шикояти шумо қабул шуд. Инсон онро баррасӣ мекунад."
+
+msgid "Zoom in"
+msgstr "Калон кардан"
+
+msgid "Zoom out"
+msgstr "Хурд кардан"
+
+msgid "responses"
+msgstr "ҷавоб"

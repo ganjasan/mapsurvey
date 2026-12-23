@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "നീക്കം ചെയ്യുക"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "സ്ഥാനം {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "നീക്കം ചെയ്തു: {item}"
+
+msgid "Answers"
+msgstr "ഉത്തരങ്ങൾ"
+
+msgid "Average: {v}"
+msgstr "ശരാശരി: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "സെല്ലിന്റെ വലുപ്പം: {m} മീ"
+
+msgid "Data as of"
+msgstr "ഡാറ്റ ഈ തീയതി പ്രകാരം"
+
+msgid "File is too large."
+msgstr "ഫയൽ വളരെ വലുതാണ്."
+
+msgid "Incorrect password"
+msgstr "പാസ്‌വേഡ് തെറ്റാണ്"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ഇത് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ലാത്തതാകാം, അല്ലെങ്കിൽ അടയ്ക്കുകയോ നീക്കം ചെയ്യുകയോ ചെയ്തിരിക്കാം. സംഘാടകരിൽ നിന്നാണ് ലിങ്ക് ലഭിച്ചതെങ്കിൽ അവരോട് അന്വേഷിക്കുക."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "ഇത് %(when)s (%(zone)s) ന് തുറക്കും."
+
+msgid "Layers"
+msgstr "ലെയറുകൾ"
+
+msgid "Link copied!"
+msgstr "ലിങ്ക് പകർത്തി!"
+
+msgid "Locate me"
+msgstr "എന്റെ സ്ഥാനം കണ്ടെത്തുക"
+
+msgid "No results to show yet."
+msgstr "കാണിക്കാൻ ഇതുവരെ ഫലങ്ങളൊന്നുമില്ല."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "പേപ്പർ A"
+
+msgid "Paper B"
+msgstr "പേപ്പർ B"
+
+msgid "Please add a file."
+msgstr "ദയവായി ഒരു ഫയൽ ചേർക്കുക."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "പ്രിവ്യൂ — ഈ റിപ്പോർട്ടിന്റെ എഡിറ്റർമാർ മാത്രമേ ഈ പേജ് കാണൂ."
+
+msgid "Remove file"
+msgstr "ഫയൽ നീക്കം ചെയ്യുക"
+
+msgid "Report this page"
+msgstr "ഈ പേജ് റിപ്പോർട്ട് ചെയ്യുക"
+
+msgid "Respondents: {n}"
+msgstr "പ്രതികരിച്ചവർ: {n}"
+
+msgid "Satellite"
+msgstr "ഉപഗ്രഹം"
+
+msgid "See the results"
+msgstr "ഫലങ്ങൾ കാണുക"
+
+msgid "Share this survey"
+msgstr "ഈ സർവേ പങ്കിടുക"
+
+msgid "Streets"
+msgstr "തെരുവുകൾ"
+
+msgid "Survey opens soon"
+msgstr "സർവേ ഉടൻ തുറക്കും"
+
+msgid "Survey results"
+msgstr "സർവേ ഫലങ്ങൾ"
+
+msgid "Survey unavailable"
+msgstr "സർവേ ലഭ്യമല്ല"
+
+msgid "Take the survey"
+msgstr "സർവേയിൽ പങ്കെടുക്കുക"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s” എന്നതിന് എന്താണ് പ്രശ്നമെന്ന് ഞങ്ങളോട് പറയുക. ഓരോ റിപ്പോർട്ടും ഒരു വ്യക്തി പരിശോധിക്കുന്നു."
+
+msgid "Thank you"
+msgstr "നന്ദി"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "സർവേ ഉടമ ഈ സ്നാപ്പ്ഷോട്ട് പുതുക്കേണ്ടതുണ്ട്."
+
+msgid "This survey is not open yet."
+msgstr "ഈ സർവേ ഇതുവരെ തുറന്നിട്ടില്ല."
+
+msgid "This survey isn’t available"
+msgstr "ഈ സർവേ ലഭ്യമല്ല"
+
+msgid "Topo"
+msgstr "ഭൂപ്രകൃതി"
+
+msgid "Type to search…"
+msgstr "തിരയാൻ ടൈപ്പ് ചെയ്യുക…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "ലിസ്റ്റ് ചെയ്യാത്തത് — നേരിട്ടുള്ള ലിങ്ക് വഴി മാത്രം കാണാം, ഇൻഡെക്സ് ചെയ്യില്ല."
+
+msgid "Upload failed."
+msgstr "അപ്‌ലോഡ് പരാജയപ്പെട്ടു."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "വർക്ക്‌സ്‌പേസിന് മാത്രം — ഈ വർക്ക്‌സ്‌പേസിലെ അംഗങ്ങൾ സൈൻ ഇൻ ചെയ്ത ശേഷം ഈ റിപ്പോർട്ട് കാണുന്നു."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "നിങ്ങളുടെ റിപ്പോർട്ട് ലഭിച്ചു. ഒരു വ്യക്തി അത് പരിശോധിക്കും."
+
+msgid "Zoom in"
+msgstr "സൂം ഇൻ ചെയ്യുക"
+
+msgid "Zoom out"
+msgstr "സൂം ഔട്ട് ചെയ്യുക"
+
+msgid "responses"
+msgstr "പ്രതികരണങ്ങൾ"

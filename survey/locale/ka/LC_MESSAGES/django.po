@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "მოშორება"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "ადგილი {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "წაიშალა: {item}"
+
+msgid "Answers"
+msgstr "პასუხები"
+
+msgid "Average: {v}"
+msgstr "საშუალო: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "უჯრის ზომა: {m} მ"
+
+msgid "Data as of"
+msgstr "მონაცემები მდგომარეობით"
+
+msgid "File is too large."
+msgstr "ფაილი ძალიან დიდია."
+
+msgid "Incorrect password"
+msgstr "არასწორი პაროლი"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "შესაძლოა, ის ჯერ არ არის გამოქვეყნებული, ან დახურულია ან წაშლილია. თუ ბმული ორგანიზატორისგან მიიღეთ, დაუკავშირდით მას."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "ის გაიხსნება %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "ფენები"
+
+msgid "Link copied!"
+msgstr "ბმული დაკოპირდა!"
+
+msgid "Locate me"
+msgstr "ჩემი მდებარეობა"
+
+msgid "No results to show yet."
+msgstr "საჩვენებელი შედეგები ჯერ არ არის."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "ქაღალდი A"
+
+msgid "Paper B"
+msgstr "ქაღალდი B"
+
+msgid "Please add a file."
+msgstr "გთხოვთ, დაამატოთ ფაილი."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "გადახედვა — ამ გვერდს მხოლოდ ამ ანგარიშის რედაქტორები ხედავენ."
+
+msgid "Remove file"
+msgstr "ფაილის მოშორება"
+
+msgid "Report this page"
+msgstr "ამ გვერდის შესახებ შეტყობინება"
+
+msgid "Respondents: {n}"
+msgstr "რესპონდენტები: {n}"
+
+msgid "Satellite"
+msgstr "თანამგზავრული"
+
+msgid "See the results"
+msgstr "შედეგების ნახვა"
+
+msgid "Share this survey"
+msgstr "გამოკითხვის გაზიარება"
+
+msgid "Streets"
+msgstr "ქუჩები"
+
+msgid "Survey opens soon"
+msgstr "გამოკითხვა მალე გაიხსნება"
+
+msgid "Survey results"
+msgstr "გამოკითხვის შედეგები"
+
+msgid "Survey unavailable"
+msgstr "გამოკითხვა მიუწვდომელია"
+
+msgid "Take the survey"
+msgstr "გამოკითხვაში მონაწილეობა"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "გვითხარით, რა არის არასწორი „%(name)s“-ში. ყოველ საჩივარს ადამიანი განიხილავს."
+
+msgid "Thank you"
+msgstr "გმადლობთ"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "ეს ასლი გამოკითხვის მფლობელმა უნდა განაახლოს."
+
+msgid "This survey is not open yet."
+msgstr "ეს გამოკითხვა ჯერ არ არის გახსნილი."
+
+msgid "This survey isn’t available"
+msgstr "ეს გამოკითხვა მიუწვდომელია"
+
+msgid "Topo"
+msgstr "ტოპოგრაფიული"
+
+msgid "Type to search…"
+msgstr "აკრიფეთ საძიებლად…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "სიებში არ ჩანს —ხელმისაწვდომია მხოლოდ პირდაპირი ბმულით, არ ინდექსირდება."
+
+msgid "Upload failed."
+msgstr "ატვირთვა ვერ მოხერხდა."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "მხოლოდ სამუშაო სივრცე — ამ სივრცის წევრები ანგარიშს შესვლის შემდეგ ხედავენ."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "თქვენი საჩივარი მიღებულია. მას ადამიანი განიხილავს."
+
+msgid "Zoom in"
+msgstr "გადიდება"
+
+msgid "Zoom out"
+msgstr "დაპატარავება"
+
+msgid "responses"
+msgstr "პასუხი"

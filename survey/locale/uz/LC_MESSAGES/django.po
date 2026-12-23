@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Olib tashlash"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "O'rin {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Olib tashlandi: {item}"
+
+msgid "Answers"
+msgstr "Javoblar"
+
+msgid "Average: {v}"
+msgstr "O'rtacha: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Katak o'lchami: {m} m"
+
+msgid "Data as of"
+msgstr "Ma'lumotlar sanasi"
+
+msgid "File is too large."
+msgstr "Fayl juda katta."
+
+msgid "Incorrect password"
+msgstr "Parol noto'g'ri"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "U hali e'lon qilinmagan yoki yopilgan yoxud o'chirilgan bo'lishi mumkin. Agar havolani tashkilotchidan olgan bo'lsangiz, ulardan so'rang."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "U %(when)s (%(zone)s) da ochiladi."
+
+msgid "Layers"
+msgstr "Qatlamlar"
+
+msgid "Link copied!"
+msgstr "Havola nusxalandi!"
+
+msgid "Locate me"
+msgstr "Meni topish"
+
+msgid "No results to show yet."
+msgstr "Hozircha ko'rsatish uchun natijalar yo'q."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Qog'oz A"
+
+msgid "Paper B"
+msgstr "Qog'oz B"
+
+msgid "Please add a file."
+msgstr "Iltimos, fayl qo'shing."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Oldindan ko'rish — bu sahifani faqat ushbu hisobot muharrirlari ko'radi."
+
+msgid "Remove file"
+msgstr "Faylni olib tashlash"
+
+msgid "Report this page"
+msgstr "Bu sahifa haqida xabar berish"
+
+msgid "Respondents: {n}"
+msgstr "Respondentlar: {n}"
+
+msgid "Satellite"
+msgstr "Sun'iy yo'ldosh"
+
+msgid "See the results"
+msgstr "Natijalarni ko'rish"
+
+msgid "Share this survey"
+msgstr "Bu so'rovnomani ulashish"
+
+msgid "Streets"
+msgstr "Ko'chalar"
+
+msgid "Survey opens soon"
+msgstr "So'rovnoma tez orada ochiladi"
+
+msgid "Survey results"
+msgstr "So'rovnoma natijalari"
+
+msgid "Survey unavailable"
+msgstr "So'rovnoma mavjud emas"
+
+msgid "Take the survey"
+msgstr "So'rovnomada qatnashish"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "«%(name)s» bilan nima muammo borligini bizga ayting. Har bir shikoyatni inson ko'rib chiqadi."
+
+msgid "Thank you"
+msgstr "Rahmat"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Bu snapshotni so'rovnoma egasi yangilashi kerak."
+
+msgid "This survey is not open yet."
+msgstr "Bu so'rovnoma hali ochilmagan."
+
+msgid "This survey isn’t available"
+msgstr "Bu so'rovnomaga kirib bo'lmaydi"
+
+msgid "Topo"
+msgstr "Relyef"
+
+msgid "Type to search…"
+msgstr "Qidirish uchun yozing…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Ro'yxatda yo'q — faqat to'g'ridan-to'g'ri havola orqali ko'rish mumkin, indekslanmaydi."
+
+msgid "Upload failed."
+msgstr "Yuklash amalga oshmadi."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Faqat ish maydoni — bu ish maydoni a'zolari tizimga kirgandan so'ng ushbu hisobotni ko'radi."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Shikoyatingiz qabul qilindi. Uni inson ko'rib chiqadi."
+
+msgid "Zoom in"
+msgstr "Yaqinlashtirish"
+
+msgid "Zoom out"
+msgstr "Uzoqlashtirish"
+
+msgid "responses"
+msgstr "javob"

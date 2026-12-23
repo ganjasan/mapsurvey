@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "తీసివేయండి"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "స్థానం {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "తీసివేయబడింది: {item}"
+
+msgid "Answers"
+msgstr "సమాధానాలు"
+
+msgid "Average: {v}"
+msgstr "సగటు: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "సెల్ పరిమాణం: {m} మీ"
+
+msgid "Data as of"
+msgstr "డేటా ఈ తేదీ నాటికి"
+
+msgid "File is too large."
+msgstr "ఫైల్ చాలా పెద్దది."
+
+msgid "Incorrect password"
+msgstr "తప్పు పాస్‌వర్డ్"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ఇది ఇంకా ప్రచురించబడకపోవచ్చు, లేదా మూసివేయబడి ఉండవచ్చు లేదా తొలగించబడి ఉండవచ్చు. మీకు నిర్వాహకుడి నుండి లింక్ వచ్చి ఉంటే, వారిని అడగండి."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "ఇది %(when)s (%(zone)s) న ప్రారంభమవుతుంది."
+
+msgid "Layers"
+msgstr "లేయర్లు"
+
+msgid "Link copied!"
+msgstr "లింక్ కాపీ అయింది!"
+
+msgid "Locate me"
+msgstr "నా స్థానాన్ని చూపించు"
+
+msgid "No results to show yet."
+msgstr "చూపడానికి ఇంకా ఫలితాలు లేవు."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "కాగితం A"
+
+msgid "Paper B"
+msgstr "కాగితం B"
+
+msgid "Please add a file."
+msgstr "దయచేసి ఒక ఫైల్ జోడించండి."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "ప్రివ్యూ — ఈ పేజీని ఈ నివేదిక ఎడిటర్లు మాత్రమే చూస్తారు."
+
+msgid "Remove file"
+msgstr "ఫైల్‌ను తీసివేయండి"
+
+msgid "Report this page"
+msgstr "ఈ పేజీని నివేదించండి"
+
+msgid "Respondents: {n}"
+msgstr "ప్రతివాదులు: {n}"
+
+msgid "Satellite"
+msgstr "ఉపగ్రహం"
+
+msgid "See the results"
+msgstr "ఫలితాలను చూడండి"
+
+msgid "Share this survey"
+msgstr "ఈ సర్వేను షేర్ చేయండి"
+
+msgid "Streets"
+msgstr "వీధులు"
+
+msgid "Survey opens soon"
+msgstr "సర్వే త్వరలో ప్రారంభమవుతుంది"
+
+msgid "Survey results"
+msgstr "సర్వే ఫలితాలు"
+
+msgid "Survey unavailable"
+msgstr "సర్వే అందుబాటులో లేదు"
+
+msgid "Take the survey"
+msgstr "సర్వేలో పాల్గొనండి"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "“%(name)s”లో ఏమి తప్పు ఉందో మాకు చెప్పండి. ప్రతి నివేదికను ఒక వ్యక్తి సమీక్షిస్తారు."
+
+msgid "Thank you"
+msgstr "ధన్యవాదాలు"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "ఈ స్నాప్‌షాట్‌ను సర్వే యజమాని రిఫ్రెష్ చేయాలి."
+
+msgid "This survey is not open yet."
+msgstr "ఈ సర్వే ఇంకా ప్రారంభం కాలేదు."
+
+msgid "This survey isn’t available"
+msgstr "ఈ సర్వేను యాక్సెస్ చేయలేరు"
+
+msgid "Topo"
+msgstr "భూస్వరూపం"
+
+msgid "Type to search…"
+msgstr "వెతకడానికి టైప్ చేయండి…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "జాబితాలో లేదు — నేరుగా లింక్ ద్వారా మాత్రమే చూడవచ్చు, ఇండెక్స్ చేయబడదు."
+
+msgid "Upload failed."
+msgstr "అప్‌లోడ్ విఫలమైంది."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "వర్క్‌స్పేస్‌కు మాత్రమే — ఈ వర్క్‌స్పేస్ సభ్యులు సైన్ ఇన్ చేసిన తర్వాత ఈ నివేదికను చూస్తారు."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "మీ నివేదిక అందింది. ఒక వ్యక్తి దాన్ని పరిశీలిస్తారు."
+
+msgid "Zoom in"
+msgstr "జూమ్ ఇన్"
+
+msgid "Zoom out"
+msgstr "జూమ్ అవుట్"
+
+msgid "responses"
+msgstr "ప్రతిస్పందనలు"

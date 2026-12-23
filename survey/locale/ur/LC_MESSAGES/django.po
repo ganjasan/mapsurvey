@@ -682,7 +682,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "ہٹائیں"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -861,15 +861,15 @@ msgstr ""
 
 #: survey/templates/survey_closed.html:4
 msgid "Survey Closed"
-msgstr ""
+msgstr "سروے بند ہے"
 
 #: survey/templates/survey_closed.html:10
 msgid "This survey is no longer accepting responses."
-msgstr ""
+msgstr "یہ سروے اب جوابات قبول نہیں کر رہا۔"
 
 #: survey/templates/survey_closed.html:11
 msgid "Back to Home"
-msgstr ""
+msgstr "ہوم پر واپس جائیں"
 
 #: survey/templates/survey_header.html:21
 msgid "Start"
@@ -905,19 +905,19 @@ msgstr "اپنی زبان منتخب کریں"
 
 #: survey/templates/survey_password.html:4
 msgid "Password Required"
-msgstr ""
+msgstr "پاس ورڈ درکار ہے"
 
 #: survey/templates/survey_password.html:13
 msgid "This survey requires a password to access."
-msgstr ""
+msgstr "اس سروے تک رسائی کے لیے پاس ورڈ درکار ہے۔"
 
 #: survey/templates/survey_password.html:23
 msgid "Enter password"
-msgstr ""
+msgstr "پاس ورڈ درج کریں"
 
 #: survey/templates/survey_password.html:25
 msgid "Continue"
-msgstr ""
+msgstr "جاری رکھیں"
 
 #: survey/templates/survey_thanks.html:21
 msgid "Thank you!"
@@ -1420,3 +1420,129 @@ msgstr "درجہ {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "ہٹا دیا گیا: {item}"
+
+msgid "Answers"
+msgstr "جوابات"
+
+msgid "Average: {v}"
+msgstr "اوسط: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "خانے کا سائز: {m} میٹر"
+
+msgid "Data as of"
+msgstr "ڈیٹا بتاریخ"
+
+msgid "File is too large."
+msgstr "فائل بہت بڑی ہے۔"
+
+msgid "Incorrect password"
+msgstr "غلط پاس ورڈ"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ممکن ہے یہ ابھی شائع نہ ہوا ہو، یا بند یا حذف کر دیا گیا ہو۔ اگر آپ کو لنک کسی منتظم سے ملا ہے تو ان سے رابطہ کریں۔"
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "یہ %(when)s (%(zone)s) کو کھلے گا۔"
+
+msgid "Layers"
+msgstr "پرتیں"
+
+msgid "Link copied!"
+msgstr "لنک کاپی ہو گیا!"
+
+msgid "Locate me"
+msgstr "میرا مقام دکھائیں"
+
+msgid "No results to show yet."
+msgstr "دکھانے کے لیے ابھی کوئی نتائج نہیں۔"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "کاغذی A"
+
+msgid "Paper B"
+msgstr "کاغذی B"
+
+msgid "Please add a file."
+msgstr "براہِ کرم ایک فائل شامل کریں۔"
+
+msgid "Preview — only editors of this report see this page."
+msgstr "پیش نظارہ — یہ صفحہ صرف اس رپورٹ کے مدیران دیکھتے ہیں۔"
+
+msgid "Remove file"
+msgstr "فائل ہٹائیں"
+
+msgid "Report this page"
+msgstr "اس صفحے کی رپورٹ کریں"
+
+msgid "Respondents: {n}"
+msgstr "جواب دہندگان: {n}"
+
+msgid "Satellite"
+msgstr "سیٹلائٹ"
+
+msgid "See the results"
+msgstr "نتائج دیکھیں"
+
+msgid "Share this survey"
+msgstr "یہ سروے شیئر کریں"
+
+msgid "Streets"
+msgstr "گلیاں"
+
+msgid "Survey opens soon"
+msgstr "سروے جلد کھلے گا"
+
+msgid "Survey results"
+msgstr "سروے کے نتائج"
+
+msgid "Survey unavailable"
+msgstr "سروے دستیاب نہیں"
+
+msgid "Take the survey"
+msgstr "سروے میں حصہ لیں"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "ہمیں بتائیں کہ “%(name)s” میں کیا غلط ہے۔ ہر شکایت کا جائزہ ایک انسان لیتا ہے۔"
+
+msgid "Thank you"
+msgstr "شکریہ"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "سروے کے مالک کو یہ اسنیپ شاٹ تازہ کرنا ہوگا۔"
+
+msgid "This survey is not open yet."
+msgstr "یہ سروے ابھی کھلا نہیں ہے۔"
+
+msgid "This survey isn’t available"
+msgstr "یہ سروے قابلِ رسائی نہیں"
+
+msgid "Topo"
+msgstr "ٹوپوگرافک"
+
+msgid "Type to search…"
+msgstr "تلاش کے لیے لکھیں…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "غیر فہرست شدہ — صرف براہِ راست لنک سے دیکھا جا سکتا ہے، انڈیکس نہیں ہوتا۔"
+
+msgid "Upload failed."
+msgstr "اپ لوڈ ناکام ہو گیا۔"
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "صرف ورک اسپیس — اس ورک اسپیس کے اراکین سائن ان کرنے کے بعد یہ رپورٹ دیکھتے ہیں۔"
+
+msgid "Your report has been received. A person will look at it."
+msgstr "آپ کی شکایت موصول ہو گئی ہے۔ ایک انسان اسے دیکھے گا۔"
+
+msgid "Zoom in"
+msgstr "زوم اِن"
+
+msgid "Zoom out"
+msgstr "زوم آؤٹ"
+
+msgid "responses"
+msgstr "جوابات موصول"

@@ -2,8 +2,14 @@
 
 Moved from survey/tests.py by #273; classes are unchanged.
 """
+from datetime import timedelta
+
+from django.conf import settings as dj_settings
+from django.contrib.auth.models import User
 from django.test import TestCase, Client
-from survey.models import Organization, SurveyHeader, SurveySection, SurveySession
+from django.utils import timezone, translation
+from survey.models import Membership, Organization, SurveyHeader, SurveySection, SurveySession
+from survey.tests.helpers import _make_org
 
 
 class LanguageSelectionTest(TestCase):
@@ -271,3 +277,137 @@ class SurveyFlowIntegrationTest(TestCase):
         response = self.client.get('/surveys/flow_multilang/section1/')
 
         self.assertEqual(response.context['selected_language'], 'ru')
+
+
+class RespondentPageLanguageTest(TestCase):
+    """Every respondent page renders in the survey's language (#285).
+
+    Only the language picker and the sections used to activate it; the thanks,
+    password, closed, not-yet-open and report pages followed the browser, so a
+    respondent with an English browser finished a Polish survey on an English page.
+    `Content-Language` is what LocaleMiddleware reports as the active language.
+    """
+
+    def setUp(self):
+        self.org = _make_org('LangPagesOrg')
+        self.user = User.objects.create_user('lang_pages_owner', password='pw')
+        Membership.objects.create(user=self.user, organization=self.org, role='owner')
+
+    def _survey(self, languages, **kwargs):
+        survey = SurveyHeader.objects.create(
+            name=f'lang-{"-".join(languages)}', organization=self.org, created_by=self.user,
+            status=kwargs.pop('status', 'published'), visibility='public',
+            available_languages=languages, redirect_url='#', **kwargs)
+        SurveySection.objects.create(survey_header=survey, name='s1', code='S1', is_head=True)
+        return survey
+
+    @staticmethod
+    def _in(lang, msgid):
+        with translation.override(lang):
+            text = translation.gettext(msgid)
+        assert text != msgid, f'{msgid!r} has no {lang} translation'
+        return text
+
+    def test_thanks_page_follows_the_survey_not_the_browser(self):
+        """
+        GIVEN a respondent with an English browser who took a survey in Arabic
+        WHEN the thanks page renders
+        THEN it is in Arabic, the share button and its confirmation included
+        """
+        survey = self._survey(['en', 'ar'])
+        session = self.client.session
+        session['survey_language'] = 'ar'
+        session.save()
+
+        response = self.client.get(f'/surveys/{survey.uuid}/thanks/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertEqual(response.headers['Content-Language'], 'ar')
+        self.assertContains(response, self._in('ar', 'Share this survey'))
+        self.assertContains(response, self._in('ar', 'Link copied!'))
+
+    def test_password_gate_of_a_single_language_survey(self):
+        """
+        GIVEN a password-protected survey whose only language is German
+        WHEN a respondent with an English browser enters a wrong password
+        THEN the page and the error are in German
+        """
+        survey = self._survey(['de'])
+        survey.set_password('right')
+        survey.save()
+
+        response = self.client.post(
+            f'/surveys/{survey.uuid}/password/', {'password': 'wrong'}, HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertEqual(response.headers['Content-Language'], 'de')
+        self.assertContains(response, self._in('de', 'Incorrect password'))
+
+    def test_password_gate_before_a_language_is_chosen_uses_the_browser(self):
+        """
+        GIVEN a password-protected survey offering English and French
+        WHEN a respondent with a French browser opens it before picking a language
+        THEN the password page is in French
+        """
+        survey = self._survey(['en', 'fr'])
+        survey.set_password('right')
+        survey.save()
+
+        response = self.client.get(f'/surveys/{survey.uuid}/password/', HTTP_ACCEPT_LANGUAGE='fr')
+
+        self.assertEqual(response.headers['Content-Language'], 'fr')
+
+    def test_closed_survey_page(self):
+        """
+        GIVEN a closed survey whose language is Spanish
+        WHEN a respondent with an English browser opens it
+        THEN the closed page is in Spanish
+        """
+        survey = self._survey(['es'], status='closed')
+
+        response = self.client.get(f'/surveys/{survey.uuid}/', HTTP_ACCEPT_LANGUAGE='en', follow=True)
+
+        self.assertEqual(response.headers['Content-Language'], 'es')
+        self.assertContains(response, self._in('es', 'This survey is no longer accepting responses.'))
+
+    def test_not_yet_open_page(self):
+        """
+        GIVEN a published Hindi survey whose period starts tomorrow
+        WHEN a respondent with an English browser opens it
+        THEN the "opens on" page is in Hindi
+        """
+        survey = self._survey(['hi'], opens_at=timezone.now() + timedelta(days=1))
+
+        response = self.client.get(f'/surveys/{survey.uuid}/', HTTP_ACCEPT_LANGUAGE='en', follow=True)
+
+        self.assertEqual(response.headers['Content-Language'], 'hi')
+        self.assertContains(response, self._in('hi', 'This survey is not open yet.'))
+
+    def test_report_page_and_its_reasons(self):
+        """
+        GIVEN a Dutch survey
+        WHEN a respondent with an English browser opens "Report this survey"
+        THEN the form and its reasons are in Dutch
+        """
+        survey = self._survey(['nl'])
+
+        response = self.client.get(f'/surveys/{survey.uuid}/report/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertEqual(response.headers['Content-Language'], 'nl')
+        self.assertContains(response, self._in('nl', 'Looks like a scam or impersonates a company'))
+
+    def test_survey_language_does_not_leak_into_the_editor(self):
+        """
+        GIVEN a creator who has just taken a survey in Polish
+        WHEN they open the editor
+        THEN the editor renders in their own interface language, not Polish
+        """
+        survey = self._survey(['pl'])
+        self.client.force_login(self.user)
+        session = self.client.session
+        session['survey_language'] = 'pl'
+        session.save()
+        self.client.get(f'/surveys/{survey.uuid}/thanks/', HTTP_ACCEPT_LANGUAGE='en')
+
+        response = self.client.get('/editor/', HTTP_ACCEPT_LANGUAGE='en')
+
+        self.assertEqual(response.headers['Content-Language'], 'en')
+        self.assertNotIn(dj_settings.LANGUAGE_COOKIE_NAME, response.cookies)

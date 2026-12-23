@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Alih keluar"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "Kedudukan {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Dibuang: {item}"
+
+msgid "Answers"
+msgstr "Jawapan"
+
+msgid "Average: {v}"
+msgstr "Purata: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Saiz sel: {m} m"
+
+msgid "Data as of"
+msgstr "Data setakat"
+
+msgid "File is too large."
+msgstr "Fail terlalu besar."
+
+msgid "Incorrect password"
+msgstr "Kata laluan salah"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Tinjauan ini mungkin belum diterbitkan, atau telah ditutup atau dialih keluar. Jika anda mendapat pautan daripada penganjur, sila semak dengan mereka."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Ia dibuka pada %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Lapisan"
+
+msgid "Link copied!"
+msgstr "Pautan disalin!"
+
+msgid "Locate me"
+msgstr "Cari lokasi saya"
+
+msgid "No results to show yet."
+msgstr "Belum ada keputusan untuk dipaparkan."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Kertas A"
+
+msgid "Paper B"
+msgstr "Kertas B"
+
+msgid "Please add a file."
+msgstr "Sila tambah fail."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Pratonton — hanya editor laporan ini melihat halaman ini."
+
+msgid "Remove file"
+msgstr "Alih keluar fail"
+
+msgid "Report this page"
+msgstr "Laporkan halaman ini"
+
+msgid "Respondents: {n}"
+msgstr "Responden: {n}"
+
+msgid "Satellite"
+msgstr "Satelit"
+
+msgid "See the results"
+msgstr "Lihat keputusan"
+
+msgid "Share this survey"
+msgstr "Kongsi tinjauan ini"
+
+msgid "Streets"
+msgstr "Jalan"
+
+msgid "Survey opens soon"
+msgstr "Tinjauan akan dibuka tidak lama lagi"
+
+msgid "Survey results"
+msgstr "Keputusan tinjauan"
+
+msgid "Survey unavailable"
+msgstr "Tinjauan tidak tersedia"
+
+msgid "Take the survey"
+msgstr "Jawab tinjauan"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Beritahu kami apa yang salah dengan “%(name)s”. Setiap laporan disemak oleh manusia."
+
+msgid "Thank you"
+msgstr "Terima kasih"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Petikan data ini perlu dikemas kini oleh pemilik tinjauan."
+
+msgid "This survey is not open yet."
+msgstr "Tinjauan ini belum dibuka."
+
+msgid "This survey isn’t available"
+msgstr "Tinjauan ini tidak tersedia"
+
+msgid "Topo"
+msgstr "Topografi"
+
+msgid "Type to search…"
+msgstr "Taip untuk mencari…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Tidak tersenarai — boleh dilihat melalui pautan terus sahaja, tidak diindeks."
+
+msgid "Upload failed."
+msgstr "Muat naik gagal."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Ruang kerja sahaja — ahli ruang kerja ini melihat laporan ini selepas log masuk."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Laporan anda telah diterima. Seseorang akan menyemaknya."
+
+msgid "Zoom in"
+msgstr "Zum masuk"
+
+msgid "Zoom out"
+msgstr "Zum keluar"
+
+msgid "responses"
+msgstr "jawapan"

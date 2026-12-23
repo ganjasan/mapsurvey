@@ -20177,3 +20177,45 @@ msgstr "Eine Empfehlung je Szenario, dann %(n)s Werkzeuge nebeneinander: was Tei
 #: survey/templates/landing.html
 msgid "Open the comparison"
 msgstr "Zum Vergleich"
+
+msgid "Average: {v}"
+msgstr "Durchschnitt: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Zellengröße: {m} m"
+
+msgid "File is too large."
+msgstr "Die Datei ist zu groß."
+
+msgid "Incorrect password"
+msgstr "Falsches Passwort"
+
+msgid "Link copied!"
+msgstr "Link kopiert!"
+
+msgid "Locate me"
+msgstr "Meinen Standort finden"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Please add a file."
+msgstr "Bitte fügen Sie eine Datei hinzu."
+
+msgid "Respondents: {n}"
+msgstr "Teilnehmende: {n}"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Teilen Sie uns mit, was mit „%(name)s“ nicht stimmt. Jede Meldung wird von einem Menschen geprüft."
+
+msgid "Thank you"
+msgstr "Vielen Dank"
+
+msgid "Type to search…"
+msgstr "Tippen zum Suchen…"
+
+msgid "Upload failed."
+msgstr "Hochladen fehlgeschlagen."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Ihre Meldung ist eingegangen. Ein Mensch wird sie prüfen."

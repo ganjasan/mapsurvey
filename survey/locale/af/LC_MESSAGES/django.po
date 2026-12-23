@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Haal weg"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1422,3 +1422,129 @@ msgstr "Plek {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Verwyder: {item}"
+
+msgid "Answers"
+msgstr "Antwoorde"
+
+msgid "Average: {v}"
+msgstr "Gemiddeld: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Selgrootte: {m} m"
+
+msgid "Data as of"
+msgstr "Data soos op"
+
+msgid "File is too large."
+msgstr "Lêer is te groot."
+
+msgid "Incorrect password"
+msgstr "Verkeerde wagwoord"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Dit is dalk nog nie gepubliseer nie, of dit is gesluit of verwyder. As u 'n skakel van 'n organiseerder het, vra hulle."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Dit open op %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Lae"
+
+msgid "Link copied!"
+msgstr "Skakel gekopieer!"
+
+msgid "Locate me"
+msgstr "Vind my ligging"
+
+msgid "No results to show yet."
+msgstr "Nog geen resultate om te wys nie."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Papier A"
+
+msgid "Paper B"
+msgstr "Papier B"
+
+msgid "Please add a file."
+msgstr "Voeg asseblief 'n lêer by."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Voorskou — slegs redakteurs van hierdie verslag sien hierdie bladsy."
+
+msgid "Remove file"
+msgstr "Verwyder lêer"
+
+msgid "Report this page"
+msgstr "Rapporteer hierdie bladsy"
+
+msgid "Respondents: {n}"
+msgstr "Respondente: {n}"
+
+msgid "Satellite"
+msgstr "Satelliet"
+
+msgid "See the results"
+msgstr "Sien die resultate"
+
+msgid "Share this survey"
+msgstr "Deel hierdie opname"
+
+msgid "Streets"
+msgstr "Strate"
+
+msgid "Survey opens soon"
+msgstr "Opname open binnekort"
+
+msgid "Survey results"
+msgstr "Opnameresultate"
+
+msgid "Survey unavailable"
+msgstr "Opname nie beskikbaar nie"
+
+msgid "Take the survey"
+msgstr "Neem deel aan die opname"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Vertel ons wat fout is met “%(name)s”. 'n Mens hersien elke verslag."
+
+msgid "Thank you"
+msgstr "Dankie"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Hierdie momentopname moet deur die eienaar van die opname verfris word."
+
+msgid "This survey is not open yet."
+msgstr "Hierdie opname is nog nie oop nie."
+
+msgid "This survey isn’t available"
+msgstr "Hierdie opname is nie beskikbaar nie"
+
+msgid "Topo"
+msgstr "Topografies"
+
+msgid "Type to search…"
+msgstr "Tik om te soek…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Ongelys — slegs sigbaar via 'n direkte skakel, nie geïndekseer nie."
+
+msgid "Upload failed."
+msgstr "Oplaai het misluk."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Slegs werkruimte — lede van hierdie werkruimte sien hierdie verslag nadat hulle aangemeld het."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "U verslag is ontvang. 'n Mens sal daarna kyk."
+
+msgid "Zoom in"
+msgstr "Zoem in"
+
+msgid "Zoom out"
+msgstr "Zoem uit"
+
+msgid "responses"
+msgstr "antwoorde"

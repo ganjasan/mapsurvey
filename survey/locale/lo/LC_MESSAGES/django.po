@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "ເອົາອອກ"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1421,3 +1421,129 @@ msgstr "ອັນດັບ {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "ເອົາອອກແລ້ວ: {item}"
+
+msgid "Answers"
+msgstr "ຄຳຕອບ"
+
+msgid "Average: {v}"
+msgstr "ສະເລ່ຍ: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "ຂະໜາດຕາລາງ: {m} ມ"
+
+msgid "Data as of"
+msgstr "ຂໍ້ມູນ ນັບຮອດ"
+
+msgid "File is too large."
+msgstr "ໄຟລ໌ໃຫຍ່ເກີນໄປ."
+
+msgid "Incorrect password"
+msgstr "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "ມັນອາດຈະຍັງບໍ່ໄດ້ເຜີຍແຜ່, ຫຼື ອາດຖືກປິດ ຫຼື ລຶບອອກແລ້ວ. ຖ້າທ່ານໄດ້ລິ້ງຈາກຜູ້ຈັດ, ກະລຸນາສອບຖາມເຂົາເຈົ້າ."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "ຈະເປີດໃນວັນທີ %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "ຊັ້ນຂໍ້ມູນ"
+
+msgid "Link copied!"
+msgstr "ສຳເນົາລິ້ງແລ້ວ!"
+
+msgid "Locate me"
+msgstr "ຊອກຫາຕຳແໜ່ງຂອງຂ້ອຍ"
+
+msgid "No results to show yet."
+msgstr "ຍັງບໍ່ມີຜົນທີ່ຈະສະແດງ."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "ເຈ້ຍ A"
+
+msgid "Paper B"
+msgstr "ເຈ້ຍ B"
+
+msgid "Please add a file."
+msgstr "ກະລຸນາເພີ່ມໄຟລ໌."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "ເບິ່ງຕົວຢ່າງ — ມີແຕ່ຜູ້ແກ້ໄຂລາຍງານນີ້ເທົ່ານັ້ນທີ່ເຫັນໜ້ານີ້."
+
+msgid "Remove file"
+msgstr "ເອົາໄຟລ໌ອອກ"
+
+msgid "Report this page"
+msgstr "ລາຍງານໜ້ານີ້"
+
+msgid "Respondents: {n}"
+msgstr "ຜູ້ຕອບ: {n}"
+
+msgid "Satellite"
+msgstr "ດາວທຽມ"
+
+msgid "See the results"
+msgstr "ເບິ່ງຜົນ"
+
+msgid "Share this survey"
+msgstr "ແບ່ງປັນແບບສຳຫຼວດນີ້"
+
+msgid "Streets"
+msgstr "ຖະໜົນ"
+
+msgid "Survey opens soon"
+msgstr "ແບບສຳຫຼວດຈະເປີດໃນໄວໆນີ້"
+
+msgid "Survey results"
+msgstr "ຜົນການສຳຫຼວດ"
+
+msgid "Survey unavailable"
+msgstr "ແບບສຳຫຼວດບໍ່ພ້ອມໃຊ້ງານ"
+
+msgid "Take the survey"
+msgstr "ຕອບແບບສຳຫຼວດ"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "ບອກພວກເຮົາວ່າ “%(name)s” ມີບັນຫາຫຍັງ. ທຸກລາຍງານຈະຖືກກວດສອບໂດຍຄົນ."
+
+msgid "Thank you"
+msgstr "ຂອບໃຈ"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "ເຈົ້າຂອງແບບສຳຫຼວດຕ້ອງອັບເດດພາບລວມຂໍ້ມູນນີ້."
+
+msgid "This survey is not open yet."
+msgstr "ແບບສຳຫຼວດນີ້ຍັງບໍ່ທັນເປີດ."
+
+msgid "This survey isn’t available"
+msgstr "ແບບສຳຫຼວດນີ້ບໍ່ພ້ອມໃຊ້ງານ"
+
+msgid "Topo"
+msgstr "ພູມສັນຖານ"
+
+msgid "Type to search…"
+msgstr "ພິມເພື່ອຄົ້ນຫາ…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "ບໍ່ສະແດງໃນລາຍການ — ເບິ່ງໄດ້ຜ່ານລິ້ງໂດຍກົງເທົ່ານັ້ນ, ບໍ່ຖືກຈັດດັດຊະນີ."
+
+msgid "Upload failed."
+msgstr "ອັບໂຫຼດລົ້ມເຫຼວ."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "ສະເພາະພື້ນທີ່ເຮັດວຽກ — ສະມາຊິກຂອງພື້ນທີ່ນີ້ເຫັນລາຍງານນີ້ຫຼັງຈາກເຂົ້າສູ່ລະບົບ."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "ໄດ້ຮັບລາຍງານຂອງທ່ານແລ້ວ. ຈະມີຄົນກວດສອບມັນ."
+
+msgid "Zoom in"
+msgstr "ຂະຫຍາຍ"
+
+msgid "Zoom out"
+msgstr "ຫຍໍ້"
+
+msgid "responses"
+msgstr "ຄຳຕອບທັງໝົດ"

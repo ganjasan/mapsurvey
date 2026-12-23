@@ -684,7 +684,7 @@ msgstr ""
 #: survey/templates/org/org_members.html:68
 #: survey/templates/org/org_members.html:70
 msgid "Remove"
-msgstr ""
+msgstr "Pašalinti"
 
 #: survey/templates/org/org_members.html:85
 msgid "Invite Member"
@@ -1424,3 +1424,129 @@ msgstr "Vieta {n}: {item}"
 #: survey/templates/ranking.html
 msgid "Removed: {item}"
 msgstr "Pašalinta: {item}"
+
+msgid "Answers"
+msgstr "Atsakymai"
+
+msgid "Average: {v}"
+msgstr "Vidurkis: {v}"
+
+msgid "Cell size: {m} m"
+msgstr "Langelio dydis: {m} m"
+
+msgid "Data as of"
+msgstr "Duomenys pagal būklę"
+
+msgid "File is too large."
+msgstr "Failas per didelis."
+
+msgid "Incorrect password"
+msgstr "Neteisingas slaptažodis"
+
+msgid "It may not be published yet, or it may have been closed or removed. If you have a link from an organizer, check with them."
+msgstr "Ji galbūt dar nepaskelbta arba buvo uždaryta ar pašalinta. Jei nuorodą gavote iš organizatoriaus, pasiteiraukite jo."
+
+msgid "It opens on %(when)s (%(zone)s)."
+msgstr "Ji prasidės %(when)s (%(zone)s)."
+
+msgid "Layers"
+msgstr "Sluoksniai"
+
+msgid "Link copied!"
+msgstr "Nuoroda nukopijuota!"
+
+msgid "Locate me"
+msgstr "Nustatyti mano vietą"
+
+msgid "No results to show yet."
+msgstr "Kol kas nėra rezultatų."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Paper A"
+msgstr "Popierius A"
+
+msgid "Paper B"
+msgstr "Popierius B"
+
+msgid "Please add a file."
+msgstr "Pridėkite failą."
+
+msgid "Preview — only editors of this report see this page."
+msgstr "Peržiūra — šį puslapį mato tik šios ataskaitos redaktoriai."
+
+msgid "Remove file"
+msgstr "Pašalinti failą"
+
+msgid "Report this page"
+msgstr "Pranešti apie šį puslapį"
+
+msgid "Respondents: {n}"
+msgstr "Respondentų: {n}"
+
+msgid "Satellite"
+msgstr "Palydovinis"
+
+msgid "See the results"
+msgstr "Žiūrėti rezultatus"
+
+msgid "Share this survey"
+msgstr "Dalytis šia apklausa"
+
+msgid "Streets"
+msgstr "Gatvės"
+
+msgid "Survey opens soon"
+msgstr "Apklausa netrukus prasidės"
+
+msgid "Survey results"
+msgstr "Apklausos rezultatai"
+
+msgid "Survey unavailable"
+msgstr "Apklausa nepasiekiama"
+
+msgid "Take the survey"
+msgstr "Dalyvauti apklausoje"
+
+msgid "Tell us what is wrong with “%(name)s”. A person reviews every report."
+msgstr "Papasakokite, kas negerai su „%(name)s“. Kiekvieną pranešimą peržiūri žmogus."
+
+msgid "Thank you"
+msgstr "Ačiū"
+
+msgid "This snapshot needs to be refreshed by the survey owner."
+msgstr "Apklausos savininkas turi atnaujinti šią momentinę kopiją."
+
+msgid "This survey is not open yet."
+msgstr "Ši apklausa dar neatidaryta."
+
+msgid "This survey isn’t available"
+msgstr "Ši apklausa nepasiekiama"
+
+msgid "Topo"
+msgstr "Topografinis"
+
+msgid "Type to search…"
+msgstr "Rašykite, kad ieškotumėte…"
+
+msgid "Unlisted — viewable by direct link only, not indexed."
+msgstr "Neįtraukta į sąrašus — matoma tik per tiesioginę nuorodą, neindeksuojama."
+
+msgid "Upload failed."
+msgstr "Įkelti nepavyko."
+
+msgid "Workspace only — members of this workspace see this report after signing in."
+msgstr "Tik darbo sričiai — šios darbo srities nariai mato šią ataskaitą prisijungę."
+
+msgid "Your report has been received. A person will look at it."
+msgstr "Jūsų pranešimas gautas. Jį peržiūrės žmogus."
+
+msgid "Zoom in"
+msgstr "Priartinti"
+
+msgid "Zoom out"
+msgstr "Nutolinti"
+
+msgid "responses"
+msgstr "atsakymų"
