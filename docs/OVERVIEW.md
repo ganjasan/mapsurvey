@@ -91,7 +91,7 @@ cp .env.example .env      # set SECRET_KEY, DJANGO_ALLOWED_HOSTS, database
 docker compose up --build # http://localhost:8000
 ```
 
-Configuration reference: README → Configuration. Tests: `./run_tests.sh survey`.
+Minimum VPS requirements: [README](../README.md#minimum-vps-requirements). Configuration reference: README → Configuration. Tests: `./run_tests.sh survey`.
 Management commands: `export_survey`, `import_survey`.
 
 ## Data and standards

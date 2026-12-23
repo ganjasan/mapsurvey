@@ -180,7 +180,7 @@ The hosted service has no contractual SLA; deploys are zero-downtime, the stack 
 <!-- source: landing /for-planners/, /for-researchers/, /for-government/, /for-educators/, /for-consultants/, /community-engagement-platform/, /public-consultation-software/, /participatory-budgeting/, /alternatives/maptionnaire/, /alternatives/social-pinpoint/, /alternatives/metroquest/ -->
 ### Can we self-host Mapsurvey?
 
-Yes. Mapsurvey is open source under the AGPLv3 and ships as a Docker Compose stack with a PostGIS database, so response data stays on servers you control at no licence cost. The [README on GitHub](https://github.com/ganjasan/mapsurvey) has the installation steps.
+Yes. Mapsurvey is open source under the AGPLv3 and ships as a Docker Compose stack with a PostGIS database, so response data stays on servers you control at no licence cost. The [README on GitHub](https://github.com/ganjasan/mapsurvey) has the installation steps and the minimum VPS requirements.
 
 <!-- source: landing /community-engagement-platform/, /citizen-engagement-platform/, /alternatives/maptionnaire/ ("Can I self-host or keep data in the EU?") -->
 ### Where is the hosted service's data stored, and can we keep data in the EU?
